@@ -8,7 +8,7 @@
  * - The Review (OpenItems.ts): the Offering's O3.
  * - The later pages (specifications/03-business-system/README.md, "What each later page reads from Page 1"): offeringStartsById for Page 2's Customers Buy
  *   (engagement/useEngagementDemand.tsx), Page 3's Delivery (capability/useCapabilityActivityAndDelivery.tsx) and Page 5's revenue stream
- *   (FinancialSustainabilityEditor.tsx); noPhysicalOffering for what Page 3 hides without a physical item (capability/useCapabilityState.tsx).
+ *   (FinancialSustainabilityEditor.tsx).
  * The Segment's answers (effectiveSegmentAnswers) are read here only, by offeringContextOf.
  */
 import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue } from "./AnswerBusinessFoundation.ts";
@@ -259,12 +259,6 @@ export function offeringStartsById(segments: readonly BusinessCustomerSegmentVal
  */
 export function offeringIsPhysical(offering: BusinessOfferingValue, _segment?: BusinessCustomerSegmentValue, _identity?: SegmentIdentity): boolean {
     return offering.category !== "Service" && offering.category !== "Digital product";
-}
-
-/** Whether Page 1 has Offerings and none of them has a physical item: Pages 3 and 4 then hide the groups of stock, delivery vehicles and logistics while they hold no card. */
-export function noPhysicalOffering(segments: readonly BusinessCustomerSegmentValue[], identity?: SegmentIdentity): boolean {
-    const all = segments.flatMap(segment => segment.offerings.map(offering => ({ offering, segment })));
-    return all.length > 0 && all.every(entry => !offeringIsPhysical(entry.offering, entry.segment, identity));
 }
 
 /**

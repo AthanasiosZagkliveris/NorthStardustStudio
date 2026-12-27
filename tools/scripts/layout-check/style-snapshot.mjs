@@ -96,7 +96,12 @@ const newPage = async () => {
 /** Every drawn element under `rootSelector`, named by its path, with its computed values joined in PROPS order. */
 const take = (page, rootSelector) => page.evaluate(async ([selector, props]) => {
     // (The fonts first: a box measured while a font still loads is a pixel or two short, and two runs would differ by the page's timing.)
+    // (Every face the app declares, loaded: `ready` alone only waits for a face already asked for, and a dialog that first uses one -- Inter 600 for the
+    // tile titles -- was once read in the fallback font on one side and in Inter on the other: "Electricity" 85.30 px against 86.67 px, ten tile titles
+    // flagged at tablet sideways on PR 773, which drew nothing there.)
+    await Promise.all([...document.fonts].map(face => face.load().catch(() => null)));
     await document.fonts.ready;
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
     // (Then the phone scroll markers: usePhonePage places each one a frame after the page changes, so on a busy CI machine a snapshot taken
     // just after a dialog opened caught a marker mid-way -- Strategic Period, phone sideways, 228px then 162px -- and flagged a change on PRs
     // that drew nothing. Wait until two reads a few frames apart agree, at most about a second; no marker = no wait.)

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import Taskbook from "./Taskbook";
+import SaveStatus from "../shell/SaveStatus";
 import { BreaksParts } from "./TaskbookActivities";
 import { newBreaks } from "../../framework/engine/capability/taskbookBreaks";
 import { breakRuleOf } from "../../framework/engine/legal/BreakRules";
@@ -116,6 +117,20 @@ describe("the Taskbook", () => {
         expect(days.some(day => day.activityId === "activity-lm-bookkeeping" && day.pastClosing)).toBe(false);
         expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
+    });
+
+    it("opens without writing while it draws, so the header's saved signal is never updated mid-draw", () => {
+        // (The Log is brought up to yesterday just after the first draw: writing it during the draw made React warn "Cannot update a component (SaveStatus)
+        // while rendering a different component (Taskbook)". The saved signal is drawn first, as in the app's header; the document's own updates run first.)
+        taskbookPeople(id);
+        OrganizationService.flushPendingWrites();
+        const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const view = render(<MemoryRouter><SaveStatus /></MemoryRouter>);
+        view.rerender(<MemoryRouter><SaveStatus /><Taskbook organizationId={id} /></MemoryRouter>);
+        const warnings = errors.mock.calls.map(call => String(call[0])).filter(text => text.includes("while rendering a different component"));
+        errors.mockRestore();
+        expect(warnings).toEqual([]);
+        expect(taskbookLog(id).loggedTo).not.toBe("");
     });
 
     it("writes each passed day into the Log once, so a later change to the plan never rewrites it", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sameTask } from "./sameTask";
 import { asBusinessFoundationValue } from "./AnswerBusinessFoundation";
-import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, noPhysicalOffering, offeringIsPhysical, offeringStarts, offeringStartsById, withFieldSet } from "./EffectiveAnswers";
+import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical, offeringStarts, offeringStartsById, withFieldSet } from "./EffectiveAnswers";
 import { SEGMENT_QUESTIONS, segmentAnswerLines, segmentAnswerStarts, segmentQuestionsOf, segmentSettle } from "../choices/SegmentQuestions";
 import { segmentContextFor, settledSegmentAnswers, type SegmentIdentity } from "../SegmentContext";
 import { offeringChoose, offeringShown, valuePropositionOpenItems } from "../choices/OfferingQuestions";
@@ -198,11 +198,6 @@ describe("an Offering without a physical item (Questions 2, 11.7)", () => {
         expect(segment.offerings.map(offering => offeringIsPhysical(offering, segment))).toEqual([false, false, true, true]);
     });
 
-    it("hides the physical groups only when every Offering is without one, and not when there are no Offerings", () => {
-        expect(noPhysicalOffering(segmentOf(["Service", "Digital product"]))).toBe(true);
-        expect(noPhysicalOffering(segmentOf(["Service", "Physical product"]))).toBe(false);
-        expect(noPhysicalOffering(segmentOf([]))).toBe(false);
-    });
 });
 
 describe("a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)", () => {

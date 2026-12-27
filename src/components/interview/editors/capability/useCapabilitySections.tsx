@@ -45,7 +45,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilitySections(earlier: Earlier) {
 
-    const { rampPlan, offeringActivityInfo, firstMonthSales, channelActivityInfo, productionSection, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
+    const { rampPlan, offeringActivityInfo, firstMonthSales, channelActivityInfo, productionSection, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
 
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
@@ -1086,17 +1086,16 @@ export function useCapabilitySections(earlier: Earlier) {
     /** Offering's Resources, by category (the nine, as Infrastructure's are), the cards with no category yet, and the ones a Customer Channel made. */
     function offeringResourceCategories(): ViewCategory[] {
         const unsorted = offeringSlotsIn("");
-        // (Vehicles and Materials & Inventory are left out while no Offering has a physical item and they hold no card: resourceCategoryHidden.)
-        const shown = BUSINESS_OFFERING_RESOURCE_GROUPS.filter(category => !resourceCategoryHidden(category.id));
+        // (All nine, whatever the Offerings: a digital or service business can need a vehicle or materials -- owner, 2026-12-27 11:54 UTC+2.)
         return [
-            ...shown.map(category => categoryView(
+            ...BUSINESS_OFFERING_RESOURCE_GROUPS.map(category => categoryView(
                 category.id,
                 category.label,
                 offeringBoxes(offeringSlotsIn(category.id)),
                 () => offeringResourceGroup(category),
                 // (A new card of a category has no Group yet.)
                 offeringAdd(category.id, soleGroupOf(category.kinds))
-            )).map((view, at) => ({ ...view, info: categoryInfo(shown[at].label, groupHelpPoints(shown[at].kinds)) })),
+            )).map((view, at) => ({ ...view, info: categoryInfo(BUSINESS_OFFERING_RESOURCE_GROUPS[at].label, groupHelpPoints(BUSINESS_OFFERING_RESOURCE_GROUPS[at].kinds)) })),
             // The cards that have no Category yet (the new ones, and an earlier answer's): a tile of their own while there are any.
             ...(unsorted.length > 0
                 ? [categoryView(
@@ -1129,7 +1128,7 @@ export function useCapabilitySections(earlier: Earlier) {
                 const add = partnerAddIn(scope, id);
                 const view = categoryView(id, label, boxes(list), () => <CardBoxes label={label} what={partnerNoun(id)} items={boxes(list)} add={add} />, add);
                 // (Partners and Suppliers: the groups of the category in this place, with their texts.)
-                return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, [PARTNER_KIND_RULE[id], ...groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id].filter(group => !partnerGroupHidden(group.id)))]) } : view;
+                return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, [PARTNER_KIND_RULE[id], ...groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id])]) } : view;
             })
         ];
     }

@@ -38,6 +38,14 @@ How to run them:
 
 Measured on 2026-11-22 with `npx vitest run --coverage` (`@vitest/coverage-v8`, installed only for the run): 79.0% of the lines of `src/`, 72.7% of the branches, 77.8% of the functions. The parts the tests reach least are the answers of Systems 05 to 24 (the checklist and card lists, the Process Library), the export (`AnswerExport.ts` 25%, `ExportFlow.tsx` 45%), `CalendarTaskService.ts` (27%), `jumpTo.ts` (28%) and `Landing.tsx` (35%); the review of 2026-11-21 (`docs/14-archive/archive.md`, T3) says which to test.
 
+### Keeping the tests lean
+
+Measured on 2026-12-27 (owner: "far too many"): the number of tests costs little time (most take under 0.05 s; the slowest 300 take about 70% of the run, and the unit tests run beside the longer layout and screens checks), so the rules are about upkeep and speed, never about removing a check:
+
+- **One place for each check.** A test does not repeat what a verify script already fails on (`tokens:check`, `lint:styles`, `docs:values:check`, `docs:assets:check`); a test of app code that nothing else in the app calls goes with that code. Every rule keeps at least one test, proven by breaking the code and seeing a test fail.
+- **No history in a test.** Why a golden file or a snapshot moved is said in the commit message; the file's own history is `git log -p`. (Until 2026-12-27 `FounderPeriod.test.ts` kept a dated line for every rewrite: 200 lines, edited in 29 of 55 changes to the examples.)
+- **Slow tests are made faster at the source.** A test that draws a whole example takes as long as the app takes; the Taskbook's tests went from 27 s to about 15 s when the plan worked each date's weekday and each month's key day out once, which the app gains too (Research 12).
+
 ### The six groups
 
 Most tests check either the screens or the business rules behind them.
@@ -343,7 +351,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
   - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (28)
+#### BusinessEngagementEditor.test.tsx (27)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -367,9 +375,8 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
 - **BusinessEngagementEditor starts from Page 1 (phase 5f, 2026-11-09)** (2)
   - reads Customers Buy from the Offering's O3, shown as the terms say it (owner, 2026-11-13 16:50)
   - keeps the terms over an answer saved before: a retainer is bought every month
-- **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (2)
-  - hides the Physical Delivery and Retail & Wholesale channels while no Offering is physical, as Page 3 hides its physical categories
-  - says which channel categories are hidden: only the two physical ones, only with no physical item, only while unused
+- **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (1)
+  - offers Retail & Wholesale whatever the Offerings, a service's too, where the answers suggest it (owner, 2026-12-27: no hiding without a physical item)
 - **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
@@ -818,7 +825,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
 - **the opened card's columns: everything under the head starts and ends at the name cell** (1)
   - lays a Resource / Activity / Partner / Provider card out on three columns (the marker, the content, the x) with the head on a subgrid
 
-#### BusinessCapabilityEditor.test.tsx (21)
+#### BusinessCapabilityEditor.test.tsx (19)
 
 - **BusinessCapabilityEditor lists of cards as boxes** (7)
   - adds a Resource with the add box, which opens it at once; the earlier ones stay closed boxes
@@ -828,8 +835,6 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - names a partner kind in the dialog's header, its cards boxes with no Expand all
   - carries only the heading on an activity category's title row (no Expand all)
   - shows the cards as closed boxes again on reload: nothing is open
-- **BusinessCapabilityEditor number limits** (1)
-  - a Founder card asks no hours: no Working Hours, Delivery Hours or Weeks Off (Questions 19 s4.19)
 - **BusinessCapabilityEditor legacy numbers** (4)
   - reads a delivery's hours as the engine does
   - reads a resource's price as the engine does for its total
@@ -845,9 +850,8 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows Delivered as O3's record, starts Calendar Time from O15, and asks what can hold up delivery (DV12) in place of Constraints
   - starts Every month for a retainer, and saves the start with the first thing written
   - keeps the page's own Delivery over the starts
-- **BusinessCapabilityEditor without a physical item (Questions 2, 11.7; phase 5f)** (2)
-  - hides Vehicles and Materials & Inventory in the Offering's Resources while every Offering is a service and they hold no card
-  - shows them for a physical item, and shows a category that holds a card whatever the Offerings
+- **BusinessCapabilityEditor without a physical item (Questions 2, 11.7; phase 5f)** (1)
+  - shows Vehicles and Materials & Inventory in the Offering's Resources whatever the Offerings, a service's too (owner, 2026-12-27)
 
 #### CardDatesAndStatuses.test.tsx (8)
 
@@ -1119,10 +1123,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-#### timeOff.test.tsx (4)
+#### timeOff.test.tsx (3)
 
-- **Time Off, weeks a year** (4)
-  - a Founder card asks no Weeks Off: a founder's month is the hours their work takes (Questions 19 s4.19)
+- **Time Off, weeks a year** (3)
   - a Staff card asks no Weeks Off, and a saved one is left behind
   - asks an Admin Team card its Working Hours, the saved hours read as Working Hours
   - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
@@ -2035,9 +2038,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
-#### Taskbook.test.tsx (24)
+#### Taskbook.test.tsx (25)
 
-- **the Taskbook** (24)
+- **the Taskbook** (25)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -2045,6 +2048,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows the Opening Hours, folded at first, with the shop-hours law in its "i"
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
   - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
+  - opens without writing while it draws, so the header's saved signal is never updated mid-draw
   - writes each passed day into the Log once, so a later change to the plan never rewrites it
   - shows the Log's records to edit, and each placed day on the Calendar
   - keeps the example's edited records and writes the other days around them
@@ -2069,18 +2073,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
 
 ### src/framework/engine/
 
-#### ActionOrder.test.ts (8)
+#### ActionOrder.test.ts (5)
 
-- **the total action order number** (4)
+- **the total action order number** (2)
   - numbers DISTINCT actions in the table's walk (channel, stage, line), 1..N with no gaps
   - every placement of a shared action shows the same number
-  - finds the action that has a number, and nothing for a number it has not
-  - reads #12 (a hash and digits only) as 12
-- **the colour a mark takes** (4)
+- **the colour a mark takes** (3)
   - six solid hues, then the same hues in stripes, then in a cross-hatch, then round again
   - the classes: the hue, and the pattern past six
-  - shared actions and resources take places in order, with no limit
-  - a connection line is solid ink, 4px diagonal stripes against the second colour, or a cross-hatch, one part per place
+  - resources take places in order, with no limit
 
 #### ampersandLabels.test.ts (2)
 
@@ -2351,7 +2352,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (53)
+#### DemandCapacity.test.ts (52)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2399,11 +2400,10 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - read each source's channel as saved, and keep the ticks saved before readable but not counted
 - **offeringChannelRevenue (owner, 2026-11-14 20:25)** (1)
   - files each Customer Source's expected sales x price x items under the subchannel it names
-- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (4)
+- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (3)
   - a session's hours are shared by its customers (DV6); a batch's set-up is spread over its units, each person in proportion (DV9, DV10)
   - the hours a person beside the founders can give
   - what can hold up delivery is read and said (DV12); a saved Constraints text is kept as saved until the card moves it
-  - counts an Offering's sales in words: a plural name counts itself, any other name counts orders
 - **one owner for the build-up (Questions 20, 15.1; 2026-11-21)** (2)
   - builds a recurring Offering up as its Demand works it out: the clients of the first month to the level, in its months
   - keeps the stream's own build-up where Demand gives no months (a one-off Offering, or no cancelling), and a month-by-month list always
@@ -2525,7 +2525,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - keeps a tick when the item's words are edited, and matches the Profile by id
   - keeps each line's id through an edit, a new line, a split and a removal
 
-#### GlobalSettings.test.ts (22)
+#### GlobalSettings.test.ts (21)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -2537,14 +2537,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - cleans a figure to digits and one point
   - is idempotent
   - keeps only the useful life of the known asset groups
-- **the readers** (3)
+- **the readers** (2)
   - takes the country's low-value limit while no capitalisation limit is typed: US 2,500, CA 500, NZ 1,000, none in GB, IE or AU (P6, 2026-12-20)
   - give the useful life of a group, the capitalisation limit and the reserve
-  - work out the channel fee of the cost model: Stripe (UK cards, checked 14/11/2026) on 100,000 and 4,000 orders is 2,800
 - **the channel fee data** (6)
   - gives a table saved at version 2 the rows checked on 2026-11-17, keeps a row the founder changed, and adds the new providers in the data's order
   - gives a table saved at version 3 the marketplace rows checked again on 2026-12-14, and keeps a row the founder changed
-  - never offers a provider where it does not sell, and names Zettle PayPal Point of Sale in the US
+  - never offers a provider where it does not sell
   - holds a row for every listed provider and marketplace in each of the six countries
   - migrates a saved table: its rows become the UK's, and the rows it lacks are added once
   - shows only the country's rows that the answers name; a row made by hand that no channel names leaves (owner, 2026-11-15 16:37)
@@ -2556,7 +2555,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (40)
+#### JourneySuggestions.test.ts (39)
 
 - **the channels the Foundation suggests, stage by stage** (6)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2586,11 +2585,10 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - each tick its delivery subchannel, Other by the name written; a session suggests the booking page
 - **Other as a list (owner, 2026-11-15 16:43: "Other could be more than 1 channel!")** (1)
   - two names give two channels; a row removed takes its untouched channel away; an old text is read once by its commas
-- **discovery and trial options** (4)
+- **discovery and trial options** (3)
   - adverts by where they are seen, flyers and post: each named at Discover
   - free samples, tasters or trials: one way per Offering's form, a Demo with none
   - D1 offers every way to try it whatever the Offerings, each its channel at Evaluation; the old demo becomes A demo (owner, 2026-12-26 22:47 UTC+2)
-  - a Free Sample is hidden from its picker while no Offering is physical
 - **relationship types and Customer Sources from the answers** (3)
   - where they reach you for help makes the types: a help centre Self-Service, the community Community, every direct way Personal Assistance (2026-12-17)
   - an Other relationship type is named; its label is its name
@@ -2672,12 +2670,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - unticks it on a Customer Engagement channel, keeping what is keyed by Offering
   - leaves an answer that holds none of them as it is
 
-#### overtime.test.ts (3)
+#### overtime.test.ts (5)
 
 - **the hours past the law's week** (3)
   - cost half as much again in the US past 40 hours a week, and in Ontario past 44
   - adds nothing within the week, where the law sets no rate, or where the pay an hour is not known
   - is a monthly line of the Staff card's own, which the employer's on-costs read as pay
+- **the week by the place where the business works (the law by place proposal P2 and P3)** (2)
+  - reads the province's week first, the country's after
+  - pays New Brunswick's overtime at 1.5 times the minimum wage, so a pay above that adds nothing
 
 #### OwnerMinimumPay.test.ts (5)
 
@@ -2924,7 +2925,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **a page's name** (1)
   - leaves out the period placeholder
 
-#### EffectiveAnswers.test.ts (26)
+#### EffectiveAnswers.test.ts (25)
 
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
@@ -2948,9 +2949,8 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - starts Calendar Time from O15's band for an Offering delivered per unit only
   - finds an Offering by its id in any Segment, and gives nothing for an id not on Page 1
   - reads an answer saved before under O3 and O3t as today's (offeringTypeRead)
-- **an Offering without a physical item (Questions 2, 11.7)** (2)
+- **an Offering without a physical item (Questions 2, 11.7)** (1)
   - is a Service or a Digital product; an Offering with no Type may have one
-  - hides the physical groups only when every Offering is without one, and not when there are no Offerings
 - **a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)** (4)
   - keeps the Segment's Who decides, and an Offering's How do you take payments?, empty through a reload and a change of their source
   - keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source
@@ -3022,14 +3022,11 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
 
-#### activityPlacement.test.ts (6)
+#### activityPlacement.test.ts (3)
 
-- **placing an activity's hours** (6)
+- **placing an activity's hours** (3)
   - puts a key day on a working day: the first after, the rest before
-  - spreads a weekly routine over the open weekdays until placed, then keeps the days placed, skipping closed holidays and leave
   - spreads a one-off's hours evenly over its open days (12 hours over 5 days, 2.4 each; 3 each with a holiday)
-  - moves a key day off a day of leave, and stops a Completed routine on the day it Ended on
-  - runs activities that share a start one after the other, and carries a key day's hours past closing to the next working day
   - places a session each week on its day at the opening, by turn one person a week takes it all
 
 #### datesAway.test.ts (2)
@@ -3815,7 +3812,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (48)
+#### CalculatedLines.test.ts (47)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -3853,10 +3850,9 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - keeps the cash of the Startup Expenses in the months they fall
   - income tax uses the rate of Page 4's Plan Settings
   - without the calculated lines the forecast is as it was
-- **the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-14 12:00)** (4)
+- **the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-14 12:00)** (3)
   - the defaults start from the checked rates, Stripe Terminal before Stripe, each country its own row (owner, 2026-11-15 15:10)
   - a row with no rate, or not available in the country, is never charged
-  - a subchannel is matched by its own name, else by its expense cards' names
   - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)
 - **a share of revenue charged on each Offering's own revenue** (7)
   - 2% of A's 6,000 and B's 4,000 is 120 and 80, whatever the 70/30 shares say
@@ -3901,15 +3897,16 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
 
-#### employerCosts.test.ts (6)
+#### employerCosts.test.ts (7)
 
-- **employer costs by country** (6)
+- **employer costs by country** (7)
   - Great Britain: 15% above the Secondary Threshold, the Employment Allowance off first
   - Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates
   - United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000
   - Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here
   - the pension duty: GB 3% between the limits from GBP 10,000 a year, IE 1.5% from EUR 20,000, AU 12%, NZ 3.5%
   - New Zealand's ACC work levy: the main BIC code's unit rate plus Working Safer, per $100, up to the maximum liable earnings
+  - Quebec: the QPP in place of the CPP, the QPIP and the Health Services Fund (the law by place proposal P2)
 
 #### fairPay.test.ts (4)
 
@@ -4079,7 +4076,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **ownContributions** (5)
   - Great Britain: Class 4, 6% between the profits limits and 2% above
   - United States: self-employment tax on 92.35% of the earnings, Social Security up to the wage base
-  - Canada: both halves of CPP and CPP2; Quebec's QPP is the province's
+  - Canada: both halves of CPP and CPP2; in Quebec both halves of the QPP and QPP2 (the law by place proposal P2)
   - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
   - nothing on a loss
 
@@ -4150,7 +4147,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-#### taskbookCosts.test.ts (5)
+#### taskbookCosts.test.ts (7)
 
 - **the Taskbook's costs** (5)
   - costs nothing with no staff and no added Hrs (both examples)
@@ -4158,6 +4155,9 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
   - gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)
+- **overtime by the place where the business works (the law by place proposal P2 and P3)** (2)
+  - pays California's daily overtime on the hours past 8 a day, which the federal week leaves out
+  - pays British Columbia's daily overtime, and Ontario's (the country's row) none within its 44-hour week
 
 ### src/framework/engine/legal/
 
@@ -4171,6 +4171,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **contractName and contractLoading** (2)
   - names the irregular contract in each country's words
   - adds the 25% casual loading in Australia only
+
+#### EmployerPlaceNotes.test.ts (5)
+
+- **the Pay "i" by place** (5)
+  - names each province's employer health tax line, and Quebec's own contributions
+  - names the state unemployment tax in every state, and California's ABC test there only
+  - names the state's payroll tax and workers' compensation, and Western Australia's own system for an employer that is not a company
+  - names Ireland's Employment Regulation Order and the UK nations' farm wage orders by the main activity
+  - writes no semicolon or em dash in any text (owner, 2026-12-27)
 
 #### figuresChecked.test.ts (2)
 
@@ -4274,6 +4283,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - say whom Australia's Privacy Act covers, its turnover line from the register
   - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
 
+#### MachineInstallation.test.ts (4)
+
+- **what a machine needs before its first run, by the activity code and the country** (4)
+  - reads each country's own scheme for the same work
+  - names no connection for work whose machines plug in
+  - gives every country a point for each connection, the check before first use, and an accepted page for each
+  - keeps the check before first use without a code that needs an installer, and says nothing for a country it has no rules for
+
 #### OfferingActivities.test.ts (3)
 
 - **the Offerings against the activity codes (2026-12-18, G3 and G8)** (3)
@@ -4298,9 +4315,9 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - writes the i: a lead, a point a kind in the country's words, and the duties of the kind of code
   - gathers the organisation's named kinds for the Legal lines
 
-#### PublicHolidays.test.ts (17)
+#### PublicHolidays.test.ts (16)
 
-- **the public holidays register** (10)
+- **the public holidays register** (9)
   - works Easter out for any year
   - gives GOV.UK's bank holidays for 2027, the weekend days moved to the next weekdays
   - gives Ireland's ten public holidays, St Brigid's Day on the first Monday in February
@@ -4309,7 +4326,6 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - gives each Australian state's list as Fair Work does, the extra Monday where the state adds one
   - adds Queensland's show holidays: Brisbane's by its rule, the other areas by the year's dates
   - gives New Zealand's holidays, Mondayised, Matariki from its Act, and each region's anniversary day
-  - counts each weekday holiday once, and never a weekend day
   - cites an official page for every list and lists none as due before its review day
 - **whose holidays, read from the Legal Entity** (3)
   - reads GB's nation from the postcode's area, and needs one
@@ -4641,7 +4657,7 @@ Saving and loading an Organisation, bringing old answers up to date, the two exa
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
-#### olderAnswers.test.ts (28)
+#### olderAnswers.test.ts (25)
 
 - **an income tax rate saved in the Global Settings** (3)
   - **moving a Global Settings income tax rate into Page 4** (3)
@@ -4671,13 +4687,8 @@ Saving and loading an Organisation, bringing old answers up to date, the two exa
   - gives the Segment the fastest reply, every keep-in-touch tick and the help as ways to reach it, and takes them off the Offerings
   - keeps a Segment's own answer, and Only when they get in touch only where nothing else is ticked
   - runs once, and adds the help's types to each Offering's relationship unless the founder removed them
-- **a notepad saved before a field was renamed** (4)
-  - **an Offering's help, reply time and keeping in touch saved before 2026-12-17** (3)
-    - gives the Segment the fastest reply, every keep-in-touch tick and the help as ways to reach it, and takes them off the Offerings
-    - keeps a Segment's own answer, and Only when they get in touch only where nothing else is ticked
-    - runs once, and adds the help's types to each Offering's relationship unless the founder removed them
-  - **a notepad saved before a field was renamed** (1)
-    - leads its links to the fields as they are now
+- **a notepad saved before a field was renamed** (1)
+  - leads its links to the fields as they are now
 - **an Offering's What comes with it? saved before 2026-12-17** (2)
   - adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off
   - runs once per Organisation
@@ -4918,10 +4929,9 @@ The look stays on the tokens, the design library agrees with the app, the docume
 
 ### src/docs/
 
-#### documentAssets.test.ts (2)
+#### documentAssets.test.ts (1)
 
-- **the rulebook's section on the assets** (2)
-  - is the block written from the contracts
+- **the rulebook's section on the assets** (1)
   - has a part for every asset, with its numbers and its findings
 
 #### documentReferences.test.ts (8)
@@ -4936,13 +4946,12 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - docs/04-foundation/02-card-structure.md names only custom properties, classes and files the code has
   - docs/11-ai/08-card-kinds.md names only custom properties, classes and files the code has
 
-#### documentValues.test.ts (5)
+#### documentValues.test.ts (4)
 
-- **the token values of the documents** (5)
+- **the token values of the documents** (4)
   - read the stylesheets (the check is not run on nothing)
   - work out var() and a calc() of plain numbers, and take the base value, not a reading mode's
   - find the token rows of a table and a number that differs
-  - hold in the rulebook: every plain number in a token row is what the code gives
   - compare a good number of rows
 
 #### generatedDocsStable.test.ts (3)
@@ -4952,13 +4961,15 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - the questions register names no commit
   - a new test changes only its own file's part of the tests list
 
-#### interfaceDocs.test.ts (4)
+#### interfaceDocs.test.ts (5)
 
 - **the generated Interface documents match the code** (4)
   - Interface 1, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)
   - Interface 3, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)
   - Interface 5, the text links (node tools/scripts/catalogue/text-links-doc.mjs)
   - Interface 8, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)
+- **the nightly walk keeps one open issue for documents out of step** (1)
+  - adds a later run's patch to the open issue instead of opening another (issues 760 and 769, 2026-12-27)
 
 #### interfaceInStep.test.ts (4)
 
@@ -5073,7 +5084,7 @@ The look stays on the tokens, the design library agrees with the app, the docume
 - **the layers' order** (1)
   - stacks the page's rails, a title's help, the Calendar, Notes and the header in that order, and the header's Menu above the side panels
 
-#### lintStyles.test.ts (11)
+#### lintStyles.test.ts (10)
 
 - **the style lint's rules** (7)
   - finds a colour literal in any property, and not one built from tokens
@@ -5083,9 +5094,8 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - accepts a query of the catalogue and finds one outside it
   - skips the generated files
   - compares with a baseline: more of a known value or a new value is new; fewer is gone
-- **the stylesheets** (3)
+- **the stylesheets** (2)
   - are all read (the lint is not run on nothing)
-  - hold no colour, corner, gap or breakpoint literal beyond the baseline
   - keep the baseline tight: it lists nothing the stylesheets no longer hold
 - **the one underline** (1)
   - is set in one place only
@@ -5145,14 +5155,9 @@ The look stays on the tokens, the design library agrees with the app, the docume
 
 ### src/styles/tokens/
 
-#### tokens.test.ts (6)
+#### tokens.test.ts (1)
 
-- **the generated colour files** (6)
-  - colors.generated.css is what tokens.ts produces
-  - sizes.generated.css is what tokens.ts produces
-  - tokens.dtcg.json is what tokens.ts produces
-  - contrast-report.md is what tokens.ts produces
-  - holds every pair of colours that meet at its ratio, in every reading mode
+- **the generated colour files** (1)
   - reads every seed of every mode as a plain colour
 
 ### src/test/

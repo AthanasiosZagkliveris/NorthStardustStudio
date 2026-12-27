@@ -827,9 +827,6 @@ interface DemandSuggestion {
     channelIds?: string[];
 }
 
-/** A Demand row's key, so a source the founder removed is not made again: its kind and its channel. */
-export const demandSourceKey = (row: { type: string; channelId: string; group?: string }) => row.type + "|" + (row.group ? "group:" + row.group : row.channelId);
-
 /** A made source the founder has not touched: no figure, no input, no basis. Only such a one goes when its rule no longer applies (Questions 17, 7.5). */
 const untouched = (source: DemandValue["sources"][number]) =>
     source.fromAnswers === true && source.estimate.trim() === "" && source.basis.trim() === "" && Object.values(source.inputs).every(value => value.trim() === "");

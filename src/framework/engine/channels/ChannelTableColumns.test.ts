@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { BUSINESS_CHANNEL_CATEGORIES } from "../answers/AnswerUtils.ts";
-import { ACTION_SHARE, OFFERINGS_SHARE, channelPresetNames, fittedColumns, journeyStageLabels, shareTheRest, widest } from "./ChannelTableColumns.ts";
+import { OFFERINGS_SHARE, channelPresetNames, fittedColumns, journeyStageLabels, shareTheRest, widest } from "./ChannelTableColumns.ts";
 
 describe("the Customer Channel table's fitted columns", () => {
 
@@ -38,8 +38,7 @@ describe("the Customer Channel table's fitted columns", () => {
     test("the widest of some widths, and Action takes the larger share of what is left", () => {
         expect(widest([3, 9, 4])).toBe(9);
         expect(widest([])).toBe(0);
-        expect(OFFERINGS_SHARE + ACTION_SHARE).toBeCloseTo(1);
-        expect(ACTION_SHARE).toBeGreaterThan(OFFERINGS_SHARE);
+        expect(OFFERINGS_SHARE).toBeLessThan(0.5);
     });
 
 });

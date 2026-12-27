@@ -17,7 +17,6 @@ import {
     BUSINESS_JOURNEY_STAGES,
     asBusinessEngagementValue,
     asBusinessFoundationValue,
-    channelCategoryHidden,
     createBusinessChannel,
     createBusinessCustomerSegment,
     createBusinessOffering,
@@ -504,8 +503,7 @@ describe("BusinessEngagementEditor without a physical item (Questions 2, 11.7)",
         const segment = createBusinessCustomerSegment([]);
         const foundation = {
             ...asBusinessFoundationValue(undefined),
-            // (Where they shop names a website and shops, and each Offering stockists (Which shops sell it?, O40, since 2026-12-24): their channels are suggested; the
-            // physical ones hide while no Offering is physical.)
+            // (Where they shop names a website and shops, and each Offering stockists (Which shops sell it?, O40, since 2026-12-24): their channels are suggested.)
             segments: [{ ...segment, name: "Firms", questions: { setting: ["online", "shop"] }, offerings: types.map((category, at) => ({ ...createBusinessOffering(), name: "Offering " + (at + 1), category, questions: { o40: ["stockists"] } })) }]
         };
         const engagement = {
@@ -520,27 +518,11 @@ describe("BusinessEngagementEditor without a physical item (Questions 2, 11.7)",
         return titles;
     }
 
-    it("hides the Physical Delivery and Retail & Wholesale channels while no Offering is physical, as Page 3 hides its physical categories", () => {
-        const services = tileTitles(["Service", "Service"]);
-        expect(services).not.toContain("Physical Delivery");
-        expect(services).not.toContain("Retail & Wholesale");
-        expect(services).toContain("Website");
-        // (A Physical product Offering brings them back: hidden, never deleted.)
-        for (const types of [["Service", "Physical product"], ["Physical product"]]) {
-            expect(tileTitles(types)).toEqual(expect.arrayContaining(["Retail & Wholesale"]));
+    it("offers Retail & Wholesale whatever the Offerings, a service's too, where the answers suggest it (owner, 2026-12-27: no hiding without a physical item)", () => {
+        for (const types of [["Service", "Service"], ["Service", "Physical product"], ["Physical product"]]) {
+            const titles = tileTitles(types);
+            expect(titles).toEqual(expect.arrayContaining(["Retail & Wholesale", "Website"]));
         }
-        // (A channel already made stays shown.)
-        const kept = tileTitles(["Service"], ["Retail & Wholesale"]);
-        expect(kept).toContain("Retail & Wholesale");
-        expect(kept).not.toContain("Physical Delivery");
-    });
-
-    it("says which channel categories are hidden: only the two physical ones, only with no physical item, only while unused", () => {
-        expect(channelCategoryHidden("Physical Delivery", true, [])).toBe(true);
-        expect(channelCategoryHidden("Retail & Wholesale", true, [])).toBe(true);
-        expect(channelCategoryHidden("Retail & Wholesale", true, ["Retail & Wholesale"])).toBe(false);
-        expect(channelCategoryHidden("Physical Delivery", false, [])).toBe(false);
-        expect(channelCategoryHidden("Website", true, [])).toBe(false);
     });
 
 });

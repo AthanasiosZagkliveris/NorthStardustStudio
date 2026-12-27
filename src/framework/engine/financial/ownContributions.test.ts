@@ -24,10 +24,13 @@ describe("ownContributions", () => {
         expect(total(ownContributions("US", "CO", [owner("Jordan")], year(400), start)!.owners[0].values)).toBe(0);
     });
 
-    it("Canada: both halves of CPP and CPP2; Quebec's QPP is the province's", () => {
+    it("Canada: both halves of CPP and CPP2; in Quebec both halves of the QPP and QPP2 (the law by place proposal P2)", () => {
         expect(total(ownContributions("CA", "ON", [owner("Amira")], year(50960), start)!.owners[0].values)).toBeCloseTo(5647.74, 2);
         expect(total(ownContributions("CA", "ON", [owner("Amira")], year(80000), start)!.owners[0].values)).toBeCloseTo(8892.9, 2);
-        expect(ownContributions("CA", "QC", [owner("Amira")], year(80000), start)).toBeNull();
+        // (2026: (74,600 - 3,500) x 12.6% + (80,000 - 74,600) x 8% = 9,390.60.)
+        const quebec = ownContributions("CA", "QC", [owner("Amira")], year(80000), start)!;
+        expect(quebec.label).toBe("QPP contributions, both halves");
+        expect(total(quebec.owners[0].values)).toBeCloseTo(9390.6, 2);
     });
 
     it("splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand", () => {

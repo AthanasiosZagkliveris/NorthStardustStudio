@@ -166,35 +166,6 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
 
 });
 
-describe("BusinessCapabilityEditor number limits", () => {
-
-    it("a Founder card asks no hours: no Working Hours, Delivery Hours or Weeks Off (Questions 19 s4.19)", () => {
-
-        function FounderHarness() {
-            const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
-            return (
-                <BusinessCapabilityEditor
-                    value={value}
-                    onChange={setValue}
-                    legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
-                />
-            );
-        }
-
-        render(<FounderHarness />);
-        openTile("Founders");
-
-        // The founders' cards are open in the dialog and cannot fold (no arrow on them).
-        expect(screen.queryAllByRole("button", { name: /^(Maximise|Minimise) Founder 1$/ })).toHaveLength(0);
-
-        expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
-        expect(screen.queryByLabelText(/^Ann delivery hours/)).toBeNull();
-        expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
-
-    });
-
-});
-
 describe("BusinessCapabilityEditor legacy numbers", () => {
 
     const ann = { id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" };
@@ -483,25 +454,13 @@ describe("BusinessCapabilityEditor without a physical item (Questions 2, 11.7; p
     const goods = { segments: [{ id: "s", name: "Homes", offerings: [{ id: "offering-1", name: "Throws", category: "Product", questions: { o1: ["physical"] } }] }] };
     const categoryTiles = () => [...(topDialog()?.querySelectorAll<HTMLElement>("button.section-tile") ?? [])].map(button => (button.getAttribute("aria-label") ?? "").split(",")[0]);
 
-    it("hides Vehicles and Materials & Inventory in the Offering's Resources while every Offering is a service and they hold no card", () => {
-        render(<BusinessCapabilityEditor value={asBusinessCapabilityValue(undefined)} onChange={() => undefined} foundation={services} />);
-        openTile("Resources");
-        expect(categoryTiles()).toContain("Equipment");
-        expect(categoryTiles()).not.toContain("Vehicles");
-        expect(categoryTiles()).not.toContain("Materials & Inventory");
-    });
-
-    it("shows them for a physical item, and shows a category that holds a card whatever the Offerings", () => {
-        render(<BusinessCapabilityEditor value={asBusinessCapabilityValue(undefined)} onChange={() => undefined} foundation={goods} />);
-        openTile("Resources");
-        expect(categoryTiles()).toEqual(expect.arrayContaining(["Vehicles", "Materials & Inventory"]));
-        cleanup();
-        const base = asBusinessCapabilityValue(undefined);
-        const withStock = { ...base, offering: { ...base.offering, resources: [{ ...createBusinessResourceSlot(), category: "materials", group: "materials-stock", name: "Kits" }] } };
-        render(<BusinessCapabilityEditor value={withStock} onChange={() => undefined} foundation={services} />);
-        openTile("Resources");
-        expect(categoryTiles()).toContain("Materials & Inventory");
-        expect(categoryTiles()).not.toContain("Vehicles");
+    it("shows Vehicles and Materials & Inventory in the Offering's Resources whatever the Offerings, a service's too (owner, 2026-12-27)", () => {
+        for (const foundation of [services, goods]) {
+            render(<BusinessCapabilityEditor value={asBusinessCapabilityValue(undefined)} onChange={() => undefined} foundation={foundation} />);
+            openTile("Resources");
+            expect(categoryTiles()).toEqual(expect.arrayContaining(["Equipment", "Vehicles", "Materials & Inventory"]));
+            cleanup();
+        }
     });
 
 });

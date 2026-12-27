@@ -26,7 +26,7 @@ import FieldLabel from "../../../controls/FieldLabel.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { Values } from "../ChannelResourceTable.tsx";
 import { TABLE_SIZES } from "../../tiles/CapabilityOverview.tsx";
-import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessNote, BusinessRemove, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import { EngagementCard } from "./EngagementCard.tsx";
 import { autoRelationshipTypes, channelKey, journeySuggestions, startGoals, suggestionCovered, type ChannelSuggestion } from "../../../../framework/engine/JourneySuggestions.ts";
@@ -64,7 +64,7 @@ export function useEngagementRelationships(earlier: Earlier) {
        its view, its text size (the Inventory's three, ReportFrame) and the channels shown, by Segment. */
     const [stageSizes, setStageSizes] = useState<Readonly<Record<string, number>>>({});
     const [stageHidden, setStageHidden] = useState<Readonly<Record<string, readonly string[]>>>({});
-    const { channelCategoryFoldKey, channelTileId, channelsFor, disabled, folds, noPhysical, foundationLink, identity, storedOfferingRelationshipsOf, interactionOf, offeringRelationshipsOf, segmentOf, typeOf, updateInteraction, updateOfferingRelationships, updateSegment, updateType } = earlier;
+    const { channelCategoryFoldKey, channelTileId, channelsFor, disabled, folds, foundationLink, identity, storedOfferingRelationshipsOf, interactionOf, offeringRelationshipsOf, segmentOf, typeOf, updateInteraction, updateOfferingRelationships, updateSegment, updateType } = earlier;
 
     /**
      * 1. CUSTOMER CHANNEL AS TILES: a tile for each channel (the group of subchannels under one category), listing its subchannels; pressing it opens that channel's
@@ -238,8 +238,6 @@ export function useEngagementRelationships(earlier: Earlier) {
         // The channels the page offers that this Segment does not use yet: tiles, faded; pressing one makes it (and opens it).
         const unused: SectionTile[] = BUSINESS_CHANNEL_CATEGORIES
             .filter(category => category.label !== BUSINESS_CHANNEL_OTHER && !groups.some(group => group.label === category.label))
-            // (Physical Delivery and Retail & Wholesale are not offered while no Offering has a physical item: Questions 2, 11.7.)
-            .filter(category => !channelCategoryHidden(category.label, noPhysical, groups.map(group => group.label)))
             // (From your answers: only the channels the Foundation suggests; All: every channel the page offers.)
             .filter(category => suggestedIn(category.label).length > 0)
             .map(category => ({

@@ -203,6 +203,24 @@ export interface PlanBlock {
 /** The date a key day falls on in a month: a working-day key day (First or Last working day) on a working day, every other key day on its own date (section 5:
  *  a fixed key day on a holiday is not moved). */
 export function keyDayDate(on: string, year: number, month: number, context: PlacingContext): string {
+    // (Asked for every day of a month by each slot: worked out once a month for each context.)
+    let known = KEY_DAYS.get(context);
+    if (!known) {
+        known = new Map();
+        KEY_DAYS.set(context, known);
+    }
+    const key = on + "|" + year + "|" + month;
+    let date = known.get(key);
+    if (date === undefined) {
+        date = keyDayDateOf(on, year, month, context);
+        known.set(key, date);
+    }
+    return date;
+}
+
+const KEY_DAYS = new WeakMap<PlacingContext, Map<string, string>>();
+
+function keyDayDateOf(on: string, year: number, month: number, context: PlacingContext): string {
     if (on === "first-working" || on === "last-working") {
         return keyDayIn(on, year, month, context);
     }
