@@ -2976,7 +2976,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 13 throws ready and the yarn for 17 with its spares, and the first workshop kits, £2,472.88 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 13 throws ready, the yarn of the two orders before the opening (65 cones), the labels and boxes for 17 throws and the first workshop kits, £3,470.38 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3233,8 +3233,8 @@ The documents built from the answers, the Review, and the export: every printed 
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £13,282 both; with its stools bought on the opening day, £13,150 before and £13,270 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 13 throws, £3,220; Quillfield has none) (the opening stock plan, C4)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,279 both; with its stools bought on the opening day, £14,147 before and £14,267 with them)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 13 throws, £4,218; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics

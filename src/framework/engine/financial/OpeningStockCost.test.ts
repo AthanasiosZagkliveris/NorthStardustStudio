@@ -15,14 +15,14 @@ function foundationOf(text: string) {
 const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
 
 describe("the opening stock at cost (the opening stock plan, C3)", () => {
-    test("Lumen: 13 throws ready and the yarn for 17 with its spares, and the first workshop kits, £2,472.88 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
+    test("Lumen: 13 throws ready, the yarn of the two orders before the opening (65 cones), the labels and boxes for 17 throws and the first workshop kits, £3,470.38 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
-        expect(sum(inventory.purchased)).toBe(2472.88);
+        expect(sum(inventory.purchased)).toBe(3470.38);
         expect(sum(inventory.absorbed)).toBe(747.43);
-        expect(sum(inventory.released)).toBe(3220.32);
-        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, 42 cones of yarn, and the workshop yarn, frames and tea bought on 26 March.)
-        expect(sum(inventory.covered)).toBe(2472.88);
+        expect(sum(inventory.released)).toBe(4217.81);
+        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, the 65 cones of yarn bought on 1 and 18 March, and the workshop yarn, frames and tea bought on 26 March; each month rounded to the penny, a penny under in all.)
+        expect(sum(inventory.covered)).toBe(3470.37);
         // (Moved on the opening month, April 2025.)
         expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(747.43);
     });

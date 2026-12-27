@@ -3363,9 +3363,9 @@
                 {
                   "id": "resource-c1ehnp3b",
                   "name": "Yarn",
-                  "quantity": "21",
+                  "quantity": "32.5",
                   "hoursAvailable": "",
-                  "description": "Good quality British wool for the throws, in 500 g cones at £42.50 (£85 a kg) and 8 core colours (the workshops use a simpler wool). A square metre of throw takes about 0.5 kg. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m², 30%, 50% and 20% of the sales), about 0.75 kg or 1.5 cones (£63.75). The first order goes in on 1 March to the supplier chosen in February and arrives by 7 March: 42 cones, 26 for the first 17 throws and 2 spare cones of each colour, so a late delivery never stops the looms. After that, an order every two weeks of about 16 cones, placed when about 24 are left (5 working days of delivery and the spares), always over £100 so delivery is £8.50. The opening throws are for display in the studio, the online shop, and stock so the studio never looks empty.",
+                  "description": "Good quality British wool for the throws, in 500 g cones at £42.50 (£85 a kg) and 8 core colours (the workshops use a simpler wool). A square metre of throw takes about 0.5 kg. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m², 30%, 50% and 20% of the sales), about 0.75 kg or 1.5 cones (£63.75). The first order goes in on 1 March to the supplier chosen in February, paid the same day, and arrives by 7 March: 40 cones, 4 of each colour for about 22 throws (33 cones) and 1 spare of each, so a late delivery never stops the looms. After that the yarn is ordered and paid on the third Tuesday of each month and arrives within 5 working days: 25 cones on 18 March, then about 33 cones a month, the cones woven since the last order. The Qty is the 65 cones (32.5 kg) bought before the opening. Every order is over £100, so delivery is £8.50. The opening throws are for display in the studio, the online shop, and stock so the studio never looks empty.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -3383,7 +3383,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-03-07",
+                  "startDate": "2025-03-01",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3455,7 +3455,7 @@
                   "name": "Frame looms: Rico Design",
                   "quantity": "24",
                   "hoursAvailable": "",
-                  "description": "A small wooden frame loom for each participant, theirs to take home with the piece woven on it. The opening stock covers about a month of workshops.",
+                  "description": "A small wooden frame loom for each participant, theirs to take home with the piece woven on it. The first order, 24 frames, is ordered and paid on 26 March and arrives within 5 working days, before the first workshop on 5 April. After that the frames are ordered and paid on the third Tuesday of each month, with the throws' yarn: 24 on 15 April, then the frames used since the last order, about 21 a month. So a full class of 8 is always on the shelf before the next delivery, even in months with five Saturdays.",
                   "status": "costs",
                   "cost": {
                     "price": "15.52",
@@ -3499,7 +3499,7 @@
                   "name": "Workshop yarn: Woolyknit",
                   "quantity": "5",
                   "hoursAvailable": "",
-                  "description": "Woolyknit British Wool DK, £28 for a 500 g cone, in 5 colours, 20 g of each for every participant: 100 g, £5.60. The opening stock is 2 cones of each colour, for about 50 participants.",
+                  "description": "Woolyknit British Wool DK, £28 for a 500 g cone, in 5 colours, 20 g of each for every participant: 100 g, £5.60. One cone of each colour serves 25 participants. The first order, 2 cones of each colour (10 cones, for about 50 participants), is ordered and paid on 26 March and arrives within 5 working days. After that, on the third Tuesday of each month, 1 cone of each colour (5 cones, £140), left out when 2 cones of each colour are still on the shelf, about twice a year: the 21 places a month use about 4 cones.",
                   "status": "costs",
                   "cost": {
                     "price": "56",
@@ -3541,7 +3541,7 @@
                 {
                   "id": "resource-packaging",
                   "name": "Packaging & care card",
-                  "quantity": "12",
+                  "quantity": "17",
                   "hoursAvailable": "",
                   "description": "Recycled tissue, a kraft box and a printed care card with the maker's name, one for each throw.",
                   "status": "costs",
@@ -3587,9 +3587,9 @@
                 {
                   "id": "resource-lm-labels",
                   "name": "Woven fibre labels",
-                  "quantity": "12",
+                  "quantity": "30",
                   "hoursAvailable": "",
-                  "description": "A sewn-in woven label with the fibre (100% wool) and the weaver's name, the law for every textile sold in the UK: Dutch Label Shop, £15 for 30.",
+                  "description": "A sewn-in woven label with the fibre (100% wool) and the weaver's name, the law for every textile sold in the UK: Dutch Label Shop, £15 for 30. The first pack of 30 covers the opening throws and the first ones woven after the opening.",
                   "status": "costs",
                   "cost": {
                     "price": "0.50",
@@ -4085,7 +4085,7 @@
                   "id": "activity-lm-studio-admin",
                   "category": "production",
                   "name": "Suppliers & stock: Handwoven Throws",
-                  "description": "Count the yarn and finished throws against the stock list on the last Monday of the month, order the yarn, check each delivery, and sort out late or faulty orders and price changes with your suppliers.",
+                  "description": "On the third Tuesday of each month, count the yarn and finished throws against the stock list, order and pay for the cones woven since the last order, check the delivery when it comes, and sort out late or faulty orders and price changes with your suppliers.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4097,27 +4097,27 @@
                   "type": "",
                   "madeBy": "",
                   "timing": "routine",
-                  "frequency": "weekly",
+                  "frequency": "monthly",
                   "startDate": "2025-03-11",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "0.5"
+                    "founder-z2jgpf8v": "1"
                   },
                   "startTimes": {
-                    "founder-z2jgpf8v": "10:30"
+                    "founder-z2jgpf8v": "16:00"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
-                          "id": "slot-lm-order-mon",
-                          "hours": "0.5",
+                          "id": "slot-lm-order-3tue",
+                          "hours": "1",
                           "times": "1",
-                          "start": "10:20",
-                          "day": "mon"
+                          "start": "16:00",
+                          "on": "3-tue"
                         }
                       ]
                     }
@@ -4159,7 +4159,7 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "38.5",
-                    "founder-z2jgpf8v": "28.6667"
+                    "founder-z2jgpf8v": "29.5"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -4205,16 +4205,16 @@
                       "slots": [
                         {
                           "id": "slot-lm-weave-oliver-mon",
-                          "hours": "6.1667",
+                          "hours": "6.6667",
                           "times": "1",
-                          "start": "10:50",
+                          "start": "10:20",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-oliver-tue",
-                          "hours": "5.3333",
+                          "hours": "5.6667",
                           "times": "1",
-                          "start": "11:40",
+                          "start": "11:20",
                           "day": "tue"
                         },
                         {
@@ -4581,7 +4581,7 @@
                   "id": "activity-lm-ws-stock",
                   "category": "production",
                   "name": "Suppliers & stock: Needle Weaving Workshops",
-                  "description": "Count the frame looms, yarn cones, tea and cake, order what the next Saturdays need, and check each delivery.",
+                  "description": "On the third Tuesday of each month, count the frame looms, yarn cones, tea and cake, order and pay for what the next month's Saturdays need, and check the delivery when it comes.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4593,7 +4593,7 @@
                   "type": "",
                   "madeBy": "",
                   "timing": "routine",
-                  "frequency": "weekly",
+                  "frequency": "monthly",
                   "startsOn": "before",
                   "startDate": "2025-04-01",
                   "endDate": "",
@@ -4602,17 +4602,17 @@
                   "performerPeople": {},
                   "offeringActivity": "stock:offering-8e935f0e",
                   "hours": {
-                    "founder-z2jgpf8v": "0.3333"
+                    "founder-z2jgpf8v": "0.5"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
-                          "id": "slot-lm-ws-order-tue",
-                          "hours": "0.3333",
+                          "id": "slot-lm-ws-order-3tue",
+                          "hours": "0.5",
                           "times": "1",
-                          "start": "11:20",
-                          "day": "tue"
+                          "start": "17:00",
+                          "on": "3-tue"
                         }
                       ]
                     }
@@ -4975,10 +4975,20 @@
                 "section": "monthly",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-z2jgpf8v",
-                "hours": "2.3333",
+                "hours": "2.6667",
                 "start": "",
-                "basis": 5.3333,
+                "basis": 5.6667,
                 "on": "1-tue"
+              },
+              {
+                "id": "change-lm-stock-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "4.1667",
+                "start": "",
+                "basis": 5.6667,
+                "on": "3-tue"
               },
               {
                 "id": "change-lm-patterns-weave",
