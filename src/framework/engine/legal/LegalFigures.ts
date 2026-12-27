@@ -60,6 +60,8 @@ export interface LegalFigure<T = unknown> {
     /** What the "i" adds, where the figure has a variant the register does not hold (a region's or a small employer's rate). */
     note?: string;
     source: Source;
+    /** Parts of the value an official page of their own shows, not `source` (the US youth wage, on Fact Sheet #32): the nightly refresh reads those keys there. */
+    alsoFrom?: { keys: readonly string[]; source: Source };
     /** Where the law sets the yearly rise by a formula. */
     indexation?: Indexation;
     /** The day the values were last read from the source (YYYY-MM-DD). */
@@ -583,6 +585,8 @@ const ROWS: readonly LegalFigure[] = [
         // (The youth rate: under 20, for the first 90 calendar days of the job, where no state or local law sets more (Fact Sheet #32; Questions 19 s4.27).)
         values: [{ from: "2009-07-24", value: { "0": 7.25, youth: 4.25 } }],
         source: SOURCES.usStateMinimumWage,
+        // (The state table shows $7.25 only: the youth wage is read on its own fact sheet.)
+        alsoFrom: { keys: ["youth"], source: SOURCES.usYouthMinimumWage },
         checked: "2026-12-14",
         review: { yearlyOn: "01-02" }
     },
@@ -1112,8 +1116,19 @@ export function figureNote<T>(id: string, country: string, date: Date | string, 
     return opening + (next ? " " + next.heading + ": " + next.rows[0].value + "." : "") + " " + figureChecked(id, country);
 }
 
-/** The day a row is next due for review: the first review day after its last check. */
+/**
+ * The day a row is next due for review: the first review day after its last check, or, where sooner, the day its next dated value starts (a published one
+ * or an official estimate, after the last check). A law whose change date is known is read on that day, so a page a machine cannot read reaches a person
+ * then too (owner, 2026-12-27: "if we know when they are going to change ... the best is to check it on that date. Otherwise checks could run periodically").
+ */
 export function nextReview(figure: LegalFigure): string {
+    const periodic = periodicReview(figure);
+    const change = figure.values.map(entry => entry.from).filter(from => from > figure.checked).sort()[0];
+    return change && change < periodic ? change : periodic;
+}
+
+/** The first review day after a row's last check, from its review period alone. */
+function periodicReview(figure: LegalFigure): string {
     const [year, month, day] = figure.checked.split("-").map(Number);
     if ("months" in figure.review) {
         // (Kept inside its month: a row checked on 31 August is due on the last day of February, not in March.)

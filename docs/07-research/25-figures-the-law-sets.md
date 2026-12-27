@@ -196,7 +196,7 @@ Two references are cited only in these documents (`weeksToMonths` in Research 1,
 | `source` | a `Sources.ts` key or the official page |
 | `checked` | the date the values were read from the source |
 | `review` | the rhythm: `yearly 04-01`, `yearly 07-01`, `yearly`, `on change` |
-| `nextReview` | worked out from `checked` and `review` (never typed) |
+| `nextReview` | worked out from `checked` and `review` (never typed), or the start of the row's next dated value where that comes sooner (2026-12-27) |
 
 Readers: `figureOn(id, country, date)` (the value in force on a date), `figureNow(id, country)`, `figureInfo(id, country)` (the lines for the "i").
 
@@ -218,6 +218,9 @@ Each night the refresh (`npm run figures:refresh`, `tools/scripts/figures/refres
 - **Changed on its page:** a line of the row's last quote now stands with other numbers ("Basic Minimum Rate (per hour): $14.00", now "$15.00"). The issue "Figures due for review" lists the figure, the old and new numbers, the lines the page now shows and its link; a person adds the new dated value and merges. A changed figure never enters the register by itself.
 - **Read by a person:** a row whose page the machine cannot quote, read from it by a person, who sets its `checked` to that day: it is not listed again until its next review, as the person's reading is later than the machine's last.
 - **Due, and a machine cannot read it** (the site refuses a machine, the page holds no text, the page was rewritten): listed in the same issue, with why, as the reminder did; so is a public holidays list due for review.
+- **On the day a law changes** (owner, 2026-12-27: *"if we now when they are going to change or being updated the law, then the best is to check it on that date. Otherwise checks could run periodically."*): a row is due on the start of its next dated value, a published one or an official estimate, where that comes before its review day (`nextReview`). So a page a machine cannot read reaches a person on the change date too.
+- **A part of a value on a page of its own** (`alsoFrom` on the row): the nightly refresh reads those keys there and the rest on the row's own page. The US federal minimum wage's $7.25 is read on the state table, its youth wage of $4.25 on Fact Sheet #32 (2026-12-27: the state table never showed the youth wage, so the row read as missing).
+- **A next value announced on its page:** a page that still shows the value held, with a line of the same words beside it that names this year or a later one and a number the row holds in none of its values ("From 1 April 2027: £13.21" beside "From 1 April 2026: £12.71"), is listed at once, due or not, for a person to add the dated value (`announcedOf`, `quote.mjs`). A row whose next value the register already holds says nothing.
 
 The issue holds one list at a time: a night adds a comment only when the list differs from the last one, and a night with nothing for a person closes the issue. The script exits 0, or 1 on a fault, which fails the job and opens no issue or pull request. A row read again is never due on the day it is checked, and a review in months stays inside its month (checked on 31 August, due on the last day of February); a test holds both for every row. A unit test fails if a row has no source, no checked date, or values out of date order.
 
