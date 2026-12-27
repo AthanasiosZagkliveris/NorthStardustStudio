@@ -2057,12 +2057,12 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows the Log's records to edit, and each placed day on the Calendar
   - keeps the example's edited records and writes the other days around them
   - shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To
-  - says where an activity's hours go in one line for its card
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
   - keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)
+  - lets the owners remove one weekday's break and add it back (owner, 2026-12-27: "Add delete to the break at least to the owners")
   - gives each Staff card its break, never under the law's least, and a Usual Start kept inside the law's window (owner, 2026-12-27 01:45 UTC+2)
   - opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs
   - keeps partners and suppliers out of the Taskbook: their card holds their Hrs and cost (owner, 2026-12-21)
