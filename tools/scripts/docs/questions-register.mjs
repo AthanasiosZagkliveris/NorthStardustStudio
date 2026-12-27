@@ -222,7 +222,7 @@ const OFFERING_CODES = {
     o22: ["O22", "a Service in a live online session; ends in Other, written in as a numbered list"],
     o21: ["O21", "a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list"],
     o39: ["O39", "a Service sold by the session or visit, the course or hours or days of work, given live online or in person; more than one way offered (one is kept); options from the Segment's Where do your customers buy? and its booking marketplaces that fit the end result", "On your booking page, where offered"],
-    o40: ["O40", "the Segment's Where do your customers buy? has In a shop; a Service hides Shops that stock it, Distributors or wholesalers and Your own shop or studio (Where? At your place counts as it), and A space inside another shop unless given in person; picked up from your shop, studio or workshop hides Your own shop or studio (it counts as it); made after the order hides Distributors or wholesalers, a subscription hides both; ordered by who buys, where they are, the role, where it is given and the codes", "The Offering before's answer"],
+    o40: ["O40", "a business Segment's Where do your customers buy? has From a shop or supplier; Distributors or wholesalers and Resellers; a Service, made after the order or a subscription hides Distributors; a people Segment asks no shop (your own place is From where? or Where?); a saved tick stays shown", "The Offering before's answer"],
     o38: ["O38", "the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors", "the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides"],
     o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38)", "a Service sold as a project: A deposit; else Before they get it"],
     o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"]
@@ -539,7 +539,7 @@ function rows(code) {
     {
         const hybrid = { type: "Hybrid", worries: P.PROFILE_QUESTIONS.find(question => question.id === "e3").options.map(option => option.id) };
         const TYPES = ["Physical product", "Digital product", "Service"];
-        const byType = id => TYPES.map(type => [type, list(O.offeringOptions(id, { type, pay: ["invoicepo"] }))]).filter(([, words]) => words !== "");
+        const byType = id => TYPES.map(type => [type, list(O.offeringOptions(id, { type, pay: ["invoicepo"], ...(id === "o40" ? { frame: "business" } : {}) }))]).filter(([, words]) => words !== "");
         const optionsOf = id => id === "o8" ? "from the Profiles' E3 ticks (Support left out: the Segment's Support & Communication, 1, answers it): " + list(O.offeringOptions("o8", hybrid))
             : id === "o4" ? list(O.offeringOptions("o4", {})) + " (the list of B1 and K8)"
                 : id === "o30" ? byType(id).map(([type, words]) => type + ": " + words).join(". ") + " (On invoice terms only where the Segment pays by invoice)"
@@ -555,7 +555,7 @@ function rows(code) {
                     const [code, asked, starts] = OFFERING_CODES[id] ?? missing("Offering", id);
                     // (Each Type offers its own options: the register lists every option of the three, each once.)
                     const shown = id === "o8" ? O.offeringOptions(id, hybrid) : [...new Map(["Physical product", "Digital product", "Service"]
-                        .flatMap(type => O.offeringOptions(id, { ...(id === "o30" ? { pay: ["invoicepo"] } : {}), type })).map(option => [option.id, option])).values()];
+                        .flatMap(type => O.offeringOptions(id, { ...(id === "o30" ? { pay: ["invoicepo"] } : {}), ...(id === "o40" ? { frame: "business" } : {}), type })).map(option => [option.id, option])).values()];
                     return {
                         code, id, label: question.label, control: control(question, shown), max: question.max ?? "", asked, starts: starts ?? "",
                         status: "built", owner: "Questions 16, " + code.split(" ")[0], options: optionsOf(id),
