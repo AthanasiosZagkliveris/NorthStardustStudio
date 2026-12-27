@@ -2868,7 +2868,7 @@
                     "frequency": "",
                     "startsOn": "before",
                     "startDate": "2025-02-01",
-                    "endDate": "2025-03-17",
+                    "endDate": "2025-03-10",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
@@ -3365,7 +3365,7 @@
                   "name": "Yarn",
                   "quantity": "9",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn, bought by the cone for the throws. A square metre of throw takes about 1,350 m, 0.5 kg: £42.50. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m², 30%, 50% and 20% of the sales), about 0.75 kg (£63.75). The opening stock is for the first 12 throws.",
+                  "description": "British wool DK yarn, bought by the cone for the throws. A square metre of throw takes about 1,350 m, 0.5 kg: £42.50. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m², 30%, 50% and 20% of the sales), about 0.75 kg (£63.75). The opening stock is for the first 12 throws, woven from 11 March: the throws on show in the studio, the ones for the online shop, and stock in the studio so it never looks empty.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -4098,7 +4098,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
-                  "startDate": "2025-03-18",
+                  "startDate": "2025-03-11",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
@@ -4143,7 +4143,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
-                  "startDate": "2025-03-18",
+                  "startDate": "2025-03-11",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [
@@ -4253,8 +4253,7 @@
                     ],
                     "qty": "2"
                   },
-                  "offeringActivity": "make:offering-nvfuu2km",
-                  "startsOn": "before"
+                  "offeringActivity": "make:offering-nvfuu2km"
                 },
                 {
                   "id": "activity-lm-shop",
