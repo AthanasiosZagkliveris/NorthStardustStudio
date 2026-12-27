@@ -6,7 +6,7 @@ import { givesWorkingHours } from "../../../../framework/engine/capability/partn
 import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
-import { HOURS_LIMITS, hoursLimitOfPeriod } from "../../../controls/hoursInput.ts";
+import { HOURS_LIMITS, TEAM_HOURS_MOST, hoursLimitOfPeriod } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useEffect } from "react";
 import TickField from "../../../controls/TickField.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -276,14 +276,15 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                         />
                                     )}
 
-                                    {/* (The person's hours, beside their dropdown at the row's end; a row with nobody chosen keeps the place, so the dropdowns end at one x.) */}
+                                    {/* (The person's hours, beside their dropdown at the row's end; a row with nobody chosen keeps the place, so the dropdowns end at one x. Up to
+                        999:59 on every card, the XS step (TEAM_HOURS_MOST); an answer saved above it keeps its hours and its period's wider cell.) */}
                                     {hours && (id !== ""
                                         ? (() => {
                                             const label = who.find(choice => choice.id === id)?.label ?? "Unnamed";
                                             const value = hours.values[id] ?? "";
                                             return (
                                                 <HoursCell
-                                                    maxHours={hoursLimitOfPeriod(hours.period)}
+                                                    maxHours={Number.parseFloat(value) > TEAM_HOURS_MOST ? hoursLimitOfPeriod(hours.period) : Math.min(hoursLimitOfPeriod(hours.period), TEAM_HOURS_MOST)}
                                                     className="business-capability-performer-hours"
                                                     aria-label={what + " hours of " + label}
                                                     title={"Hours " + hours.period}
