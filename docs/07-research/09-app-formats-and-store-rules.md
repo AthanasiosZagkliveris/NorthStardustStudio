@@ -1,8 +1,8 @@
-# 9. Kinds of app and what each system requires
+# 9. App formats & what each store requires
 
 Status: **research**, written 2026-11-27. The kinds of app that exist, what each operating system and store requires of an app, and which of them fit Tiles for the Beta and Version 1. Asked by the owner on 2026-11-27 (14:43 UTC+2): "Understand the app's needs and purpose … Do online research about what kind of apps exists, what they require as an app, per system … Develop a well structured and detailed document."
 
-Related: Records 2, section 5.15 (the decision of 2026-11-27, "All!": an installable web app, store apps through Tauri, the desktop app); Guide 2 (what the app is); Guide 3, section 6 (the local-first roadmap).
+Related: Records 2, section 5.15 (the decision of 2026-11-27, "All!": an installable web app, store apps through Tauri, the desktop app); App 1 (what the app is); Guide 2, section 6 (the local-first roadmap).
 
 ## Contents
 
@@ -18,17 +18,17 @@ Related: Records 2, section 5.15 (the decision of 2026-11-27, "All!": an install
 
 ## 1. What Tiles needs from an app
 
-What the app is and does, read from Guide 2, Guide 3, Records 2 and the code on 2026-11-27.
+What the app is and does, read from App 1, Guide 2, Records 2 and the code on 2026-11-27.
 
 | Need | What the app does today | What it means for the kind of app |
 |---|---|---|
 | **Purpose** | Interviews an early-stage founder (alone or in a small team) and writes the business documents from the answers: four Systems (Identity, Brand, Business, Strategy) and the Workbook (Business Plan, Business Model Canvas, Financial Forecast, Funding Request, Financial Plan, Review). | Long sessions of reading and typing, tables and figures: the screen size matters more than phone features (camera, sensors, location). |
 | **Users** | Early-stage founders, one person to a small team, often freelancers at home; English only; six English-speaking countries. | They use a laptop for the long work and a phone to look things up or answer a few questions. One app on every device fits them better than a store app on one. |
-| **Data** | Every answer stays on the founder's device, in the browser's storage (IndexedDB and localStorage: `IndexedDbStorage.ts`, `LocalOrganizationStore.ts`). No account, no server. Export and Import move an Organisation as a file. | Each install keeps its own copy: a phone and a laptop do not share answers until there is sync (Guide 3, section 2). Storage that the system may clear is the main risk (section 3.1). |
+| **Data** | Every answer stays on the founder's device, in the browser's storage (IndexedDB and localStorage: `IndexedDbStorage.ts`, `LocalOrganizationStore.ts`). No account, no server. Export and Import move an Organisation as a file. | Each install keeps its own copy: a phone and a laptop do not share answers until there is sync (Guide 2, section 2). Storage that the system may clear is the main risk (section 3.1). |
 | **Exports** | PDF and CSV of the documents. | Every kind of app can save a file; on a phone the file goes to Downloads or the share sheet. |
 | **Platform features used** | One: opening a link outside the app (`@tauri-apps/plugin-opener`, the desktop app only). Nothing else of the system. | The app is a web app at heart; it needs no native feature. This matters for Apple's review (section 3.3). |
 | **Screens** | Desktop and phone layouts from 320px wide (Design 2, section 23; Records 2, 5.14); WCAG 2.2 AA. | The same layout serves every kind of app below. |
-| **Later** (Guide 3) | Accounts and encrypted sync, team mode, an optional AI assistant, more countries. | Sync needs a server whatever the kind of app; a store app with accounts must let the user delete the account in the app (Apple, section 3.3). |
+| **Later** (Guide 2) | Accounts and encrypted sync, team mode, an optional AI assistant, more countries. | Sync needs a server whatever the kind of app; a store app with accounts must let the user delete the account in the app (Apple, section 3.3). |
 
 **In one line:** Tiles is a local-first web app with no native needs; any kind of app that shows a modern web page can carry it, and the choice is about reach, storage safety, cost and review rules.
 
@@ -129,7 +129,7 @@ Kinds E and F would mean writing the app again for each system; Tiles needs no n
 | **D. Tauri app** | Good for desktop (built today) and possible for phones | The files ship inside the app: it works with no host and no connection; one code base for five systems; store listings everywhere. | Android Studio, a Mac for iOS, signing on Windows and macOS, the developer fees; Apple's 4.2 risk; every update goes through each store's review. |
 | **E, F** | Weak | Native look. | The app written again; nothing in Tiles needs it. |
 
-**Storage, whatever the kind:** each install keeps its own Organisations. Until sync exists (Guide 3, section 2), the founder moves an Organisation between a phone and a laptop by Export and Import. The app's own warning on the Organisations screen ("this browser may clear its stored data when space runs low") already says why Export matters.
+**Storage, whatever the kind:** each install keeps its own Organisations. Until sync exists (Guide 2, section 2), the founder moves an Organisation between a phone and a laptop by Export and Import. The app's own warning on the Organisations screen ("this browser may clear its stored data when space runs low") already says why Export matters.
 
 ## 5. A route by stage (proposal)
 

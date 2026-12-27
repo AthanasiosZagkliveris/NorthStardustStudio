@@ -1,4 +1,4 @@
-# Business System — Page 2: Infrastructure & Capability
+# Business System: Infrastructure & Capability
 
 Status: **specification**, written 2026-09-27. It says what the page asks and shows. Where it points elsewhere, that document owns the detail: the card rows are Foundation 2 (card structure, in `04-foundation/`), the cost model is Foundation 1, Part D, the measures and the look are the layout rulebook (`08-design/02-layout-rules.md`, sections 8 to 12) and the pattern of tiles and cards is in the same rulebook (sections 6 and 8 to 10). The open requirements for this page are in Records 2, section 5.5.4.2.
 

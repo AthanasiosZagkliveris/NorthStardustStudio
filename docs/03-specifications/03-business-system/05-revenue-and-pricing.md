@@ -1,4 +1,4 @@
-# Business System — Page 3, Financials: Revenue & Pricing
+# Business System: Revenue & Pricing (Financials)
 
 **Where it stands (Questions 20, section 11):** Section 4 of the saved answer, drawn on Page 3, Financials, before Section 5, so each section reads only the sections before it. Its answer moved once to Section 4 (`storageMigrations.swapFinancialPages`), every key inside it as it was; the dates of the move are in the log. Not built yet, the rest of phase 7a: RV1, O19, K15 as a record, the fee on a VAT-inclusive price, the Offering Economics card (Questions 20, sections 3, 4, 11 and 12). In the requirement below, "Page 5 — Financial Sustainability" is this section, Section 4, and "Page 4 — Financial Foundation" is Section 5, Costs, Funding & Position; both are drawn on Page 3, Financials.
 

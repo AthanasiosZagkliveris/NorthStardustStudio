@@ -1,4 +1,4 @@
-# Business System — Page 1, Foundation & Engagement: Customer Relationships
+# Business System: Customer Relationships (Foundation & Engagement)
 
 Status: **specification**, written 2026-09-27. The requirement as written (sections 1 to 17) is preceded by "As built", which wins where they differ. The page is called Customer Engagement in the app; the requirement's old page numbers are listed in `README.md`.
 

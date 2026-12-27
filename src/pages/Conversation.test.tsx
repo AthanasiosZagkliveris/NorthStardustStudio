@@ -241,10 +241,10 @@ describe("Conversation records the last place worked", () => {
 
         // The pair's dialog holds both texts, each with its heading; what is written is saved where it always was.
         fireEvent.click(screen.getByRole("button", { name: /^Mission & Vision/ }));
-        // (Each text is the shared Notes under its choices (phone round 11, "Cells need labels"): ticked open first while empty.)
-        screen.getAllByRole("checkbox", { name: /^Notes/ }).forEach(tick => fireEvent.click(tick));
-        const mission = screen.getByRole("textbox", { name: "Mission" });
-        const vision = screen.getByRole("textbox", { name: "Vision" });
+        // (Each text is its column's last band, labelled "Mission statement" or "Vision statement", always shown, no tick: owner, 2026-12-26, M1.)
+        expect(screen.queryAllByRole("checkbox", { name: /^Notes/ })).toHaveLength(0);
+        const mission = screen.getByRole("textbox", { name: "Mission statement" });
+        const vision = screen.getByRole("textbox", { name: "Vision statement" });
         fireEvent.change(mission, { target: { value: "We automate small offices." } });
         fireEvent.change(vision, { target: { value: "Every small office runs itself." } });
         const saved = OrganizationService.loadSystemState(organization.id, 1) as { responses: Array<{ sectionNumber: number; value: Record<string, unknown> }> };

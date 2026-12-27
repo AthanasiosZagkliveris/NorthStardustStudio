@@ -1221,8 +1221,9 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | PB14 | Who do you serve? | Identity, section 1, `missionWho` | built 2026-12-23 (`MissionChoices.ts`, owner) | Questions 9, 9 |
 | PB15 | What do you do for them? | Identity, section 1, `missionWhat` | built 2026-12-23 (`MissionChoices.ts`, owner) | Questions 9, 9 |
 | PB16 | Why does it matter to them? | Identity, section 1, `missionWhy` | built 2026-12-23 (`MissionChoices.ts`, owner) | Questions 9, 9 |
-| PB17 | What will be different for your customers in five to ten years? | Identity, section 1, `visionCustomers` | built 2026-12-23 (`MissionChoices.ts`, owner) | Questions 9, 9 |
+| PB17 | What will be different for your customers by [year]? | Identity, section 1, `visionCustomers` | built 2026-12-23 (`MissionChoices.ts`, owner) | Questions 9, 9 |
 | PB18 | What will your business be by then? | Identity, section 1, `visionBusiness` | built 2026-12-23 (`MissionChoices.ts`, owner) | Questions 9, 9 |
+| PB19 | Who else does your business help? | Identity, section 1, `missionAlso` | built 2026-12-26 (`MissionChoices.ts`, owner) | Questions 9, 9 |
 | PB13 | What matters most in how you work? | Identity, section 2, `valueKinds` | built 2026-11-20 (approved 22:08 UTC+2, option A) | Questions 9, 8 |
 | SW2 | Which of these fit you? | Strategy, the quadrant's list, `strategyFoundation.swot` | built 2026-11-20 (approved 22:08 UTC+2) | Questions 21, 10 |
 | K16 | Which of the Profile's needs do they meet? | Business, a Competitor card, `k16` | built 2026-11-21 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`) | Questions 14, K16; Questions 20, 15.3 |
@@ -1242,5 +1243,5 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
 | Offering | 34 | 1 | 17 |
-| Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 29 | 6 | 2 |
-| **All** | **152** | **13** | **39** |
+| Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 30 | 6 | 2 |
+| **All** | **153** | **13** | **39** |

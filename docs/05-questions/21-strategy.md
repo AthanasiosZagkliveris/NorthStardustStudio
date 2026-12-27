@@ -1,4 +1,4 @@
-# 21. Strategy: SWOT, Compass, Themes and Metrics, as proposed
+# 21. Strategy: SWOT, Compass, Themes & Metrics
 
 Status: **specification**, written 2026-11-12. Strategy: SW1, the SWOT suggestions, SC1 to SC3 and the Compass draft, Themes, Goals and Metrics linked to the plan, the order of work for Questions 9, 11, 17, 20 and 21 (section 8), and the owner's decisions D7 to D10 and D16 to D22. It reads the Business System's three pages (Foundation & Engagement, Infrastructure & Capability, Financials) by section and key; its "Customer Engagement", "Sustainability" and page numbers name the sections. Built in part (`StrategyChoices.ts`): SW1 in its band above the Opportunities and Threats, its rated changes starting the SWOT's lines; SC1 to SC3 above the Compass's text, with their starts, and the Compass draft (`useAutoDraft`); still to build: the rest of the suggestions table with Add (2.3), the "waiting" line, the reminder, the Theme order (2.5), the Goal suggestions (2.6) and the Linked figure (2.7). The dates of each step are in the log.
 

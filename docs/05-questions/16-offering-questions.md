@@ -1,4 +1,4 @@
-# 16. The Offering card: every question and option, as built in part
+# 16. The Offering card: every question and option
 
 Status: **specification**, built (O12 not built), written 2026-11-03, rewritten 2026-12-22 for the plan "Offering cards: Physical, Digital and Service" (owner, 2026-12-22 05:26 UTC: "Build the plan for now, and we can check for details later"; the plan doc, sections 8 and 16). Every question of the Offering card (Business System, page 1, tile "Offerings"), box by box in the order it is asked. For each: its control, when it is asked, its options, what its "i" says and what it feeds. The code is `OfferingQuestions.ts` (`OFFERING_QUESTIONS`, `OFFERING_BOX_QUESTIONS`, `offeringAsks`, `offeringOptions`, `offeringKept`, `offeringShown`).
 

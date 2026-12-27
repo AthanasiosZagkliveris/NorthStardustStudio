@@ -350,6 +350,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     not the Segment; the Business Plan's "Payments taken" reads the Offerings, word for word as before. Every figure as it was. WRITE_GOLDEN=1.
     2026-12-26, How do your customers like to socialise? rated 1 to 5 (owner's go 23:16 UTC+2, the Profile & Segment plan): Lumen's "Online & in person" is 3,
     so the export prints "3 of 5". Only the export's hash moved; every figure as it was. WRITE_GOLDEN=all.
+    2026-12-26, the Mission & Vision statements (owner's go 2026-12-27 00:27 UTC+2, "ok, go on."; M1 to M6): Lumen's Strategic Compass names its period,
+    direction, focus and what it will not do, in place of its Vision's words, and both examples answer PB19. Only the plan's and the export's words
+    moved; every figure as it was. WRITE_GOLDEN=1.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

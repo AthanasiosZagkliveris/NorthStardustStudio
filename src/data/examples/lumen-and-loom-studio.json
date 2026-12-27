@@ -16,8 +16,9 @@
             "missionWho": "people who want textiles that last, and people who want to learn to weave",
             "missionWhat": "handweave wool throws and teach a Saturday workshop",
             "missionWhy": "they keep one beautiful thing for decades and learn to make and mend",
-            "visionCustomers": "people across the UK keep our throws for decades",
-            "visionBusiness": "one of London's best-loved small weaving studios, with a Saturday workshop that has a waiting list"
+            "missionAlso": "the British farms and mills we buy our wool from, by paying them fair prices",
+            "visionCustomers": "people across the UK will keep our throws for decades",
+            "visionBusiness": "one of London's best-loved small weaving studios: two weavers, a catalogue of throws and a Saturday workshop with a waiting list"
           }
         },
         {
@@ -558,6 +559,10 @@
                     "shop",
                     "markets"
                   ],
+                  "marketplaces": [
+                    "etsy",
+                    "classbento"
+                  ],
                   "tam": [
                     "mid"
                   ],
@@ -582,10 +587,6 @@
                   "keep": [
                     "social",
                     "personal"
-                  ],
-                  "marketplaces": [
-                    "etsy",
-                    "classbento"
                   ]
                 },
                 "profiles": [
@@ -2937,10 +2938,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-books-1",
-                            "on": "1-tue",
                             "hours": "3",
                             "times": "1",
-                            "start": "14:00"
+                            "start": "14:00",
+                            "on": "1-tue"
                           }
                         ]
                       }
@@ -3009,10 +3010,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-order-mon",
-                            "day": "mon",
                             "hours": "0.5",
                             "times": "1",
-                            "start": "10:30"
+                            "start": "10:30",
+                            "day": "mon"
                           }
                         ]
                       }
@@ -3052,10 +3053,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-upkeep-o",
-                            "day": "fri",
                             "hours": "1",
                             "times": "1",
-                            "start": "15:30"
+                            "start": "15:30",
+                            "day": "fri"
                           }
                         ]
                       },
@@ -3063,10 +3064,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-upkeep-m",
-                            "day": "fri",
                             "hours": "1",
                             "times": "1",
-                            "start": "15:30"
+                            "start": "15:30",
+                            "day": "fri"
                           }
                         ]
                       }
@@ -3106,10 +3107,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-tidy-o",
-                            "day": "fri",
                             "hours": "0.5",
                             "times": "1",
-                            "start": "16:30"
+                            "start": "16:30",
+                            "day": "fri"
                           }
                         ]
                       },
@@ -3117,10 +3118,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-tidy-m",
-                            "day": "fri",
                             "hours": "0.5",
                             "times": "1",
-                            "start": "16:30"
+                            "start": "16:30",
+                            "day": "fri"
                           }
                         ]
                       }
@@ -3158,10 +3159,10 @@
                         "slots": [
                           {
                             "id": "slot-lm-stock-1",
-                            "on": "last-fri",
                             "hours": "1",
                             "times": "1",
-                            "start": "14:00"
+                            "start": "14:00",
+                            "on": "last-fri"
                           }
                         ]
                       }
@@ -3219,11 +3220,11 @@
                         "slots": [
                           {
                             "id": "slot-lm-confirmation-1",
-                            "on": "1-tue",
-                            "month": "3",
                             "hours": "0.5",
                             "times": "1",
-                            "start": "16:30"
+                            "start": "16:30",
+                            "on": "1-tue",
+                            "month": "3"
                           }
                         ]
                       }
@@ -3281,11 +3282,11 @@
                         "slots": [
                           {
                             "id": "slot-lm-ico-1",
-                            "on": "3-wed",
-                            "month": "2",
                             "hours": "0.25",
                             "times": "1",
-                            "start": "16:30"
+                            "start": "16:30",
+                            "on": "3-wed",
+                            "month": "2"
                           }
                         ]
                       }
@@ -3724,23 +3725,6 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
-                  "machine": {
-                    "powered": false,
-                    "uses": [],
-                    "works": "one",
-                    "crew": "",
-                    "upTo": "",
-                    "mixed": "",
-                    "rated": true,
-                    "rates": {
-                      "offering-nvfuu2km": {
-                        "units": "1",
-                        "time": "12",
-                        "per": "hrs"
-                      }
-                    },
-                    "floor": "2.5"
-                  },
                   "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
@@ -3760,7 +3744,24 @@
                   "offeringShares": {},
                   "extraStatuses": [],
                   "insuranceId": "",
-                  "insuresId": ""
+                  "insuresId": "",
+                  "machine": {
+                    "powered": false,
+                    "uses": [],
+                    "works": "one",
+                    "crew": "",
+                    "upTo": "",
+                    "mixed": "",
+                    "rated": true,
+                    "rates": {
+                      "offering-nvfuu2km": {
+                        "units": "1",
+                        "time": "12",
+                        "per": "hrs"
+                      }
+                    },
+                    "floor": "2.5"
+                  }
                 },
                 {
                   "id": "resource-25sgrc67",
@@ -4040,7 +4041,6 @@
                   },
                   "production": {
                     "unitId": "resource-m3zilp7e",
-                    "qty": "2",
                     "hours": "",
                     "rateUnits": "1",
                     "rateHours": "12",
@@ -4048,7 +4048,8 @@
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
                       "resource-packaging"
-                    ]
+                    ],
+                    "qty": "2"
                   }
                 },
                 {
@@ -4154,31 +4155,31 @@
                       "slots": [
                         {
                           "id": "slot-lm-ig-mon",
-                          "day": "mon",
                           "hours": "1",
                           "times": "1",
-                          "start": "09:30"
+                          "start": "09:30",
+                          "day": "mon"
                         },
                         {
                           "id": "slot-lm-ig-tue",
-                          "day": "tue",
                           "hours": "1.5",
                           "times": "1",
-                          "start": "09:30"
+                          "start": "09:30",
+                          "day": "tue"
                         },
                         {
                           "id": "slot-lm-ig-wed",
-                          "day": "wed",
                           "hours": "1.5",
                           "times": "1",
-                          "start": "09:30"
+                          "start": "09:30",
+                          "day": "wed"
                         },
                         {
                           "id": "slot-lm-ig-thu",
-                          "day": "thu",
                           "hours": "2",
                           "times": "1",
-                          "start": "09:30"
+                          "start": "09:30",
+                          "day": "thu"
                         }
                       ]
                     }
@@ -4276,10 +4277,10 @@
                       "slots": [
                         {
                           "id": "slot-lm-patterns-1",
-                          "on": "2-wed",
                           "hours": "4",
                           "times": "1",
-                          "start": "12:30"
+                          "start": "12:30",
+                          "on": "2-wed"
                         }
                       ]
                     }
@@ -4321,55 +4322,43 @@
                     "founder-3aux8uyh": "36",
                     "founder-z2jgpf8v": "24"
                   },
-                  "production": {
-                    "unitId": "resource-m3zilp7e",
-                    "qty": "2",
-                    "hours": "",
-                    "rateUnits": "1",
-                    "rateHours": "12",
-                    "inputs": [
-                      "resource-c1ehnp3b",
-                      "resource-lm-labels",
-                      "resource-packaging"
-                    ]
-                  },
                   "placements": {
                     "founder-3aux8uyh": {
                       "slots": [
                         {
                           "id": "slot-lm-weave-maya-mon",
-                          "day": "mon",
                           "hours": "7.5",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-maya-tue",
-                          "day": "tue",
                           "hours": "7.5",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-maya-wed",
-                          "day": "wed",
                           "hours": "7.5",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "day": "wed"
                         },
                         {
                           "id": "slot-lm-weave-maya-thu",
-                          "day": "thu",
                           "hours": "7.5",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "day": "thu"
                         },
                         {
                           "id": "slot-lm-weave-maya-fri",
-                          "day": "fri",
                           "hours": "6",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "day": "fri"
                         }
                       ]
                     },
@@ -4377,41 +4366,53 @@
                       "slots": [
                         {
                           "id": "slot-lm-weave-oliver-mon",
-                          "day": "mon",
                           "hours": "5",
                           "times": "1",
-                          "start": "11:30"
+                          "start": "11:30",
+                          "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-oliver-tue",
-                          "day": "tue",
                           "hours": "5",
                           "times": "1",
-                          "start": "11:30"
+                          "start": "11:30",
+                          "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-oliver-wed",
-                          "day": "wed",
                           "hours": "5",
                           "times": "1",
-                          "start": "11:30"
+                          "start": "11:30",
+                          "day": "wed"
                         },
                         {
                           "id": "slot-lm-weave-oliver-thu",
-                          "day": "thu",
                           "hours": "4.6",
                           "times": "1",
-                          "start": "12:00"
+                          "start": "12:00",
+                          "day": "thu"
                         },
                         {
                           "id": "slot-lm-weave-oliver-fri",
-                          "day": "fri",
                           "hours": "4.4",
                           "times": "1",
-                          "start": "10:36"
+                          "start": "10:36",
+                          "day": "fri"
                         }
                       ]
                     }
+                  },
+                  "production": {
+                    "unitId": "resource-m3zilp7e",
+                    "hours": "",
+                    "rateUnits": "1",
+                    "rateHours": "12",
+                    "inputs": [
+                      "resource-c1ehnp3b",
+                      "resource-lm-labels",
+                      "resource-packaging"
+                    ],
+                    "qty": "2"
                   }
                 },
                 {
@@ -4447,38 +4448,38 @@
                       "slots": [
                         {
                           "id": "slot-lm-pack-mon",
-                          "day": "mon",
                           "hours": "0.5",
                           "times": "1",
-                          "start": "11:00"
+                          "start": "11:00",
+                          "day": "mon"
                         },
                         {
                           "id": "slot-lm-pack-tue",
-                          "day": "tue",
                           "hours": "0.5",
                           "times": "1",
-                          "start": "11:00"
+                          "start": "11:00",
+                          "day": "tue"
                         },
                         {
                           "id": "slot-lm-pack-wed",
-                          "day": "wed",
                           "hours": "0.5",
                           "times": "1",
-                          "start": "11:00"
+                          "start": "11:00",
+                          "day": "wed"
                         },
                         {
                           "id": "slot-lm-pack-thu",
-                          "day": "thu",
                           "hours": "0.5",
                           "times": "1",
-                          "start": "11:30"
+                          "start": "11:30",
+                          "day": "thu"
                         },
                         {
                           "id": "slot-lm-pack-fri",
-                          "day": "fri",
                           "hours": "0.4",
                           "times": "1",
-                          "start": "09:30"
+                          "start": "09:30",
+                          "day": "fri"
                         }
                       ]
                     }
@@ -4518,10 +4519,10 @@
                       "slots": [
                         {
                           "id": "slot-lm-listings-fri",
-                          "day": "fri",
                           "hours": "0.7",
                           "times": "1",
-                          "start": "09:54"
+                          "start": "09:54",
+                          "day": "fri"
                         }
                       ]
                     }
@@ -4635,10 +4636,10 @@
                       "slots": [
                         {
                           "id": "slot-lm-fair-fri",
-                          "date": "2027-11-05",
                           "hours": "8",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "date": "2027-11-05"
                         }
                       ]
                     },
@@ -4646,10 +4647,10 @@
                       "slots": [
                         {
                           "id": "slot-lm-fair-sat",
-                          "date": "2027-11-06",
                           "hours": "5",
                           "times": "1",
-                          "start": "10:00"
+                          "start": "10:00",
+                          "date": "2027-11-06"
                         }
                       ]
                     }
@@ -4956,6 +4957,171 @@
                 "byTurn": true
               }
             },
+            "taskbookChanges": [
+              {
+                "id": "change-lm-stock-xmas",
+                "section": "events",
+                "activityId": "activity-lm-stock",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 1,
+                "date": "2026-12-25",
+                "moveTo": "2026-12-23"
+              },
+              {
+                "id": "change-lm-stock-leave",
+                "section": "events",
+                "activityId": "activity-lm-stock",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 1,
+                "date": "2027-01-29",
+                "moveTo": "2027-01-22"
+              },
+              {
+                "id": "change-lm-stock-easter",
+                "section": "events",
+                "activityId": "activity-lm-stock",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 1,
+                "date": "2027-03-26",
+                "moveTo": "2027-03-25"
+              },
+              {
+                "id": "change-lm-fair-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2027-11-05"
+              },
+              {
+                "id": "change-lm-fair-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.4,
+                "date": "2027-11-05"
+              },
+              {
+                "id": "change-lm-fair-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.7,
+                "date": "2027-11-05"
+              },
+              {
+                "id": "change-lm-fair-upkeep",
+                "section": "events",
+                "activityId": "activity-lm-upkeep",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1,
+                "date": "2027-11-05"
+              },
+              {
+                "id": "change-lm-fair-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2027-11-05"
+              },
+              {
+                "id": "change-lm-care-sat",
+                "section": "weekly",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "day": "sat"
+              },
+              {
+                "id": "change-lm-fair-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 4.4,
+                "date": "2027-11-05"
+              },
+              {
+                "id": "change-lm-books-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2",
+                "start": "",
+                "basis": 5,
+                "on": "1-tue"
+              },
+              {
+                "id": "change-lm-patterns-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "3.5",
+                "start": "",
+                "basis": 7.5,
+                "on": "2-wed"
+              },
+              {
+                "id": "change-lm-stock-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "5",
+                "start": "",
+                "basis": 6,
+                "on": "last-fri"
+              },
+              {
+                "id": "change-lm-stock-xmas-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "6.5",
+                "start": "",
+                "basis": 7.5,
+                "date": "2026-12-23"
+              },
+              {
+                "id": "change-lm-stock-leave-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "5",
+                "start": "",
+                "basis": 6,
+                "date": "2027-01-22"
+              },
+              {
+                "id": "change-lm-stock-easter-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "6.5",
+                "start": "",
+                "basis": 7.5,
+                "date": "2027-03-25"
+              }
+            ],
             "skillsNeeded": [
               "marketing"
             ],
@@ -4969,171 +5135,6 @@
               "A5",
               "A7",
               "A8"
-            ],
-            "taskbookChanges": [
-              {
-                "id": "change-lm-stock-xmas",
-                "section": "events",
-                "activityId": "activity-lm-stock",
-                "personId": "founder-3aux8uyh",
-                "date": "2026-12-25",
-                "hours": "",
-                "start": "",
-                "moveTo": "2026-12-23",
-                "basis": 1
-              },
-              {
-                "id": "change-lm-stock-leave",
-                "section": "events",
-                "activityId": "activity-lm-stock",
-                "personId": "founder-3aux8uyh",
-                "date": "2027-01-29",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-01-22",
-                "basis": 1
-              },
-              {
-                "id": "change-lm-stock-easter",
-                "section": "events",
-                "activityId": "activity-lm-stock",
-                "personId": "founder-3aux8uyh",
-                "date": "2027-03-26",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-03-25",
-                "basis": 1
-              },
-              {
-                "id": "change-lm-fair-care",
-                "section": "events",
-                "activityId": "activity-lm-care",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 0.5
-              },
-              {
-                "id": "change-lm-fair-shop",
-                "section": "events",
-                "activityId": "activity-lm-shop",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 0.4
-              },
-              {
-                "id": "change-lm-fair-listings",
-                "section": "events",
-                "activityId": "activity-lm-listings",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 0.7
-              },
-              {
-                "id": "change-lm-fair-upkeep",
-                "section": "events",
-                "activityId": "activity-lm-upkeep",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 1
-              },
-              {
-                "id": "change-lm-fair-tidy",
-                "section": "events",
-                "activityId": "activity-lm-tidy",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 0.5
-              },
-              {
-                "id": "change-lm-care-sat",
-                "section": "weekly",
-                "activityId": "activity-lm-care",
-                "personId": "founder-z2jgpf8v",
-                "day": "sat",
-                "hours": "0",
-                "start": "",
-                "basis": 0.5
-              },
-              {
-                "id": "change-lm-fair-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 4.4
-              },
-              {
-                "id": "change-lm-books-weave",
-                "section": "monthly",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-z2jgpf8v",
-                "on": "1-tue",
-                "hours": "2",
-                "start": "",
-                "basis": 5
-              },
-              {
-                "id": "change-lm-patterns-weave",
-                "section": "monthly",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "on": "2-wed",
-                "hours": "3.5",
-                "start": "",
-                "basis": 7.5
-              },
-              {
-                "id": "change-lm-stock-weave",
-                "section": "monthly",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "on": "last-fri",
-                "hours": "5",
-                "start": "",
-                "basis": 6
-              },
-              {
-                "id": "change-lm-stock-xmas-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "date": "2026-12-23",
-                "hours": "6.5",
-                "start": "",
-                "basis": 7.5
-              },
-              {
-                "id": "change-lm-stock-leave-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "date": "2027-01-22",
-                "hours": "5",
-                "start": "",
-                "basis": 6
-              },
-              {
-                "id": "change-lm-stock-easter-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "date": "2027-03-25",
-                "hours": "6.5",
-                "start": "",
-                "basis": 7.5
-              }
             ]
           }
         },
@@ -5402,7 +5403,7 @@
               "opportunities",
               "threats"
             ],
-            "compass": "By 2030, Lumen & Loom is one of London's best-loved small weaving studios: two weavers making a catalogue of throws people keep for decades, a Saturday workshop with a waiting list, and a supply chain traced from farm to cloth. Profitable, and still weaving every throw by hand in Hackney.",
+            "compass": "From April 2025 to March 2028, Lumen & Loom moves from its first throws to a studio that lives from its throws and workshops. Direction: win our first customers at launch, then sell more to the London homemakers we already reach, reaching break even and three months of reserves. Focus: London Homemakers, a small catalogue of throws in set patterns and three sizes, and a full workshop every Saturday, standing out for high quality. What we will not do: discount to clear stock, use yarn we cannot trace to its farm or mill, or grow beyond two looms and two weavers in this period.",
             "period": {
               "start": {
                 "month": "04",

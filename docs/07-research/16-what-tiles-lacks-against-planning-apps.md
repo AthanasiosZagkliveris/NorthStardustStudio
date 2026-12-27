@@ -1,8 +1,8 @@
-# 16. Business planning apps compared
+# 16. What Tiles lacks against planning apps
 
 Status: **research**, written 2026-11-30; the facts about the competitors (sections 1 to 6, 7.1, 7.2 and 8) moved to Research 23 on 2026-12-11, and this document keeps what TILES lacks, the matrix and the batches (sections 7.3 to 7.6). What an app that turns a business idea into a plan needs, what the apps closest to TILES contain and how they look and speak, and TILES checked against both: what we share with them, what works as an advantage, and what is missing or could be better, each with its importance. Asked by the owner on 2026-11-30 (23:04 UTC+2): "Do online research and check what similar apps contain ... Come with a well structured and detailed list with what we have in common, extra and work as advantage, missing or could be improved and how important it is."
 
-Related: Research 23 (the competitors), Guide 3 (the future features, which this list feeds), Research 9 (kinds of app), Research 8 (the Beta questionnaire), `13-proposals/apps-on-every-system.md` (the stores).
+Related: Research 23 (the competitors), Guide 2 (the future features, which this list feeds), Research 9 (kinds of app), Research 8 (the Beta questionnaire), `13-proposals/apps-on-every-system.md` (the stores).
 
 ## Contents
 
@@ -41,7 +41,7 @@ Moved on 2026-12-11 to Research 23 (the competitors in one document), section 11
 
 ## 7. The list
 
-Importance: **High** (a founder or a store reviewer will notice soon, or it decides a purchase), **Medium** (matters for many, not decisive), **Low** (nice to have). The rows marked as planned are already in Guide 3.
+Importance: **High** (a founder or a store reviewer will notice soon, or it decides a purchase), **Medium** (matters for many, not decisive), **Low** (nice to have). The rows marked as planned are already in Guide 2.
 
 ### 7.1 What we have in common
 
@@ -61,19 +61,19 @@ Moved on 2026-12-11 to Research 23 (the competitors in one document), section 11
 | M4 | **Pitch deck or one-page summary from the answers** | LivePlan, Upmetrics, Bizplan | A one-page summary first (planned as Workspace E3), a deck later | Medium |
 | M5 | **More examples, by kind of business** | 400–550 sample plans | Three or four more examples (a shop, a café, an online product, a service), reusing the example format | Medium |
 | M6 | **A "ready to send" view of the Review** | LivePlan's funding-readiness review | Present the Review as a checklist with a percentage and the reader in mind (bank, investor) | Medium |
-| M7 | **Scenarios on the forecast (base, low, high)** | LivePlan Premium, Upmetrics | Planned (Guide 3, item 4) | Medium |
-| M8 | **AI help, opt-in, with sources** | All major competitors | Planned (Guide 3, section 1); keep it optional and cited, which answers the generic-text complaint | Medium |
-| M9 | **Sharing with a co-founder or adviser** | Contributors, guests, links | Planned (Guide 3, section 2); meanwhile a "share pack" PDF | Medium |
+| M7 | **Scenarios on the forecast (base, low, high)** | LivePlan Premium, Upmetrics | Planned (Guide 2, item 4) | Medium |
+| M8 | **AI help, opt-in, with sources** | All major competitors | Planned (Guide 2, section 1); keep it optional and cited, which answers the generic-text complaint | Medium |
+| M9 | **Sharing with a co-founder or adviser** | Contributors, guests, links | Planned (Guide 2, section 2); meanwhile a "share pack" PDF | Medium |
 | M10 | **Trust signals on the website and store** | Ratings, user counts, testimonials, security page | After the Beta: quotes from Beta founders (with consent), a short "how your data is kept" page | Medium |
-| M11 | **Plan against actual, accounting links** | LivePlan Premium (QuickBooks, Xero) | Planned (Guide 3, items 5 and 9); after Version 1 | Low |
+| M11 | **Plan against actual, accounting links** | LivePlan Premium (QuickBooks, Xero) | Planned (Guide 2, items 5 and 9); after Version 1 | Low |
 | M12 | **Market research and industry benchmarks** | LivePlan (1,000+ industries) | Links to official statistics per country in the "i"; benchmarks later | Low |
-| M13 | **More languages** | IdeaBuddy (several) | Planned (Guide 3, section 4) | Low |
+| M13 | **More languages** | IdeaBuddy (several) | Planned (Guide 2, section 4) | Low |
 | M14 | **Human help** | Chat and email support, expert calls | An email address is given; a help page on the website with answers to common questions | Low |
 | M15 | **PowerPoint export** | LivePlan | With the pitch deck (M4) | Low |
-| M16 | **Answers kept only in the browser** (clearing the browser's data removes them; Specs & Limitations) | Plans kept in the cloud, on every device | Today Export and the storage request; saving to the cloud and on more devices later (Guide 3, section 2) | Medium |
+| M16 | **Answers kept only in the browser** (clearing the browser's data removes them; Specs & Limitations) | Plans kept in the cloud, on every device | Today Export and the storage request; saving to the cloud and on more devices later (Guide 2, section 2) | Medium |
 | M18 | **The app has not asked to agree again since the Privacy Policy changed** (2026-11-28, the Beta questionnaire); the Terms say Tiles asks again when something important changes, and the app still holds the version of 2026-11-27 (`TermsService.ts`) | Competitors ask again by email or at sign-in | Move the agreed version to 2026-11-28 so the message shows once more | High |
 | M19 | **The App Guide describes the full app**: "On the Capabilities page, choose a Capability", where the live Foundation edition opens on the Foundation, and Reload "in the header", where it stands beside Add, Export and Import | Guides that match the screens, with a tour | Bring the App Guide in line with the edition shown, before the welcome tour (B2) | High |
-| M17 | **One-sided markets only** (a platform serving buyers and sellers is outside the app; Specs & Limitations) | Any kind of business | Multi-sided markets (Guide 3, section 8.1, item 5) | Low |
+| M17 | **One-sided markets only** (a platform serving buyers and sellers is outside the app; Specs & Limitations) | Any kind of business | Multi-sided markets (Guide 2, section 8.1, item 5) | Low |
 
 ### 7.4 The matrix: effort against what makes a feature worth adding
 
@@ -125,7 +125,7 @@ Asked by the owner on 2026-11-30 (23:27 UTC+2): "Split it between Beta and Futur
 
 The help page and the data page (M10, M14) are researched in Research 17, the welcome (M2) in Research 18, the video in `12-marketing/03-promo-video.md`; the screenshots (M3) wait until the Beta is ready (Records 2, 5.16).
 
-**For the future features** (Guide 3, each checked there): M5 more examples (item 8, there), M7 scenarios (item 4, there), M8 AI help (section 1, there), M11 plan against actual and accounting links (items 5 and 9, there), M13 languages (section 4, there), M15 PowerPoint (named in item 10), M16 the cloud (section 2, there), M17 multi-sided markets (section 8.1, item 5, there), and M12 links to official statistics per country (**new**, item 19). The onboarding tour (item 13) and the one-page summary (part of item 10) move to the Beta list; the full pitch deck stays a future feature.
+**For the future features** (Guide 2, each checked there): M5 more examples (item 8, there), M7 scenarios (item 4, there), M8 AI help (section 1, there), M11 plan against actual and accounting links (items 5 and 9, there), M13 languages (section 4, there), M15 PowerPoint (named in item 10), M16 the cloud (section 2, there), M17 multi-sided markets (section 8.1, item 5, there), and M12 links to official statistics per country (**new**, item 19). The onboarding tour (item 13) and the one-page summary (part of item 10) move to the Beta list; the full pitch deck stays a future feature.
 
 ### 7.6 In short
 

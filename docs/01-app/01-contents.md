@@ -1,4 +1,4 @@
-# NorthStardust: contents of the app
+# Tiles: contents of the app
 
 Status: **contents**, written 2026-10-12. How the app is entered, its Systems and pages, where the figures and dates come from, and where things are in the code. The alphabetical list of places is `02-index.md`; the terms are in `03-glossary.md`; the contents of the documents are `docs/README.md`.
 
@@ -38,6 +38,34 @@ What each part of the app is for and what it holds is below. The rules of layout
 
 ## The pattern
 Tiles open a dialog; a dialog lists card boxes; a card box opens a floating card; a card links to the cards it is connected to (R. Resource, A. Activity, P. Partner, S. Supplier). The arrows beside the last-opened card or section step through its list. A floating card of questions has one width, one content line and one double rule between its sections (`08-design/02-layout-rules.md`, section 8); `npm run check:card` audits one.
+
+## Where the guide and the specifications are
+
+How a founder uses the app, step by step, is [the user guide](../02-guide/01-user-guide.md) (Guide 1, the one owner); the ideas for after Version 1 are App 1.
+
+Tiles interviews an early-stage founder, on their own or in a small team, and writes their business documents from the answers. Its four Systems, answered in order, and their pages are [App 1, "The Foundation systems"](#the-foundation-systems) (the one owner).
+
+The **Workbook** records what the answers work out: the Business Documents (Business Plan, Business Model Canvas, One-Page Summary), the Financial Documents (Financial Forecast, Funding Request, Financial Plan), the Review, the References, the Glossary and the Card Notes. The web and store version is the **Foundation edition**: these four Systems alone, the other capabilities hidden (Records 2, 5.7). The answers stay in the browser on the founder's device; there is no account or server yet. Desktop web, from a window 768px wide; WCAG 2.2 AA; UK English.
+
+### The specifications
+
+Each page and screen has its specification under `docs/03-specifications/`:
+
+| Part of the app | Specification |
+|---|---|
+| Identity System | [identity-system](../03-specifications/01-identity-system/01-definition.md) |
+| Brand System | [brand-system](../03-specifications/02-brand-system/01-brand.md) |
+| Business System | [business-system](../03-specifications/03-business-system/README.md): page 1, Foundation & Engagement; page 2, Infrastructure & Capability; page 3, Financials (its tiles: Questions 20, section 14) |
+| Strategy System | [strategy-system](../03-specifications/04-strategy-system/01-situation-and-direction.md) |
+| The Workbook | [workbook](../03-specifications/06-workbook/README.md), a file for each section |
+| Settings, Appearance (the reading modes), Focus | [settings](../03-specifications/07-settings/README.md), [Settings](../03-specifications/07-settings/README.md#the-settings-screen) |
+| The Inventory | [inventory](../03-specifications/05-inventory/README.md) |
+
+The questions are in `docs/05-questions/` (their register: Questions 6); the layout is the rulebook's (`docs/08-design/02-layout-rules.md`).
+
+### How the answers connect
+
+The app fills, starts, offers or works out about 120 answers from earlier ones (drafts, starts, option lists, cards it makes, figures it computes): the list, with each one's source and code, is [Questions 5](../05-questions/05-auto-filled-answers.md). What waits for another answer (a city for its country) is listed in [AI 6, Chained answers](../11-ai/06-framework-conventions-and-patterns.md#chained-answers).
 
 ## Where things are in the code
 - Pages and editors: `src/components/interview/editors/*Editor.tsx`; the page shell `src/pages/Conversation.tsx`; the other screens in `src/pages/` (`Landing.tsx`, `SystemSelection.tsx`, `Workbook.tsx`, `GlobalSettings.tsx`, `ExportFlow.tsx`, `CapabilityGenerator.tsx`, and the Library's `Library.tsx`, `Inventory.tsx`, `Looks.tsx`); the routes are in `src/App.tsx`. Which sections make one page: `src/framework/engine/PageGroups.ts`; the System content: `src/assets/system-answers/`.

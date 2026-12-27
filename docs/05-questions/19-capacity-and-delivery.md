@@ -1,4 +1,4 @@
-# 19. Capacity & Delivery: the tile, as proposed
+# 19. Capacity & Delivery: the tile
 
 Status: **specification**, written 2026-11-15. Capacity & Delivery: the Delivery tile of Business Capability (Offering's Capability) renamed, with Research 7's seven additions (Research 7, section 4) on the Delivery card, in the Delivery dialog and in Sustainability's check, with existing components only, a proposal for the Lumen & Loom Studio example (section 7) and the decisions. Built in part: the rename (section 1), the Skills band (section 9), the band's ceiling, its lines and the people's own bars (sections 4 and 10), DV1 as O3's record, DV6 to DV13 (section 10; DV12 and DV13 replace the retired DV5), the lead-time note on the Delivery card (section 10, Group 4b) and the Lumen example's option A (section 7); still to build: Sustainability's check (section 5). The dates of each step are in the log.
 

@@ -1,4 +1,4 @@
-# The Workbook — the page and its sections
+# The Workbook: the page and its sections
 
 Status: **current design**, written 2026-11-20. The Workbook is one page of the app drawn as a dialog (layout rules, section 7, "The Workbook"): the title "Workbook" over its rule, one framed panel with the carousel arrows and a tab of bullets, a section a bullet. It opens from the header's **Workbook** button on every page with an Organisation open; on the Landing page the same code draws the **Handbook** (below), opened from the header's Handbook button (`src/pages/Workbook.tsx`).
 

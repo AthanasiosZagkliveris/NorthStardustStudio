@@ -39,7 +39,7 @@ import { segmentHelpPlaces } from "../../../../framework/engine/JourneySuggestio
 type Earlier = ReturnType<typeof useFoundationState>;
 
 /** The head of one Profile, Competitor or Offering card (see `card` below). */
-export interface FoundationCardHead {
+interface FoundationCardHead {
     kind: string;
     number: number;
     name: string;
