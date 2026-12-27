@@ -3848,6 +3848,12 @@ Saving and loading an Organisation, bringing old answers up to date, undoing a r
   - lumen-and-loom-studio.json files every Offering resource card in a group of its category
   - quillfield-automation-llc.json files every Offering resource card in a group of its category
 
+#### examplesPlaceEveryCard.test.ts (2)
+
+- **the examples place every running card** (2)
+  - lumen-and-loom-studio.json places all the Hrs of each running routine card
+  - quillfield-automation-llc.json places all the Hrs of each running routine card
+
 ### src/framework/engine/
 
 #### answerReaders.test.ts (10)

@@ -1552,7 +1552,7 @@
                     },
                     "actions": {
                       "delivery": [
-                        "Send each throw by Royal Mail Tracked 48 within two working days, wrapped in tissue",
+                        "Send each throw by Royal Mail Tracked 48 within three working days, wrapped in tissue",
                         "Add the tracking number to the Etsy order, so Etsy tells the buyer"
                       ]
                     }
@@ -1710,7 +1710,7 @@
                   },
                   {
                     "id": "action-channel-lncour01-delivery-1",
-                    "text": "Send each throw by Royal Mail Tracked 48 within two working days, wrapped in tissue"
+                    "text": "Send each throw by Royal Mail Tracked 48 within three working days, wrapped in tissue"
                   },
                   {
                     "id": "action-channel-lncour01-delivery-2",
@@ -3042,64 +3042,10 @@
                     }
                   },
                   {
-                    "id": "activity-lm-upkeep",
-                    "category": "operational",
-                    "name": "Loom and warping-mill upkeep",
-                    "description": "Each of us keeps our own loom tensioned, cleaned and oiled. The warping mill is checked.",
-                    "performerIds": [
-                      "founder-3aux8uyh",
-                      "founder-z2jgpf8v"
-                    ],
-                    "responsibleId": "founder-3aux8uyh",
-                    "completed": false,
-                    "offeringIds": [],
-                    "type": "",
-                    "madeBy": "",
-                    "timing": "routine",
-                    "frequency": "weekly",
-                    "startDate": "2025-08-01",
-                    "endDate": "",
-                    "offeringShares": {},
-                    "resources": [],
-                    "performerPeople": {},
-                    "hours": {
-                      "founder-3aux8uyh": "1",
-                      "founder-z2jgpf8v": "1"
-                    },
-                    "startTimes": {
-                      "founder-z2jgpf8v": "15:30",
-                      "founder-3aux8uyh": "15:30"
-                    },
-                    "placements": {
-                      "founder-z2jgpf8v": {
-                        "slots": [
-                          {
-                            "id": "slot-lm-upkeep-o",
-                            "hours": "1",
-                            "times": "1",
-                            "start": "15:30",
-                            "day": "fri"
-                          }
-                        ]
-                      },
-                      "founder-3aux8uyh": {
-                        "slots": [
-                          {
-                            "id": "slot-lm-upkeep-m",
-                            "hours": "1",
-                            "times": "1",
-                            "start": "15:30",
-                            "day": "fri"
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  {
                     "id": "activity-lm-tidy",
                     "category": "operational",
                     "name": "Operating a studio or shop",
-                    "description": "The studio tidied and cleaned for Saturday's workshop.",
+                    "description": "Tidy and clean the studio for Saturday's workshop. Each of us keeps our own loom tensioned, cleaned and oiled, and the warping mill is checked.",
                     "performerIds": [
                       "founder-3aux8uyh",
                       "founder-z2jgpf8v"
@@ -3117,8 +3063,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3aux8uyh": "0.5",
-                      "founder-z2jgpf8v": "0.5"
+                      "founder-z2jgpf8v": "1.5",
+                      "founder-3aux8uyh": "1.5"
                     },
                     "startTimes": {
                       "founder-3aux8uyh": "16:30",
@@ -3129,9 +3075,9 @@
                         "slots": [
                           {
                             "id": "slot-lm-tidy-o",
-                            "hours": "0.5",
+                            "hours": "1.5",
                             "times": "1",
-                            "start": "16:30",
+                            "start": "15:30",
                             "day": "fri"
                           }
                         ]
@@ -3140,55 +3086,15 @@
                         "slots": [
                           {
                             "id": "slot-lm-tidy-m",
-                            "hours": "0.5",
+                            "hours": "1.5",
                             "times": "1",
-                            "start": "16:30",
+                            "start": "15:30",
                             "day": "fri"
                           }
                         ]
                       }
                     },
                     "channelActivity": "A4"
-                  },
-                  {
-                    "id": "activity-lm-stock",
-                    "category": "operational",
-                    "name": "Stock count",
-                    "description": "Yarn, frame looms and finished throws counted and checked against the stock list.",
-                    "performerIds": [
-                      "founder-3aux8uyh"
-                    ],
-                    "responsibleId": "founder-3aux8uyh",
-                    "completed": false,
-                    "offeringIds": [],
-                    "type": "",
-                    "madeBy": "",
-                    "timing": "routine",
-                    "frequency": "monthly",
-                    "startDate": "2025-08-29",
-                    "endDate": "",
-                    "offeringShares": {},
-                    "resources": [],
-                    "performerPeople": {},
-                    "hours": {
-                      "founder-3aux8uyh": "1"
-                    },
-                    "startTimes": {
-                      "founder-3aux8uyh": "14:00"
-                    },
-                    "placements": {
-                      "founder-3aux8uyh": {
-                        "slots": [
-                          {
-                            "id": "slot-lm-stock-1",
-                            "hours": "1",
-                            "times": "1",
-                            "start": "14:00",
-                            "on": "last-fri"
-                          }
-                        ]
-                      }
-                    }
                   },
                   {
                     "id": "activity-task-maya-chelsea-2027",
@@ -4073,28 +3979,28 @@
                           "id": "slot-lm-ig-mon",
                           "hours": "1",
                           "times": "1",
-                          "start": "09:30",
+                          "start": "09:20",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-ig-tue",
                           "hours": "1.5",
                           "times": "1",
-                          "start": "09:30",
+                          "start": "09:00",
                           "day": "tue"
                         },
                         {
                           "id": "slot-lm-ig-wed",
                           "hours": "1.5",
                           "times": "1",
-                          "start": "09:30",
+                          "start": "09:20",
                           "day": "wed"
                         },
                         {
                           "id": "slot-lm-ig-thu",
                           "hours": "2",
                           "times": "1",
-                          "start": "09:30",
+                          "start": "09:00",
                           "day": "thu"
                         }
                       ]
@@ -4136,7 +4042,7 @@
                   "id": "activity-lm-patterns",
                   "category": "production",
                   "name": "New colourways on published drafts",
-                  "description": "Sample a published draft in our own yarns and colours (drafts from the classic pattern books, so the throws can be sold), and order the yarn it needs.",
+                  "description": "One new colourway each season: pick 3 or 4 shades from the cone supplier's 22, weave a 30 cm sample on the end of the running warp, wash and press it, photograph it and note the yarn a throw needs, then order the cones.",
                   "performerIds": [
                     "founder-3aux8uyh"
                   ],
@@ -4148,7 +4054,7 @@
                   "type": "",
                   "madeBy": "",
                   "timing": "routine",
-                  "frequency": "monthly",
+                  "frequency": "quarterly",
                   "startDate": "2025-08-01",
                   "endDate": "",
                   "offeringShares": {},
@@ -4168,7 +4074,8 @@
                           "hours": "4",
                           "times": "1",
                           "start": "12:30",
-                          "on": "2-wed"
+                          "on": "2-wed",
+                          "month": "1"
                         }
                       ]
                     }
@@ -4178,7 +4085,7 @@
                   "id": "activity-lm-studio-admin",
                   "category": "production",
                   "name": "Suppliers & stock: Handwoven Throws",
-                  "description": "Count stock, order materials and stock, check each delivery, and sort out late or faulty orders and price changes with your suppliers.",
+                  "description": "Count the yarn and finished throws against the stock list on the last Monday of the month, order the yarn, check each delivery, and sort out late or faulty orders and price changes with your suppliers.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4209,7 +4116,7 @@
                           "id": "slot-lm-order-mon",
                           "hours": "0.5",
                           "times": "1",
-                          "start": "10:30",
+                          "start": "10:20",
                           "day": "mon"
                         }
                       ]
@@ -4252,7 +4159,7 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "38.5",
-                    "founder-z2jgpf8v": "26.4"
+                    "founder-z2jgpf8v": "28.6667"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -4298,37 +4205,37 @@
                       "slots": [
                         {
                           "id": "slot-lm-weave-oliver-mon",
-                          "hours": "5.5",
+                          "hours": "6.1667",
                           "times": "1",
-                          "start": "11:30",
+                          "start": "10:50",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-oliver-tue",
-                          "hours": "5.5",
+                          "hours": "5.3333",
                           "times": "1",
-                          "start": "11:30",
+                          "start": "11:40",
                           "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-oliver-wed",
-                          "hours": "5.5",
+                          "hours": "6.1667",
                           "times": "1",
-                          "start": "11:30",
+                          "start": "10:50",
                           "day": "wed"
                         },
                         {
                           "id": "slot-lm-weave-oliver-thu",
-                          "hours": "5",
+                          "hours": "6",
                           "times": "1",
-                          "start": "12:00",
+                          "start": "11:00",
                           "day": "thu"
                         },
                         {
                           "id": "slot-lm-weave-oliver-fri",
-                          "hours": "4.9",
+                          "hours": "5",
                           "times": "1",
-                          "start": "10:36",
+                          "start": "10:30",
                           "day": "fri"
                         }
                       ]
@@ -4353,7 +4260,7 @@
                   "id": "activity-lm-shop",
                   "category": "sales",
                   "name": "Pack and send orders",
-                  "description": "Pack the day before's orders. On Monday, Wednesday and Friday, take them to the Post Office by 12:00, before the cut-off.",
+                  "description": "Pack each throw sold online with its care card. On Tuesday and Friday, take the parcels to the Post Office by 12:00, before the cut-off. Throws sold in the studio or at the fair are wrapped there.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4372,7 +4279,7 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "2.4"
+                    "founder-z2jgpf8v": "1.5"
                   },
                   "startTimes": {
                     "founder-z2jgpf8v": "11:00"
@@ -4381,38 +4288,17 @@
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
-                          "id": "slot-lm-pack-mon",
-                          "hours": "0.5",
-                          "times": "1",
-                          "start": "11:00",
-                          "day": "mon"
-                        },
-                        {
                           "id": "slot-lm-pack-tue",
-                          "hours": "0.5",
+                          "hours": "0.8333",
                           "times": "1",
-                          "start": "11:00",
+                          "start": "10:30",
                           "day": "tue"
                         },
                         {
-                          "id": "slot-lm-pack-wed",
-                          "hours": "0.5",
-                          "times": "1",
-                          "start": "11:00",
-                          "day": "wed"
-                        },
-                        {
-                          "id": "slot-lm-pack-thu",
-                          "hours": "0.5",
-                          "times": "1",
-                          "start": "11:30",
-                          "day": "thu"
-                        },
-                        {
                           "id": "slot-lm-pack-fri",
-                          "hours": "0.4",
+                          "hours": "0.6667",
                           "times": "1",
-                          "start": "09:30",
+                          "start": "09:20",
                           "day": "fri"
                         }
                       ]
@@ -4444,7 +4330,7 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "0.7"
+                    "founder-z2jgpf8v": "0.5"
                   },
                   "startTimes": {
                     "founder-z2jgpf8v": "09:54"
@@ -4454,9 +4340,9 @@
                       "slots": [
                         {
                           "id": "slot-lm-listings-fri",
-                          "hours": "0.7",
+                          "hours": "0.5",
                           "times": "1",
-                          "start": "09:54",
+                          "start": "10:00",
                           "day": "fri"
                         }
                       ]
@@ -4468,7 +4354,7 @@
                   "id": "activity-lm-care",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Emails, Etsy messages, customers' questions and the ClassBento bookings. On Saturday the workshop fills the day, so they wait for Monday.",
+                  "description": "Emails, Etsy messages, customers' questions and the ClassBento bookings, answered on Monday, Wednesday and Friday mornings.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4481,7 +4367,7 @@
                   "type": "",
                   "madeBy": "",
                   "timing": "routine",
-                  "frequency": "daily",
+                  "frequency": "weekly",
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "startsOn": "opening",
@@ -4489,16 +4375,31 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "0.5"
+                    "founder-z2jgpf8v": "1"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
-                          "id": "slot-lm-care-1",
-                          "hours": "0.5",
+                          "id": "slot-lm-care-mon",
+                          "hours": "0.3333",
                           "times": "1",
-                          "start": "09:00"
+                          "start": "09:00",
+                          "day": "mon"
+                        },
+                        {
+                          "id": "slot-lm-care-wed",
+                          "hours": "0.3333",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "wed"
+                        },
+                        {
+                          "id": "slot-lm-care-fri",
+                          "hours": "0.3333",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "fri"
                         }
                       ]
                     }
@@ -4652,7 +4553,7 @@
                   "id": "activity-lm-ws-stock",
                   "category": "production",
                   "name": "Suppliers & stock: Needle Weaving Workshops",
-                  "description": "Count stock, order materials, check each delivery, and sort out late or faulty orders.",
+                  "description": "Count the frame looms, yarn cones, tea and cake, order what the next Saturdays need, and check each delivery.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4673,7 +4574,20 @@
                   "performerPeople": {},
                   "offeringActivity": "stock:offering-8e935f0e",
                   "hours": {
-                    "founder-z2jgpf8v": "0.5"
+                    "founder-z2jgpf8v": "0.3333"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-ws-order-tue",
+                          "hours": "0.3333",
+                          "times": "1",
+                          "start": "11:20",
+                          "day": "tue"
+                        }
+                      ]
+                    }
                   }
                 }
               ],
@@ -4979,46 +4893,13 @@
             },
             "taskbookChanges": [
               {
-                "id": "change-lm-stock-xmas",
-                "section": "events",
-                "activityId": "activity-lm-stock",
-                "personId": "founder-3aux8uyh",
-                "hours": "",
-                "start": "",
-                "basis": 1,
-                "date": "2026-12-25",
-                "moveTo": "2026-12-23"
-              },
-              {
-                "id": "change-lm-stock-leave",
-                "section": "events",
-                "activityId": "activity-lm-stock",
-                "personId": "founder-3aux8uyh",
-                "hours": "",
-                "start": "",
-                "basis": 1,
-                "date": "2027-01-29",
-                "moveTo": "2027-01-22"
-              },
-              {
-                "id": "change-lm-stock-easter",
-                "section": "events",
-                "activityId": "activity-lm-stock",
-                "personId": "founder-3aux8uyh",
-                "hours": "",
-                "start": "",
-                "basis": 1,
-                "date": "2027-03-26",
-                "moveTo": "2027-03-25"
-              },
-              {
                 "id": "change-lm-fair-care",
                 "section": "events",
                 "activityId": "activity-lm-care",
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 0.5,
+                "basis": 0.3333,
                 "date": "2027-11-05"
               },
               {
@@ -5028,7 +4909,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 0.4,
+                "basis": 0.6667,
                 "date": "2027-11-05"
               },
               {
@@ -5038,17 +4919,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 0.7,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-upkeep",
-                "section": "events",
-                "activityId": "activity-lm-upkeep",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 1,
+                "basis": 0.5,
                 "date": "2027-11-05"
               },
               {
@@ -5058,18 +4929,8 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 0.5,
+                "basis": 1.5,
                 "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-care-sat",
-                "section": "weekly",
-                "activityId": "activity-lm-care",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.5,
-                "day": "sat"
               },
               {
                 "id": "change-lm-fair-weave",
@@ -5078,7 +4939,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 4.9,
+                "basis": 5,
                 "date": "2027-11-05"
               },
               {
@@ -5086,20 +4947,21 @@
                 "section": "monthly",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-z2jgpf8v",
-                "hours": "2.5",
+                "hours": "2.3333",
                 "start": "",
-                "basis": 5.5,
+                "basis": 5.3333,
                 "on": "1-tue"
               },
               {
                 "id": "change-lm-patterns-weave",
-                "section": "monthly",
+                "section": "quarterly",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-3aux8uyh",
                 "hours": "4",
                 "start": "",
                 "basis": 8,
-                "on": "2-wed"
+                "on": "2-wed",
+                "month": "1"
               },
               {
                 "id": "change-lm-confirmation-weave",
@@ -5117,31 +4979,11 @@
                 "section": "annually",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-z2jgpf8v",
-                "hours": "5.25",
+                "hours": "5.9167",
                 "start": "",
-                "basis": 5.5,
+                "basis": 6.1667,
                 "on": "3-wed",
                 "month": "2"
-              },
-              {
-                "id": "change-lm-stock-weave",
-                "section": "monthly",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "hours": "5.5",
-                "start": "",
-                "basis": 6.5,
-                "on": "last-fri"
-              },
-              {
-                "id": "change-lm-stock-xmas-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "hours": "7",
-                "start": "",
-                "basis": 8,
-                "date": "2026-12-23"
               },
               {
                 "id": "change-lm-xmas-eve-weave-maya",
@@ -5158,30 +5000,10 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-z2jgpf8v",
-                "hours": "1",
+                "hours": "2",
                 "start": "",
-                "basis": 5,
+                "basis": 6,
                 "date": "2026-12-24"
-              },
-              {
-                "id": "change-lm-stock-leave-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "hours": "5.5",
-                "start": "",
-                "basis": 6.5,
-                "date": "2027-01-22"
-              },
-              {
-                "id": "change-lm-stock-easter-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-3aux8uyh",
-                "hours": "7",
-                "start": "",
-                "basis": 8,
-                "date": "2027-03-25"
               }
             ],
             "skillsNeeded": [
