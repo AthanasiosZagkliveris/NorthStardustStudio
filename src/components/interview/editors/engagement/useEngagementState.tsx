@@ -477,10 +477,8 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
 
     }
 
-    // (The Opening Date (Global Settings): Ready From starts at its month; 2.5, the second batch of the review.)
-    const openingDate = asGlobalSettings(globalSettings).openingDate;
     // (No Fees fold on a subchannel's card: the fee is the fee card's on Infrastructure & Capability, read from the Channel Fee Table; owner, 2026-12-19 11:46 UTC+2.)
 
-    return { identity, openingDate, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
+    return { identity, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
 
 }

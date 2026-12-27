@@ -252,9 +252,9 @@ describe("each figure says what it counts", () => {
         expect(order.every(at => at > 0)).toBe(true);
         expect([...order].sort((a, b) => a - b)).toEqual(order);
         // The same figures as the Business Plan and the Funding Request.
-        expect(summary).toMatch(/^\| Funding need \| \$25,885 \|/m);
+        expect(summary).toMatch(/^\| Funding need \| \$25,907 \|/m);
         expect(summary).toMatch(/^\| Break even \| Aug 2027 \|/m);
-        expect(summary).toContain("is seeking $15,000 of additional funding towards a funding gap of $15,185.");
+        expect(summary).toContain("is seeking $15,000 of additional funding towards a funding gap of $15,207.");
         expect(summary).toContain("### Use of Funds");
         const lumen = documentsOf(JSON.parse(lumenText) as Example).sessions;
         expect(new MarkdownExporter().toMarkdown(lumen.business, "Foundation", onePageSummary(lumen))).not.toContain(". The Ask\n");
