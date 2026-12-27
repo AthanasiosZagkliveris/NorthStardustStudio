@@ -229,12 +229,12 @@ function comesIn(section: TaskbookSectionId, slotMonth: string | undefined, mont
     return month === chosen;
 }
 
-/** Whether a date is inside an activity's run: a routine from its Start date (to its Ended on date when Completed); a one-off on its own dates. */
+/** Whether a date is inside an activity's run: a routine from its Start date (to its End date when it Ends, or its Ended on date when Completed); a one-off on its own dates. */
 function running(activity: BusinessActivityValue, date: string): boolean {
     if (!activity.startDate || date < activity.startDate) {
         return activity.timing === "one-off";
     }
-    return !(activity.completed && activity.endDate && date > activity.endDate);
+    return !((activity.completed || activity.endsOn) && activity.endDate && date > activity.endDate);
 }
 
 /** The raw blocks of one slot on one date, before the day is fitted (one a part: Times parts of equal Hrs). */

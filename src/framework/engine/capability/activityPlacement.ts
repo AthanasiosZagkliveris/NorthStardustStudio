@@ -323,7 +323,7 @@ export function placeActivity(activity: BusinessActivityValue, personId: string,
         return out.sort((a, b) => a.date.localeCompare(b.date));
     }
     const first = activity.startDate > from ? activity.startDate : from;
-    const last = activity.completed && activity.endDate && activity.endDate < to ? activity.endDate : to;
+    const last = (activity.completed || activity.endsOn) && activity.endDate && activity.endDate < to ? activity.endDate : to;
     if (first > last) {
         return [];
     }

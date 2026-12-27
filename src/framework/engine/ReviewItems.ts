@@ -27,6 +27,7 @@ import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
 import { PROFILE_QUESTIONS, PROFILE_USER_QUESTIONS, profileOutcomeLimit, profileWho } from "./choices/ProfileQuestions.ts";
 import { AUDIENCE_IDS, RELATION_IDS_B2B, RELATION_IDS_B2C, USER_AGE_IDS, choiceLimit } from "./PositioningIds.ts";
 import { countWords, floorFit, productionDateFaults } from "./capability/production.ts";
+import { madeCardOrderFaults } from "./capability/madeCardDates.ts";
 
 /** A page as the rail names it: "4. Revenue & Pricing". */
 function pageName(section: { number: number; title: string }): string {
@@ -361,7 +362,8 @@ function productionDateItems(input: ReviewInput): ReviewItem[] {
     }
     const { capability } = readFoundation(foundationSessions(input));
     const settings = input.globalSettings === undefined ? undefined : asGlobalSettings(input.globalSettings);
-    return productionDateFaults(capability, settings?.openingDate ?? "").map(fault => ({
+    // (And an Offering-made card that starts before the one it waits for has ended: madeCardOrderFaults, the Offering-made cards plan, step 5.)
+    return [...productionDateFaults(capability, settings?.openingDate ?? ""), ...madeCardOrderFaults(capability)].map(fault => ({
         group: "second-look" as const,
         capability: "foundation",
         text: input.titles[3] + " → " + pageName(page) + ": " + fault.text,

@@ -10,7 +10,7 @@ import { offeringFractions } from "./offeringShares.ts";
 import { productionLimit } from "./production.ts";
 
 type PlanMonth = { month: string; year: string };
-type TimedActivity = Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours"> & Partial<Pick<BusinessActivityValue, "timing" | "frequency" | "completed">>;
+type TimedActivity = Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours"> & Partial<Pick<BusinessActivityValue, "timing" | "frequency" | "completed" | "endsOn">>;
 
 /**
  * How many times a routine's hours come round in an average month (Daily: each open day, Monday to Friday where no Opening Hours are set, 21.67; Weekly 4.33;
@@ -49,7 +49,7 @@ function activityRepeats(activity: TimedActivity): boolean {
 
 /** Whether an activity comes round in a steady month: a routine still running (one Completed has Ended on its day). */
 function activitySteady(activity: TimedActivity): boolean {
-    return activityRepeats(activity) && !(activity.timing === "routine" && activity.completed);
+    return activityRepeats(activity) && !(activity.timing === "routine" && (activity.completed || activity.endsOn));
 }
 
 /** The month of an ISO date counted from the plan's first (0), as CalculatedLines' monthIndexOf. */
@@ -67,7 +67,8 @@ export function activityHoursOf(activity: TimedActivity, start: PlanMonth, lengt
     const factor = repeats ? routineMonthFactor(activity, openingHours) : 1;
     // (A routine Completed comes round up to the month it Ended on, that month included.)
     // (One Completed with no Ended on date, saved before the date was asked, comes round no more.)
-    const ended = repeats && activity.timing === "routine" && activity.completed ? (activity.endDate ? monthIndex(activity.endDate, start) : -1) : null;
+    // (A routine that Ends comes round up to the month of its End date, that month included.)
+    const ended = repeats && activity.timing === "routine" && (activity.completed || activity.endsOn) ? (activity.endDate ? monthIndex(activity.endDate, start) : -1) : null;
     const last = ended === null ? length - 1 : Math.min(length - 1, ended);
     const result: Record<string, number[]> = {};
     for (const [personId, text] of Object.entries(activity.hours ?? {})) {
