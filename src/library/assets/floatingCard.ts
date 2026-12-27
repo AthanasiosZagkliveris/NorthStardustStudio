@@ -66,7 +66,7 @@ export const floatingCard: AssetContract = {
         { part: "Rows", note: "One row per field, 12px apart: a side-label row (the label in the 160px column, then the control), a label above its control (6px), a tick row (the tick and its words on one line), an optional field (the tick, then a growing box under it), a tick list (one tick per line, 12px box to box).", gapAbove: { px: 12, token: "--space-field" } },
         { part: "Groups", note: "Two groups are divided by a rule, 12px either side of it.", gapAbove: { px: 12, token: "--space-field" } },
         { part: "Completed row (Activity cards)", note: "A divider line stands above the Completed tick, 12px either side of it, and the Links (Linked to) come last, after Completed (the owner, 2026-10-15).", gapAbove: { px: 12, token: "--space-field" } },
-        { part: "Card bottom padding", note: "The card's own padding under its last row; the height follows the contents.", gapAbove: { px: 12, token: "--card-padding" } }
+        { part: "Card bottom padding", note: "The card's own padding under its last row. The height follows the contents.", gapAbove: { px: 12, token: "--card-padding" } }
     ],
     accessibility: {
         contrast: [
@@ -80,8 +80,8 @@ export const floatingCard: AssetContract = {
             { id: "1.4.11", name: "Non-text contrast", how: "Every border, mark and ring that identifies a control holds 3:1 on the card ground." },
             { id: "2.4.7", name: "Focus visible", how: "Every control shows its keyboard focus (a ring, or the asset's filled state)." },
             { id: "2.5.8", name: "Target size (minimum)", how: "Every control is at least 24px, or has the spacing exception." },
-            { id: "1.4.10", name: "Reflow", how: "The card is never wider than the window less the window margin and its content wraps; the app works from 320px wide, the 400% zoom of Reflow (Design 2, section 4; owner, 2026-11-22)." },
-            { id: "4.1.2", name: "Name, role, value", how: "The host is a dialog with aria-modal and a name; the focus returns to the control that opened it; Escape and a press outside close it." }
+            { id: "1.4.10", name: "Reflow", how: "The card is never wider than the window less the window margin and its content wraps. The app works from 320px wide, the 400% zoom of Reflow (Design 2, section 4, owner, 2026-11-22)." },
+            { id: "4.1.2", name: "Name, role, value", how: "The host is a dialog with aria-modal and a name. The focus returns to the control that opened it. Escape and a press outside close it." }
         ]
     },
     uses: [

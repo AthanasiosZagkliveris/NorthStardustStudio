@@ -7,7 +7,7 @@ import type { AssetContract } from "../contract.ts";
 export const tickCell: AssetContract = {
     name: "Tick cell",
     kind: "field part",
-    summary: "An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart; unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus; unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.",
+    summary: "An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart. Unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus. Unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.",
     component: "src/components/controls/TickCell.tsx",
     stylesheet: "src/styles/controls/tick-cell.css",
     parts: ["tick", "label", "cell (while ticked: open; unticked: closed)"],
@@ -27,7 +27,7 @@ export const tickCell: AssetContract = {
             { ink: "the label against the card", ground: "panel", min: 4.5 }
         ],
         focusRing: true,
-        accessibleName: "the tick: its label's words; the cell: its own name (Note date, Note time, Time of <entry>)"
+        accessibleName: "the tick: its label's words. The cell: its own name (Note date, Note time, Time of <entry>)"
     },
     uses: ["a note's Date and Time (Notes panel and a Calendar day)", "a Calendar card date's Time"]
 };

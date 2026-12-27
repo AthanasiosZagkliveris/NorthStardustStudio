@@ -160,11 +160,11 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     ];
     const resources = [
         ...(capability.founders.length > 0 ? ["Human: " + capability.founders.map(founder =>
-            withBrackets(founder.name, founder.roles.filter(Boolean).join(", "))).join("; ")] : []),
-        ...(physical.length > 0 ? ["Physical: " + fewOf(physical, names => names.join("; "), 5)] : []),
-        ...(systems.length > 0 ? ["Physical (systems): " + fewOf(systems, names => names.join("; "))] : []),
-        "Intellectual: " + intellectual.join("; "),
-        ...(financial.length > 0 ? ["Financial: " + financial.join("; ")] : [])
+            withBrackets(founder.name, founder.roles.filter(Boolean).join(", "))).join(", ")] : []),
+        ...(physical.length > 0 ? ["Physical: " + fewOf(physical, names => names.join(", "), 5)] : []),
+        ...(systems.length > 0 ? ["Physical (systems): " + fewOf(systems, names => names.join(", "))] : []),
+        "Intellectual: " + intellectual.join(", "),
+        ...(financial.length > 0 ? ["Financial: " + financial.join(", ")] : [])
     ];
 
     const propositions = f.segments
@@ -222,7 +222,7 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
         ...(oneTime > 0 ? ["One-time costs in the plan: " + format(oneTime)] : []),
         ...(founderPay > 0.005 ? [withBrackets(founderPayName, format(founderPay) + " a month")] : []),
         ...largest.map(entry => withBrackets(costName(f, entry.line), format(entry.monthly) + " a month")),
-        ...(variable.length > 0 ? ["Costs of each sale: " + variable.join("; ")] : [])
+        ...(variable.length > 0 ? ["Costs of each sale: " + variable.join(", ")] : [])
     ];
 
     /* Revenue: each stream, from the segment it comes from, as it is

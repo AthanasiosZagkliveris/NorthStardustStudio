@@ -11,9 +11,9 @@ This sets the operational foundation that your Processes and SOPs will build on 
 
 The Process Library records every recurring activity your organisation performs regularly, and how to actually do it.
 Start with the Process itself: name it, state its purpose, note who does it, how often it happens, and its status (active, draft, retired).
-A simple Process can stay one level -- just add its Steps directly, like Receive, Inspect, Log, Shelve for a basic intake process.
-Once a Process genuinely has more than one distinct procedure -- like separate SOPs for Domestic Shipping and International Shipping under one
-"Fulfil Orders" Process -- add a second SOP and the SOP breakdown appears automatically, each with its own name, purpose, and ordered Steps.
+A simple Process can stay one level: add its Steps directly, like Receive, Inspect, Log, Shelve for a basic intake process.
+Once a Process genuinely has more than one distinct procedure, like separate SOPs for Domestic Shipping and International Shipping under one
+"Fulfil Orders" Process, add a second SOP and the SOP breakdown appears automatically, each with its own name, purpose, and ordered Steps.
 Break each SOP's Steps into distinct, sequential actions, like "verify shipment documentation, inspect products for damage, confirm quantities"
 -- specific, sequential Steps are what let the same task be performed the same way by anyone, anywhere.
 

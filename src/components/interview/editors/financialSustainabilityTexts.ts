@@ -27,7 +27,7 @@ export const STREAM_HELP: Record<"price" | "volume" | "timing", InfoPoint[]> = {
 /** Orders & Delivery's "i": asked only where the Offering has a cost per order. */
 export const ORDERS_HELP: InfoPoint[] = [
     "Asked because this Offering has a cost per order, such as delivery, on Infrastructure & Capability.",
-    "Items per Order shares that cost between the items in one order; the Delivery Charge is what the customer pays towards it."
+    "Items per Order shares that cost between the items in one order. The Delivery Charge is what the customer pays towards it."
 ];
 
 /** Expected Monthly Revenue's own tile "i" -- the only headline tile

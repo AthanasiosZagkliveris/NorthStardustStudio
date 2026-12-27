@@ -537,7 +537,7 @@ export default function FoundersProfileEditor({
                             Add or rename them there.
                         </span>
                         <span className="answer-question-line answer-question-line-bullet">
-                            • Every question is optional. Answer what applies; the skills the
+                            • Every question is optional. Answer what applies. The skills the
                             business still needs are asked on Capacity & Delivery.
                         </span>
                     </div>

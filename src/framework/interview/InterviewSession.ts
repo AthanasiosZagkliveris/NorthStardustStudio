@@ -1,5 +1,7 @@
 import { FrameworkDocument, Section } from "../model";
 import { defaultAnswerValue, isAnswerEmpty } from "../engine/answers/AnswerUtils.ts";
+import { AnswerType } from "../enums/AnswerType.ts";
+import { countedAnswer, countedFoundation, switchedOffOfferingIds, withSwitchedOffKept, withSwitchedOffOfferingsKept } from "../engine/countedOfferings.ts";
 
 /**
  * Stores the user's response for one Framework Section.
@@ -78,7 +80,8 @@ export class InterviewSession {
     public toJSON(): InterviewSessionState {
         return {
             systemNumber: this.framework.metadata.systemNumber,
-            responses: this.getResponses(),
+            // (As saved: an Offering switched off keeps everything it holds; countedOfferings.ts.)
+            responses: this.getSavedResponses(),
             questionResponses: this.getQuestionResponses(),
             currentSectionIndex: this.currentSectionIndex,
             capability: this.capability,
@@ -164,8 +167,48 @@ export class InterviewSession {
         this.saveResponse(this.getCurrentSectionNumber(), value);
     }
 
+    /**
+     * AN OFFERING SWITCHED OFF WITH ITS EYE (countedOfferings.ts; owner, 2026-12-27): in the Business System every page but the Foundation reads its answer
+     * without the switched-off Offerings, and every save keeps what they hold (the save guard), so no page can untick or delete them by not seeing them.
+     */
     public saveResponse(sectionNumber: number, value: unknown): void {
-        this.responses.set(sectionNumber, value);
+        if (sectionNumber === this.foundationNumber()) {
+            this.responses.set(sectionNumber, this.responses.has(sectionNumber) ? withSwitchedOffOfferingsKept(this.responses.get(sectionNumber), value) : value);
+            return;
+        }
+        const off = this.switchedOff(sectionNumber);
+        this.responses.set(sectionNumber, off.length > 0 && this.responses.has(sectionNumber) ? withSwitchedOffKept(this.responses.get(sectionNumber), value, off) : value);
+    }
+
+    /**
+     * The answer a page EDITS: the Foundation's own page edits its answer as saved, switched-off Offerings included (their cards stand there, grey, to switch back
+     * on); every other page edits its answer without them (getResponse).
+     */
+    public getEditedResponse(sectionNumber: number): unknown {
+        return sectionNumber === this.foundationNumber() ? this.getSavedResponse(sectionNumber) : this.getResponse(sectionNumber);
+    }
+
+    /** The Foundation's section number in the Business System, else undefined. */
+    private foundationNumber(): number | undefined {
+        return this.framework.sections.find(section => section.answer?.type === AnswerType.BusinessFoundation)?.number;
+    }
+
+    /** The Offerings switched off, for a section other than the Foundation; none in another System or for the Foundation itself. */
+    private switchedOff(sectionNumber: number): string[] {
+        const foundation = this.foundationNumber();
+        return foundation === undefined || foundation === sectionNumber ? [] : switchedOffOfferingIds(this.responses.get(foundation));
+    }
+
+    /** A section's answer as saved, with every switched-off Offering's cards and links (what is written to storage). */
+    public getSavedResponse(sectionNumber: number): unknown {
+        return this.responses.has(sectionNumber) ? this.responses.get(sectionNumber) : this.getResponse(sectionNumber);
+    }
+
+    public getSavedResponses(): SectionResponse[] {
+        return this.framework.sections.map(section => ({
+            sectionNumber: section.number,
+            value: this.getSavedResponse(section.number)
+        }));
     }
 
     /**
@@ -176,7 +219,9 @@ export class InterviewSession {
     public getResponse(sectionNumber: number): unknown {
 
         if (this.responses.has(sectionNumber)) {
-            return this.responses.get(sectionNumber);
+            // (Read without the switched-off Offerings, the same object while the answer stays the same: countedFoundation, countedAnswer.)
+            const saved = this.responses.get(sectionNumber);
+            return sectionNumber === this.foundationNumber() ? countedFoundation(saved) : countedAnswer(saved, this.switchedOff(sectionNumber));
         }
 
         const section = this.framework.sections.find(

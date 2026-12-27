@@ -1,6 +1,6 @@
 import { currencyMark } from "../financial/Currencies.ts";
 import { countryCurrency, subdivisionOption } from "./LegalEntityJurisdictions.ts";
-import { figureExpectedOn, figureNote, legalFigure } from "./LegalFigures.ts";
+import { figureChecked, figureExpectedOn, figureNote, figurePeriods, legalFigure, type FigurePeriod } from "./LegalFigures.ts";
 
 /*
     THE FIGURES IN FORCE FOR AN ORGANISATION (Research 25 s6, R5; owner, 2026-12-14 10:17 UTC+2: "In Workbook, as for every country
@@ -14,15 +14,19 @@ interface FigureInForce {
     /** The row's country key ("GB", "US-NY"): the Handbook's Total review shows each once. */
     key: string;
     text: string;
+    /** The same figure laid out for an "i" (Interface 9 s8.9): its name, each dated part with one value a row, the register's note, the day it was checked. */
+    table: { title: string; periods: FigurePeriod[]; note: string; checked: string };
     source: string;
 }
 
-/** Each band with its words, oldest first: "21 and over", "18 to 20", then "apprentices"; no words where one band covers every age. */
+/** Each band with its words, oldest first: "21 and over", "18 to 20", then "apprentices". No words where one band covers every age and there is no special rate. */
 function bandWords(bands: Record<string, number>): [string, string][] {
     const ages = Object.keys(bands).filter(key => /^\d+$/.test(key)).map(Number).sort((a, b) => b - a);
+    // (One age band beside a special rate is named, so each row says whom it is for: "standard rate", then "under 20, first 90 days".)
+    const special = ["apprentice", "starting-out", "youth"].some(band => band in bands);
     const words: [string, string][] = ages.map((age, index) => [
         String(age),
-        ages.length === 1 ? "" : index === 0 ? age + " and over" : age === 0 ? "under " + ages[index - 1]
+        ages.length === 1 ? (special ? "standard rate" : "") : index === 0 ? age + " and over" : age === 0 ? "under " + ages[index - 1]
             // (One year is the year alone: Ireland's "19", never "19 to 19".)
             : ages[index - 1] - 1 === age ? String(age) : age + " to " + (ages[index - 1] - 1)
     ]);
@@ -38,18 +42,29 @@ function bandWords(bands: Record<string, number>): [string, string][] {
     return words;
 }
 
-/** One figure's value as the Review says it: "£12.71 (21 and over), £10.85 (18 to 20)", amounts to two decimals where any has pence. */
-function valueWords(id: string, value: Record<string, number>, mark: string): string {
+/** One figure's value as rows, whom each is for first: "21 and over" £12.71, then "18 to 20" £10.85; amounts to two decimals where any has pence. */
+function valueRows(id: string, value: Record<string, number>, mark: string): { label: string; value: string }[] {
     const money = (amount: number) => mark + (Number.isInteger(amount) && id !== "minimum-wage" ? amount.toLocaleString("en-GB") : amount.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     if (id === "company-fees") {
-        return [value.formation !== undefined ? money(value.formation) + " to register" : "", value.annual !== undefined ? money(value.annual) + " a year" : ""].filter(Boolean).join(", ");
+        return [
+            ...(value.formation !== undefined ? [{ label: "To register", value: money(value.formation) }] : []),
+            ...(value.annual !== undefined ? [{ label: "Each year", value: money(value.annual) }] : [])
+        ];
     }
     if (id === "consumption-tax-threshold") {
         return "services" in value || "goods" in value
-            ? [value.services !== undefined ? money(value.services) + " for services" : "", value.goods !== undefined ? money(value.goods) + " for goods" : ""].filter(Boolean).join(", ")
-            : money(value["0"]);
+            ? [
+                ...(value.services !== undefined ? [{ label: "For services", value: money(value.services) }] : []),
+                ...(value.goods !== undefined ? [{ label: "For goods", value: money(value.goods) }] : [])
+            ]
+            : [{ label: "", value: money(value["0"]) }];
     }
-    return bandWords(value).map(([band, words]) => money(value[band]) + (words ? " (" + words + ")" : "")).join(", ");
+    return bandWords(value).map(([band, words]) => ({ label: words ? words.charAt(0).toUpperCase() + words.slice(1) : "", value: money(value[band]) }));
+}
+
+/** One figure's value in one line, for the Review: "£12.71 (21 and over), £10.85 (18 to 20)". */
+function valueWords(id: string, value: Record<string, number>, mark: string): string {
+    return valueRows(id, value, mark).map(row => row.value + (row.label ? " (" + row.label.charAt(0).toLowerCase() + row.label.slice(1) + ")" : "")).join(", ");
 }
 
 /** The registration threshold's name by country (Questions 10, section 2). */
@@ -78,9 +93,12 @@ export function figuresInForce(country: string, subdivision: string, today: Date
         const said = (shown: Record<string, number> | string) => typeof shown === "string" ? shown : valueWords(id, shown, mark);
         // (The row's unit says what one value is, "per hour", "per 12 months"; the fees and the edition say it in their own words.)
         const per = id === "company-fees" || id === "activity-codes" ? "" : ", " + figure.unit;
+        const rows = (shown: Record<string, number> | string) => typeof shown === "string" ? [{ label: "", value: shown }] : valueRows(id, shown, mark);
+        const note = figure.note ? figure.note.charAt(0).toUpperCase() + figure.note.slice(1).replace(/\.?$/, ".") : "";
         out.push({
             key,
-            text: label + per + ": " + said(value.value) + (figure.note ? "; " + figure.note : "") + ". " + figureNote(id, key, today, said),
+            text: label + per + ": " + said(value.value) + ". " + (note ? note + " " : "") + figureNote(id, key, today, said),
+            table: { title: label + per, periods: figurePeriods(id, key, today, rows), note, checked: figureChecked(id, key) },
             source: figure.source.url
         });
     }

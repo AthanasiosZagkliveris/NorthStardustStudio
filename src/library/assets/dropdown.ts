@@ -18,7 +18,7 @@ export const dropdown: AssetContract = {
     component: "src/components/interview/fields/OptionPicker.tsx",
     stylesheet: "src/styles/controls/option-picker.css",
     alsoStylesheets: ["src/styles/global.css", "src/styles/conversation.css"],
-    parts: ["trigger (button.interview-input with the value, a hidden copy of every option, and a drawn chevron)", "list (role listbox, floating under the trigger)", "option (role option; the chosen one bold, aria-selected)"],
+    parts: ["trigger (button.interview-input with the value, a hidden copy of every option, and a drawn chevron)", "list (role listbox, floating under the trigger)", "option (role option, the chosen one bold, aria-selected)"],
     states: ["rest", "hover", "focus", "open", "disabled"],
     variants: [
         { id: "step-s", context: "step s", note: "short options (Yes / No): the trigger is --control-s wide" },
@@ -26,7 +26,7 @@ export const dropdown: AssetContract = {
         { id: "step-l", context: "step l", note: "a long choice (\"Private Company Limited by Shares\"): --control-l wide" },
         { id: "hug", context: "hug", note: "as wide as its widest option exactly, no wider (a side-label picker's allowed exception)" },
         { id: "disabled", context: "disabled", note: "a disabled trigger: faint text, the card-line edge, not-allowed cursor" },
-        { id: "with-headings", context: "grouped list", note: "`headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard; the Activity's Team (Founders, Staff, Partners, Suppliers); a hairline (--line-rule) over every group after the first, and a line that makes something (\"+ New staff card\", .option-picker-option-action) in the link colour, an action not a choice (owner, 2026-12-19 14:12 UTC+2)" }
+        { id: "with-headings", context: "grouped list", note: "`headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard. The Activity's Team (Founders, Staff, Partners, Suppliers). A hairline (--line-rule) over every group after the first, and a line that makes something (\"+ New staff card\", .option-picker-option-action) in the link colour, an action not a choice (owner, 2026-12-19 14:12 UTC+2)" }
     ],
     tokens: ["--control-s", "--control-m", "--control-l", "--control-square", "--select-padding-left", "--select-padding-right", "--select-chevron", "--select-chevron-inset", "--bg-surface", "--text-default", "--text-faint", "--line-card", "--glow-color", "--box-inset"],
     geometry: {
@@ -61,6 +61,6 @@ export const dropdown: AssetContract = {
     uses: [
         "every choice of one value on the Foundation pages and in the cards",
         "frequencies, statuses, types, currencies, countries (searchable)",
-        "ONE OPTION IS A RECORD (owner, 2026-11-14 14:21): with a single option it shows that option read only (.option-picker-record, the read-only value's look, the field's height) and saves it; a second option makes it a dropdown again. An optional link keeps its dropdown (keepChoice), as does an option that does something (+ Add, Other...)"
+        "ONE OPTION IS A RECORD (owner, 2026-11-14 14:21): with a single option it shows that option read only (.option-picker-record, the read-only value's look, the field's height) and saves it. A second option makes it a dropdown again. An optional link keeps its dropdown (keepChoice), as does an option that does something (+ Add, Other...)"
     ]
 };

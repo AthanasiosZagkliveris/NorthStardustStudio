@@ -402,7 +402,7 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
         "Its cost then comes from that business's card, and its limit sets how many you can sell."] },
     // Customer Benefit.
     { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."] },
-    { id: "o4", label: "Which of what matters most to your customers does it do best?", many: true, max: 3, info: ["The first you tick is the main benefit. The same list as \"What matters most\" on your Profiles and Competitors, so they can be compared.", "The Segment's Differentiation (under its Competitors) starts the ticks; change them freely."] },
+    { id: "o4", label: "Which of what matters most to your customers does it do best?", many: true, max: 3, info: ["The first you tick is the main benefit. The same list as \"What matters most\" on your Profiles and Competitors, so they can be compared.", "The Segment's Differentiation (under its Competitors) starts the ticks. Change them freely."] },
     // Purchase & Delivery.
     { id: "o28", label: "How do they buy it?", many: false, info: ["On a subscription: it renews on its own until they cancel. A gift paid ahead for some months that ends by itself is one sale of a pack."] },
     { id: "o28f", label: "How often?", many: false, info: ["How often it renews and they pay. A second period, such as a yearly plan beside a monthly one, is a Price Option on its Revenue Stream."] },
@@ -424,7 +424,7 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
         "The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.",
         "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
         "Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.",
-        "Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely."
+        "Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it. Change it freely."
     ] },
     { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in."] }
 ];
@@ -479,7 +479,7 @@ export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, a
         info.push("Work made for them: your client gets the rights you give in the work, all of them or a licence to use it. Say which in the Notes.");
     }
     if (id === "o25" && isService(context)) {
-        info.push("A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription.");
+        info.push("A pack of sessions is one sale of a session with its Price Options. A membership is a session bought on a subscription.");
     }
     if (id === "o28" && people && context.country === "GB") {
         info.push("From spring 2027, subscriptions with people in the UK need clear terms before they sign, a reminder before each renewal and a way to leave as easy as joining (Digital Markets, Competition and Consumers Act 2024).");
@@ -1361,7 +1361,7 @@ export function offeringAnswerLines(answers: OfferingAnswers, context: OfferingC
     const all = { ...context, worries: WORRIES.map(option => option.id) };
     return OFFERING_QUESTIONS.filter(question => (answers[question.id] ?? []).length > 0 && offeringKept(question.id, all, answers) === null).map(question => ({
         label: offeringWho(question.id, question.label, { country: context.country }, answers),
-        value: (answers[question.id] ?? []).map(id => offeringOptionsWith(question.id, all, answers[question.id], answers).find(option => option.id === id)?.label ?? id).join("; ")
+        value: (answers[question.id] ?? []).map(id => offeringOptionsWith(question.id, all, answers[question.id], answers).find(option => option.id === id)?.label ?? id).join(", ")
     }));
 }
 

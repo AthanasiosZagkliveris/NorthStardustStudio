@@ -98,7 +98,7 @@ const BUY_TIMES = ["Weekday daytime", "Evenings", "Weekends", "Around seasons / 
 /** The functional jobs (owner, 2026-11-07; L17, Research 3, 5.2c): Bain's functional elements no other question already holds [FUN-48], one word each. */
 const FUNCTIONAL = ["Organisation", "Integration", "Connection", "Information", "Variety"];
 const SOCIAL_BUSINESS = ["As someone others trust", "As well connected", "As more valued in their field", "As a responsible business"];
-const NEEDS_INFO = (what: string, example: string) => ["The " + what + " that decide whether they buy. Choose up to three, then rate each.", example, "Based on: the Elements of Value {elementsOfValue}; {b2bElementsOfValue}."];
+const NEEDS_INFO = (what: string, example: string) => ["The " + what + " that decide whether they buy. Choose up to three, then rate each.", example, "Based on: the Elements of Value {elementsOfValue}. {b2bElementsOfValue}."];
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /** What an option says (owner, 2026-11-03): similar things are joined with a slash ("Laptop / desktop"), different things with the word "or" ("Win customers or earn more"). The words shown are the ones written, or their entry in WORDS; the id stays the slug of the words it was first written with. */
@@ -110,7 +110,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     {
         id: "a2", box: "personal", label: "What is this person's gender?", many: false,
         options: [{ id: "woman", label: "Woman" }, { id: "man", label: "Man" }, { id: "other", label: "Another gender" }],
-        info: ["Asked when the Segment's gender mix leans one way (any point but 3); it starts from the mix. Change it freely."]
+        info: ["Asked when the Segment's gender mix leans one way (any point but 3). It starts from the mix. Change it freely."]
     },
     {
         id: "a1", box: "personal", label: "How old is {s}?", many: false, number: true, options: [],
@@ -129,7 +129,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
         info: [
             "Based on: the seniority levels B2B platforms use (LinkedIn), merged into five.",
             "Senior executive: the chief executive, a C-level or a vice president.", "Trainees and interns: Specialist / team member.",
-            "It starts the role in buying: an owner or senior executive makes the final decision; a specialist uses it."
+            "It starts the role in buying: an owner or senior executive makes the final decision. A specialist uses it."
         ]
     },
     {
@@ -138,11 +138,11 @@ const QUESTIONS: readonly ProfileQuestion[] = [
             { id: "use", label: "Uses it" }, { id: "influence", label: "Influences the decision" }, { id: "order", label: "Places the order" },
             { id: "decide", label: "Makes the final decision" }, { id: "gate", label: "Controls who reaches the decision-maker" }
         ],
-        info: ["The five buying-centre roles credited to Webster and Wind (1972).", "\"Uses it\" is the person who uses the offering day to day; the one who pays and the one who decides can be other people."]
+        info: ["The five buying-centre roles credited to Webster and Wind (1972).", "\"Uses it\" is the person who uses the offering day to day. The one who pays and the one who decides can be other people."]
     },
     {
         id: "b1", box: "psychographics", label: "What matters most to {o}?", many: true, max: 5, options: list(CARES), rating: { low: "Optional", high: "Essential" },
-        info: ["What they weigh when choosing between offers. Tick up to five, then rate how much each matters.", "For example, a busy parent may weigh Speed and Convenience; a collector, Quality.",
+        info: ["What they weigh when choosing between offers. Tick up to five, then rate how much each matters.", "For example, a busy parent may weigh Speed and Convenience. A collector, Quality.",
             "Affordability: a price they can pay.", "Convenience: easy to find, buy and use.", "Reputation: a name they trust.", "Expertise: deep knowledge.",
             "Personalisation: made just for them.", "Safety / security: low risk, nothing goes wrong.", "Values: it stands for what they believe in.", "Write their interests, lifestyle and hopes in the note."]
     },
@@ -168,7 +168,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     {
         id: "c1", box: "habits", label: "Which devices does {s} use?", many: true,
         options: [{ id: "phone", label: "Smartphone" }, { id: "computer", label: "Laptop / desktop" }, { id: "tablet", label: "Tablet" }, { id: "shared", label: "A shared / public device" }, OTHER], other: true,
-        info: ["The devices they use to find and buy.", "The Segment's choice of where they buy starts this; change it freely."]
+        info: ["The devices they use to find and buy.", "The Segment's choice of where they buy starts this. Change it freely."]
     },
     {
         id: "d1", box: "habits", label: "How does {s} compare options?", many: true, max: 3,
@@ -183,10 +183,10 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     {
         id: "d2", box: "habits", label: "How much help does {s} want before buying?", many: false,
         options: [{ id: "alone", label: "Works it out alone" }, { id: "little", label: "Likes a little guidance" }, { id: "person", label: "Wants to talk to a person" }, { id: "formal", label: "Needs a formal demonstration or proposal" }],
-        info: ["The help a typical person wants before buying; it can differ from how comfortable the Segment is online."]
+        info: ["The help a typical person wants before buying. It can differ from how comfortable the Segment is online."]
     },
-    { id: "d3", box: "habits", label: "When does {s} usually buy?", many: true, options: list(BUY_TIMES), info: ["When they actually buy; the Segment's work schedule says when they work."] },
-    { id: "e1", box: "goals", label: "What does {s} want to achieve?", many: true, max: 3, options: list(GOALS), rating: { low: "Minor", high: "Main" }, info: ["The results they are after; what they weigh when choosing goes in \"What matters most\". Choose up to three, then rate each.", "For example, to learn a new craft, or to win more clients.", "Accessibility: getting something hard to reach.", "Development: learning something new.", "Expression: showing who they are.", "Revenue: winning customers or income.", "Compliance: meeting a requirement or staying within the rules, at work or by law.", "Efficiency: saving time or money.", "Resolution: getting a specific problem fixed.", "Enjoyment: having fun or a good time.", "Based on: gains {valuePropositionDesign}."] },
+    { id: "d3", box: "habits", label: "When does {s} usually buy?", many: true, options: list(BUY_TIMES), info: ["When they actually buy. The Segment's work schedule says when they work."] },
+    { id: "e1", box: "goals", label: "What does {s} want to achieve?", many: true, max: 3, options: list(GOALS), rating: { low: "Minor", high: "Main" }, info: ["The results they are after. What they weigh when choosing goes in \"What matters most\". Choose up to three, then rate each.", "For example, to learn a new craft, or to win more clients.", "Accessibility: getting something hard to reach.", "Development: learning something new.", "Expression: showing who they are.", "Revenue: winning customers or income.", "Compliance: meeting a requirement or staying within the rules, at work or by law.", "Efficiency: saving time or money.", "Resolution: getting a specific problem fixed.", "Enjoyment: having fun or a good time.", "Based on: gains {valuePropositionDesign}."] },
     { id: "e2", box: "challenges", label: "What frustrates {o} today?", many: true, max: 3, options: list(FRUSTRATIONS), rating: { low: "Mild", high: "Severe" }, info: ["What goes wrong with the way they do it now, before they buy from you. Choose up to three, then rate how much each bothers them.", "For example, the cheap version breaks too soon, or nobody explains how to start.", "Cost: too costly, or unclear prices.", "Delays: it takes too long.", "Inconsistency: results vary.", "Trust: hard to find someone reliable.", "Skills gap: not knowing how, or fearing a mistake.", "Capacity: no time or staff.", "Hassle: too complicated, or poor support.", "Based on: pains {valuePropositionDesign}."] },
     // The Needs (Questions 13, section 10): Emotional and Social ticked and rated, by the Segment's kind; Functional stays the numbered list. Each kind's list stays as its note.
     { id: "functional", box: "needs", label: "What does {s} need?", many: true, max: 3, options: list(FUNCTIONAL), rating: { low: "Mild", high: "Strong" }, info: ["The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below.", "Organisation: keeps tasks, records or belongings in order.", "Integration: works with the tools or routines they already use.", "Connection: helps them reach or work with other people.", "Variety: gives more options than they had.", "Information: gives the answers or facts they need right now.", "Based on: the Elements of Value {elementsOfValue}."] },
@@ -194,7 +194,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     { id: "emotional-b2b", box: "needs", label: "How does {s} want to feel?", many: true, max: 3, options: list(EMOTIONAL_BUSINESS), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("feelings", "For example, sure they chose the right supplier, or satisfied enough to come back."), "Confident: sure they made the right choice.", "Satisfied: glad to work with you again.", "Prosperous: growing in their work.", "Optimistic: hopeful about their business."] },
     { id: "social", box: "needs", label: "How does {s} want to be seen?", many: true, max: 3, options: list(SOCIAL_PEOPLE), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("ways of being seen by others", "For example, as stylish when friends visit, or as caring for the planet."), "Included: part of a group they value.", "Exclusive: one of the few with access.", "Altruistic: caring for others or the planet.", "Impactful: leaving a legacy."] },
     { id: "social-b2b", box: "needs", label: "How does {s} want to be seen?", many: true, max: 3, options: list(SOCIAL_BUSINESS), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("ways of being seen by others", "For example, as someone colleagues trust, or as a responsible business."), "Influential: well connected.", "Respected: valued in their field."] },
-    { id: "e3", box: "objections", label: "What might hold {o} back?", many: true, max: 3, options: list(WORRIES), rating: { low: "Minor", high: "Blocking" }, info: ["Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each.", "For example, whether a beginner can keep up, or whether you will still be there after the sale.", "Credibility: whether you can be trusted.", "Onboarding: the time to get started.", "Complexity: how hard it is to use.", "Fit: whether it suits their need.", "Support: help after buying.", "Migration: the work of leaving what they use now.", "Risk: risk or security.", "Image: what others will think of them.", "Starts with the price where the Segment's household income is rated 1; change it freely."] }
+    { id: "e3", box: "objections", label: "What might hold {o} back?", many: true, max: 3, options: list(WORRIES), rating: { low: "Minor", high: "Blocking" }, info: ["Their doubts about buying from you. Today's frustrations have their own question. Choose up to three, then rate each.", "For example, whether a beginner can keep up, or whether you will still be there after the sale.", "Credibility: whether you can be trusted.", "Onboarding: the time to get started.", "Complexity: how hard it is to use.", "Fit: whether it suits their need.", "Support: help after buying.", "Migration: the work of leaving what they use now.", "Risk: risk or security.", "Image: what others will think of them.", "Starts with the price where the Segment's household income is rated 1. Change it freely."] }
 ];
 
 export const PROFILE_QUESTIONS = QUESTIONS;
@@ -244,7 +244,7 @@ const USER_QUESTIONS: readonly ProfileQuestion[] = [
         info: [
             "What matters most to the end user, apart from the buyer's own reasons for paying: the result the end user gets.",
             ...(OUTCOME?.info.slice(1) ?? []),
-            "The Segment's answer saved before (or Positioning's) starts this; change it freely."
+            "The Segment's answer saved before (or Positioning's) starts this. Change it freely."
         ]
     }
 ];
@@ -369,7 +369,7 @@ export function profileUserAnswerLines(answers: SegmentAnswers): { label: string
         }
         const value = question.number ? chosen[0] + " years"
             : question.rating ? ratingWords(chosen[0], question.rating)
-                : question.options.filter(option => chosen.includes(option.id)).map(option => option.label).join("; ");
+                : question.options.filter(option => chosen.includes(option.id)).map(option => option.label).join(", ");
         return [{ label: profileUserWho(question.label), value }];
     });
 }
@@ -443,7 +443,7 @@ export const PROFILE_NOTE_HINTS: Record<ProfileBox, string> = {
     goals: "Use Notes for what they want, in their own words.",
     challenges: "Use Notes for what goes wrong for them, in their words.",
     objections: "Use Notes for their doubts, in their own words.",
-    needs: "Use Notes for needs in your own words, one a line; the Value Proposition lists these lines."
+    needs: "Use Notes for needs in your own words, one a line. The Value Proposition lists these lines."
 };
 
 /** The ages each of the Segment's age terms holds (first number up to, not including, the second). */
@@ -1041,7 +1041,7 @@ export function profileAnswerLines(answers: SegmentAnswers, part?: ProfilePart):
         const words = question.number ? chosen[0] + " years" : order.map(id => {
             const label = id === "other" && other ? "Other: " + other : question.options.find(option => option.id === id)?.label ?? id;
             return ratings[id] ? label + " (" + ratings[id] + "/5)" : label;
-        }).join("; ");
+        }).join(", ");
         return [{ label: part === "user" ? profileUserWho(question.label) : profileWho(question.label, answers.a2?.[0]), value: words }];
     });
 }
@@ -1126,7 +1126,7 @@ export function proposedBusinessProfiles(segment: SegmentAnswers, context: Segme
  */
 export const OWN_TASKS_INFO: string[] = [
     "The practical tasks this person is trying to get done, one a line, in their own words: \"furnish my home to last\", \"send an invoice in a minute\".",
-    "Start each with a verb and keep it to their situation, as they would tell a friend; the jobs ticked above are the kind, these lines are the detail.",
+    "Start each with a verb and keep it to their situation, as they would tell a friend. The jobs ticked above are the kind, these lines are the detail.",
     "Your Offerings tick these lines, so each task can be matched with what does it for them.",
     "Based on: customer jobs {valuePropositionDesign}."
 ];

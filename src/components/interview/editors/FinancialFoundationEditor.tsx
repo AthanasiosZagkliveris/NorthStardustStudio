@@ -392,7 +392,7 @@ export default function FinancialFoundationEditor({
                 </ul>
                 {check.short && (
                     <p className="financial-muted financial-inline-note" role="note">
-                        {"A later Start date or fewer Working Hours lowers a Staff card's cost; more sales or funding covers it." +
+                        {"A later Start date or fewer Working Hours lowers a Staff card's cost. More sales or funding covers it." +
                             (casual ? " A part-time Permanent contract carries no 25% casual loading." : "")}
                     </p>
                 )}
@@ -447,7 +447,7 @@ export default function FinancialFoundationEditor({
                                     info: [
                                         row.sharedBy === "hours" && row.hours !== null
                                             ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate of Running costs shared" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
-                                            : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
+                                            : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
                                         // (A6: the rate it is shared at, one link away in the same dialog.)
                                         { title: "Running costs shared", text: "(Cost of each Offering)", onOpen: () => jumpTo(["financial-offering-rate"]) },
                                         "How they are shared changes each Offering's cost, never the total profit."
@@ -575,7 +575,7 @@ export default function FinancialFoundationEditor({
                             "- Capital expenditure, the assets: " + format(funds.schedule.capex) + ".",
                             "- Startup expenses: " + format(funds.schedule.startup) + ".",
                             "- Pre-operating expenses: " + format(funds.schedule.preOperating) + ".",
-                            "Capital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed."
+                            "Capital expenditure is an asset, depreciated. Startup and pre-operating expenses are expensed."
                         ]
                     },
                     {
@@ -589,11 +589,11 @@ export default function FinancialFoundationEditor({
                     its lines, each line a % of the total; Questions 20, s1): what launching takes, then what a month costs, each by the group where it was recorded,
                     the largest first, so the founder sees which few costs to work on. */}
                 {costGroupTable("launch", "Launch costs by group", "Amount", launchGroups, [
-                    "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart.",
+                    "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first. Open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart.",
                     "Based on: each cost as a share of the whole, as a common-size statement reads {commonSizeStatements}."
                 ])}
                 {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
-                    "Each running cost a month, under the heading HMRC's self-employment tax return gives it (boxes 17 to 30), the same headings the profit and loss uses. The largest first; open a group to see its costs. Each share is of all the running costs a month.",
+                    "Each running cost a month, under the heading HMRC's self-employment tax return gives it (boxes 17 to 30), the same headings the profit and loss uses. The largest first. Open a group to see its costs. Each share is of all the running costs a month.",
                     "Loan interest and depreciation are not running costs here: the profit and loss counts them on their own lines.",
                     "The few largest are where a change of supplier, hours or plan saves most.",
                     { title: "Source", source: SOURCES.hmrcSa103fNotes }
@@ -653,12 +653,12 @@ export default function FinancialFoundationEditor({
                                     <InfoNote
                                         label="Running costs shared"
                                         points={[
-                                            "The running costs a month, " + format(economics.running) + ": " + format(economics.own) + " serve one Offering alone and are its own; the other " + format(economics.shared) + " are shared.",
+                                            "The running costs a month, " + format(economics.running) + ": " + format(economics.own) + " serve one Offering alone and are its own. The other " + format(economics.shared) + " are shared.",
                                             economics.rate !== null
                                                 ? "Shared at " + format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
                                                 : "Shared by each Offering's revenue: give the founders' and staff's delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
                                             "How they are shared changes each Offering's cost, never the total profit.",
-                                            "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; each cost as a share of the total {commonSizeStatements}."
+                                            "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}. Each cost as a share of the total {commonSizeStatements}."
                                         ]}
                                         fullList
                                     />
@@ -1024,7 +1024,7 @@ export default function FinancialFoundationEditor({
                                 <li>Last payment: {planMonthLabel(start, schedule.payments[schedule.payments.length - 1].month)}</li>
                             </ul>
                             <p className="financial-muted">
-                                Principal repayments are a financing outflow, not an operating cost; the interest is the cost of borrowing.
+                                Principal repayments are a financing outflow, not an operating cost. The interest is the cost of borrowing.
                             </p>
                             {schedule.payments.some(payment => payment.principal === 0) && (
                                 <p className="financial-muted">

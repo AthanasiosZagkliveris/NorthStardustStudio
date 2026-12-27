@@ -17,7 +17,7 @@ export default function Library() {
     return (
         <main className="library-page">
             <h1>Library</h1>
-            <p>Development only. Each asset is drawn from its contract (src/library); tools/scripts/library/run.mjs measures it.</p>
+            <p>Development only. Each asset is drawn from its contract (src/library). The script tools/scripts/library/run.mjs measures it.</p>
             {assets.map(asset => {
                 const Samples = galleries[asset.name];
                 return (

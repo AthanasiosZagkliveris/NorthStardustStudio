@@ -867,23 +867,23 @@ export function financialForecast(
         capitalExpenditure,
         notes: [
             "Figures are estimates from the Business System's Financials page.",
-            "Cash at the start of the plan is funding already received, less one-time costs paid before the plan (a loss before it starts); confirmed funding is counted when it arrives, and pending funding is not counted.",
+            "Cash at the start of the plan is funding already received, less one-time costs paid before the plan (a loss before it starts). Confirmed funding is counted when it arrives, and pending funding is not counted.",
             ...(calc
                 ? [
                     "An asset is what the cost rules say: a physical asset at or above the capitalisation limit, the services bundled into it, or an upfront franchise or master licence fee. " +
-                        "It is depreciated (amortised) evenly over its useful life (the amortisation period the user gave), from the Opening Date for one bought before it and from the month it is ready for one bought after it; a deposit is an asset and never a cost.",
+                        "It is depreciated (amortised) evenly over its useful life (the amortisation period the user gave), from the Opening Date for one bought before it and from the month it is ready for one bought after it. A deposit is an asset and never a cost.",
                     "Startup and Pre-Operating Expenses dated before the opening are paid in the months they fall, and written off in one row, Accumulated Start-up & Pre-Operating Expenses, in the first operating month. " +
                         "Opening stock is inventory, and reaches the cost of sales as the units are sold.",
-                    "Employer costs are each country's own tax on the pay; channel fees, royalties and partner commissions are calculated from Settings and the sales.",
+                    "Employer costs are each country's own tax on the pay. Channel fees, royalties and partner commissions are calculated from Settings and the sales.",
                     ...calc.notes
                 ]
                 : [
                     "Equipment is an asset, depreciated evenly over " + DEPRECIATION_MONTHS / 12 +
-                        " years; a deposit is an asset and never a cost; other one-time costs count when they are paid."
+                        " years. A deposit is an asset and never a cost. Other one-time costs count when they are paid."
                 ]),
-            "Annual and quarterly costs count a month at a time in the profit and loss; what is paid ahead is a prepaid expense.",
+            "Annual and quarterly costs count a month at a time in the profit and loss. What is paid ahead is a prepaid expense.",
             "Operating expenses are analysed by nature, from where each cost was recorded.",
-            "A grant is other income, whenever it arrives; capital put in is the owners' equity.",
+            "A grant is other income, whenever it arrives. Capital put in is the owners' equity.",
             ...(drawingsTaken
                 ? ["As a " + legalEntity.organisation.legalForm + ", founders' pay is the owner's drawings: taken from profit, after costs. " +
                     "It is not a line of the profit and loss: it is set against the profit below it, is a financing payment in the cash flow, and reduces equity on the balance sheet."]
@@ -897,12 +897,12 @@ export function financialForecast(
                 ? ["Owners' own contributions (" + own.label + ") are worked out on each owner's share of each plan year's profit before tax, by the Ownership on the Legal Entity, else in equal shares, at the rates of " + own.source.publisher + ". " +
                     "They are paid by the owners personally, so they are in no statement of the business."]
                 : []),
-            "The cash flow is grouped into operating, investing and financing activities (direct method); interest paid is an operating payment.",
+            "The cash flow is grouped into operating, investing and financing activities (direct method). Interest paid is an operating payment.",
             "Cash below zero is shown as a current liability, Cash shortfall (unfunded): money the plan still has to find.",
-            "The part of a loan repaid within the next 12 months is a current liability; the rest is non-current.",
+            "The part of a loan repaid within the next 12 months is a current liability. The rest is non-current.",
             ...(taxRate !== null
                 ? ["Income tax is estimated at a flat " + ratePercent + " of each plan year's profit before tax: none on a loss, and no loss carried forward to a later year. " +
-                    "It is accrued month by month on the profit so far that year, so a month or quarter still at a loss for the year shows none and a later loss month reverses some; it is a current liability (Income tax payable) until paid, and is paid in the first month of the following plan year; the final plan year's tax is still owed at the plan's end.",
+                    "It is accrued month by month on the profit so far that year, so a month or quarter still at a loss for the year shows none and a later loss month reverses some. It is a current liability (Income tax payable) until paid, and is paid in the first month of the following plan year. The final plan year's tax is still owed at the plan's end.",
                 "Break even, runway and the funding gap on Financials are before income tax.",
                 "VAT or sales tax is not estimated. " +
                     "There are no trade payables: every cost is taken as paid when due, as no supplier payment terms are recorded."]

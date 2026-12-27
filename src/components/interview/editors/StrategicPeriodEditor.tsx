@@ -151,7 +151,7 @@ function StrategyHead({ className, number, kind, help, name, actions, tiles, tit
 
 /** The Objective's date-sort funnel button: hidden for now. */
 const SHOW_OBJECTIVE_SORT = false;
-const THEMES_HELP = "A broad area the organisation intends to develop during the Strategic Period (for example Financial Stability, or a Recurring Client Base). A Theme holds Goals; a Goal holds Objectives, and an Objective its Initiatives and Metrics.";
+const THEMES_HELP = "A broad area the organisation intends to develop during the Strategic Period (for example Financial Stability, or a Recurring Client Base). A Theme holds Goals. A Goal holds Objectives, and an Objective its Initiatives and Metrics.";
 const GOALS_HELP ="What do you want to accomplish within each Strategic Theme, and why does it matter?";
 const OBJECTIVES_HELP = "Specific, measurable, and time-bound milestones that support a Goal.";
 const INITIATIVES_HELP = "Actions focused on major areas of work to achieve the Objectives.";

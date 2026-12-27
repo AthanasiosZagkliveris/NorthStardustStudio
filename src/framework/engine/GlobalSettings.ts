@@ -89,11 +89,11 @@ export const USEFUL_LIFE_CATEGORIES: readonly { id: string; label: string; group
  * categories, kept to be edited and shown beside them. Straight line, nothing left at the end.
  */
 export const AMORTISATION_GROUPS: readonly { id: string; label: string; years: string; usedBy: string; note: string }[] = [
-    { id: "software-licences", label: "Software & digital licences", years: "3", usedBy: "", note: "Bought software and licences: 3 to 5 years (3 where it changes fast); purchased software outside an acquisition is 36 months for US tax." },
-    { id: "website-domain", label: "Website & domain name", years: "3", usedBy: "", note: "A website is usually written off over 3 years; a domain name over the 10 it is registered for." },
-    { id: "trademarks-brand", label: "Trademarks, patents & brand", years: "10", usedBy: "", note: "A registered trademark lasts 10 years and is renewed; many companies use 10 to 15. A brand that can be renewed without limit may have no amortisation at all (IAS 38)." },
-    { id: "franchise-licences", label: "Franchise & master licence rights", years: "10", usedBy: "franchise-fee", note: "Spread over the term of the agreement, renewals not counted; 10 years where no term is given." },
-    { id: "permits-licences", label: "Permits & operating licences", years: "5", usedBy: "initial-permit", note: "Spread over the period the permit or licence grants; 5 years where it is open ended. Ask an adviser for the term." }
+    { id: "software-licences", label: "Software & digital licences", years: "3", usedBy: "", note: "Bought software and licences: 3 to 5 years (3 where it changes fast). Purchased software outside an acquisition is 36 months for US tax." },
+    { id: "website-domain", label: "Website & domain name", years: "3", usedBy: "", note: "A website is usually written off over 3 years. A domain name over the 10 it is registered for." },
+    { id: "trademarks-brand", label: "Trademarks, patents & brand", years: "10", usedBy: "", note: "A registered trademark lasts 10 years and is renewed. Many companies use 10 to 15. A brand that can be renewed without limit may have no amortisation at all (IAS 38)." },
+    { id: "franchise-licences", label: "Franchise & master licence rights", years: "10", usedBy: "franchise-fee", note: "Spread over the term of the agreement, renewals not counted. 10 years where no term is given." },
+    { id: "permits-licences", label: "Permits & operating licences", years: "5", usedBy: "initial-permit", note: "Spread over the period the permit or licence grants. 5 years where it is open ended. Ask an adviser for the term." }
 ];
 
 /** The default years of each intangible group, edited in the Global Settings. */

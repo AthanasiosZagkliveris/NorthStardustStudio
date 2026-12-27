@@ -117,7 +117,7 @@ export function useDialogInnerBack(back: (() => void) | null, subtitle?: string,
     latest.current = back;
     const active = back !== null;
     // (The note is data compared by value: the caller builds it afresh on every render.)
-    const noteKey = note ? note.label + "\u0000" + JSON.stringify(note.points) : "";
+    const noteKey = note ? note.label + "\u0000" + JSON.stringify(note.points) + "\u0000" + (note.aside ?? "") : "";
     const noted = useRef(note);
     noted.current = note;
     useLayoutEffect(() => {
@@ -233,8 +233,17 @@ export function DialogHeading({ title, info, noteSize, band, stacked, fold, lead
             {lead}
             {words}
             {children}
+            <HeadingAside />
         </div>
     );
+}
+
+
+/** THE DATES OF THE VIEW SHOWN (an Activities category's "FROM 01/04/2025"), after the count on the title band, in its style: never over the view's tiles. */
+function HeadingAside() {
+    const crumbs = useContext(CrumbsContext);
+    const aside = crumbs && crumbs.length > 0 ? crumbs[crumbs.length - 1].note?.aside : undefined;
+    return aside ? <span className="dialog-heading-count dialog-heading-aside">{aside}</span> : null;
 }
 
 
@@ -261,7 +270,7 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
     // Interface 9 s3.7): the "i" stands after the part shown now only when that part has its own; a view opened inside the dialog with none (a category of
     // Activities) shows no "i", since the dialog's or an earlier view's is one step back on the same row.)
     const note = views.length > 0 ? views[views.length - 1].note ?? null : (info ? { label: title, points: info } : null);
-    const trailing = note ? <InfoNote label={note.label} points={note.points} fullList size={noteSize} /> : null;
+    const trailing = note && note.points.length > 0 ? <InfoNote label={note.label} points={note.points} fullList size={noteSize} /> : null;
     // (THE PATH, ON ONE ROW (owner, 2026-12-11: "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default.
     // Hovering on another, would make that one fully visible. The last (current) one should covered as the last option."; Design 2, "The dialog header"): the
     // dialogs this one was opened from (DialogLeadContext), its title, and the views opened inside it, each after a slash. The part shown now is bold and whole;

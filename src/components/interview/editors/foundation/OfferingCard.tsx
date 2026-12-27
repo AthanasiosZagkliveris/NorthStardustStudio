@@ -4,8 +4,9 @@ import CardBody from "../../cards/CardBody.tsx";
  * One part of useFoundationSubsections (moved out whole on 2026-11-09, no change of behaviour): what it reads of the Segment and of the page comes in as `scope`.
  */
 import { Fragment, ReactNode } from "react";
-import { BUSINESS_OFFERING_CATEGORIES, BusinessOfferingValue, businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_OFFERING_CATEGORIES, BusinessCustomerSegmentValue, BusinessOfferingValue, businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessRemove, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
+import EyeButton from "../../../controls/EyeButton.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
@@ -46,9 +47,45 @@ import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 const PACK_HELP = ["Each item in one pack and how many of it, such as 4 candles and 1 box of matches.", "Press + to add another item."];
 
 /** `read`: the Segment's functional needs, and each Offering's context and answers as the cards show them (the Value Proposition reads them too). */
+/** An Offering switched off with its eye stands after the counted ones, its number carrying on (owner, 2026-12-27: it stays in its box, grey): the Segment's Offerings in that order. */
+export function offeringsInOrder<T extends { inactive?: boolean }>(offerings: readonly T[]): T[] {
+    return [...offerings.filter(offering => offering.inactive !== true), ...offerings.filter(offering => offering.inactive === true)];
+}
+
+/** What its eye says while it is the last Offering counted (Design 2 s8, "An Offering switched off"). */
+const LAST_COUNTED = "The plan keeps at least one Offering.";
+
+/**
+ * THE EYE OF AN OFFERING (countedOfferings.ts; owner, 2026-12-27), on its tile and on its card: switched off, every other page, total and document reads the
+ * business without it, and its card stays here, grey, to switch back on. The last Offering counted cannot be switched off (his rule: at least one Offering is ready
+ * by the Opening Date).
+ */
+export function offeringEye(foundation: { segments: readonly { offerings: readonly BusinessOfferingValue[] }[] }, segment: BusinessCustomerSegmentValue, segmentIndex: number, offering: BusinessOfferingValue, number: number, disabled: boolean,
+    updateSegment: (index: number, patch: Partial<BusinessCustomerSegmentValue>) => void): { label: string; off: boolean; disabled: boolean; title: string; onToggle: () => void } {
+    const off = offering.inactive === true;
+    const last = !off && foundation.segments.flatMap(entry => entry.offerings).filter(entry => entry.inactive !== true).length <= 1;
+    const label = "Include Offering " + number + (offering.name.trim() ? ": " + offering.name.trim() : "") + " in the plan";
+    return {
+        label,
+        off,
+        disabled: disabled || last,
+        title: last ? label + ". " + LAST_COUNTED : label,
+        onToggle: () => updateSegment(segmentIndex, {
+            offerings: segment.offerings.map(entry => {
+                if (entry.id !== offering.id) {
+                    return entry;
+                }
+                const { inactive: _inactive, ...rest } = entry;
+                return off ? rest : { ...rest, inactive: true };
+            })
+        })
+    };
+}
+
 export function offeringCard(scope: FoundationCardScope, offering: BusinessOfferingValue, index: number, read: { needs: ReturnType<typeof businessSegmentFunctionalItems>; offeringContext: (offering: BusinessOfferingValue) => OfferingContext; offeringAnswers: readonly OfferingAnswers[] }): ReactNode {
 
-    const { card, description, disabled, groupFold, identity, labelled, offeringFacts, remove, segment, segmentIndex, segmentPath, updateSegment } = scope;
+    const { card, description, disabled, foundation, groupFold, identity, labelled, offeringFacts, segment, segmentIndex, segmentPath, updateSegment } = scope;
+    const eye = offeringEye(foundation, segment, segmentIndex, offering, index + 1, disabled, updateSegment);
     const { needs, offeringContext, offeringAnswers } = read;
     const country = offeringFacts?.legalEntity?.organisation.country ?? identity?.country ?? "";
     const activities = offeringFacts?.legalEntity?.organisation.activities ?? [];
@@ -115,16 +152,20 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     }}
                 />
             ),
-            actions: segment.offerings.length > 1 &&
-                remove(
-                    "Offering " + (index + 1),
-                    () => updateSegment(segmentIndex, {
-                        offerings: segment.offerings.filter(
-                            (_candidate, position) =>
-                                position !== index
-                        )
-                    })
-                )
+            frozen: eye.off,
+            // (THE EYE BEFORE THE x, the head's one live control while the card is off: the x is frozen with the rest until it is back on.)
+            actions: <>
+                <EyeButton off={eye.off} disabled={eye.disabled} aria-label={eye.label} title={eye.title} onClick={eye.onToggle} />
+                {segment.offerings.length > 1 && (
+                    <BusinessRemove
+                        what={"Offering " + (index + 1)}
+                        disabled={disabled || eye.off}
+                        onRemove={() => updateSegment(segmentIndex, {
+                            offerings: segment.offerings.filter((_candidate, position) => position !== index)
+                        })}
+                    />
+                )}
+            </>
         },
         <>
 

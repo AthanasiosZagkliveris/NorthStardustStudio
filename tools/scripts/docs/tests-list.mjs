@@ -46,7 +46,7 @@ export const GROUPS = [
         name: "Business: Foundation & Engagement",
         about: "Who the business sells to and how: Segments, Profiles, Offerings, Competitors and marketplaces, the questions each is asked, the channels, the customer journey and its suggestions.",
         test: match(/\/editors\/(BusinessFoundation|BusinessEngagement|OfferingInfo)/, /\/editors\/(engagement|foundation)\//, /\/engine\/choices\/(?!Strategy)/, /\/engine\/(businessFoundation|channels)\//,
-            /\/engine\/(channelNamesMatch|OfferingChannels|JourneySuggestions|RelationshipFit|reviewSites|FoundationShaping|FunctionalNeeds|ActionOrder|longLists|offeringRemoval)\./, /^src\/pages\/segmentPage\./)
+            /\/engine\/(countedOfferings|channelNamesMatch|OfferingChannels|JourneySuggestions|RelationshipFit|reviewSites|FoundationShaping|FunctionalNeeds|ActionOrder|longLists|offeringRemoval)\./, /^src\/pages\/segmentPage\./)
     },
     {
         name: "Business: Infrastructure & Capability",
@@ -67,7 +67,7 @@ export const GROUPS = [
     {
         name: "Business documents",
         about: "The documents built from the answers, the Review, and the export: every printed figure and word matches the app.",
-        test: match(/\/engine\/(BusinessDocuments|BusinessDocumentImages|ReviewItems)\./, /\/engine\/(businessDocuments|export)\//, /\/workbook\/FinancialDocuments\./, /\/editors\/answer\//,
+        test: match(/\/engine\/(BusinessDocuments|BusinessDocumentImages|ReviewItems|countedOfferingsDocuments)\./, /\/engine\/(businessDocuments|export)\//, /\/workbook\/FinancialDocuments\./, /\/editors\/answer\//,
             /^src\/pages\/(ExportFlow|Review)\./)
     },
     {

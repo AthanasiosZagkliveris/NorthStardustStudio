@@ -21,14 +21,14 @@ Guiding Question: Who are we, and why do we exist?
 ### Mission
 
 - Who do you serve? What do you do for them? Why does it matter to them?
-- Say what you do today; the future you aim for belongs in the Vision.
+- Say what you do today. The future you aim for belongs in the Vision.
 - Make it specific enough to describe your business alone.
 - Example: "We weave personalised throws that let people give a gift that lasts."
 
 ### Vision
 
 - What will be different for your customers when you succeed, and what will the business be by then?
-- Think five to ten years ahead. Describe the result; the steps belong in the Strategy.
+- Think five to ten years ahead. Describe the result. The steps belong in the Strategy.
 - Example: "Every home in the UK and Ireland has one throw it keeps for life."
 
 ## 2. Purpose
@@ -36,7 +36,7 @@ Guiding Question: Who are we, and why do we exist?
 ### Philosophy
 
 - What do you believe about your trade?
-- One or two sentences that explain the belief; the rules it leads to go in Principles.
+- One or two sentences that explain the belief. The rules it leads to go in Principles.
 - Example: "We believe a thing made slowly is used for longer, so we make fewer and better."
 
 ### Values

@@ -67,13 +67,13 @@ Related: Questions 7 (the Organisation), Questions 8 (Positioning), Questions 12
   - Options: a date.
   - "i":
     - The day the business opens and issues its first receipt. It sets the stage: planning before it, launching from it.
-    - The stage also sets Positioning's name and how many choices its questions allow; a change of stage empties an answer over the new limit.
+    - The stage also sets Positioning's name and how many choices its questions allow. A change of stage empties an answer over the new limit.
     - Costs dated before it make the pre-operational budget, on Financials.
 - **10. Activities**
   - Options: the country's activity cascade, ending in its official code; typed for Other.
   - "i":
-    - The first is the primary activity; add others, up to four in all. Each one ends in one official code of your country (the SIC code). (for the United Kingdom; each of the six names its own scheme)
-    - For Other: The first is the primary activity; add others, up to four in all. Type each activity and its code: the official code your country's register uses.
+    - The first is the primary activity. Add others, up to four in all. Each one ends in one official code of your country (the SIC code). (for the United Kingdom; each of the six names its own scheme)
+    - For Other: The first is the primary activity. Add others, up to four in all. Type each activity and its code: the official code your country's register uses.
 
 ### 1.3 Under both columns
 
@@ -108,8 +108,8 @@ None.
 - **1. Seller & Buyer Relationship**
   - Options: B2C (Business-to-Consumer); B2B (Business-to-Business).
   - "i":
-    - Who pays: the buyer who approves the budget; the person who uses it can be someone else.
-    - The positioning statement is written for the buyers; each distinct group of them may need its own.
+    - Who pays: the buyer who approves the budget. The person who uses it can be someone else.
+    - The positioning statement is written for the buyers. Each distinct group of them may need its own.
     - B2C (Business-to-Consumer): individuals or consumers who pay for personal or family use.
     - B2B (Business-to-Business): businesses, companies, freelancers or public bodies.
     - Based on: Stayman, D. (2015) How to Write Market Positioning Statements
@@ -118,9 +118,9 @@ None.
   - Options: Students / Young Adults; Workers / Professionals; Seniors.
   - "i":
     - The stage of life of the people who buy. Your Segment's age groups follow it.
-    - Students / Young Adults: they buy for themselves; tech-savvy, low budget, sensitive to trends.
-    - Workers / Professionals: they buy for themselves, with their own income; they seek time savings, convenience or status and decide inside a busy working life.
-    - Seniors: they buy for themselves, often on a fixed income and with time to compare; they look for accessibility, simplicity, trust and health support.
+    - Students / Young Adults: they buy for themselves. Tech-savvy, low budget, sensitive to trends.
+    - Workers / Professionals: they buy for themselves, with their own income. They seek time savings, convenience or status and decide inside a busy working life.
+    - Seniors: they buy for themselves, often on a fixed income and with time to compare. They look for accessibility, simplicity, trust and health support.
     - Where a family member buys for them, the buyer's category below is Proxy or Dual-Intent.
     - Based on: U.S. Small Business Administration (n.d.) Market research and competitive analysis
     - Also: Allen, S. (2024) Crafting the Perfect Brand Positioning Statement
@@ -143,8 +143,8 @@ None.
 - **6. End User's Life-Stage**
   - Options: Minors; Young Adults; Adults; Seniors.
   - "i":
-    - The life stage of the person who will use it. A broad group is enough to give the end user's Profile its first shape; the exact age comes later, on the Profile.
-    - Minors: under 18; some goods and online services have extra rules for them.
+    - The life stage of the person who will use it. A broad group is enough to give the end user's Profile its first shape. The exact age comes later, on the Profile.
+    - Minors: under 18, with extra rules for some goods and online services.
     - Young Adults: 18 to 24.
     - Adults: 25 to 64.
     - Seniors: 65 and over.
@@ -218,7 +218,7 @@ None.
 - **Box 1, 1. How old are your customers?**
   - Options: Minors, semi-dependent 13–17; Young adults 18–24; Established 25–39; Peak 40–54; Mature 55–64; Active Retirees 65–74; Dependent seniors 75+.
   - "i":
-    - Minors, semi-dependent: Mid and Late Adolescence, with limited buying power; mostly cash, wallets and gift cards.
+    - Minors, semi-dependent: Mid and Late Adolescence, with limited buying power. Mostly cash, wallets and gift cards.
     - Credit and long contracts are for adults. Look up the country's online-consent age and its minimum working age.
     - Choose the group that pays, even when another group uses it.
     - Each age group holds the years from its first number to its last, both included, so each age is in one group only (25–39, then 40–54).
@@ -234,7 +234,7 @@ None.
   - "i":
     - Yes includes working full-time, part-time, on contract or self-employed.
     - No opens a second question about why they are not working.
-    - Choosing an age group starts this with the one that goes with it; change it freely.
+    - Choosing an age group starts this with the one that goes with it. Change it freely.
 - **Box 1, 4. Why are your customers not working?**
   - Options: Student; Homemaker or carer; Looking for work; Retired; Unable to work.
   - "i":
@@ -244,22 +244,22 @@ None.
   - Options: At home; In an office; On site; On the road.
   - "i":
     - Where they spend most of their working hours.
-    - Remote workers are online through the day; frontline and field workers are mobile, with little screen time on shift.
+    - Remote workers are online through the day. Frontline and field workers are mobile, with little screen time on shift.
     - At home: Desk-based, remote
     - On site: Retail, hospitality, healthcare, construction
     - On the road: Logistics, sales, field engineering
 - **Box 1, 6. What is your customers' work schedule?**
   - Options: Standard daytime hours; Shifts / varying hours; Flexible / their own hours.
   - "i":
-    - When they are free to shop and to be reached. Standard daytime workers shop at lunch and in the evening; shift workers have a very different daily routine.
+    - When they are free to shop and to be reached. Standard daytime workers shop at lunch and in the evening. Shift workers have a very different daily routine.
     - Standard daytime hours: Traditional 9-to-5, fixed weekdays
     - Shifts / varying hours: Nights, weekends, rotating rosters
     - Flexible / their own hours: Freelancers, business owners, autonomous professionals
 - **Box 1, 7. How are your customers paid?**
   - Options: Fixed salary; Hourly wage; Variable pay.
   - "i":
-    - How steady their pay is; how much they earn is the household income below.
-    - A fixed salary suits regular subscriptions; variable or hourly earners feel sudden cash-flow dips.
+    - How steady their pay is. How much they earn is the household income below.
+    - A fixed salary suits regular subscriptions. Variable or hourly earners feel sudden cash-flow dips.
     - Fixed salary: Predictable monthly or fortnightly pay
     - Hourly wage: Fluctuating based on scheduled shifts
     - Variable pay: Freelance invoices, commission, seasonal contracts
@@ -272,7 +272,7 @@ None.
 - **Box 1, 9. What is the gender mix of your customers?**
   - Options: the points 1 to 5 (Mostly men to Mostly women).
   - "i":
-    - Rated 1, 80% or more are men; 2, 60 to 80% men; 3, a balanced mix (40 to 60%); 4, 60 to 80% women; 5, 80% or more women.
+    - Rated 1, 80% or more are men. Rated 2, 60 to 80% men. Rated 3, a balanced mix (40 to 60%). Rated 4, 60 to 80% women. Rated 5, 80% or more women.
     - Choose 3 when what you sell suits everyone alike.
     - 1 = Mostly men, 5 = Mostly women.
 
@@ -314,7 +314,7 @@ None.
 - **Box 2, 2. Where do your customers live or work?**
   - Options: the points 1 to 5 (Rural to Urban).
   - "i":
-    - Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre.
+    - Rated 1, countryside or remote places. Rated 3, the suburbs and towns around a city. Rated 5, a city centre.
     - 1 = Rural, 5 = Urban.
 
 ### 3.4 Business Data
@@ -338,7 +338,7 @@ None.
   - Options: Micro, 1–9 employees; Small, 10–49 employees; Medium-sized, 50–249 employees; Large, 250+ employees.
   - "i":
     - The EU's definition of small and medium-sized enterprises: micro under 10 employees, small under 50, medium-sized under 250.
-    - Countries define them a little differently; the United States and Canada use other limits.
+    - Countries define them a little differently. The United States and Canada use other limits.
     - The sizes follow the scale chosen in Positioning.
     - A public body can be of any size, so every size is offered for one.
 - **Box 3, 3. Which sector are your customers in?**
@@ -376,7 +376,7 @@ None.
   - Options: the points 1 to 5 (Online to In person).
   - "i":
     - Where they spend their free time. It decides how they meet brands and products.
-    - Rated 1, online; 2, mostly online (gaming, community servers, chat apps); 3, online & in person; 4, mostly in person (events, hospitality, clubs, sports); 5, in person.
+    - Rated 1, online. Rated 2, mostly online (gaming, community servers, chat apps). Rated 3, online & in person. Rated 4, mostly in person (events, hospitality, clubs, sports). Rated 5, in person.
     - 1 = Online, 5 = In person.
 - **Box 4, 5. What makes your customers go shopping?**
   - Options: Boredom or entertainment; A need / problem to solve; Sales, seasons or planned gifts.
@@ -391,7 +391,7 @@ None.
 - **Box 4, 3. Where do your customers discover new products?**
   - Options: Friends, family & colleagues; Online communities / forums; Creators / influencers / experts; Media, reviews & comparison sites; Feeds, ads & marketplace suggestions; Search engines / maps; Seeing it in person / passing by; Events / trade shows; Sales calls or tenders; Partner businesses; Affiliate sites / blogs; Adverts in newspapers, magazines, radio or TV; Flyers or posters; Letters or catalogues in the post; Free samples, tasters or trials; Other.
   - "i":
-    - Examples: communities such as Reddit, Discord and Facebook Groups; creators on TikTok, Instagram, YouTube and LinkedIn.
+    - Examples: communities such as Reddit, Discord and Facebook Groups. Creators on TikTok, Instagram, YouTube and LinkedIn.
     - Partner businesses: a shop, venue or firm that sends its customers to you.
     - Seeing it in person / passing by: a shop window, a stall, a sign or a vehicle.
     - Flyers or posters: handed out, through the door or on a noticeboard.
@@ -405,7 +405,7 @@ None.
 - **Box 4, 6. How do your customers usually decide to buy?**
   - Options: On impulse; After comparing options; On a recommendation; Out of habit; When they urgently need it.
   - "i":
-    - Their usual way of buying, the one that fits most of them. Reviews read online count as comparing; advice from people they know is a recommendation.
+    - Their usual way of buying, the one that fits most of them. Reviews read online count as comparing. Advice from people they know is a recommendation.
     - On impulse or when they urgently need it, their Profiles skip the question of how they compare options.
     - On impulse: They see it, like it and buy it there and then
     - After comparing options: They weigh prices, features and reviews first
@@ -453,7 +453,7 @@ None.
   - Options: the points 1 to 5 (Shrinking to Booming).
   - "i":
     - Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.
-    - Rated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year.
+    - Rated 1, demand is falling or the market is changing deeply. Rated 3, it is flat and saturated. Rated 5, it is new and growing fast every year.
     - 1 = Shrinking, 5 = Booming.
 - **Box 5, 3. What is changing most for your customers?**
   - Options: Technology; Rules & law; The economy; Society & lifestyle; Supply & delivery; Environment & climate.
@@ -470,7 +470,7 @@ None.
   - Options: the points 1 to 5 (Open to Crowded).
   - "i":
     - Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.
-    - Rated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars.
+    - Rated 1, very few direct competitors in a new niche. Rated 3, many small players, none in control. Rated 5, big established players and price wars.
     - 1 = Open, 5 = Crowded.
 
 ### 3.7 Retired codes
@@ -509,7 +509,7 @@ None.
 - **A2. What is this person's gender?**
   - Options: Woman; Man; Another gender.
   - "i":
-    - Asked when the Segment's gender mix leans one way (any point but 3); it starts from the mix. Change it freely.
+    - Asked when the Segment's gender mix leans one way (any point but 3). It starts from the mix. Change it freely.
 - **A1. How old is this person?**
   - Options: a number of years, within the Segment's age group.
   - "i":
@@ -533,12 +533,12 @@ None.
     - Based on: the seniority levels B2B platforms use (LinkedIn), merged into five.
     - Senior executive: the chief executive, a C-level or a vice president.
     - Trainees and interns: Specialist / team member.
-    - It starts the role in buying: an owner or senior executive makes the final decision; a specialist uses it.
+    - It starts the role in buying: an owner or senior executive makes the final decision. A specialist uses it.
 - **A5. What is this person's role in buying?**
   - Options: Uses it; Influences the decision; Places the order; Makes the final decision; Controls who reaches the decision-maker.
   - "i":
     - The five buying-centre roles credited to Webster and Wind (1972).
-    - "Uses it" is the person who uses the offering day to day; the one who pays and the one who decides can be other people.
+    - "Uses it" is the person who uses the offering day to day. The one who pays and the one who decides can be other people.
 
 ### 4.2 Psychographics
 
@@ -550,7 +550,7 @@ None.
   - Options: ticked, then each rated 1 to 5: Affordability; Speed; Convenience; Quality; Reputation; Expertise; Personalisation; Support; Safety / security; Values.
   - "i":
     - What they weigh when choosing between offers. Tick up to five, then rate how much each matters.
-    - For example, a busy parent may weigh Speed and Convenience; a collector, Quality.
+    - For example, a busy parent may weigh Speed and Convenience. A collector, Quality.
     - Affordability: a price they can pay.
     - Convenience: easy to find, buy and use.
     - Reputation: a name they trust.
@@ -601,7 +601,7 @@ None.
   - Options: Smartphone; Laptop / desktop; Tablet; A shared / public device; Other (written in).
   - "i":
     - The devices they use to find and buy.
-    - The Segment's choice of where they buy starts this; change it freely.
+    - The Segment's choice of where they buy starts this. Change it freely.
 - **D1. How does this person compare options?**
   - Options: Your website; Online reviews & comparison sites; Seeing or trying it in person; A free sample; A free trial; A demo; A taster session or free class; A catalogue or brochure; A quote / proposal; Word of mouth / referrals; A phone call; A video call.
   - "i":
@@ -611,11 +611,11 @@ None.
 - **D2. How much help does this person want before buying?**
   - Options: Works it out alone; Likes a little guidance; Wants to talk to a person; Needs a formal demonstration or proposal.
   - "i":
-    - The help a typical person wants before buying; it can differ from how comfortable the Segment is online.
+    - The help a typical person wants before buying. It can differ from how comfortable the Segment is online.
 - **D3. When does this person usually buy?**
   - Options: Weekday daytime; Evenings; Weekends; Around seasons / holidays.
   - "i":
-    - When they actually buy; the Segment's work schedule says when they work.
+    - When they actually buy. The Segment's work schedule says when they work.
 
 ### 4.5 Goals
 
@@ -626,7 +626,7 @@ None.
 - **E1. What does this person want to achieve?**
   - Options: ticked, then each rated 1 to 5: Accessibility; Development; Expression; Compliance; Revenue; Efficiency; Resolution; Enjoyment.
   - "i":
-    - The results they are after; what they weigh when choosing goes in "What matters most". Choose up to three, then rate each.
+    - The results they are after. What they weigh when choosing goes in "What matters most". Choose up to three, then rate each.
     - For example, to learn a new craft, or to win more clients.
     - Accessibility: getting something hard to reach.
     - Development: learning something new.
@@ -669,7 +669,7 @@ None.
 - **E3. What might hold this person back?**
   - Options: ticked, then each rated 1 to 5: Price; Credibility; Onboarding; Complexity; Risk; Fit; Support; Migration; Image.
   - "i":
-    - Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each.
+    - Their doubts about buying from you. Today's frustrations have their own question. Choose up to three, then rate each.
     - For example, whether a beginner can keep up, or whether you will still be there after the sale.
     - Credibility: whether you can be trusted.
     - Onboarding: the time to get started.
@@ -679,7 +679,7 @@ None.
     - Migration: the work of leaving what they use now.
     - Risk: risk or security.
     - Image: what others will think of them.
-    - Starts with the price where the Segment's household income is rated 1; change it freely.
+    - Starts with the price where the Segment's household income is rated 1. Change it freely.
     - 1 = Minor, 5 = Blocking.
 
 ### 4.8 Needs
@@ -715,7 +715,7 @@ None.
     - Fulfilled: growing as a person.
     - Proud: a sense of self-worth or achievement in what they own or made (Desmet's 25 product emotions, 2012).
     - 1 = Mild, 5 = Strong.
-    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).
+    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016). (Almquist, Cleghorn and Sherer, 2018).
 - **N3. How does this person want to feel?**
   - Options: ticked, then each rated 1 to 5: Confident; Satisfied; Prosperous; Optimistic; Inspired.
   - "i":
@@ -726,7 +726,7 @@ None.
     - Prosperous: growing in their work.
     - Optimistic: hopeful about their business.
     - 1 = Mild, 5 = Strong.
-    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).
+    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016). (Almquist, Cleghorn and Sherer, 2018).
 - **N4. How does this person want to be seen?**
   - Options: ticked, then each rated 1 to 5: Stylish; Included; Exclusive; Altruistic; Impactful.
   - "i":
@@ -737,7 +737,7 @@ None.
     - Altruistic: caring for others or the planet.
     - Impactful: leaving a legacy.
     - 1 = Mild, 5 = Strong.
-    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).
+    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016). (Almquist, Cleghorn and Sherer, 2018).
 - **N5. How does this person want to be seen?**
   - Options: ticked, then each rated 1 to 5: Trusted; Influential; Respected; Responsible.
   - "i":
@@ -746,7 +746,7 @@ None.
     - Influential: well connected.
     - Respected: valued in their field.
     - 1 = Mild, 5 = Strong.
-    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).
+    - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016). (Almquist, Cleghorn and Sherer, 2018).
 
 ### 4.9 The end user's own questions (a Segment whose buyer is Proxy or Dual-Intent)
 
@@ -772,7 +772,7 @@ None.
   - "i":
     - What matters most to the end user, apart from the buyer's own reasons for paying: the result the end user gets.
     - Enjoyment & fun. Comfort & ease. Safety & care. Learning & growth. Looks & belonging (fitting in with friends, a style). Practical use.
-    - The Segment's answer saved before (or Positioning's) starts this; change it freely.
+    - The Segment's answer saved before (or Positioning's) starts this. Change it freely.
 
 ### 4.10 Retired codes
 
@@ -807,7 +807,7 @@ None.
   - Options: an amount range, From and To, in the organisation's currency, per the Segment's terms (O3); or Not known yet (owner, 2026-11-18).
   - "i":
     - The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.
-    - Based on: competitors and pricing (Start Up Loans, n.d.); (Tucker, 2010).
+    - Based on: competitors and pricing (Start Up Loans, n.d.). (Tucker, 2010).
 
 ### 5.2 Market
 
@@ -868,7 +868,7 @@ None.
   - Options: rows, each rated 1 to 5 (Hard to Easy): Discover; Evaluation; Purchase; Delivery; Support & Follow Up.
   - "i":
     - 1 = Hard, 5 = Easy.
-    - Where their customers are let down along the way, and where it goes smoothly. The values below say what falls short; this says where.
+    - Where their customers are let down along the way, and where it goes smoothly. The values below say what falls short. This says where.
     - To find out, look at their website and social media, sign up to their newsletter or buy from them once.
 
 ### 5.5 SWOT Analysis
@@ -910,7 +910,7 @@ None.
   - "i":
     - What the offering does differently from the competitors: where it hits exactly the blind spot they leave.
     - Started from the openings you ticked on your Competitors (What could you do differently?); change it freely.
-    - It is about the offering; the result the buyer gets from it is asked on each Offering.
+    - It is about the offering. The result the buyer gets from it is asked on each Offering.
     - Cost-driven (saving resources): targets the blind spot of expensive competitors with a budget-friendly alternative.
     - Convenience-driven (speed and ease): targets the blind spot of complex or slow solutions.
     - Compliance, Risk & Security: targets the blind spot of uncertified or questionable alternatives.
@@ -1035,7 +1035,7 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - Options: Affordability; Speed; Convenience; Quality; Reputation; Expertise; Personalisation; Support; Safety / security; Values (the list of B1 and K8).
   - "i":
     - The first you tick is the main benefit. The same list as "What matters most" on your Profiles and Competitors, so they can be compared.
-    - The Segment's Differentiation (under its Competitors) starts the ticks; change them freely.
+    - The Segment's Differentiation (under its Competitors) starts the ticks. Change them freely.
 
 ### 7.4 Purchase & Delivery
 
@@ -1126,7 +1126,7 @@ No questions: the tile shows a draft sentence and the open items, read from the 
     - The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.
     - Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.
     - Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.
-    - Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely.
+    - Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it. Change it freely.
 - **O30. How do they pay?**
   - Options: Physical product: Before they get it. Digital product: Before they get it; In instalments. Service: Before they get it; A deposit, then the rest; In stages as the work is done; After they get it (On invoice terms only where the Segment pays by invoice).
   - "i":

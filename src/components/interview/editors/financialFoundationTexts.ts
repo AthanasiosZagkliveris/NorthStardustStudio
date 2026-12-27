@@ -30,9 +30,9 @@ export const FUNDING_STATUS_NOTE = "Expected, confirmed and available money are 
 export const LOAN_PAYMENT_HELP: InfoPoint[] = [
     {
         title: "Formula",
-        text: "Payment = P × r ÷ (1 − (1 + r)^−n) (annuity); equal-principal: P ÷ n plus interest"
+        text: "Payment = P × r ÷ (1 − (1 + r)^−n) (annuity). Equal-principal: P ÷ n plus interest"
     },
-    "A fixed payment that covers interest and repays the loan over n periods; r is the interest rate for one period (for monthly payments, the monthly rate).",
+    "A fixed payment that covers interest and repays the loan over n periods. Here r is the interest rate for one period (for monthly payments, the monthly rate).",
     { title: "Source", source: SOURCES.loanRepayment }
 ];
 
@@ -50,11 +50,11 @@ export const SECTIONS = {
         title: "Costs",
         instructions: [
             "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.",
-            "The costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan."
+            "The costs come from the Legal Entity and Infrastructure & Capability. To change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan."
         ],
         info: [
             DEFINITIONS.cost,
-            "The running costs that serve one Offering alone are its own; the rest are shared by the founders' and staff's delivery hours each sale takes."
+            "The running costs that serve one Offering alone are its own. The rest are shared by the founders' and staff's delivery hours each sale takes."
         ] as InfoPoint[]
     },
     need: {
@@ -75,7 +75,7 @@ export const SECTIONS = {
         ],
         info: [
             "A lender in the UK asks for it with a loan: Start Up Loans calls it a Personal Survival Budget.",
-            "Living expenses start at the least the government counts to live on in the Organisation's country (in the UK, the Universal Credit standard allowance); Living Costs' \"i\" names the figure."
+            "Living expenses start at the least the government counts to live on in the Organisation's country (in the UK, the Universal Credit standard allowance). Living Costs' \"i\" names the figure."
         ] as InfoPoint[]
     },
     funding: {

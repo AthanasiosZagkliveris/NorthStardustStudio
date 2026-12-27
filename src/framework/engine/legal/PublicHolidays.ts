@@ -243,7 +243,7 @@ export const HOLIDAY_LISTS: readonly HolidayList[] = [
     {
         id: "CA", country: "CA", label: "Canada (federal)",
         holidays: [newYear(), goodFriday, victoriaDay, canadaDay(), labourDayCa, truthAndReconciliation(2021), thanksgivingCa, remembrance, christmas(), boxing()],
-        note: "The Canada Labour Code's holidays, for a federally regulated business; every other business follows its province's.",
+        note: "The Canada Labour Code's holidays, for a federally regulated business. Every other business follows its province's.",
         source: SOURCES.caFederalHolidays, checked: "2026-12-16", reviewOn: "11-01"
     },
     caProvince("ON", "Ontario", [newYear("move"), februaryHoliday("Family Day"), goodFriday, victoriaDay, canadaDay("move"), labourDayCa, thanksgivingCa, christmas("move"), boxing("move")], SOURCES.onPublicHolidays),

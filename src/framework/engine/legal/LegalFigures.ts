@@ -307,7 +307,7 @@ const ROWS: readonly LegalFigure[] = [
     },
     {
         id: "living-least", country: "US", label: "IRS National Standards for living expenses", unit: "per month",
-        note: "By the household's size: food, housekeeping supplies, clothing, personal care and other items; each person after four adds the last amount.",
+        note: "By the household's size: food, housekeeping supplies, clothing, personal care and other items. Each person after four adds the last amount.",
         values: [{ from: "2026-06-29", value: { "1": 867, "2": 1558, "3": 1857, "4": 2176, extra: 397 } }],
         source: SOURCES.usIrsNationalStandards, checked: "2026-12-14", review: { yearlyOn: "05-01" }
     },
@@ -320,23 +320,49 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
     { id: "annual-leave-least", country: "US", label: "Federal paid leave", unit: "weeks a year", note: "No federal law requires paid vacation or paid public holidays: they are agreed with each employee.",
         values: [{ from: "2026-12-15", startKnown: false, value: 0 }], source: SOURCES.usVacationLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years; the public holidays are on top. Other provinces set their own.",
+    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top. Other provinces set their own.",
         values: [{ from: "2026-12-15", startKnown: false, value: 2 }], source: SOURCES.onVacation, checked: "2026-12-15", review: { months: 12 } },
     { id: "annual-leave-least", country: "AU", label: "Annual leave (National Employment Standards)", unit: "weeks a year", note: "The public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.auAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer; the public holidays are on top.",
+    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer. The public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.nzAnnualHolidays, checked: "2026-12-15", review: { months: 12 } },
+    // THE LEAST PAID LEAVE BY PROVINCE AND TERRITORY (the law by place proposal; coordinator, 2026-12-27): the weeks after the first year, read from each
+    // government's own page on the day. Ontario's stays the "CA" row above, for a business with no province.
+    { id: "annual-leave-least", country: "CA-AB", label: "Vacation time (Alberta)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.abVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-BC", label: "Vacation time (British Columbia)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.bcVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-MB", label: "Vacation time (Manitoba)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.mbVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-NB", label: "Vacation time (New Brunswick)", unit: "weeks a year", note: "Three weeks after eight years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.nbPublicHolidays, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-NL", label: "Vacation time (Newfoundland and Labrador)", unit: "weeks a year", note: "Three weeks after 15 years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.nlVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-NS", label: "Vacation time (Nova Scotia)", unit: "weeks a year", note: "Three weeks after eight years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.nsVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-PE", label: "Vacation time (Prince Edward Island)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.peVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-QC", label: "Vacation time (Quebec)", unit: "weeks a year", note: "Three weeks after three years. In the first year, a day for each month worked. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.qcVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-SK", label: "Vacation time (Saskatchewan)", unit: "weeks a year", note: "Four weeks after ten years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 3 }], source: SOURCES.skVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-NT", label: "Vacation time (Northwest Territories)", unit: "weeks a year", note: "Three weeks from the sixth year. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.ntEmploymentStandards, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-NU", label: "Vacation time (Nunavut)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.nuGeneralHolidays, checked: "2026-12-27", review: { months: 12 } },
+    { id: "annual-leave-least", country: "CA-YT", label: "Vacation time (Yukon)", unit: "weeks a year", note: "Two weeks at every length of service. The public holidays are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 2 }], source: SOURCES.ytVacation, checked: "2026-12-27", review: { months: 12 } },
     // THE WEEK OVERTIME STARTS AFTER (holidays 9, the merged time plan; owner, 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.20): the hours a
     // week an employee works before each further hour is paid at `times` their regular rate. The United States' federal week (the Fair Labor Standards Act)
     // and Ontario's (Canada's rows are Ontario's, as the provinces set their own). Great Britain, Ireland, Australia and New Zealand set no overtime rate in law
     // (an Australian award may): no row, so no Staff card there pays more for its Working Hours.
-    { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt; some states also count a day's hours.",
+    { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt. Some states also count a day's hours.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 40, times: 1.5 } }], source: SOURCES.usOvertime, checked: "2026-12-16", review: { months: 12 } },
     // THE EMPLOYER'S OWN TAX ON PAY, NATIONAL (Questions 19 s4.28; plan "Staff cards", PR 2): read by EmployerCosts.ts, a line of its own beside the pay. A
     // state's, a province's or a sector's comes with the place rules into the same lines. Australia sets none nationally (payroll tax is each state's).
-    { id: "employer-tax", country: "GB", label: "Employer's National Insurance", unit: "per year", note: "15% of each employee's pay above the Secondary Threshold; the Employment Allowance takes the first of it off each tax year.",
+    { id: "employer-tax", country: "GB", label: "Employer's National Insurance", unit: "per year", note: "15% of each employee's pay above the Secondary Threshold. The Employment Allowance takes the first of it off each tax year.",
         values: [{ from: "2025-04-06", value: { rate: 15, threshold: 5000, allowance: 10500 } }], source: SOURCES.gbEmployerRates2026, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
-    { id: "employer-tax", country: "IE", label: "Employer's PRSI", unit: "per week", note: "Class A: the lower rate up to the weekly band, the higher above it; none under the floor.",
+    { id: "employer-tax", country: "IE", label: "Employer's PRSI", unit: "per week", note: "Class A: the lower rate up to the weekly band, the higher above it. None under the floor.",
         values: [
             { from: "2026-01-01", value: { lower: 9, higher: 11.25, band: 552, floor: 38 } },
             { from: "2026-10-01", value: { lower: 9.15, higher: 11.4, band: 552, floor: 38 } }
@@ -346,7 +372,7 @@ const ROWS: readonly LegalFigure[] = [
             { from: "2026-01-01", value: { socialSecurity: 6.2, base: 184500, medicare: 1.45, futa: 0.6, futaBase: 7000 } },
             { from: "2027-01-01", value: { socialSecurity: 6.2, base: 192300, medicare: 1.45, futa: 0.6, futaBase: 7000 } }
         ], source: SOURCES.usSocialSecurityBase, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
-    { id: "employer-tax", country: "CA", label: "Employer's CPP, CPP2 & EI", unit: "per year", note: "CPP above the basic exemption up to the YMPE, CPP2 up to the YAMPE, EI at 1.4 times the employee's rate up to the maximum insurable earnings; Quebec's QPP and QPIP are the province's.",
+    { id: "employer-tax", country: "CA", label: "Employer's CPP, CPP2 & EI", unit: "per year", note: "CPP above the basic exemption up to the YMPE, CPP2 up to the YAMPE, EI at 1.4 times the employee's rate up to the maximum insurable earnings. Quebec's QPP and QPIP are the province's.",
         values: [
             { from: "2026-01-01", value: { cpp: 5.95, exemption: 3500, ympe: 74600, cpp2: 4, yampe: 85000, ei: 1.63, eiQc: 1.3, mie: 68900, eiTimes: 1.4 } },
             { from: "2027-01-01", value: { cpp: 5.75, exemption: 3500, ympe: 76700, cpp2: 4, yampe: 87400, ei: 1.64, eiQc: 1.29, mie: 70800, eiTimes: 1.4 } }
@@ -358,8 +384,36 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2024-04-01", value: 12.07 }], source: SOURCES.gbHolidayPayReforms2024, checked: "2026-12-27", review: { months: 12 } },
     { id: "holiday-pay-rate", country: "IE", label: "Annual leave on hours worked", unit: "% of hours worked", note: "8% of the hours worked in a leave year, at most 4 working weeks.",
         values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-27", review: { months: 12 } },
-    { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months; never less than 8%.",
+    { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months. Never less than 8%.",
         values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.nzPayAsYouGoHolidayPay, checked: "2026-12-27", review: { months: 12 } },
+    // VACATION PAY IN CANADA (the law by place proposal; coordinator, 2026-12-27): a % of gross pay. A steady contract's pay runs on through its vacation,
+    // so EmployerCosts.ts adds it only to the pay of hours that change, as for Great Britain. Ontario's is the "CA" row, for a business with no province.
+    { id: "holiday-pay-rate", country: "CA", label: "Vacation pay (Ontario)", unit: "% of pay", note: "6% once the vacation is three weeks, after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.onVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-AB", label: "Vacation pay (Alberta)", unit: "% of pay", note: "6% after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.abVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-BC", label: "Vacation pay (British Columbia)", unit: "% of pay", note: "6% after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.bcVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-MB", label: "Vacation pay (Manitoba)", unit: "% of pay", note: "6% after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.mbVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-NB", label: "Vacation pay (New Brunswick)", unit: "% of pay", note: "6% after eight years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.nbPublicHolidays, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-NL", label: "Vacation pay (Newfoundland and Labrador)", unit: "% of pay", note: "6% after 15 years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.nlVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-NS", label: "Vacation pay (Nova Scotia)", unit: "% of pay", note: "6% from the eighth year.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.nsVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-PE", label: "Vacation pay (Prince Edward Island)", unit: "% of pay", note: "6% after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.peVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-QC", label: "Vacation pay (Quebec)", unit: "% of pay", note: "6% after three years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.qcVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-SK", label: "Vacation pay (Saskatchewan)", unit: "% of pay", note: "3/52 of pay, and 4/52 (7.69%) after ten years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 5.77 }], source: SOURCES.skVacation, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-NT", label: "Vacation pay (Northwest Territories)", unit: "% of pay", note: "6% after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.ntEmploymentStandards, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-NU", label: "Vacation pay (Nunavut)", unit: "% of pay", note: "6% after five years.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.nuGeneralHolidays, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "CA-YT", label: "Vacation pay (Yukon)", unit: "% of pay", note: "4% at every length of service.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 4 }], source: SOURCES.ytVacation, checked: "2026-12-27", review: { months: 12 } },
     // THE OWNERS' OWN CONTRIBUTIONS (Questions 19 s4.30): what an owner who takes drawings pays personally on their share of the profit, read by
     // ownContributions.ts. Great Britain's Class 4 (Class 2 is treated as paid from £7,105 of profit); the United States' self-employment tax on 92.35% of the
     // net earnings, at both halves of the Social Security and Medicare rates of the employer-tax row; Canada's both halves of CPP and CPP2 read from the
@@ -370,7 +424,7 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-01-01", startKnown: false, value: { share: 92.35, least: 400 } }], source: SOURCES.usSelfEmploymentTax, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
     // THE WEEKLY HOURS THE LAW HOLDS (Questions 19 s4.32; plan "Staff cards", PR 4 S5): a hard limit where `hard` is true -- Ireland's 48 a week on average,
     // the Northwest Territories' and Nunavut's 60 a week (10 a day) -- so a Staff card's Working Hours take no more; elsewhere the law's week, for the "i".
-    { id: "weekly-hours", country: "GB", label: "Maximum weekly working hours", unit: "hours a week", note: "On average, normally over 17 weeks; the worker may opt out.",
+    { id: "weekly-hours", country: "GB", label: "Maximum weekly working hours", unit: "hours a week", note: "On average, normally over 17 weeks. The worker may opt out.",
         values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: false, averaged: "17 weeks" } }], source: SOURCES.gbMaximumWeeklyHours, checked: "2026-12-27", review: { months: 12 } },
     { id: "weekly-hours", country: "IE", label: "Maximum average working week", unit: "hours a week", note: "On average over 4 months, 6 for seasonal work.",
         values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: true, averaged: "4 months" } }], source: SOURCES.ieHoursAndWages, checked: "2026-12-27", review: { months: 12 } },
@@ -388,17 +442,64 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-04-06", startKnown: false, value: { weekly: 123.25, weeks: 28 } }], source: SOURCES.gbStatutorySickPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
     { id: "sick-pay", country: "IE", label: "Statutory sick leave", unit: "days a year", note: "Certified sick days at 70% of the usual daily pay, at most €110 a day, after 13 weeks' service.",
         values: [{ from: "2024-01-01", value: { days: 5, share: 70, cap: 110, serviceWeeks: 13 } }], source: SOURCES.ieSickLeave, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
-    { id: "sick-pay", country: "AU", label: "Paid sick & carer's leave", unit: "days a year", note: "For full-time employees, pro rata for part-time; casuals get none paid.",
+    { id: "sick-pay", country: "AU", label: "Paid sick & carer's leave", unit: "days a year", note: "For full-time employees, pro rata for part-time. Casuals get none paid.",
         values: [{ from: "2026-12-27", startKnown: false, value: { days: 10 } }], source: SOURCES.auSickCarersLeave, checked: "2026-12-27", review: { months: 12 } },
-    { id: "sick-pay", country: "NZ", label: "Sick leave", unit: "days a year", note: "After 6 months with the same employer; unused days roll over to at most 20.",
+    { id: "sick-pay", country: "NZ", label: "Sick leave", unit: "days a year", note: "After 6 months with the same employer. Unused days roll over to at most 20.",
         values: [{ from: "2026-12-27", startKnown: false, value: { days: 10, afterMonths: 6, most: 20 } }], source: SOURCES.nzSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    // PAID SICK LEAVE BY STATE AND PROVINCE (the law by place proposal; coordinator, 2026-12-27): the most hours a year the law makes an employer give
+    // and the hours worked that earn one, read from each state's own page on the day. Named in the Working Hours "i" only, as above. Washington sets no
+    // yearly limit, so its row holds the rate alone. British Columbia's and Quebec's are paid days.
+    { id: "sick-pay", country: "US-AK", label: "Paid sick leave (Alaska)", unit: "hours a year", note: "At 15 or more full-time staff. Below that, 40 hours a year.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 56, per: 30 } }], source: SOURCES.usAkSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-AZ", label: "Paid sick leave (Arizona)", unit: "hours a year", note: "At 15 or more staff. Below that, 24 hours a year.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usAzSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-CA", label: "Paid sick leave (California)", unit: "hours a year", note: "Or 5 days a year, whichever is more. Usable from the 90th day.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usCaSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-CO", label: "Paid sick leave (Colorado)", unit: "hours a year", note: "At every employer, whatever its size.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, per: 30 } }], source: SOURCES.usCoSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-CT", label: "Paid sick leave (Connecticut)", unit: "hours a year", note: "At 11 or more staff in 2026, and at every employer from 1 January 2027. Usable from the 120th day.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usCtSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-IL", label: "Paid sick leave (Illinois)", unit: "hours a year", note: "Paid leave at every employer, usable for any reason. Chicago and Cook County set their own.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 40 } }], source: SOURCES.usIlSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-MA", label: "Paid sick leave (Massachusetts)", unit: "hours a year", note: "Paid at 11 or more staff. Below that, the 40 hours are unpaid.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usMaSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-MD", label: "Paid sick leave (Maryland)", unit: "hours a year", note: "Paid at 15 or more staff. Below that, the hours are unpaid. Usable after the first 106 days.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usMdSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-ME", label: "Paid sick leave (Maine)", unit: "hours a year", note: "Paid leave usable for any reason, at more than 10 staff. Usable after 120 days.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 40 } }], source: SOURCES.usMeSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-MI", label: "Paid sick leave (Michigan)", unit: "hours a year", note: "At 11 or more staff. At 10 or fewer, 40 hours a year. Usable from the 120th day.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 72, per: 30 } }], source: SOURCES.usMiSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-MN", label: "Paid sick leave (Minnesota)", unit: "hours a year", note: "For anyone expected to work 80 hours a year in Minnesota. The balance may be held at 80 hours.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, per: 30 } }], source: SOURCES.usMnSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-NE", label: "Paid sick leave (Nebraska)", unit: "hours a year", note: "At 20 or more staff. At 11 to 19 staff, 40 hours a year. Below 11, none.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 56, per: 30 } }], source: SOURCES.usNeSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-NJ", label: "Paid sick leave (New Jersey)", unit: "hours a year", note: "At every employer, whatever its size.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usNjSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-NM", label: "Paid sick leave (New Mexico)", unit: "hours a year", note: "At every private employer.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 64, per: 30 } }], source: SOURCES.usNmSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-NV", label: "Paid sick leave (Nevada)", unit: "hours a year", note: "Paid leave usable for any reason, at 50 or more staff. Usable from the 90th day.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 52 } }], source: SOURCES.usNvSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-NY", label: "Paid sick leave (New York)", unit: "hours a year", note: "At 100 or more staff. At 5 to 99 staff, 40 hours. At 4 or fewer, 40 hours, unpaid where the net income is $1 million or less.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 56, per: 30 } }], source: SOURCES.usNySickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-OR", label: "Paid sick leave (Oregon)", unit: "hours a year", note: "Paid at 10 or more Oregon staff, or 6 with a site in Portland. Below that, the hours are unpaid.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 30 } }], source: SOURCES.usOrSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-RI", label: "Paid sick leave (Rhode Island)", unit: "hours a year", note: "Paid at 18 or more staff. Below that, the hours are unpaid.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 35 } }], source: SOURCES.usRiSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-VT", label: "Paid sick leave (Vermont)", unit: "hours a year", note: "For staff aged 18 or over who work 18 hours a week or more on average.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, per: 52 } }], source: SOURCES.usVtSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "US-WA", label: "Paid sick leave (Washington)", unit: "hours a year", note: "At every employer. Up to 40 unused hours carry over. Usable from the 90th day.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { per: 40 } }], source: SOURCES.usWaSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "CA-BC", label: "Paid sick leave (British Columbia)", unit: "days a year", note: "After 90 days with the employer, at regular pay. 3 unpaid days are on top.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { days: 5 } }], source: SOURCES.bcSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "CA-QC", label: "Paid sick days (Quebec)", unit: "days a year", note: "After 3 months' service, in each calendar year.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { days: 2 } }], source: SOURCES.qcSickLeave, checked: "2026-12-27", review: { months: 12 } },
     // STATUTORY MATERNITY PAY (Great Britain, Questions 19 s4.29): 90% of average weekly earnings for 6 weeks, then the flat rate or 90% if lower, to 39 weeks;
     // the employer claims back 92%, or 109% under Small Employers' Relief (Class 1 National Insurance of £45,000 or less in the last tax year).
     { id: "maternity-pay", country: "GB", label: "Statutory Maternity Pay", unit: "per week", note: "Claimed back from HMRC: 92%, or 109% for a small employer (Recover statutory payments, GOV.UK).",
         values: [{ from: "2026-04-06", startKnown: false, value: { flat: 194.32, share: 90, firstWeeks: 6, weeks: 39, reclaim: 92, smallReclaim: 109, smallLimit: 45000 } }], source: SOURCES.gbMaternityPayEmployers, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
     { id: "employer-pension", country: "GB", label: "Workplace pension", unit: "per year", note: "At least 3% of pay between the lower and upper limits, for a worker earning at least £10,000 a year.",
         values: [{ from: "2026-04-06", startKnown: false, value: { rate: 3, lower: 6240, upper: 50270, trigger: 10000 } }], source: SOURCES.gbWorkplacePensionPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
-    { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll; pay over €80,000 is not counted.",
+    { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll. Pay over €80,000 is not counted.",
         values: [
             { from: "2026-01-01", value: { rate: 1.5, cap: 80000, trigger: 20000 } },
             { from: "2029-01-01", value: { rate: 3, cap: 80000, trigger: 20000 } },
@@ -533,9 +634,9 @@ const ROWS: readonly LegalFigure[] = [
     usState("WY", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
     // THE ACTIVITY-CODE EDITIONS (Research 25 s2.2, L1 to L5): the edition the registry uses, the newer one and its status as the note.
     edition("GB", { from: "2008-01-01", value: "UK SIC 2007" },
-        "UK SIC 2026 is published by the ONS for statistics; Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-27"),
+        "UK SIC 2026 is published by the ONS for statistics. Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-27"),
     edition("IE", { from: "2008-01-01", value: "NACE Rev. 2" },
-        "the Companies Act 2014 names NACE Rev. 2; the CSO uses NACE Rev. 2.1 for statistics from 2026", SOURCES.ieCsoNace, "2026-12-14"),
+        "the Companies Act 2014 names NACE Rev. 2. The CSO uses NACE Rev. 2.1 for statistics from 2026", SOURCES.ieCsoNace, "2026-12-14"),
     edition("US", { from: "2022-01-01", value: "NAICS 2022" },
         "NAICS 2027 was proposed in July 2026, for use once adopted", SOURCES.usNaics2022, "2026-12-14"),
     edition("CA", { from: "2026-10-23", startKnown: false, value: "NAICS Canada 2022 v1.0" },
@@ -543,7 +644,7 @@ const ROWS: readonly LegalFigure[] = [
     edition("AU", { from: "2026-10-23", startKnown: false, value: "ANZSIC 2006 Revision 2.0" },
         "the ABS is reviewing ANZSIC", SOURCES.auAnzsic2006, "2026-10-23"),
     edition("NZ", { from: "2022-04-01", value: "BIC Code List 2022" },
-        "the BIC list is updated each year; a later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
+        "the BIC list is updated each year. A later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
     edition("default", { from: "2026-10-23", startKnown: false, value: "ISIC Rev. 4" },
         "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-12-27"),
     // THE FIGURES ONCE HELD ONLY IN A SENTENCE (Research 25 F4, F5, F16 to F21; the refresh proposal R1, owner's go 2026-12-27 07:19 UTC+2): each sentence
@@ -594,6 +695,11 @@ function dayOf(date: Date | string): string {
 /** The register's row for a figure in a country; undefined where the app holds none. */
 export function legalFigure(id: string, country: string): LegalFigure | undefined {
     return LEGAL_FIGURES.find(figure => figure.id === id && figure.country === country);
+}
+
+/** A place's own row where it has one (a state's or province's, "US-CA", "CA-BC"), else the country's; undefined where neither is held. */
+export function legalFigureWhere(id: string, country: string, place: string): LegalFigure | undefined {
+    return (place ? legalFigure(id, country + "-" + place) : undefined) ?? legalFigure(id, country);
 }
 
 /** A place's own value where it has one (a state's or province's row, "US-CA", "CA-BC"), else the country's: figureOn for the place where the business works. */
@@ -932,40 +1038,78 @@ function shownDay(day: string): string {
  * The least paid leave an employee has a year, in weeks (the time budget, T2; Questions 19 s4.8): a Staff card's Time Off never goes under it. The value in
  * force on the day, or the one read on the register's day where the day is earlier (the law held then is not in the register); null where none is held.
  */
-export function leastTimeOffWeeks(country: string, date: Date | string): number | null {
-    const figure = legalFigure("annual-leave-least", country);
+export function leastTimeOffWeeks(country: string, date: Date | string, place = ""): number | null {
+    const figure = legalFigureWhere("annual-leave-least", country, place);
     if (!figure) {
         return null;
     }
-    return figureOn<number>("annual-leave-least", country, date)?.value ?? (figure.values[0].value as number);
+    return figureOn<number>("annual-leave-least", figure.country, date)?.value ?? (figure.values[0].value as number);
 }
 
+/** One dated part of a figure as an "i" lays it out (Interface 9 s8.9): its heading, then one row a value, each led by whom it is for. */
+export interface FigurePeriod {
+    /** "From 1 Apr 2026", "In force on 19 Nov 2026", "Expected from 1 Apr 2028"; empty for a lone value whose start the source does not give. */
+    heading: string;
+    /** One value a row: whom it is for first ("21 and over"), then the value ("£12.71"); a figure of one value has an empty label. */
+    rows: { label: string; value: string }[];
+    /** What an expected value rests on, a sentence under its rows. */
+    basis?: string;
+}
+
+/** A law's figure laid out for the "i" (Interface 9 s8.9): drawn by InfoNote as its name, dated parts with one value a row, then its lines. */
+export interface FigurePoint { title: string; figure: { periods: FigurePeriod[]; note?: string; checked?: string } }
+
 /**
- * WHAT THE "i" SAYS OF A FIGURE (Research 25 s5.3): one sentence after the help text, beside the Source link -- when the value in force started, the next value
- * where one is published (or, after the last published one, that the value is expected and on what basis), and when it was checked. `shown` writes one value as
- * the place shows it ("£12.71"). Empty where the register holds no value on that day.
- *   "In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026."
- *   "Expected from 1 Apr 2028, the average of the last 3 rises. Checked 14 Dec 2026."
- *   "Expected from 1 Apr 2027, the law's yearly rise by consumer prices, with the Bank of Canada's forecast. Checked 14 Dec 2026."
+ * THE DATED PARTS OF A FIGURE (Research 25 s5.3; Interface 9 s8.9, owner 2026-12-27: "The information should be well structured. The app pays attention to
+ * accessibility and to people with dyslexia and other reading problems"): the value in force on the day under the day it started, then the next published value
+ * under its own day, or, after the last published one, the expected value under "Expected from" with what it rests on. `rows` writes one value as rows, whom
+ * each is for first. Empty where the register holds no value on that day.
  */
-export function figureNote<T>(id: string, country: string, date: Date | string, shown: (value: T) => string): string {
+export function figurePeriods<T>(id: string, country: string, date: Date | string, rows: (value: T) => { label: string; value: string }[]): FigurePeriod[] {
     const figure = legalFigure(id, country);
     const inForce = figureOn<T>(id, country, date);
     const expected = figureExpectedOn<T>(id, country, date);
     if (!figure || !inForce || !expected) {
-        return "";
+        return [];
     }
-    const checked = " Checked " + shownDay(figure.checked) + ".";
     if (expected.expected) {
         const published = figure.values.filter(entry => !entry.estimate).length;
         const basis = expected.basis === "formula" ? figure.indexation!.basis
-            : expected.basis === "estimate" ? figure.values.filter(entry => entry.estimate && entry.from <= expected.from).reverse()[0].estimate!.source.publisher + "'s estimate"
-            : "the average of the last " + Math.min(TREND_CHANGES, published - 1) + " rises";
-        return "Expected from " + shownDay(expected.from) + ", " + basis + "." + checked;
+            : expected.basis === "estimate" ? "The " + figure.values.filter(entry => entry.estimate && entry.from <= expected.from).reverse()[0].estimate!.source.publisher + "'s estimate"
+            : "The average of the last " + Math.min(TREND_CHANGES, published - 1) + " rises";
+        return [{ heading: "Expected from " + shownDay(expected.from), rows: rows(expected.value), basis: basis.charAt(0).toUpperCase() + basis.slice(1) + "." }];
     }
-    const start = figure.values.find(entry => entry.from === inForce.from)?.startKnown === false ? "In force on " + shownDay(figure.checked) : "In force from " + shownDay(inForce.from);
     const next = inForce.until ? figure.values.find(entry => entry.from === inForce.until) : undefined;
-    return start + (next ? "; " + shown(next.value as T) + " from " + shownDay(next.from) : "") + "." + checked;
+    // (A value whose start the source does not give has no day of its own to head it: alone, it stands under no heading, the check day saying when it was
+    // found in force; beside a next value it reads "In force on" that day.)
+    const unknown = figure.values.find(entry => entry.from === inForce.from)?.startKnown === false;
+    const start = unknown ? (next ? "In force on " + shownDay(figure.checked) : "") : "From " + shownDay(inForce.from);
+    return [
+        { heading: start, rows: rows(inForce.value) },
+        ...(next ? [{ heading: "From " + shownDay(next.from), rows: rows(next.value as T) }] : [])
+    ];
+}
+
+/** The day a figure's row was last checked, as the "i" says it: "Checked 14 Dec 2026." Empty where there is no row. */
+export function figureChecked(id: string, country: string): string {
+    const figure = legalFigure(id, country);
+    return figure ? "Checked " + shownDay(figure.checked) + "." : "";
+}
+
+/**
+ * WHAT A FIGURE'S DATES SAY IN ONE LINE, for a list that has no room for rows (the Workbook's Review): the same parts as `figurePeriods`, each its own short
+ * sentence. `shown` writes one value as the place shows it ("£12.71"). Empty where the register holds no value on that day.
+ *   "In force from 1 Apr 2026. From 1 Apr 2027: £13.21. Checked 14 Dec 2026."
+ *   "Expected from 1 Apr 2028. The average of the last 3 rises. Checked 14 Dec 2026."
+ */
+export function figureNote<T>(id: string, country: string, date: Date | string, shown: (value: T) => string): string {
+    const periods = figurePeriods<T>(id, country, date, value => [{ label: "", value: shown(value) }]);
+    if (!periods.length) {
+        return "";
+    }
+    const [first, next] = periods;
+    const opening = first.basis ? first.heading + ". " + first.basis : first.heading ? first.heading.replace(/^From /, "In force from ") + "." : "In force on " + shownDay(legalFigure(id, country)!.checked) + ".";
+    return opening + (next ? " " + next.heading + ": " + next.rows[0].value + "." : "") + " " + figureChecked(id, country);
 }
 
 /** The day a row is next due for review: the first review day after its last check. */

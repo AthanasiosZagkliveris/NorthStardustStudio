@@ -17,6 +17,7 @@ import { stageOf } from "../framework/engine/BusinessStage";
 import { valuesWithIds } from "../framework/engine/ValueIds.ts";
 import { jumpTo, type OpenPage } from "../components/interview/tiles/jumpTo.ts";
 import { systems } from "../data/systems";
+import { countedAnswer, countedFoundation, switchedOffOfferingIds } from "../framework/engine/countedOfferings";
 import { IDENTITY_SYSTEM_NUMBER, IDENTITY_DEFINITION_SECTION } from "./conversationHelpers";
 
 /** What the page hands in: the open interview, the Organization, the System's number, and the page's own ways to redraw, save and move. */
@@ -215,12 +216,20 @@ export function readCrossSystem({ session, organizationId, systemNumber, navigat
         }
         const section = frameworkRegistry.exists(business.id) ? frameworkRegistry.getFramework(business.id).sections.find(candidate => candidate.answer?.type === type) : undefined;
         const state = section ? OrganizationService.loadSystemState(organizationId, business.number) as { responses?: { sectionNumber: number; value?: unknown }[] } | null : null;
-        return section ? state?.responses?.find(response => response.sectionNumber === section.number)?.value : undefined;
+        const value = section ? state?.responses?.find(response => response.sectionNumber === section.number)?.value : undefined;
+        if (type === AnswerType.BusinessFoundation || value === undefined) {
+            return value;
+        }
+        // (Read without the Offerings switched off with their eye, as the Business System's own pages read them: countedOfferings.ts.)
+        const foundationSection = section ? frameworkRegistry.getFramework(business.id).sections.find(candidate => candidate.answer?.type === AnswerType.BusinessFoundation) : undefined;
+        const foundation = foundationSection ? state?.responses?.find(response => response.sectionNumber === foundationSection.number)?.value : undefined;
+        return countedAnswer(value, switchedOffOfferingIds(foundation));
     };
 
-    const businessFoundationValue = businessFoundationSection
+    // (EVERY PAGE BUT THE FOUNDATION'S OWN reads the Foundation without the Offerings switched off with their eye; the Foundation's page reads its own answer.)
+    const businessFoundationValue = countedFoundation(businessFoundationSection
         ? session.getResponse(businessFoundationSection.number)
-        : savedBusiness(AnswerType.BusinessFoundation);
+        : savedBusiness(AnswerType.BusinessFoundation));
 
     const openBusinessFoundation: OpenPage | undefined = businessFoundationSection
         ? (path) => {

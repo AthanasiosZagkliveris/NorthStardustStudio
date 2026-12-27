@@ -174,7 +174,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
                     : country === "IE"
                         ? { text: "Working with children: relevant work with children calls for Garda vetting first, made through a registered organisation.", source: "https://www.irishstatutebook.ie/2012/en/act/pub/0047/print.html" }
                         : country === "AU"
-                            ? { text: "Working with children: work with children calls for the Working with Children Check of the state or territory where you work; its screening unit says who needs one.", source: "https://www.acic.gov.au/working-children-checks" }
+                            ? { text: "Working with children: work with children calls for the Working with Children Check of the state or territory where you work. Its screening unit says who needs one.", source: "https://www.acic.gov.au/working-children-checks" }
                             : null;
         if (line) {
             out.push({ rule: country + "-children-checks", ...line });
@@ -201,7 +201,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // (Wherever customers' details may be kept -- a people Segment, an Offering sold online -- or the activity keeps people's details (the code), the fee is suggested with
         // its exemption named; the question that asked it is withdrawn: owner, 2026-11-19 21:44 UTC+2, "What is the point of the: What do you keep people's details for?".)
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
-            out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£" + held<{ fee: number }>("data-protection-fee").fee + " at the smallest tier, £" + held<{ directDebitOff: number }>("data-protection-fee").directDebitOff + " less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: page("data-protection-fee") });
+            out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£" + held<{ fee: number }>("data-protection-fee").fee + " at the smallest tier, £" + held<{ directDebitOff: number }>("data-protection-fee").directDebitOff + " less by Direct Debit). One that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: page("data-protection-fee") });
         }
         // (c) EMPLOYERS' LIABILITY INSURANCE, once someone is employed: a paid Staff card, never a Partner or Supplier (a contractor is not employed). HSE40 (the HSE's
         // guide to the Act): close relatives are exempt, but not in a business incorporated as a limited company; a company employing only its owner, who holds 50% or more
@@ -216,7 +216,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
             out.push({
                 rule: "GB11",
                 text: "Employers' liability insurance: required once you employ someone, at least £" + held<number>("employers-liability-cover") / 1_000_000 + " million of cover, its certificate on show. "
-                    + (ulster ? "" : company ? "A limited company needs it for family members too; one that employs only its owner, holding 50% or more of its shares, is exempt. " : "A business whose employees are all close relatives is exempt. ")
+                    + (ulster ? "" : company ? "A limited company needs it for family members too. One that employs only its owner, holding 50% or more of its shares, is exempt. " : "A business whose employees are all close relatives is exempt. ")
                     + "Its premium is costed once, as an Insurance card on Infrastructure & Capability (Documents & Rights).",
                 source: ulster ? SOURCES.hseniEmployersLiability.url : page("employers-liability-cover")
             });
@@ -239,7 +239,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
             out.push({ rule: country + "-cancel-digital", text: "Right to cancel digital products: people in " + where + " who buy online have " + held<number>("cancel-days") + " days to cancel, unless they agree at checkout to lose it once the download or access starts. Ask for that agreement before they get it (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/37" : page("cancel-days") });
         }
         if (toPeople("Service") && !said(f, /right to cancel|cooling.off/i)) {
-            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have " + held<number>("cancel-days") + " days to cancel; where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : page("cancel-days") });
+            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have " + held<number>("cancel-days") + " days to cancel. Where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : page("cancel-days") });
         }
         if (toPeople("Digital product") && !said(f, /\bOSS\b|one stop shop/i)) {
             out.push({ rule: country + "-digital-vat", text: country === "GB"
@@ -283,7 +283,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         const rate = province ? figureOn<number>("provincial-sales-tax", "CA-" + province, today)?.value : undefined;
         const tax = PROVINCIAL_TAX[province];
         if (rate !== undefined && tax && f.segments.length > 0 && !said(f, tax.mention)) {
-            out.push({ rule: "CA-PST", text: tax.name + " at " + rate + "%, beside the 5% GST: " + tax.where + " collects it on the goods and services it taxes. Register with " + tax.with + " before your first taxed sale; its page says which sales it covers and who must register.", source: tax.source });
+            out.push({ rule: "CA-PST", text: tax.name + " at " + rate + "%, beside the 5% GST: " + tax.where + " collects it on the goods and services it taxes. Register with " + tax.with + " before your first taxed sale. Its page says which sales it covers and who must register.", source: tax.source });
         }
     }
 
@@ -313,10 +313,10 @@ export function productLiability(country: string): LegalSuggestion {
 
 /** Each country's music licence, by its own official page (GB18; the law by place proposal P7, G20). */
 const MUSIC_LICENCES: Readonly<Record<string, { rule: string; text: string; source: string }>> = {
-    GB: { rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" },
+    GB: { rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it. A one-off event can use a temporary permit, and royalty-free music needs none.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" },
     IE: { rule: "IE-music", text: "Music licences (IMRO and PPI): music, radio or TV played at work, to customers or staff, needs both, each by its tariff for the kind of premises.", source: SOURCES.imroPublicPerformance.url },
     AU: { rule: "AU-music", text: "Music licence (OneMusic): copyrighted music played in a commercial setting, from streaming, CDs, radio or live, needs a licence, and OneMusic's single licence covers almost any song. A recording made public over 70 years ago generally needs none.", source: SOURCES.auPlayingMusic.url },
-    NZ: { rule: "NZ-music", text: "Music licence (OneMusic): music or radio played at business premises is a public performance under the Copyright Act 1994 and needs the copyright owners' permission; a OneMusic licence covers APRA's and Recorded Music NZ's.", source: SOURCES.nzPublicUse.url }
+    NZ: { rule: "NZ-music", text: "Music licence (OneMusic): music or radio played at business premises is a public performance under the Copyright Act 1994 and needs the copyright owners' permission. A OneMusic licence covers APRA's and Recorded Music NZ's.", source: SOURCES.nzPublicUse.url }
 };
 
 /** The register's row of small business rate relief for the nation where the business works (England's is "GB"). */
@@ -327,11 +327,11 @@ function ratesText(nation: string, held: (where: string) => unknown): string {
     const relief = held(ratesRow(nation)) as Record<string, number>;
     const pound = (amount: number) => money("£", amount);
     if (nation === "NIR") {
-        return "Business rates: premises of the business's own pay them to Land & Property Services; Small Business Rate Relief takes 50% off at a net annual value up to " + pound(relief.half) + ", 25% up to " + pound(relief.quarter) + " and 20% up to " + pound(relief.fifth) + ". The rate bill says which; they are costed with the premises, on Infrastructure & Capability.";
+        return "Business rates: premises of the business's own pay them to Land & Property Services. Small Business Rate Relief takes 50% off at a net annual value up to " + pound(relief.half) + ", 25% up to " + pound(relief.quarter) + " and 20% up to " + pound(relief.fifth) + ". The rate bill says which. They are costed with the premises, on Infrastructure & Capability.";
     }
     const scheme = nation === "SCT" ? "the Small Business Bonus Scheme takes them to nothing at a rateable value up to " + pound(relief.none) + ", tapering to 25% off at " + pound(relief.quarter) + " and to nothing at " + pound(relief.taper)
         : "small business rate relief takes them to nothing at a rateable value up to " + pound(relief.none) + ", tapering to " + pound(relief.taper);
-    return "Business rates: premises of the business's own pay them to the council; " + scheme + ". Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.";
+    return "Business rates: premises of the business's own pay them to the council, " + scheme + ". Your council's bill says which. They are costed with the premises, on Infrastructure & Capability.";
 }
 
 /** The four provinces' own sales taxes: what each is called, who collects it and where it is registered for (the CA-PST suggestion). */

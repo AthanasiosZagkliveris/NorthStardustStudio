@@ -56,14 +56,14 @@ const RULES: Readonly<Record<SafetyKind, Readonly<Record<SafetyCountry, string>>
         GB: "The Toys (Safety) Regulations 2011 cover toys for children under 14: the UKCA or CE mark, a technical file, and warnings in English.",
         IE: "The Toy Safety Directive covers toys for children under 14: the CE mark, a technical file, and warnings. Regulation (EU) 2025/2509 replaces it from 1 August 2030, with a digital product passport.",
         US: "Toys for children 12 and under need tests at a CPSC-accepted lab, a Children’s Product Certificate and tracking labels.",
-        CA: "The Toys Regulations set the rules for toys; there is no mark to add.",
-        AU: "A mandatory standard covers toys for children up to 36 months, mainly on small parts; button batteries have a standard of their own.",
-        NZ: "The Children’s Toys Regulations cover toys for children up to 36 months, mainly on small parts; lead in toys is banned."
+        CA: "The Toys Regulations set the rules for toys. There is no mark to add.",
+        AU: "A mandatory standard covers toys for children up to 36 months, mainly on small parts. Button batteries have a standard of their own.",
+        NZ: "The Children’s Toys Regulations cover toys for children up to 36 months, mainly on small parts. Lead in toys is banned."
     },
     children: {
         GB: "Children’s nightwear meets the Nightwear (Safety) Regulations 1985: flammability tests and labels.",
         IE: GENERAL,
-        US: "Every product for children 12 and under needs lab tests and a Children’s Product Certificate; children’s sleepwear meets the flammability rules.",
+        US: "Every product for children 12 and under needs lab tests and a Children’s Product Certificate. Children’s sleepwear meets the flammability rules.",
         CA: "Children’s sleepwear meets the Children’s Sleepwear Regulations.",
         AU: "Children’s nightwear meets its mandatory standard, and infant sleep products meet theirs since 19 January 2026.",
         NZ: "Children’s nightwear, household cots and baby walkers meet their product safety standards."
@@ -73,22 +73,22 @@ const RULES: Readonly<Record<SafetyKind, Readonly<Record<SafetyCountry, string>>
         IE: "The Low Voltage Directive covers goods that plug into the mains: the CE mark and a technical file.",
         US: "Most household electricals need no federal certificate, but shops and insurers ask for a listing by a recognised lab, such as UL or ETL.",
         CA: "Anything that plugs in carries a Canadian certification mark, such as CSA, cUL or cETL.",
-        AU: "The responsible supplier registers on the EESS platform, and each item carries the RCM mark; button batteries have a standard of their own.",
+        AU: "The responsible supplier registers on the EESS platform, and each item carries the RCM mark. Button batteries have a standard of their own.",
         NZ: "Declared articles need a supplier declaration under the Electricity (Safety) Regulations 2010, and items carry the RCM mark."
     },
     cosmetics: {
         GB: "Cosmetics, soap included, need a Responsible Person, a safety assessment by a qualified assessor, and a notification to OPSS before the first sale.",
         IE: "Cosmetics, soap included, need an EU Responsible Person, a safety assessment, and a notification on the EU portal (CPNP) before the first sale.",
-        US: "Under MoCRA the maker registers the place it is made and lists each product; small businesses are exempt, within limits.",
+        US: "Under MoCRA the maker registers the place it is made and lists each product. Small businesses are exempt, within limits.",
         CA: "Cosmetics are notified to Health Canada within 10 days of the first sale.",
         AU: "Labels follow the ingredients labelling standard, and makers and importers of ingredients register with AICIS.",
-        NZ: "The Cosmetic Products Group Standard covers ingredients and labels; sunscreens meet a standard of their own."
+        NZ: "The Cosmetic Products Group Standard covers ingredients and labels. Sunscreens meet a standard of their own."
     },
     protective: {
         GB: "Regulation 2016/425 covers anything worn or held for protection, by its category (I, II or III): the UKCA or CE mark, and an approved body for categories II and III.",
         IE: "Regulation (EU) 2016/425 covers anything worn or held for protection, by its category (I, II or III): the CE mark, and a notified body for categories II and III.",
         US: "Bicycle helmets meet the CPSC standard and carry a certificate.",
-        CA: "Ice hockey helmets and face protectors have regulations of their own; other protective equipment comes under general product safety.",
+        CA: "Ice hockey helmets and face protectors have regulations of their own. Other protective equipment comes under general product safety.",
         AU: "Bicycle helmets and sunglasses meet their mandatory standards.",
         NZ: GENERAL
     },
@@ -104,7 +104,7 @@ const RULES: Readonly<Record<SafetyKind, Readonly<Record<SafetyCountry, string>>
         GB: "Upholstered furniture, cushions and mattresses pass the fire tests of the Furniture and Furnishings (Fire) (Safety) Regulations 1988 and carry a permanent label.",
         IE: "It comes under general product safety: Ireland revoked its furniture fire order in July 2026.",
         US: "Upholstered furniture meets 16 CFR 1640, and mattresses meet the mattress fire standards.",
-        CA: "In Quebec, stuffed articles need a permit; elsewhere they come under general product safety.",
+        CA: "In Quebec, stuffed articles need a permit. Elsewhere they come under general product safety.",
         AU: "Furniture that can topple meets the toppling furniture standard, in force since 4 May 2025.",
         NZ: GENERAL
     },
@@ -184,8 +184,8 @@ export const SAFETY_LINES: Readonly<Record<SafetyLine, { said: RegExp; title: st
         said: /nickel|piercing/i,
         title: "Piercing jewellery",
         text: {
-            GB: "Posts for pierced ears and other piercings release less than 0.2 µg/cm² of nickel a week; other jewellery that touches the skin less than 0.5 (REACH, entry 27).",
-            IE: "Posts for pierced ears and other piercings release less than 0.2 µg/cm² of nickel a week; other jewellery that touches the skin less than 0.5 (REACH, entry 27)."
+            GB: "Posts for pierced ears and other piercings release less than 0.2 µg/cm² of nickel a week. Other jewellery that touches the skin less than 0.5 (REACH, entry 27).",
+            IE: "Posts for pierced ears and other piercings release less than 0.2 µg/cm² of nickel a week. Other jewellery that touches the skin less than 0.5 (REACH, entry 27)."
         },
         source: { GB: "https://www.legislation.gov.uk/eur/2006/1907/annex/XVII", IE: "https://echa.europa.eu/substances-restricted-under-reach" }
     },

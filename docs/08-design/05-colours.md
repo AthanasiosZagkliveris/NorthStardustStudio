@@ -603,9 +603,9 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/pages/capability-overview.css:612` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:777` | #ffffff | `color: #ffffff;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:790` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:800` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:761` | #ffffff | `color: #ffffff;` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:774` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:784` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
 <!-- /colours:written -->
 
 The colour families of section 2 are data, not stylesheet colours: the Capability colours (`src/data/capabilities.ts`, with the fallback `#111827`), the work colours (`WorkColours.ts`) and the palette hues (`Palette.ts`).

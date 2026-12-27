@@ -69,7 +69,7 @@ function employerStarts(country: string, form: string, paid: boolean, staff: boo
         // (CRA: a payroll program account before the first remittance, due the 15th of the month after the first pay.)
         case "CA": return [{ rule: "CA4", kind: "tax-row", name: "Payroll program account (RP)", says: "Opened with the CRA before the first remittance, due on the 15th of the month after the first pay.", source: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/open-manage-payroll-account/determine-need-register.html" }];
         // (ATO: register "before your first payment that is a payment you need to withhold from"; a default super fund is chosen then too.)
-        case "AU": return [{ rule: "AU4", kind: "tax-row", name: "PAYG withholding", says: "Registered with the ATO before the first payment to withhold from; a default super fund is chosen too.", source: "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/engaging-a-worker/before-you-hire-your-first-worker" }];
+        case "AU": return [{ rule: "AU4", kind: "tax-row", name: "PAYG withholding", says: "Registered with the ATO before the first payment to withhold from. A default super fund is chosen too.", source: "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/engaging-a-worker/before-you-hire-your-first-worker" }];
         // (Inland Revenue: "as soon as you start employing staff".)
         case "NZ": return [{ rule: "NZ4", kind: "tax-row", name: "Employer registration (IRD)", says: "Registered with Inland Revenue as soon as you start employing staff.", source: "https://www.ird.govt.nz/employing-staff/register-as-an-employer" }];
         default: return [];
@@ -105,18 +105,18 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
                 starts.push({ rule: "GB1", kind: "expense", name: "Company incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company incorporation" }, source: registryFee(country, "formation", today).source });
             }
             starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every " + confirmation!.months + " months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
-            starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year; a small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
-            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors; changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
+            starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year. A small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
+            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors. Changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
         }
         if (company) {
-            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period; the Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
+            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period. The Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
             starts.push({ rule: "GB7", kind: "requirement", type: "other", name: "Company details on the website, order forms and letters", says: "The registered number, the registered office, the place of registration and \"Limited\".", source: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" });
         }
     }
     if (country === "US") {
         const formed = /LLC|Corporation|\(LP\)/.test(form);
         if (formed || paid) {
-            starts.push({ rule: "US1", kind: "requirement", type: "additional", name: "EIN from the IRS", says: "Applied for once the state has formed the business; there is no fee.", source: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" });
+            starts.push({ rule: "US1", kind: "requirement", type: "additional", name: "EIN from the IRS", says: "Applied for once the state has formed the business. There is no fee.", source: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" });
         }
         // EVERY STATE FROM ITS ROW (owner, 2026-11-19 21:44 UTC+2: "I need the registrations, tax and legal docs to cover the whole USA, not only NY"; Questions 10): the state's
         // formation filing and fee while the business is planned, its publication where the state asks for one, its periodic report (yearly or every two years) and
@@ -179,7 +179,7 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
     if (country === "IE" && /\((LTD|DAC|CLG)\)/.test(form)) {
         // (Ireland's fees wait for their official pages, which refused the fetch: Questions 10, section 5.)
         starts.push({ rule: "IE2", kind: "requirement", type: "additional", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", source: "https://cro.ie/" });
-        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation; changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
+        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation. Changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
     }
     return starts;
 }

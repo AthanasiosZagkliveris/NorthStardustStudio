@@ -576,7 +576,7 @@ export function comesWithMovedToNotes(segment: Loose): Loose {
             const rest = Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "o17"));
             const description = looseOf(offering.description) ?? {};
             const delivery = typeof description.delivery === "string" ? description.delivery.trim() : "";
-            const line = ticked.length > 0 ? "Comes with: " + ticked.join("; ") + "." : "";
+            const line = ticked.length > 0 ? "Comes with: " + ticked.join(", ") + "." : "";
             return { ...offering, questions: rest, ...(line ? { description: { ...description, delivery: delivery ? delivery + "\n" + line : line } } : {}) };
         })
     };
@@ -1372,7 +1372,7 @@ export function migrateLegacyIdentityData(
             "the three-page rebuild) into the Definition / Expression " +
             "/ Ethics structure. Mission, Vision, Positioning, " +
             "Philosophy, Values, Principles and Manifesto are " +
-            "preserved; Brand Personality, Voice Guide and " +
+            "preserved. Brand Personality, Voice Guide and " +
             "Organisation Description have no column in that " +
             "structure and are dropped. The Expression page has since " +
             "moved to the Brand System -- see " +

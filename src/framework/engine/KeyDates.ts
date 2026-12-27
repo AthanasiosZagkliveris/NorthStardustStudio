@@ -57,7 +57,7 @@ export function keyDates(input: { planStart: string; registrationDate: string; o
     add("registered", input.registrationDate, "Organisation registered", "the registry's day");
     add("opening", input.openingDate, "Opening Date", "the business opens: Launching begins");
     if (ISO.test(input.openingDate)) {
-        add("launching-ends", addMonthsIso(input.openingDate, ends.launching), "Launching window ends", "prove the Early Positioning Statement or change it; Managing begins");
+        add("launching-ends", addMonthsIso(input.openingDate, ends.launching), "Launching window ends", "prove the Early Positioning Statement or change it. Managing begins");
         add("managing-ends", addMonthsIso(input.openingDate, ends.managing), "Managing window ends", "Growing begins");
         add("growing-ends", addMonthsIso(input.openingDate, ends.growing), "Growing window ends", "the end of the stage's years");
     }

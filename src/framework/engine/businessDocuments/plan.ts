@@ -56,7 +56,7 @@ function executiveSummary(f: Foundation): ExportBlock[] {
         : "";
 
     const money = position.need > 0
-        ? "The plan needs " + format(position.need) + " of funding; " + format(position.availableNow + position.confirmedFuture) +
+        ? "The plan needs " + format(position.need) + " of funding, " + format(position.availableNow + position.confirmedFuture) +
             " is available or confirmed" + (position.gap > 0.005 ? ", leaving a gap of " + format(position.gap) + "." : ", covering the requirement.")
         : "";
 
@@ -205,7 +205,7 @@ function withPaymentsTaken(lines: { label: string; value: string }[], segment: F
         return lines;
     }
     const order = offeringOptions("o38", { type: "Service", frame: "business" }, {}).map(option => option.id);
-    const value = [...taken.entries()].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([, label]) => label).join("; ");
+    const value = [...taken.entries()].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([, label]) => label).join(", ");
     const purchasing = new Set(SEGMENT_QUESTIONS.filter(question => question.box === "purchasing").map(question => question.name));
     const after = lines.reduce((last, line, at) => purchasing.has(line.label) ? at + 1 : last, 0);
     return [...lines.slice(0, after), { label: "Payments taken", value }, ...lines.slice(after)];
@@ -494,7 +494,7 @@ function teamBlocks(f: Foundation): ExportBlock[] {
                 ? [f.legalEntity.formation.authority, f.legalEntity.formation.registrationNumber].filter(Boolean).join(" ")
                 : ""],
             ["Registration", f.legalEntity.formation.status === "planned"
-                ? "Not yet registered" + (text(f.legalEntity.formation.authority) ? "; to be registered with " + text(f.legalEntity.formation.authority) : "")
+                ? "Not yet registered" + (text(f.legalEntity.formation.authority) ? ". To be registered with " + text(f.legalEntity.formation.authority) : "")
                 : ""],
             ["Address", fullAddress(f)],
             ["Activities", activitiesLine(organisation.country, organisation.activities) || organisation.mainActivity]
@@ -827,7 +827,7 @@ function funderCheckBlocks(f: Foundation): ExportBlock[] {
         ...(cover ? [["Loan repayments, from the business's own cash", cover.noBreakEven
             ? "Not covered: no break even in the plan"
             : cover.year === null ? "Covered" : f.format(cover.short) + " short, in " + cover.span,
-            "SBA, 13 CFR 120.150; Start Up Loans"]] : []),
+            "SBA, 13 CFR 120.150 and Start Up Loans"]] : []),
         ...(match ? [["Match funding, the business's share " + f.format(match.needed), short > 0.5 ? f.format(short) + " short" : "Covered",
             "GOV.UK, Grants glossary"]] : [])
     ]));
@@ -905,7 +905,7 @@ function fundingTerms(f: Foundation, source: FundingSource): string {
     if (fees !== null && fees > 0.005) {
         parts.push("fees " + f.format(fees));
     }
-    return parts.join("; ");
+    return parts.join(", ");
 }
 
 /** "Debt: $15,000; equity and owner's capital: $12,000", over every cash source. */
@@ -921,7 +921,7 @@ function financingMix(f: Foundation, sources: FundingSource[]): string {
     ] as [string, number][])
         .filter(([, amount]) => amount > 0.005)
         .map(([label, amount], index) => (index === 0 ? label : label.toLowerCase()) + ": " + f.format(amount))
-        .join("; ");
+        .join(", ");
 }
 
 /** How a loan is paid off: "SBA Microloan: repaid from the business's cash over 36 monthly repayments, the last in Feb 2030." */
@@ -983,11 +983,11 @@ function projectionBlocks(f: Foundation): ExportBlock[] {
     return [
         ...paragraph("Year 1 by quarter, then by plan year, from the Financial Forecast. Amounts are estimates" +
             (f.currency ? ", in " + f.currency : "") + "."),
-        ...labelled("Periods", periods.join("; ") + "."),
+        ...labelled("Periods", periods.join(", ") + "."),
         // Only the plan's own length: never extended beyond what was planned.
         ...(years < 5
             ? paragraph("The projections cover the plan's " + years + (years === 1 ? " year" : " years") +
-                ", as set in Settings; they are not extended to five years.")
+                ", as set in Settings. They are not extended to five years.")
             : []),
         ...view.tables.flatMap(entry => [
             heading(titles[entry.title] ?? entry.title),
@@ -1057,8 +1057,8 @@ function economicsBlocks(f: Foundation): ExportBlock[] {
     const percent = (share: number | null) => share === null ? "" : Math.round(share * 100) + "%";
     return [
         ...paragraph(economics.rate !== null
-            ? "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone (" + f.format(economics.own) + "); the rest are shared at " + f.format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month, by the hours one sale takes."
-            : "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone; the rest are shared by each Offering's revenue."),
+            ? "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone (" + f.format(economics.own) + "). The rest are shared at " + f.format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month, by the hours one sale takes."
+            : "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone. The rest are shared by each Offering's revenue."),
         ...table(["Offering", "Price", "Direct cost", "Contribution", "Full cost", "Margin", "Sales a month"], rows.map(row => [
             offeringName(f.foundationValue, row.offeringId) || "Unnamed Offering",
             priceShown(row.price ?? 0, row.delivery, f.formatPrice),
@@ -1078,7 +1078,7 @@ function costsBlocks(f: Foundation): ExportBlock[] {
         : COST_FREQUENCIES.find(entry => entry.id === line.frequency)?.label ?? line.frequency;
     return [
         ...titled("Costs", [
-            ...paragraph("Subtotals count one-time costs once and recurring costs a month at a time; costs paid per unit or per project are in each Offering's cost of sales, not the totals."),
+            ...paragraph("Subtotals count one-time costs once and recurring costs a month at a time. Costs paid per unit or per project are in each Offering's cost of sales, not the totals."),
             ...COST_GROUPS.flatMap(group => {
                 const lines = f.lines.filter(line => line.group === group.id);
                 if (lines.length === 0) {
@@ -1118,7 +1118,7 @@ function sumText(f: Foundation, sums: { oneTime: number; monthly: number }): str
     return [
         sums.oneTime > 0.005 ? f.format(sums.oneTime) + " one-time" : "",
         sums.monthly > 0.005 ? f.format(sums.monthly) + " a month" : ""
-    ].filter(Boolean).join("; ") || f.format(0);
+    ].filter(Boolean).join(", ") || f.format(0);
 }
 
 /** Where the organization can be found online: the first web address in its website channel's Notes, if it has one. */

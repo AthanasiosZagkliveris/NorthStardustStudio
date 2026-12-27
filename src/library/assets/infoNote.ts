@@ -19,7 +19,7 @@ import { lookHeight } from "../componentTokens.ts";
 export const infoNote: AssetContract = {
     name: "Info note",
     kind: "round button",
-    summary: "A round \"i\" after a label that opens a note, a 16px circle on every screen with a 24px press area. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.",
+    summary: "A round \"i\" after a label that opens a note, a 16px circle on every screen with a 24px press area. A swap of two colours under the pointer (the disc filled, the letter in the ground colour). It never changes size.",
     component: "src/components/interview/fields/InfoNote.tsx",
     stylesheet: "src/styles/conversation.css",
     alsoStylesheets: ["src/styles/section-tiles.css", "src/styles/cards/capability-edges.css", "src/styles/global.css"],
@@ -55,7 +55,7 @@ export const infoNote: AssetContract = {
         accessibleName: "<label>: what this means (aria-expanded, aria-haspopup=dialog)"
     },
     knownFindings: {
-        "tinted-rule-overridden": "The rule that gives an \"i\" the tint of its card (section-tiles.css, \":where(.section-tile-overlay, [style*=--strategy-theme-hue]) .info-note-button\", about line 3869) has the same specificity as the base \".info-note-button\" rule in conversation.css, which the app loads after it, so the base wins: an \"i\" in a card of a hue that has no page-3 rule is drawn in the page blue, at rest and under the pointer. Measured with the stylesheets in the order the interview page loads them. Not changed; to decide."
+        "tinted-rule-overridden": "The rule that gives an \"i\" the tint of its card (section-tiles.css, \":where(.section-tile-overlay, [style*=--strategy-theme-hue]) .info-note-button\", about line 3869) has the same specificity as the base \".info-note-button\" rule in conversation.css, which the app loads after it, so the base wins: an \"i\" in a card of a hue that has no page-3 rule is drawn in the page blue, at rest and under the pointer. Measured with the stylesheets in the order the interview page loads them. Not changed. To decide."
     },
     uses: [
         "after the label of nearly every field and every section or column title",
