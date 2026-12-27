@@ -18,7 +18,7 @@ import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { activityHoursByOffering, activityHoursPeriod, datedSessions, monthByWork, peopleASession, plannedOfferings, plannedShares, plansDelivery, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
+import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, productionRateText, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, monthFirstDay, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -564,11 +564,11 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const askQty = unit !== undefined && MACHINE_GROUPS.includes(unit.group) && unitCount(unit) > 1;
         const moreOffered = unit !== undefined && units.some(candidate => isHelper(candidate) && candidate.id !== production.unitId && !unitRows.some(row => row.id === candidate.id));
         const canAddUnit = unit !== undefined && unitRows.every(row => row.id !== "") && moreOffered;
-        // (The one line under the rows: the Unit's rate, "Gas kiln: 80 Stoneware Mugs in 12 Hrs, about 6.67 an hour"; rule 6.)
+        // (The one line under the rows: the Unit's rate, "Gas kiln: 80 in 12 Hrs, about 6.67 an hour", or who makes it on a hand machine; productionRateText.)
         const rate = unit ? productionRate(activity, unit) : null;
         const rateLine = unit && MACHINE_GROUPS.includes(unit.group)
             ? rate
-                ? nameOf(unit) + ": " + countWords(rate.units) + " " + offeringName + " in " + rateTimeWords(unit, offeringId) + ", about " + countWords(Math.round(rate.units / rate.hours * 100) / 100) + " an hour."
+                ? productionRateText(nameOf(unit), unit, rate, rateTimeWords(unit, offeringId))
                 : nameOf(unit) + ": its card has no Production rate for " + offeringName + "."
             : "";
         // (THE UNIT'S "i" BY THE ACTIVITY AND THE COUNTRY (owner, 2026-12-27 12:13 UTC+2): what the Organisation's activity codes' machines usually connect to, who

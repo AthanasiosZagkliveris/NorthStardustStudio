@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock, productionAllowed } from "./production.ts";
+import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock, productionAllowed, productionMakesText, productionRateText } from "./production.ts";
 import { openingStock } from "./openingStock.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
@@ -190,5 +190,22 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
     it("reads a saved machine, keeping only known answers", () => {
         expect(asMachine({ powered: true, works: "crew", crew: "2", mixed: "maybe", rates: { o: { units: "3", time: "x", per: "years" } } }))
             .toEqual({ ...emptyMachine(), powered: true, works: "crew", crew: "2", rates: { o: { units: "3", time: "", per: "hrs" } } });
+    });
+});
+
+describe("the lines under a Production card's Unit (owner, 2026-12-27: \"It is a hand loom\")", () => {
+    const loom = { machine: { ...emptyMachine(), powered: false, works: "one" as const } };
+    it("a hand machine says a person makes it, with no hourly rate and no Offering name", () => {
+        expect(productionRateText("Second-hand floor looms", loom, { units: 1, hours: 12 }, "12 Hrs")).toBe("Second-hand floor looms: one person makes 1 in 12 Hrs at it.");
+        expect(productionRateText("Tufting frame", { machine: { ...loom.machine, works: "crew" as const, crew: "2" } }, { units: 1, hours: 30 }, "30 Hrs")).toBe("Tufting frame: a crew of 2 makes 1 in 30 Hrs at it.");
+    });
+    it("a machine that runs keeps its output and hourly rate", () => {
+        expect(productionRateText("Gas kiln", { machine: { ...emptyMachine(), powered: true, works: "self" as const } }, { units: 80, hours: 12 }, "12 Hrs")).toBe("Gas kiln: 80 in 12 Hrs, about 6.67 an hour.");
+    });
+    it("the month is in whole units, as Capacity & Delivery counts them", () => {
+        // (Lumen: Maya 38:30 and Oliver 29:30 a week at 1 throw in 12 hours: 3 + 2 whole throws a week, 21.67 a month: 21, not 22.)
+        const card = { timing: "routine" as const, frequency: "weekly", performerIds: ["maya", "oliver"], hours: { maya: "38.5", oliver: "29.5" }, offeringIds: ["throws"], production: { ...asProduction({}), unitId: "loom" } };
+        const unit = { id: "loom", quantity: "2", machine: { ...loom.machine, rated: true, rates: { throws: { units: "1", time: "12", per: "hrs" as const } } } };
+        expect(productionMakesText(card as never, unit, "throws")).toBe("Makes 5 throws a week, about 21 a month.");
     });
 });

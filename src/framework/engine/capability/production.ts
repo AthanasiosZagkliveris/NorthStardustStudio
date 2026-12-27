@@ -207,6 +207,22 @@ export function rateTimeWords(unit: Pick<BusinessResourceSlotValue, "machine">, 
     return rate && rate.time.trim() ? rate.time.trim() + " " + (RATE_TIMES.find(entry => entry.id === rate.per)?.label ?? "Hrs") : "";
 }
 
+/**
+ * THE RATE LINE UNDER A PRODUCTION CARD'S UNIT (Questions 19 s4.26; owner, 2026-12-27: "It is a hand loom"): read from the machine card, without the
+ * Offering's name (a typed name cannot be made singular: "1 Handwoven Throws"). A machine people work by hand, needing nothing to run, makes nothing by
+ * itself: the line says who makes it ("Second-hand floor looms: one person makes 1 in 12 Hrs at it."), and the card's Team hours carry the making. A
+ * machine that runs (powered, or by itself) keeps its own output and hourly rate ("Gas kiln: 80 in 12 Hrs, about 6.67 an hour.").
+ */
+export function productionRateText(name: string, unit: Pick<BusinessResourceSlotValue, "machine">, rate: { units: number; hours: number }, timeWords: string): string {
+    const machine = unit.machine;
+    if (machine && !machine.powered && machine.works !== "self") {
+        const crew = Number(machine.crew);
+        const who = machine.works === "crew" ? (Number.isFinite(crew) && crew > 1 ? "a crew of " + countWords(crew) : "a crew") : machine.works === "shared" ? "each person" : "one person";
+        return name + ": " + who + " makes " + countWords(rate.units) + " in " + timeWords + " at it.";
+    }
+    return name + ": " + countWords(rate.units) + " in " + timeWords + ", about " + countWords(Math.round(rate.units / rate.hours * 100) / 100) + " an hour.";
+}
+
 /** What the figures read of a Production card. */
 type ProductionCard = Pick<BusinessActivityValue, "timing" | "frequency" | "production"> & Partial<Pick<BusinessActivityValue, "startDate" | "endDate" | "offeringIds" | "performerIds" | "hours">>;
 
@@ -391,7 +407,8 @@ export function productionMakesText(
     }
     const period = activityHoursPeriod(activity) ?? "a month";
     return "Makes " + countText(makes.perPeriod) + " " + offeringName + " " + period
-        + (makes.perMonth !== null && period !== "a month" ? ", about " + countText(Math.round(makes.perMonth)) + " a month" : "") + ".";
+        // (The month in whole units, as Capacity & Delivery's most a month counts them (productionLimit): 21.67 throws read 21 in both (2026-12-27).)
+        + (makes.perMonth !== null && period !== "a month" ? ", about " + countText(Math.floor(makes.perMonth + 1e-9)) + " a month" : "") + ".";
 }
 
 /**
