@@ -142,9 +142,17 @@ export function addDays(iso: string, days: number): string {
     return new Date(utc(iso) + days * DAY).toISOString().slice(0, 10);
 }
 
+/** Each date's weekday, worked out once: the Taskbook asks it of every day of a year, many times over (Research 12, "a tap answers within 200 ms"). */
+const WEEKDAY_OF = new Map<string, WeekdayId>();
+
 /** The weekday of a date (Monday first, as WEEKDAYS). */
 export function weekdayOf(iso: string): WeekdayId {
-    return WEEKDAYS[(new Date(utc(iso)).getUTCDay() + 6) % 7].id;
+    let day = WEEKDAY_OF.get(iso);
+    if (day === undefined) {
+        day = WEEKDAYS[(new Date(utc(iso)).getUTCDay() + 6) % 7].id;
+        WEEKDAY_OF.set(iso, day);
+    }
+    return day;
 }
 
 export function weekdayOpen(day: WeekdayId, hours: OpeningHoursValue | undefined): boolean {
