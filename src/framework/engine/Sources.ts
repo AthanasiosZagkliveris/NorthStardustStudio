@@ -584,6 +584,70 @@ export const SOURCES = {
         url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
         checked: "2026-12-27"
     },
+    ieMaternityBenefit: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "Maternity Benefit",
+        publisher: "gov.ie",
+        url: "https://www.gov.ie/en/department-of-social-protection/services/maternity-benefit/",
+        checked: "2026-12-27"
+    },
+    caEiMaternityParental: {
+        authors: ["Employment and Social Development Canada"],
+        year: "2026",
+        title: "EI maternity and parental benefits",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html",
+        checked: "2026-12-27"
+    },
+    auPaymentDuringParentalLeave: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Payment during parental leave",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/leave/parental-leave/during-parental-leave/payment-during-parental-leave",
+        checked: "2026-12-27"
+    },
+    nzPaidParentalLeave: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Paid parental leave",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/paid-parental-leave",
+        checked: "2026-12-27"
+    },
+    gbHolidayPayReforms2024: {
+        authors: ["Department for Business and Trade"],
+        year: "2024",
+        title: "Holiday pay and entitlement reforms from 1 January 2024",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
+        checked: "2026-12-27"
+    },
+    nzPayAsYouGoHolidayPay: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Pay-as-you-go annual holiday payments",
+        publisher: "Ministry of Business, Innovation and Employment",
+        url: "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/leave-and-holiday-pay/pay-as-you-go-annual-holiday-payments",
+        checked: "2026-12-27"
+    },
+    gbMaternityPayEmployers: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Statutory Maternity Pay and Leave: employer guide, Pay",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/employers-maternity-pay-leave/pay",
+        checked: "2026-12-27"
+    },
+    gbRecoverStatutoryPayments: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Recover statutory payments",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/recover-statutory-payments",
+        checked: "2026-12-27"
+    },
     gbWorkplacePensionPay: {
         authors: ["GOV.UK"],
         year: "2026",

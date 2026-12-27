@@ -1,5 +1,6 @@
 import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
 import { subdivisionOption } from "../legal/LegalEntityJurisdictions.ts";
+import type { ContractKind } from "../legal/Contracts.ts";
 import accWorkLevy from "../../../data/levies/nz-acc-work-levy-2026-27.json";
 
 /**
@@ -27,6 +28,10 @@ interface EmployerFacts {
     director: boolean;
     /** The organisation's main activity: the first code of its classification (New Zealand's ACC work levy reads it). */
     activity: string;
+    /** The card's contract, read from its End date and the Taskbook (Contracts.ts); null for a founder or while unknown. */
+    contract: ContractKind | null;
+    /** A fixed-term card's length in months, from its Start date to its End date; null where it has none. */
+    termMonths: number | null;
 }
 
 interface EmployerRule {
@@ -44,6 +49,8 @@ interface EmployerRule {
     applies: (facts: Pick<EmployerFacts, "country" | "place" | "legalForm" | "activity">) => boolean;
     /** One person's cost that month; 0 where none is due. */
     monthly: (facts: EmployerFacts) => number;
+    /** More pay, not a cost on pay: worked out first, and the other rules read the month's pay with it (holiday pay carries tax and pension). */
+    pay?: boolean;
 }
 
 type Rates = Record<string, number>;
@@ -55,6 +62,18 @@ const between = (facts: EmployerFacts, from: number, to: number) =>
     Math.max(0, Math.min(facts.yearPaySoFar + facts.monthPay, to) - Math.max(facts.yearPaySoFar, from));
 
 const EMPLOYER_RULES: readonly EmployerRule[] = [
+    {
+        // (HOLIDAY PAY ON HOURS THAT CHANGE, Questions 19 s4.29: Great Britain's rolled-up 12.07% for an irregular hours worker (leave years from 1 April 2024);
+        // Ireland's 8% of the hours worked; New Zealand's pay-as-you-go 8% for irregular work or a fixed term under 12 months. A steady contract's pay already
+        // runs on through its holidays, and an Australian casual's loading stands in for leave.)
+        id: "holiday", country: "", label: "Holiday pay", figureId: "holiday-pay-rate", yearStarts: 1, pay: true,
+        applies: facts => ["GB", "IE", "NZ"].includes(facts.country),
+        monthly: facts => {
+            const owed = facts.contract === "irregular" || (facts.country === "NZ" && facts.contract === "fixed-term" && facts.termMonths !== null && facts.termMonths < 12);
+            const rate = owed ? figureOn<number>("holiday-pay-rate", facts.country, facts.month + "-15")?.value ?? (legalFigure("holiday-pay-rate", facts.country)?.values[0]?.value as number | undefined) : undefined;
+            return rate ? facts.monthPay * rate / 100 : 0;
+        }
+    },
     {
         // (HMRC: 15% of pay above the Secondary Threshold, £5,000 a year, in each pay period: a month's twelfth. The Employment Allowance comes after, over
         // the whole payroll: employerCosts.)
@@ -189,6 +208,9 @@ export interface PayStream {
     director: boolean;
     /** The card's whole pay each plan month (every person). */
     months: readonly number[];
+    /** A Staff card's contract (Contracts.ts), and a fixed term's length in months: holiday pay reads them. */
+    contract?: ContractKind | null;
+    termMonths?: number | null;
 }
 
 export interface EmployerLine {
@@ -219,23 +241,30 @@ function allowanceGiven(streams: readonly PayStream[], legalForm: string, thresh
  * then takes the first £10,500 of the year's National Insurance off, the earliest months first, across the cards in their order.
  */
 export function employerCosts(streams: readonly PayStream[], given: { country: string; place: string; legalForm: string; activity?: string; start: { month: string; year: string }; allowance?: boolean }): EmployerLine[] {
-    const facts = { ...given, activity: given.activity ?? "" };
-    const rules = EMPLOYER_RULES.filter(rule => rule.applies(facts) && (rule.place === undefined || rule.place === facts.place));
+    const facts = { ...given, activity: given.activity ?? "", contract: null, termMonths: null };
+    const rules = EMPLOYER_RULES.filter(rule => rule.applies(facts) && (rule.place === undefined || rule.place === facts.place))
+        .sort((a, b) => Number(b.pay === true) - Number(a.pay === true));
     const lines: EmployerLine[] = [];
     for (const stream of streams) {
         const people = Math.max(1, stream.people);
+        // (The month's pay with any holiday pay on it: the rules after it read this.)
+        const paid = [...stream.months];
         for (const rule of rules) {
             const values = stream.months.map(() => 0);
             let yearSoFar = 0;
-            stream.months.forEach((amount, index) => {
+            paid.forEach((amount, index) => {
                 const month = monthOf(facts.start, index);
                 if (Number(month.slice(5)) === rule.yearStarts) {
                     yearSoFar = 0;
                 }
                 const monthPay = amount / people;
-                values[index] = monthPay > 0 ? Math.round(rule.monthly({ ...facts, month, monthPay, yearPaySoFar: yearSoFar, director: stream.director }) * people * 100) / 100 : 0;
+                const own = { ...facts, month, monthPay, yearPaySoFar: yearSoFar, director: stream.director, contract: stream.contract ?? null, termMonths: stream.termMonths ?? null };
+                values[index] = monthPay > 0 ? Math.round(rule.monthly(own) * people * 100) / 100 : 0;
                 yearSoFar += monthPay;
             });
+            if (rule.pay) {
+                values.forEach((value, index) => { paid[index] += value; });
+            }
             if (values.some(value => value > 0)) {
                 lines.push({ id: stream.id + ":employer:" + rule.id, cardId: stream.id, ruleId: rule.id, name: (stream.name.trim() || "Staff") + ": " + rule.label, values });
             }
@@ -271,11 +300,11 @@ export function employerPlaceOf(organisation: { country: string; subdivision: st
  * A STAFF CARD'S OWN EMPLOYER COSTS IN ITS FIRST MONTH (Questions 19 s4.28), each rule's, before Great Britain's Employment Allowance (which is the whole payroll's):
  * the line under its Pay. Empty where the country sets none or the pay is not known.
  */
-export function cardEmployerCosts(monthPay: number, people: number, organisation: { country: string; subdivision: string; legalForm: string; activities?: readonly { code: string }[] }, startDay: string): { label: string; amount: number }[] {
+export function cardEmployerCosts(monthPay: number, people: number, organisation: { country: string; subdivision: string; legalForm: string; activities?: readonly { code: string }[] }, startDay: string, contract: ContractKind | null = null, termMonths: number | null = null): { label: string; amount: number }[] {
     if (!(monthPay > 0) || !/^\d{4}-\d{2}/.test(startDay)) {
         return [];
     }
-    const stream: PayStream = { id: "card", name: "", people: Math.max(1, people), director: false, months: [monthPay * Math.max(1, people)] };
+    const stream: PayStream = { id: "card", name: "", people: Math.max(1, people), director: false, months: [monthPay * Math.max(1, people)], contract, termMonths };
     return employerCosts([stream], { country: organisation.country, ...employerPlaceOf(organisation), start: { year: startDay.slice(0, 4), month: startDay.slice(5, 7) }, allowance: false })
         .map(line => ({ label: line.name.slice(line.name.indexOf(": ") + 2), amount: line.values[0] }));
 }

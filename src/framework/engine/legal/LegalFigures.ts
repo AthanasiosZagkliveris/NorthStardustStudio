@@ -328,6 +328,18 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
             { from: "2027-01-01", value: { cpp: 5.75, exemption: 3500, ympe: 76700, cpp2: 4, yampe: 87400, ei: 1.64, eiQc: 1.29, mie: 70800, eiTimes: 1.4 } }
         ], source: SOURCES.caCppRates, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
     // THE EMPLOYER'S PENSION DUTY, NATIONAL (Questions 19 s4.28, PR 2 S2): read by EmployerCosts.ts. The United States and Canada set none beyond the CPP above.
+    // HOLIDAY PAY ON HOURS THAT CHANGE (Questions 19 s4.29): a % of the pay of an irregular hours worker in Great Britain (rolled-up holiday pay, leave years from
+    // 1 April 2024), of an Irish employee's hours worked (8%, the WRC), and New Zealand's pay-as-you-go 8% (irregular work, or a genuine fixed term under 12 months).
+    { id: "holiday-pay-rate", country: "GB", label: "Rolled-up holiday pay", unit: "% of pay", note: "Irregular hours and part-year workers, leave years from 1 April 2024.",
+        values: [{ from: "2024-04-01", value: 12.07 }], source: SOURCES.gbHolidayPayReforms2024, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "IE", label: "Annual leave on hours worked", unit: "% of hours worked", note: "8% of the hours worked in a leave year, at most 4 working weeks.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months; never less than 8%.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.nzPayAsYouGoHolidayPay, checked: "2026-12-27", review: { months: 12 } },
+    // STATUTORY MATERNITY PAY (Great Britain, Questions 19 s4.29): 90% of average weekly earnings for 6 weeks, then the flat rate or 90% if lower, to 39 weeks;
+    // the employer claims back 92%, or 109% under Small Employers' Relief (Class 1 National Insurance of £45,000 or less in the last tax year).
+    { id: "maternity-pay", country: "GB", label: "Statutory Maternity Pay", unit: "per week", note: "Claimed back from HMRC: 92%, or 109% for a small employer (Recover statutory payments, GOV.UK).",
+        values: [{ from: "2026-04-06", startKnown: false, value: { flat: 194.32, share: 90, firstWeeks: 6, weeks: 39, reclaim: 92, smallReclaim: 109, smallLimit: 45000 } }], source: SOURCES.gbMaternityPayEmployers, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
     { id: "employer-pension", country: "GB", label: "Workplace pension", unit: "per year", note: "At least 3% of pay between the lower and upper limits, for a worker earning at least £10,000 a year.",
         values: [{ from: "2026-04-06", startKnown: false, value: { rate: 3, lower: 6240, upper: 50270, trigger: 10000 } }], source: SOURCES.gbWorkplacePensionPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
     { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll; pay over €80,000 is not counted.",

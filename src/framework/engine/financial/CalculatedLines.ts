@@ -1,3 +1,4 @@
+import { staffContract } from "./taskbookCosts.ts";
 import { employerCosts, type EmployerLine, type PayStream } from "./EmployerCosts.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import {
@@ -354,6 +355,13 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         });
     });
     /* THE EMPLOYER'S OWN COSTS, BY COUNTRY (Questions 19 s4.28): each card's employer tax, a line of its own; on-costs are their total. */
+    // (Each Staff card's contract, read from the Taskbook: holiday pay follows it, Questions 19 s4.29. Public holidays only lower one week, so none are read.)
+    const planDay = start.year + "-" + String(start.month).padStart(2, "0") + "-01";
+    for (const [cardId, stream] of streams) {
+        if (!stream.director) {
+            streams.set(cardId, { ...stream, ...staffContract(capability, cardId, input.country ?? "", new Set(), planDay) });
+        }
+    }
     const employerLines = employerCosts([...streams.values()], { country: input.country ?? "", place: input.place ?? "", legalForm: input.legalForm ?? "", activity: input.activity ?? "", start });
     const onCosts: CalculatedLine = { id: "on-costs", label: "Employer on-costs", values: salaries.map((_, index) => round(employerLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0))) };
 

@@ -1,5 +1,5 @@
-import { contractLoading, contractName, contractOf, type ContractKind } from "../../../../framework/engine/legal/Contracts.ts";
-import { staffWeeks } from "../../../../framework/engine/financial/taskbookCosts.ts";
+import { contractLoading, contractName, type ContractKind } from "../../../../framework/engine/legal/Contracts.ts";
+import { staffContract as staffContractOf } from "../../../../framework/engine/financial/taskbookCosts.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../../../../framework/engine/legal/PublicHolidays.ts";
 import { accUnitOf, cardEmployerCosts } from "../../../../framework/engine/financial/EmployerCosts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
@@ -49,7 +49,7 @@ import type { useCapabilityState } from "./useCapabilityState.tsx";
 type Earlier = ReturnType<typeof useCapabilityState>;
 
 /** Each page value's Staff card contracts, read from the Taskbook (Questions 19 s4.28). */
-const CONTRACTS = new WeakMap<object, Map<string, ContractKind | null>>();
+const CONTRACTS = new WeakMap<object, Map<string, { contract: ContractKind | null; termMonths: number | null }>>();
 
 export function useCapabilityCardFields(earlier: Earlier) {
 
@@ -85,7 +85,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         /** The card is a purchase of an asset (an asset group's): a Per unit price is then multiplied by the Qty. */
         purchase = false,
         /** Where the card is filed: its group offers its own frequencies and units. A Staff card adds the hours a month they give and the day its pay starts. */
-        where?: { scope: Scope; groupId: string; costOption?: string; hoursAMonth?: string; payFrom?: string; contract?: ContractKind | null }
+        where?: { scope: Scope; groupId: string; costOption?: string; hoursAMonth?: string; payFrom?: string; contract?: ContractKind | null; termMonths?: number | null }
     ) {
         const place = where?.scope ?? "infrastructure";
         const groupId = where?.groupId ?? "";
@@ -268,7 +268,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {staff && (() => {
                     const month = payAMonth(cost, where?.hoursAMonth ?? "");
                     const people = Number.parseFloat(quantity.replace(/,/g, "")) || 1;
-                    const lines = month === null ? [] : cardEmployerCosts(month, people, organisation, payDay);
+                    const lines = month === null ? [] : cardEmployerCosts(month, people, organisation, payDay, where?.contract ?? null, where?.termMonths ?? null);
                     const money = moneyFormatter(organisationCurrency);
                     // (New Zealand: the ACC work levy follows the main activity's classification unit, named so the founder can match ACC's invoice.)
                     const unit = organisation.country === "NZ" ? accUnitOf(organisation.activities[0]?.code ?? "") : null;
@@ -639,7 +639,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     quantityField,
                     undefined,
                     purchase,
-                    { scope, groupId, costOption: slot.costOption, hoursAMonth: slot.hoursAvailable, payFrom: slot.startDate, contract: staffContract(slot) }
+                    { scope, groupId, costOption: slot.costOption, hoursAMonth: slot.hoursAvailable, payFrom: slot.startDate, ...cardContract(slot) }
                 )}
 
                 {isCostingStatus(slot.status) && slot.cost.frequency === "per-project" && paymentPlanFields(what, slot.startDate, slot.endDate, slot.paymentPlan, (next, dates) => onSlot({ paymentPlan: next, ...dates }), planTotalOf(slot.cost.price, slot.quantity))}
@@ -979,23 +979,23 @@ export function useCapabilityCardFields(earlier: Earlier) {
     }
 
     /** A Staff card's contract from its End date and the 13 weeks the Taskbook plans from its start (Questions 19 s4.28); null for other cards. */
-    function staffContract(slot: BusinessResourceSlotValue): ContractKind | null {
+    function cardContract(slot: BusinessResourceSlotValue): { contract: ContractKind | null; termMonths: number | null } {
         if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(slot.group)) {
-            return null;
+            return { contract: null, termMonths: null };
         }
         const organisation = asLegalEntityValue(legalEntity).organisation;
         const from = /^\d{4}-\d{2}-\d{2}$/.test(slot.startDate) ? slot.startDate : todayIsoDate();
         const to = new Date(Date.parse(from + "T00:00:00Z") + 13 * 7 * 86400000 - 86400000).toISOString().slice(0, 10);
-        const place = holidayPlaceOfOrganisation(organisation);
-        const holidays = new Set(place ? publicHolidaysBetween(place.lists, from, to).map(holiday => holiday.date) : []);
         // (Read once a page value: the plan is walked once a card, however often the card draws.)
-        const known = CONTRACTS.get(capability) ?? new Map<string, ContractKind | null>();
+        const known = CONTRACTS.get(capability) ?? new Map<string, { contract: ContractKind | null; termMonths: number | null }>();
         CONTRACTS.set(capability, known);
         const key = slot.id + "|" + slot.endDate + "|" + from + "|" + organisation.country + "|" + organisation.subdivision;
         if (!known.has(key)) {
-            known.set(key, contractOf(slot.endDate, staffWeeks(capability, slot.id, organisation.country, holidays, from, to, organisation.subdivision)));
+            const place = holidayPlaceOfOrganisation(organisation);
+            const holidays = new Set(place ? publicHolidaysBetween(place.lists, from, to).map(holiday => holiday.date) : []);
+            known.set(key, staffContractOf(capability, slot.id, organisation.country, holidays, todayIsoDate(), organisation.subdivision));
         }
-        return known.get(key) ?? null;
+        return known.get(key) ?? { contract: null, termMonths: null };
     }
 
     function resourceCard(
@@ -1180,7 +1180,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     },
                     // (THE CONTRACT, READ FROM THE TASKBOOK, Questions 19 s4.28: no field; a line under the Working Hours, in the country's words.)
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {
-                        const kind = staffContract(slot);
+                        const kind = cardContract(slot).contract;
                         if (!kind) {
                             return false;
                         }

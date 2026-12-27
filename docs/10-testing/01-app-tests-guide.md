@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,084 tests in 301 files.**
+**3,093 tests in 302 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,163 | 121 |
-| [Business rules](#business-rules-every-test) | 1,421 | 124 |
+| [Business rules](#business-rules-every-test) | 1,430 | 125 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2074,7 +2074,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-124 files, 1,421 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+125 files, 1,430 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (48 files, 546 tests)
 
@@ -3777,7 +3777,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (19 files, 210 tests)
+### src/framework/engine/financial/ (20 files, 219 tests)
 
 #### Amounts.test.ts (9)
 
@@ -4052,6 +4052,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
+
+#### parentalLeave.test.ts (9)
+
+- **Parental days on the pay** (3)
+  - gives the share of each month's working days on Parental leave, and nothing for Training or Holiday
+  - stops that share of a monthly pay line in the forecast
+  - leaves Great Britain's employer 8% of Statutory Maternity Pay, or nothing under Small Employers' Relief
+- **holiday pay on hours that change** (2)
+  - adds GB 12.07%, IE 8% and NZ 8% for irregular hours, and NZ 8% on a fixed term under 12 months
+  - counts the holiday pay as pay for the employer's tax on it
+- **a Staff card's Parental dates in the costs** (2)
+  - stops the pay where the state pays the parent (a Galway café's barista)
+  - adds no Statutory Maternity Pay line for a small British employer, who claims back 109%
+- **the leave "i" by country** (2)
+  - says who pays Parental leave, in the business's own country only
+  - names holiday pay on hours that change only where the law sets a %
 
 #### priceRange.test.ts (6)
 
