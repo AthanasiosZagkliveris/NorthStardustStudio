@@ -381,7 +381,10 @@ describe("BusinessCapabilityEditor a founder's month, from their work (Questions
 
     it("asks no hours, and shows no month while their work takes none", () => {
         renderAnn();
+        // (A Founder card asks no Working Hours, Delivery Hours or Weeks Off, Questions 19 s4.19, and the founders' cards cannot fold.)
+        expect(screen.queryAllByRole("button", { name: /^(Maximise|Minimise) Founder 1$/ })).toHaveLength(0);
         expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
+        expect(screen.queryByLabelText(/^Ann delivery hours/)).toBeNull();
         expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
         expect(document.querySelector(".business-founder-share")).toBeNull();
         expect(screen.queryByText(/busiest month/)).toBeNull();
