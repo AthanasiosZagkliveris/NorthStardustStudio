@@ -326,9 +326,11 @@
     color: var(--text-default);
 
     font: inherit;
-    /* THE TILE TITLE'S SIZE AND SPACING (Design 2 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; the bold tracking, 0.05em, on every screen (Design 2 s6)): the tile's own
-       size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it (TileFace; Design 2 s8). */
-    font-size: var(--font-item);
+    /* THE TILE TITLE'S SIZE AND SPACING (Design 2 s4, "Text sizes by screen group": the body step, 14 / 16 / 16 / 18, one step under the item step (owner,
+       2026-12-27 09:48 UTC+2: "Change the tiles' title text to a smaller size (the next lower in the hierarchy)"); the bold tracking, 0.05em, on every screen
+       (Design 2 s6)): the tile's own size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it
+       (TileFace; Design 2 s8). */
+    font-size: var(--font-body);
     font-weight: 600;
     letter-spacing: var(--bold-tracking);
     text-align: center;
@@ -1443,8 +1445,8 @@
 }
 
 /* (A DIALOG'S TILE TITLES ARE ONE SIZE: THE TILE STEP, OR THE SMALL STEP ALL TOGETHER WHERE ONE DOES NOT FIT (owner, 2026-12-15, the Resources dialog at a laptop,
-   "DIGITAL INFRASTRUCTUR / E": "What is the in dialogue title tiles text size?"; Design 2 s4, levels 3 Item and 6 Caption): a dialog's tile titles keep
-   --font-item; where a word is wider than its tile or a title needs a third row (TileTitle, data-title-small on every tile of the dialog), every title of the
+   "DIGITAL INFRASTRUCTUR / E": "What is the in dialogue title tiles text size?"; Design 2 s4, levels 4 Body and 5 Small): a dialog's tile titles keep
+   --font-body (since 2026-12-27; --font-item before); where a word is wider than its tile or a title needs a third row (TileTitle, data-title-small on every tile of the dialog), every title of the
    dialog takes --font-small, so a word breaks at a letter only where it is wider than its tile even at the small step. This replaces the item step held on
    every screen (owner, 2026-12-11). A capitals title at the small step keeps the bold tracking (card-tile.css). Rule table `dialog-tile-titles-item-size`.) */
 .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] > .section-tile-title {

@@ -27,6 +27,7 @@ import { isoToDisplay } from "../fields/DateCellInput.tsx";
 import { activityRhythmText } from "../editors/BusinessCapabilityModel.ts";
 import { incompleteCards } from "../../../framework/engine/cards/CardCompleteness.ts";
 import { freshCards } from "../cards/freshCards.ts";
+import { OFFERING_MADE_TILE_HUE } from "./SectionTileGeometry.tsx";
 import { founderMonthlySalary } from "../../../framework/engine/DemandCapacity.ts";
 import { costIsShared, type ShareWeights } from "../../../framework/engine/capability/offeringShares.ts";
 
@@ -61,6 +62,8 @@ export type FloorTone = "infrastructure" | "offering" | "channel" | "legal";
 export interface FloorRow {
     id: string;
     tone: FloorTone;
+    /** A hue of its own, over its tone's: an activity card an Offering made, in one blue (OFFERING_MADE_TILE_HUE). */
+    hue?: number;
     kind: FloorKind;
     name: string;
     /** Where it belongs, outermost first (Infrastructure, Utilities, Electricity). */
@@ -282,7 +285,8 @@ export function floorRows(
             rhythm: activityRhythmText(activity),
             start: activity.startDate,
             status: activity.completed ? "completed" : "", statusLabel: activity.completed ? "Completed" : "",
-            frequency: "", frequencyLabel: "", amount: null, links
+            frequency: "", frequencyLabel: "", amount: null, links,
+            ...(activity.offeringActivity ? { hue: OFFERING_MADE_TILE_HUE } : {})
         });
     });
 

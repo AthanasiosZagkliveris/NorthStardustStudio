@@ -3119,34 +3119,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 
     }
 
-    /* (A ONE-OFF'S OR AN ANNUAL ROUTINE'S HOURS (owner, 2026-12-21, the Time cell): up to 8760:00, 4 digits of hours, so the Code step (hoursStep). Beside the
-       dropdown they would leave it a few letters of a name; they stand under it, from the same x, as on an upright phone, at every size.) */
-    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours[data-size="code"]) {
+    /* (A ONE-OFF'S OR AN ANNUAL ROUTINE'S HOURS (owner, 2026-12-21, the Time cell: up to 8760:00, 4 digits of hours, so the Code step, hoursStep; 2026-12-27
+       09:59 UTC+2: "Be consistant with the layout. Follow the green's card, place the hrs next to the names"): beside the dropdown, as a monthly routine's, in
+       the Code cell ending where the XS cell ends; the dropdown ends 8px before it, and a row with nobody chosen keeps the Code cell's place.) */
+    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-performer-hours[data-size="code"],
+    :is(.floating-card-host, .section-tile-overlay) .business-capability-performers:has(> .business-capability-performer > .business-capability-performer-hours[data-size="code"]) > .business-capability-performer > .business-capability-row-spacer-hours {
 
-        flex-wrap: wrap;
-        row-gap: var(--gap-12);
-
-    }
-
-    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-performer-hours[data-size="code"] {
-
-        order: 10;
-        flex-basis: var(--control-code);
+        flex: 0 0 var(--control-code);
         width: var(--control-code);
-
-    }
-
-    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours[data-size="code"]) > .business-capability-row-spacer-hours {
-
-        display: none;
-
-    }
-
-    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours[data-size="code"]) > .option-picker {
-
-        flex: 0 0 calc(100% - var(--card-x-column, 44px));
-        width: auto;
-        max-width: none;
 
     }
 
@@ -4298,9 +4278,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
         margin-inline-start: auto;
     }
 
-/* (A PRODUCTION CARD'S UNIT QTY ON A FLOATED CARD (owner, 2026-12-22 12:42 UTC, Questions 19 s4.26): the 494px card leaves the Unit's list a few letters
-   between its Qty and Hrs, so the list runs from the controls' x to the x column, its + beside it, and the Qty and Hrs stand on the row under it: the
-   Qty first, from the same x, the Hrs in the Hrs column of the rows below. Its helper rows keep no room for a Qty.) */
+/* (A PRODUCTION CARD'S UNIT QTY ON A FLOATED CARD (owner, 2026-12-22, Questions 19 s4.26; 2026-12-27 09:48 and 09:59 UTC+2: "Place the number cell in front of the
+   drop-down cell", "Be consistant with the layout"): the Qty beside the Unit's list on its row, in the XS cell after it, as an Input's amount and a Team's
+   hours stand, its + in the x column. A Unit with Hrs puts them on the row under it, in the Hrs column of the rows below: the 494px card leaves no room for
+   three cells in one row. Its helper rows keep no room for a Qty.) */
 
 :is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) {
 
@@ -4312,21 +4293,30 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 :is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) > .option-picker {
 
     order: 1;
-    flex: 0 0 calc(100% - var(--card-x-column, 44px));
+    flex: 1 1 0;
     width: auto;
+    min-width: 0;
     max-width: none;
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) > .business-capability-performer-slot {
-
-    order: 2;
 
 }
 
 :is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row > .business-capability-production-qty {
 
-    order: 10;
+    order: 2;
+
+}
+
+:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) > .business-capability-performer-slot {
+
+    order: 3;
+
+}
+
+:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty):has(> .hours-cell)::after {
+
+    content: "";
+    order: 5;
+    flex: 0 0 100%;
 
 }
 

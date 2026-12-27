@@ -18,6 +18,7 @@ import { inventoryClassification } from "../../../framework/engine/InventoryClas
 import { railId } from "../rails/railItems.ts";
 import CardBoxes, { CardBox } from "../cards/CardBoxes.tsx";
 import SectionTiles, { SQUEEZED_ROW_MIN, CHANNEL_TILE_HUE, otherColumn, FloatingCards, SectionTile } from "../tiles/SectionTiles.tsx";
+import { OFFERING_MADE_TILE_HUE } from "../tiles/SectionTileGeometry.tsx";
 import CardTitleHelp from "../cards/CardTitleHelp.tsx";
 import CapabilityOverview from "../tiles/CapabilityOverview.tsx";
 import { chargedFeeFor } from "../../../framework/engine/financial/CalculatedLines.ts";
@@ -235,10 +236,10 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
                 .map(kinds => floor.filter(row => kinds.includes(row.kind) && row.missing).flatMap(row => row.missing!))
                 .map(lacking => lacking.length > 0 ? lacking : undefined),
             isChannelCard: (cardId: string) => channelToneIds.has(cardId),
-            // (A card floats in the hue of its tile: Infrastructure's, Offering's, a channel's.)
+            // (A card floats in the hue of its tile: Infrastructure's, Offering's, a channel's, an Offering-made activity's blue.)
             hueFor: (cardId: string) => {
                 const row = rows.find(entry => entry.id === cardId);
-                return row && row.tone !== "legal" ? toneHue(row.tone) : undefined;
+                return row && row.tone !== "legal" ? row.hue ?? toneHue(row.tone) : undefined;
             },
             kindFor: () => "card",
             captionFor: completedCaption,
@@ -351,7 +352,8 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
     /** Each card of a pair keeps its own colour: the Offering's, Infrastructure's or a channel's teal. */
     const offeringOwns = (id: string) => capability.offering.activities.some(entry => entry.id === id) || capability.offering.professionals.some(entry => entry.id === id) ||
         capability.offering.providers.some(entry => entry.id === id) || capability.offering.resources.some(entry => entry.id === id);
-    const pairHue = (id: string) => channelToneIds.has(id) ? CHANNEL_TILE_HUE : stableCardHue(offeringOwns(id) ? "offering-capability" : "infrastructure");
+    const madeHue = (id: string) => [...capability.offering.activities, ...capability.activities.flatMap(category => category.activities)].some(entry => entry.id === id && entry.offeringActivity) ? OFFERING_MADE_TILE_HUE : undefined;
+    const pairHue = (id: string) => channelToneIds.has(id) ? CHANNEL_TILE_HUE : madeHue(id) ?? stableCardHue(offeringOwns(id) ? "offering-capability" : "infrastructure");
     const pairParent = pair ? parentCard(pair.parentId) : null;
     // (The card below may be any card: an activity or a partner, and also a founder or a resource -- what a Team, a Responsible or a Resource row of an activity leads to.)
     const pairChild = pair ? childCard(pair.childId) ?? parentCard(pair.childId) : null;
@@ -452,7 +454,7 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
                     pair
                     anchor={otherColumn(document.querySelector<HTMLElement>('[data-anchor="capability-' + (pairParent.scope === "offering" ? "offering-capability" : "infrastructure") + '"]'))}
                     // (A pair that holds a card in the channel's colour -- one a channel made, or the Partner / Provider / activity it generated -- is teal throughout.)
-                    hue={channelToneIds.has(pair.parentId) || channelToneIds.has(pair.childId) ? CHANNEL_TILE_HUE : stableCardHue(pairParent.scope === "offering" ? "offering-capability" : "infrastructure")}
+                    hue={channelToneIds.has(pair.parentId) || channelToneIds.has(pair.childId) ? CHANNEL_TILE_HUE : madeHue(pair.parentId) ?? madeHue(pair.childId) ?? stableCardHue(pairParent.scope === "offering" ? "offering-capability" : "infrastructure")}
                     label={pair.alone ? pairChild.caption : pairParent.caption + " and " + pairChild.caption}
                     attrs={{ "data-pair": pair.parentId }}
                     cards={[
