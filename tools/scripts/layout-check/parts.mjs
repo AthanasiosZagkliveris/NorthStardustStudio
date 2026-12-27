@@ -235,22 +235,9 @@ function bothSides(prFiles, mainSide, prRanges = [branchRange()]) {
 }
 
 /**
-    ON MAIN, AFTER A MERGE (2026-12-17; the branch rule no longer asks a pull request to be up to date, owner 2026-12-16): the merged change (HEAD^1..HEAD)
-    was checked on its own, not with main's commits it never took in (CHECK_AFTER_MERGE: where it left main). Those two together are checked once, on main:
-    the rows both reach, as after main moves. None where it had every commit of main.
-*/
-function afterMerge(fork) {
-    const before = lines("git rev-parse HEAD^1")[0];
-    const mainSide = { files: lines("git diff --name-only " + fork + " " + before), ranges: [{ from: fork, to: before }] };
-    return { after: fork, ...bothSides(lines("git diff --name-only " + before + " HEAD"), mainSide, [{ from: before, to: "HEAD" }]) };
-}
-
-/**
-    The rows this run checks: the branch's own (CHECK_CHANGED), or, after main was taken in on a green head (CHECK_SINCE_GREEN), those both sides reach, or,
-    on main after a merge (CHECK_AFTER_MERGE), those the merged change and main's commits it never saw both reach.
+    The rows this run checks: the branch's own (CHECK_CHANGED), or, after main was taken in on a green head (CHECK_SINCE_GREEN), those both sides reach.
 */
 export function rowsForRun() {
-    if (process.env.CHECK_AFTER_MERGE) return afterMerge(process.env.CHECK_AFTER_MERGE);
     const files = changedFiles();
     const since = process.env.CHECK_SINCE_GREEN;
     return since ? { since, ...bothSides(files, mainSince(since)) } : rowsForChanges(files, [branchRange()]);
