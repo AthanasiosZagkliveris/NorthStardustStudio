@@ -1,12 +1,13 @@
 import { asText } from "../answers/Readers.ts";
+import { DEFAULT_STAGE_DURATIONS, stageEnds, type StageDurations } from "../BusinessStage.ts";
 
 /*
-    THE MISSION'S AND THE VISION'S QUESTIONS, PB14 TO PB18, AND THE VALUES' KINDS, PB13 (Questions 9, sections 8 and 9). The Mission & Vision card asks short
+    THE MISSION'S AND THE VISION'S QUESTIONS, PB14 TO PB19, AND THE VALUES' KINDS, PB13 (Questions 9, sections 8 and 9). The Mission & Vision card asks short
     free-text questions (owner, 2026-12-23: "Better create 2-3 free text questions, that would describe and help to define better the mission and vision"; his go
     the same day): the Mission's three parts, who, what and why (Questions 9, 3.1; BDC; Upmetrics), and the Vision's two, the customers' future and the business by
     then (BDC; Business Victoria). Each text's draft is written from its answers; the founder edits it freely. PB13 the kind of value that matters most in how
     the business works (the Competing Values Framework: Cameron and Quinn, 2011, University of Michigan), each tick starting a line of the Values. Saved in the
-    Identity System: PB14 to PB18 in Definition (section 1) beside the Mission and the Vision, PB13 in Purpose (section 2) beside the Values.
+    Identity System: PB14 to PB19 in Definition (section 1) beside the Mission and the Vision, PB13 in Purpose (section 2) beside the Values.
 */
 
 /** The most PB13 takes. */
@@ -45,18 +46,40 @@ interface PurposeQuestion {
     info: string[];
 }
 
-/** The Mission's three questions, PB14 to PB16, above its text. */
+/** The Mission's four questions above its text: who, what and why, PB14 to PB16, then who else it helps, PB19 (owner, 2026-12-26: Mission & Vision proposal, M2). */
 export const MISSION_QUESTIONS: readonly PurposeQuestion[] = [
     { key: "missionWho", code: "PB14", label: "Who do you serve?", info: ["The people or businesses you work for, in your own words.", "Example: \"busy dog owners in Cork\"."] },
     { key: "missionWhat", code: "PB15", label: "What do you do for them?", info: ["What you make or do, in a few words.", "Example: \"walk and mind their dogs\"."] },
-    { key: "missionWhy", code: "PB16", label: "Why does it matter to them?", info: ["What changes for them because of you.", "Example: \"their dogs stay happy while they work\"."] }
+    { key: "missionWhy", code: "PB16", label: "Why does it matter to them?", info: ["What changes for them because of you.", "Example: \"their dogs stay happy while they work\"."] },
+    { key: "missionAlso", code: "PB19", label: "Who else does your business help?", info: ["Anyone besides your customers whom your business does good for: your team, your suppliers or makers, your neighbourhood.", "Example: \"the farms we buy from, by paying fair prices\"."] }
 ];
 
-/** The Vision's two questions, PB17 and PB18, above its text. */
-export const VISION_QUESTIONS: readonly PurposeQuestion[] = [
-    { key: "visionCustomers", code: "PB17", label: "What will be different for your customers in five to ten years?", info: ["The future you work towards, as your customers will see it.", "Example: \"every dog owner in Cork has a walker they trust\"."] },
-    { key: "visionBusiness", code: "PB18", label: "What will your business be by then?", info: ["Its size, its place or what it is known for.", "Example: \"a team of six walkers with our own van\"."] }
-];
+/**
+ * THE VISION'S YEAR (owner, 2026-12-26: Mission & Vision proposal, M3): the year the Growing window ends, the Opening Date plus the stages' months (5 years with the
+ * default stages, BusinessStage.ts), and at least three years from today, the shortest Vision BDC names (BDC, 2023b); null with no Opening Date.
+ */
+export function visionYear(openingDate: string, durations: StageDurations = DEFAULT_STAGE_DURATIONS, today: Date = new Date()): number | null {
+    const day = /^(\d{4})-(\d{2})-\d{2}$/.exec(openingDate.trim());
+    if (!day) {
+        return null;
+    }
+    const months = Number(day[1]) * 12 + Number(day[2]) - 1 + stageEnds(durations).growing;
+    const soonest = today.getFullYear() * 12 + today.getMonth() + 36;
+    return Math.floor(Math.max(months, soonest) / 12);
+}
+
+/** The Vision's two questions, PB17 and PB18, above its text; PB17 names the Vision's year where there is one (visionYear), "in five to ten years" where there is none. */
+export function visionQuestions(year: number | null = null): readonly PurposeQuestion[] {
+    return [
+        { key: "visionCustomers", code: "PB17", label: "What will be different for your customers " + (year ? "by " + year : "in five to ten years") + "?", info: ["The future you work towards, as your customers will see it.", "Example: \"every dog owner in Cork will have a walker they trust\"."] },
+        { key: "visionBusiness", code: "PB18", label: "What will your business be by then?", info: ["Its size, its place or what it is known for.", "Example: \"a team of six walkers with our own van\"."] }
+    ];
+}
+
+/** The text box under each column's questions: the text the Business Plan prints (owner, 2026-12-26: Mission & Vision proposal, M1, in place of the optional Notes). */
+export const STATEMENT_LABELS = { mission: "Mission statement", vision: "Vision statement" } as const;
+
+export const STATEMENT_INFO = ["Written for you from your answers above. Change it freely: the Business Plan prints this text."];
 
 /** An answer as the drafts join it: its words as typed, without a final full stop. */
 function part(value: unknown): string {
@@ -69,25 +92,25 @@ function joined(names: readonly string[]): string {
 }
 
 /**
- * The Mission's draft (Questions 9, section 9): "We [PB15] for [PB14], so that [PB16]." A part left empty drops out ("We [PB15], so that [PB16]."; "We serve [PB14]."
+ * The Mission's draft (Questions 9, section 9): "For [PB14], we [PB15], so that [PB16]. We also help [PB19]." The customers come first, so "they" and "their" in the
+ * answers follow the people they mean (owner, 2026-12-26: Mission & Vision proposal, M4). A part left empty drops out ("We [PB15], so that [PB16]."; "We serve [PB14]."
  * with only PB14); "" with none.
  */
 export function missionDraft(answers: Record<string, unknown>): string {
     const who = part(answers.missionWho);
     const what = part(answers.missionWhat);
     const why = part(answers.missionWhy);
-    if (!who && !what && !why) {
-        return "";
-    }
-    const lead = what ? "We " + what + (who ? " for " + who : "") : who ? "We serve " + who : "";
-    return lead ? lead + (why ? ", so that " + why : "") + "." : "So that " + why + ".";
+    const also = part(answers.missionAlso);
+    const lead = what ? (who ? "For " + who + ", we " : "We ") + what : who ? "We serve " + who : "";
+    const first = lead ? lead + (why ? ", so that " + why : "") + "." : why ? "So that " + why + "." : "";
+    return [first, also ? "We also help " + also + "." : ""].filter(Boolean).join(" ");
 }
 
-/** The Vision's draft (Questions 9, section 9): "In five to ten years, [PB17]. We will be [PB18]." A part left empty drops out; "" with neither. */
-export function visionDraft(answers: Record<string, unknown>): string {
+/** The Vision's draft (Questions 9, section 9): "By [year], [PB17]. We will be [PB18]." ("In five to ten years, ..." with no year: visionYear). A part left empty drops out; "" with neither. */
+export function visionDraft(answers: Record<string, unknown>, year: number | null = null): string {
     const customers = part(answers.visionCustomers);
     const business = part(answers.visionBusiness);
-    return [customers ? "In five to ten years, " + customers + "." : "", business ? "We will be " + business + "." : ""].filter(Boolean).join(" ");
+    return [customers ? (year ? "By " + year + ", " : "In five to ten years, ") + customers + "." : "", business ? "We will be " + business + "." : ""].filter(Boolean).join(" ");
 }
 
 /** The Values' draft (Questions 9, section 8): one line a kind ticked, its word then a colon, for the founder to finish ("Care: "). */

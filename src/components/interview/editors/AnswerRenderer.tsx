@@ -1,3 +1,4 @@
+import { stageDurationsOf } from "../../../framework/engine/GlobalSettings.ts";
 import CardBody from "../cards/CardBody.tsx";
 import ChoiceCard from "../../controls/ChoiceCard.tsx";
 import MissionChoices from "./purpose/MissionChoices.tsx";
@@ -82,7 +83,9 @@ function MultiPartAnswerRenderer({
 
     businessEngagement,
 
-    identityValues
+    identityValues,
+
+    globalSettings
 
 }: AnswerRendererProps) {
 
@@ -250,7 +253,10 @@ function MultiPartAnswerRenderer({
                     ? <CardBody parts={[{ note: "Notes", fieldId: part.label, ariaLabel: "Notes", value: typeof from[part.id] === "string" ? from[part.id] as string : "", onChange: (next) => save({ ...from, [part.id]: next }), disabled: disabled, bare: true }]} />
                 // (EVERY CELL HAS A LABEL (owner, 2026-11-29 17:02 UTC+2, phone round 11: "General! Cells need labels! Replace it with a Notes field"): the
                 // text under the Ambassador's choices and under the Mission's and the Vision's is the shared Notes, as the Positioning's.)
-                : ((AMBASSADOR_PARTS as readonly string[]).includes(part.id) && ambassadorHere && part.id !== "imprint") || part.id === "mission" || part.id === "vision"
+                // (The Mission's and the Vision's texts are drawn by MissionChoices, labelled, under their questions: owner, 2026-12-26.)
+                : part.id === "mission" || part.id === "vision"
+                    ? null
+                : (AMBASSADOR_PARTS as readonly string[]).includes(part.id) && ambassadorHere && part.id !== "imprint"
                     ? <CardBody parts={[{ note: "Notes", fieldId: part.label, ariaLabel: part.label, value: typeof from[part.id] === "string" ? from[part.id] as string : "", onChange: (next) => save({ ...from, [part.id]: next }), disabled: disabled, bare: true }]} />
                 : part.id === "values" || part.id === "principles"
                     // (The Values keep an id for each line, beside their text: withValuesText, Questions 11, section 5.)
@@ -315,7 +321,7 @@ function MultiPartAnswerRenderer({
                             <div className="column-tile-content legal-entity-field" data-rail={text.part.id} role="group" aria-label={text.part.label}>
                                 <DialogHeading title={text.part.label} info={guidance(text.part)} band stacked />
                                 {/* (The Mission's three questions, PB14 to PB16, and the Vision's two, PB17 and PB18, above their texts, each text's draft written in: Questions 9, section 9.) */}
-                                {(text.part.id === "mission" || text.part.id === "vision") && <MissionChoices text={text.part.id} value={text.from} onChange={text.save} organisation={legalEntity === undefined ? undefined : asLegalEntityValue(legalEntity).organisation} disabled={disabled} />}
+                                {(text.part.id === "mission" || text.part.id === "vision") && <MissionChoices text={text.part.id} value={text.from} onChange={text.save} organisation={legalEntity === undefined ? undefined : asLegalEntityValue(legalEntity).organisation} openingDate={openingDate} durations={globalSettings ? stageDurationsOf(globalSettings) : undefined} keyLabel={text.part.label} disabled={disabled} />}
                                 {/* (The Values' kinds above the Values, PB13, and the Principles' and the Manifesto's drafts written in: Questions 9, section 8.) */}
                                 {text.part.id === "values" && <ValuesChoices value={text.from} onChange={text.save} disabled={disabled} />}
                                 {(text.part.id === "principles" || text.part.id === "manifesto") && <PurposeDrafts part={text.part.id} value={text.from} onChange={text.save} disabled={disabled} />}

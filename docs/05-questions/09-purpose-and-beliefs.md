@@ -281,21 +281,24 @@ Saved answers: PB10 to PB13 are new keys (`missionServes`, `missionOffers`, `mis
 
 Asked (owner, 2026-12-23): "On the mission vission card, I do not like the questions. Better create 2-3 free text questions, that would describe and help to define better the mission and vision." Go: "Start working on the changes." Proposal: https://claude.ai/artifact/3AVwSW6HYGhhVXLrUyFFj6 (Five-Step Proposal).
 
-In the Mission & Vision dialog each column asks its questions first, one band each (tints alternate), every answer a text box that grows with its text; then the text itself, its draft written in by itself while it is empty or still the app's own (`useAutoDraft`, layout rules section 6). Shown whether or not the Business System has Segments.
+In the Mission & Vision dialog each column asks its questions first, one band each (tints alternate), every answer a text box that grows with its text; then the text itself, as the column's last band, labelled "Mission statement" or "Vision statement", always shown, with no tick (owner, 2026-12-26: proposal https://claude.ai/artifact/CeCyjomRDs8iG4RJDY3rfp, M1). Its draft is written in by itself while it is empty or still the app's own (`useAutoDraft`, layout rules section 6); the box keeps the key "Mission" or "Vision" (`keyLabel`, FieldKeys.ts), so notes, search and links still find it. Its "i": "Written for you from your answers above. Change it freely: the Business Plan prints this text." Shown whether or not the Business System has Segments.
 
 | Code | Question | Saved as | Its "i" (purpose; example) |
 | --- | --- | --- | --- |
 | PB14 | Who do you serve? | `missionWho` | The people or organisations your business is for. For example, "people who want textiles that last". |
 | PB15 | What do you do for them? | `missionWhat` | What you make, sell or do, in plain words. For example, "handweave wool throws and teach a Saturday workshop". |
 | PB16 | Why does it matter to them? | `missionWhy` | The difference it makes to them. For example, "they keep one beautiful thing for decades". |
-| PB17 | What will be different for your customers in five to ten years? | `visionCustomers` | The change your business helps bring about. For example, "every small firm uses automation as safely as a large one". |
+| PB19 | Who else does your business help? | `missionAlso` | Anyone besides your customers whom your business does good for: your team, your suppliers or makers, your neighbourhood. For example, "the farms we buy from, by paying fair prices". |
+| PB17 | What will be different for your customers by [year]? | `visionCustomers` | The change your business helps bring about. For example, "every dog owner in Cork will have a walker they trust". |
 | PB18 | What will your business be by then? | `visionBusiness` | What your business becomes. For example, "a trusted name for practical automation, with a small team of specialists". |
 
-**Drafts:** the Mission "We [PB15] for [PB14], so that [PB16]." (a part left empty drops out; only PB14: "We serve [PB14]."); the Vision "In five to ten years, [PB17]. We will be [PB18]." (`MissionChoices.ts`: `missionDraft`, `visionDraft`). The three-part Mission (who, what, why) follows section 3.1 and Cameron and Quinn (section 7); the Vision's customer change and business picture follow section 3.2.
+PB19 is the Mission's last question, after PB16 (owner, 2026-12-26, M2; SCORE's mission worksheet asks who else the business serves). **The Vision's year** (M3, `visionYear`): the later of the end of the Growing window (the Opening Date plus the Launching, Managing and Growing stages in Settings, five years by default) and three years from today. With no Opening Date, PB17 asks "in five to ten years" and the draft opens "In five to ten years, ".
+
+**Drafts:** the Mission "For [PB14], we [PB15], so that [PB16]. We also help [PB19]." (the customers first, so "they" in PB15 and PB16 always follows the people it means, M4; a part left empty drops out; only PB14: "We serve [PB14]."; PB19's sentence only when it is answered); the Vision "By [year], [PB17]. We will be [PB18]." (M3; PB17 is answered in the future tense, as its example shows, M5) (`MissionChoices.ts`: `missionDraft`, `visionDraft`). The three-part Mission (who, what, why) follows section 3.1 and Cameron and Quinn (section 7); the Vision's customer change and business picture follow section 3.2.
 
 **Saved answers (moved once, `storageMigrations.movePurposeChoicesToTexts`, flag `purposeChoicesMovedToTexts`):** PB10's Segments into PB14 by name; PB11's Offerings into PB15 ("offer [names]"); PB12's goals into PB16 ("they can [goals]"); PB7 and PB8 into PB18 (their old plan phrases, "..., with customers [reach]"). A question already answered keeps its words; the Mission and Vision texts are never touched. The five old keys go.
 
-**Readers dropped with PB7 and PB8:** the Business Plan's PB7/PB8 sentence, the Review item "Your Vision's future: not chosen yet", the SWOT suggestion "Customers beyond your reach today" and SC2's `market` start (Questions 21). The examples answer PB14 to PB18; their Mission and Vision texts are kept as written.
+**Readers dropped with PB7 and PB8:** the Business Plan's PB7/PB8 sentence, the Review item "Your Vision's future: not chosen yet", the SWOT suggestion "Customers beyond your reach today" and SC2's `market` start (Questions 21). The examples answer PB14 to PB19; their Mission and Vision texts are kept as written.
 
 ### 9.1 The Mission's paragraph (owner, 2026-12-24)
 

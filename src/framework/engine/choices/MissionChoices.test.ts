@@ -1,24 +1,54 @@
 import { describe, expect, it } from "vitest";
 
-import { asValueKinds, manifestoDraft, missionContext, missionDraft, principlesDraft, valuesDraft, visionDraft } from "./MissionChoices.ts";
+import { asValueKinds, manifestoDraft, missionContext, missionDraft, principlesDraft, valuesDraft, visionDraft, visionQuestions, visionYear } from "./MissionChoices.ts";
 
 /* PB13 to PB18 (Questions 9, sections 8 and 9; the owner's ask of 2026-12-23, free-text Mission & Vision questions). */
 
 describe("the Mission's and the Vision's drafts", () => {
 
-    it("write the Mission as \"We [what] for [who], so that [why].\", a part left empty dropping out", () => {
+    it("write the Mission as \"For [who], we [what], so that [why].\", the customers first, a part left empty dropping out", () => {
         expect(missionDraft({})).toBe("");
         expect(missionDraft({ missionWho: "busy dog owners in Cork", missionWhat: "walk and mind their dogs", missionWhy: "their dogs stay happy while they work." }))
-            .toBe("We walk and mind their dogs for busy dog owners in Cork, so that their dogs stay happy while they work.");
+            .toBe("For busy dog owners in Cork, we walk and mind their dogs, so that their dogs stay happy while they work.");
         expect(missionDraft({ missionWhat: "walk and mind their dogs" })).toBe("We walk and mind their dogs.");
         expect(missionDraft({ missionWho: "busy dog owners in Cork" })).toBe("We serve busy dog owners in Cork.");
     });
 
-    it("write the Vision as \"In five to ten years, [customers]. We will be [business].\"", () => {
+    it("keep \"they\" after the people it means where the answer to PB15 ends in its own phrase (the fault of the old order, \"... how they work for small firms\")", () => {
+        expect(missionDraft({ missionWho: "small professional firms", missionWhat: "build automations that fit how they work", missionWhy: "they get back their hours" }))
+            .toBe("For small professional firms, we build automations that fit how they work, so that they get back their hours.");
+    });
+
+    it("add PB19 as its own sentence, \"We also help [PB19].\", only when it is answered", () => {
+        expect(missionDraft({ missionWho: "busy dog owners in Cork", missionWhat: "walk and mind their dogs", missionAlso: "the local shelter, by walking its dogs for free" }))
+            .toBe("For busy dog owners in Cork, we walk and mind their dogs. We also help the local shelter, by walking its dogs for free.");
+        expect(missionDraft({ missionAlso: "the farms we buy from" })).toBe("We also help the farms we buy from.");
+    });
+
+    it("write the Vision as \"By [year], [customers]. We will be [business].\", \"In five to ten years\" with no year", () => {
         expect(visionDraft({})).toBe("");
-        expect(visionDraft({ visionCustomers: "every dog owner in Cork has a walker they trust", visionBusiness: "a team of six walkers with our own van" }))
-            .toBe("In five to ten years, every dog owner in Cork has a walker they trust. We will be a team of six walkers with our own van.");
-        expect(visionDraft({ visionBusiness: "a team of six walkers" })).toBe("We will be a team of six walkers.");
+        expect(visionDraft({ visionCustomers: "every dog owner in Cork will have a walker they trust", visionBusiness: "a team of six walkers with our own van" }, 2032))
+            .toBe("By 2032, every dog owner in Cork will have a walker they trust. We will be a team of six walkers with our own van.");
+        expect(visionDraft({ visionCustomers: "every dog owner in Cork will have a walker they trust" }))
+            .toBe("In five to ten years, every dog owner in Cork will have a walker they trust.");
+        expect(visionDraft({ visionBusiness: "a team of six walkers" }, 2032)).toBe("We will be a team of six walkers.");
+    });
+
+    it("take the Vision's year from the end of the Growing window, at least three years from today, none with no Opening Date", () => {
+        const today = new Date(2026, 11, 26);
+        expect(visionYear("2025-04-01", undefined, today)).toBe(2030);
+        expect(visionYear("2027-02-01", undefined, today)).toBe(2032);
+        // (Opened in 2023: its Growing window ends in June 2028, under three years away; the Vision looks three years ahead.)
+        expect(visionYear("2023-06-01", undefined, today)).toBe(2029);
+        // (Longer stages in Settings move the year with them: a Growing stage of 5 years.)
+        expect(visionYear("2027-02-01", { launching: 12, managing: 12, growing: 5 }, today)).toBe(2034);
+        expect(visionYear("", undefined, today)).toBeNull();
+    });
+
+    it("ask PB17 by the year, or in five to ten years without one, its example in the future tense", () => {
+        expect(visionQuestions(2030)[0].label).toBe("What will be different for your customers by 2030?");
+        expect(visionQuestions(null)[0].label).toBe("What will be different for your customers in five to ten years?");
+        expect(visionQuestions(null)[0].info.join(" ")).toContain("will have a walker");
     });
 });
 
