@@ -1153,7 +1153,7 @@
                     "description": {
                       "function": "Monthly monitoring, fixes and one small improvement to the firm's automations.",
                       "benefit": "Automations keep working as tools and staff change, and keep improving without a new project each time.",
-                      "scope": "Error monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.",
+                      "scope": "Looks after up to five automations: error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month; bigger changes are quoted separately.",
                       "delivery": "Billed monthly through QuickBooks (card or ACH).\nA shared support channel; a monthly review call; emergency fixes for failed automations.\nAn existing Quillfield build or an audited set of automations; 30 days' notice to cancel."
                     },
                     "questions": {
