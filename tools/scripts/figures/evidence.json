@@ -47,6 +47,62 @@
     "quote": "Note: The calculation of the stub period entitlement will be based on three weeks of vacation only if an employer converts from a standard vacation entitlement year to an alternative one and the employee has five or more years of employment upon completion of the stub period (see example 2 below).",
     "fingerprint": "f33aa76bf8f1e416"
   },
+  "annual-leave-least|CA-AB": {
+    "url": "https://www.alberta.ca/vacation-pay",
+    "read": "2026-12-27T12:04:00Z",
+    "quote": "2 weeks with pay after each of the first 4 years of employment",
+    "fingerprint": "4fc04ec724586b37"
+  },
+  "annual-leave-least|CA-BC": {
+    "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/time-off/vacation",
+    "waiting": "the site could not be reached (0)"
+  },
+  "annual-leave-least|CA-MB": {
+    "url": "https://www.gov.mb.ca/labour/standards/doc,vacations,factsheet.html",
+    "read": "2026-12-27T12:04:00Z",
+    "quote": "Employees must receive at least 2 weeks of vacation per year for the first four years of employment, and a minimum of 3 weeks of vacation after the fifth consecutive year.",
+    "fingerprint": "e53507fdacd19f83"
+  },
+  "annual-leave-least|CA-NB": {
+    "url": "https://www.gnb.ca/en/topic/jobs-workplaces/labour-market-workforce/employment-standards/holiday-vacation.html",
+    "read": "2026-12-27T12:04:01Z",
+    "quote": "If an employee leaves the job before vacation: &nbsp;An employee who is terminated or quits before taking vacation time is entitled to receive all outstanding vacation pay. Payment must be made when the employee receives their final pay cheque. \\r\\n\"}}\" id=\"text-4451ae35c2\" class=\"cmp-text\">",
+    "fingerprint": "c5c57c1f8d5419b3"
+  },
+  "annual-leave-least|CA-NL": {
+    "url": "https://www.gov.nl.ca/eccc/files/Your-Rights-At-Work.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "annual-leave-least|CA-NS": {
+    "url": "https://novascotia.ca/lae/employmentrights/vacationleavepay.asp",
+    "waiting": "the site could not be reached (0)"
+  },
+  "annual-leave-least|CA-NT": {
+    "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+    "waiting": "the site could not be reached (0)"
+  },
+  "annual-leave-least|CA-NU": {
+    "url": "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
+    "waiting": "the site answered 403"
+  },
+  "annual-leave-least|CA-PE": {
+    "url": "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/vacation-and-vacation-pay",
+    "waiting": "the site answered 403"
+  },
+  "annual-leave-least|CA-QC": {
+    "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation",
+    "waiting": "the site answered 403"
+  },
+  "annual-leave-least|CA-SK": {
+    "url": "https://www.saskatchewan.ca/business/employment-standards/vacations-and-vacation-pay/annual-vacation-and-vacation-pay/calculating-and-paying-vacation-pay",
+    "read": "2026-12-27T12:04:02Z",
+    "quote": "The vacation pay calculation depends on how many years the employee has worked for the same employer. During the first nine years of employment, multiply the employee's wages for the 12-month period by 3/52 (5.77 per cent). Once an employee has completed 10 years of employment with the same employer",
+    "fingerprint": "764c8f0d52caa5d6"
+  },
+  "annual-leave-least|CA-YT": {
+    "url": "https://yukon.ca/sites/default/files/cs/cs-forms/cs-annual-vacation-and-vacation-time-fact-sheet.pdf",
+    "waiting": "the site answered 403"
+  },
   "annual-leave-least|GB": {
     "url": "https://www.gov.uk/holiday-entitlement-rights",
     "read": "2026-12-27T06:02:33Z",
@@ -282,6 +338,68 @@
   "hallmark-weights|IE": {
     "url": "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print",
     "waiting": "the row holds no figure to look for (the law sets none here)"
+  },
+  "holiday-pay-rate|CA": {
+    "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
+    "read": "2026-12-27T12:04:04Z",
+    "quote": "Stub period is September 1 to December 31 (4 months)",
+    "fingerprint": "f33aa76bf8f1e416"
+  },
+  "holiday-pay-rate|CA-AB": {
+    "url": "https://www.alberta.ca/vacation-pay",
+    "read": "2026-12-27T12:04:05Z",
+    "quote": "Non-urgent government operations are closed December 24 to January 1, reopening January 4. View available services during this period .",
+    "fingerprint": "4fc04ec724586b37"
+  },
+  "holiday-pay-rate|CA-BC": {
+    "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/time-off/vacation",
+    "waiting": "the site could not be reached (0)"
+  },
+  "holiday-pay-rate|CA-MB": {
+    "url": "https://www.gov.mb.ca/labour/standards/doc,vacations,factsheet.html",
+    "read": "2026-12-27T12:04:05Z",
+    "quote": "Vacation pay is calculated based on the gross earnings in the previous year. Employees who are entitled to two weeks of vacation receive 4% of their gross wages as vacation pay and employees with three weeks’ vacation receive 6%.",
+    "fingerprint": "e53507fdacd19f83"
+  },
+  "holiday-pay-rate|CA-NB": {
+    "url": "https://www.gnb.ca/en/topic/jobs-workplaces/labour-market-workforce/employment-standards/holiday-vacation.html",
+    "read": "2026-12-27T12:04:06Z",
+    "quote": "An employee who has less than eight years of service is entitled to vacation pay equal to 4% of their gross wages (before deductions) and a vacation of the lesser of the following two options: \\r\\n",
+    "fingerprint": "c5c57c1f8d5419b3"
+  },
+  "holiday-pay-rate|CA-NL": {
+    "url": "https://www.gov.nl.ca/eccc/files/Your-Rights-At-Work.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "holiday-pay-rate|CA-NS": {
+    "url": "https://novascotia.ca/lae/employmentrights/vacationleavepay.asp",
+    "waiting": "the site could not be reached (0)"
+  },
+  "holiday-pay-rate|CA-NT": {
+    "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+    "waiting": "the site could not be reached (0)"
+  },
+  "holiday-pay-rate|CA-NU": {
+    "url": "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
+    "waiting": "the site answered 403"
+  },
+  "holiday-pay-rate|CA-PE": {
+    "url": "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/vacation-and-vacation-pay",
+    "waiting": "the site answered 403"
+  },
+  "holiday-pay-rate|CA-QC": {
+    "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation",
+    "waiting": "the site answered 403"
+  },
+  "holiday-pay-rate|CA-SK": {
+    "url": "https://www.saskatchewan.ca/business/employment-standards/vacations-and-vacation-pay/annual-vacation-and-vacation-pay/calculating-and-paying-vacation-pay",
+    "read": "2026-12-27T12:04:07Z",
+    "quote": "The vacation pay calculation depends on how many years the employee has worked for the same employer. During the first nine years of employment, multiply the employee's wages for the 12-month period by 3/52 (5.77 per cent). Once an employee has completed 10 years of employment with the same employer",
+    "fingerprint": "764c8f0d52caa5d6"
+  },
+  "holiday-pay-rate|CA-YT": {
+    "url": "https://yukon.ca/sites/default/files/cs/cs-forms/cs-annual-vacation-and-vacation-time-fact-sheet.pdf",
+    "waiting": "the site answered 403"
   },
   "holiday-pay-rate|GB": {
     "url": "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
@@ -883,6 +1001,14 @@
     "url": "https://www.fairwork.gov.au/leave/sick-and-carers-leave",
     "waiting": "the site could not be reached (TimeoutError)"
   },
+  "sick-pay|CA-BC": {
+    "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/paid-sick-leave",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|CA-QC": {
+    "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness",
+    "waiting": "the site answered 403"
+  },
   "sick-pay|GB": {
     "url": "https://www.gov.uk/statutory-sick-pay",
     "read": "2026-12-27T08:49:40Z",
@@ -898,6 +1024,86 @@
     "read": "2026-12-27T08:50:26Z",
     "quote": "Eligible employees are entitled to 10 days of paid sick leave each year, to care for themselves, their partners and children, or other dependants. … you have been working for the same employer continuously for 6 months, or … You can accumulate up to 20 days of sick leave, which means you can carry over 10 days of unused sick leave into the next year.",
     "fingerprint": "2b9084e6c8589cc1"
+  },
+  "sick-pay|US-AK": {
+    "url": "https://www.labor.alaska.gov/lss/sick-leave-faq.html",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-AZ": {
+    "url": "https://www.azica.gov/sites/default/files/AZ%20Earned%20Paid%20Sick%20Time%20Poster%202017.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-CA": {
+    "url": "https://www.dir.ca.gov/dlse/paid_sick_leave.htm",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-CO": {
+    "url": "https://cdle.colorado.gov/sites/cdle/files/info_%236b_rights_and_obligations_under_hfwa_2.27.2026.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-CT": {
+    "url": "https://portal.ct.gov/dol/divisions/legal/connecticut-leave-programs/paid-sick-leave-faqs",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-IL": {
+    "url": "https://labor.illinois.gov/laws-rules/paidleave.html",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-MA": {
+    "url": "https://www.mass.gov/info-details/massachusetts-law-about-sick-leave",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-MD": {
+    "url": "https://labor.maryland.gov/paidleave/paidleavefaqs.shtml",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-ME": {
+    "url": "https://legislature.maine.gov/legis/statutes/26/title26sec637-2.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-MI": {
+    "url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/frequently-asked-questions/wage-and-hour/earned-sick-time-faqs",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-MN": {
+    "url": "https://www.dli.mn.gov/sick-leave-FAQs",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-NE": {
+    "url": "https://dol.nebraska.gov/LaborStandards/PaidSickTime/PSTFAQs",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-NJ": {
+    "url": "https://www.nj.gov/labor/myworkrights/leave-benefits/sick-leave/",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-NM": {
+    "url": "https://www.srca.nm.gov/parts/title11/11.001.0006.html",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-NV": {
+    "url": "https://labor.nv.gov/uploadedfiles/labornvgov/content/employer/sb%20312%20paid%20leave%20english.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-NY": {
+    "url": "https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-OR": {
+    "url": "https://www.oregon.gov/boli/workers/pages/sick-time.aspx",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-RI": {
+    "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/pdf/ls/HSFWfactsheet.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-VT": {
+    "url": "https://labor.vermont.gov/sites/labor/files/doc_library/Earned%20Sick%20Time%20FAQ%20modified.pdf",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|US-WA": {
+    "url": "https://lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
+    "waiting": "the site could not be reached (0)"
   },
   "uc-child-amounts|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",

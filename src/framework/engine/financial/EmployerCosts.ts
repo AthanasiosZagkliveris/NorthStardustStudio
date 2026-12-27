@@ -1,4 +1,4 @@
-import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
+import { figureOn, legalFigure, legalFigureWhere } from "../legal/LegalFigures.ts";
 import { workPlaceOf } from "../legal/PlaceOfWork.ts";
 import type { ContractKind } from "../legal/Contracts.ts";
 import accWorkLevy from "../../../data/levies/nz-acc-work-levy-2026-27.json";
@@ -71,6 +71,18 @@ const EMPLOYER_RULES: readonly EmployerRule[] = [
         monthly: facts => {
             const owed = facts.contract === "irregular" || (facts.country === "NZ" && facts.contract === "fixed-term" && facts.termMonths !== null && facts.termMonths < 12);
             const rate = owed ? figureOn<number>("holiday-pay-rate", facts.country, facts.month + "-15")?.value ?? (legalFigure("holiday-pay-rate", facts.country)?.values[0]?.value as number | undefined) : undefined;
+            return rate ? facts.monthPay * rate / 100 : 0;
+        }
+    },
+    {
+        // (VACATION PAY IN CANADA, by province and territory: 4% of gross pay in most, Saskatchewan's 3/52, on the pay of hours that change, as for Great
+        // Britain. A steady contract's pay runs on through its vacation. Ontario's is the country's row, for a business with no province. The law by place
+        // proposal, 2026-12-27.)
+        id: "vacation", country: "CA", label: "Vacation pay", figureId: "holiday-pay-rate", yearStarts: 1, pay: true,
+        applies: facts => facts.country === "CA",
+        monthly: facts => {
+            const row = facts.contract === "irregular" ? legalFigureWhere("holiday-pay-rate", "CA", facts.place) : undefined;
+            const rate = row ? figureOn<number>("holiday-pay-rate", row.country, facts.month + "-15")?.value ?? (row.values[0]?.value as number | undefined) : undefined;
             return rate ? facts.monthPay * rate / 100 : 0;
         }
     },

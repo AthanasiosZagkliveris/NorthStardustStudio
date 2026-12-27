@@ -2908,6 +2908,285 @@ export const SOURCES = {
         publisher: "WorkSafe New Zealand",
         url: "https://www.worksafe.govt.nz/topic-and-industry/machinery/safe-use-of-machinery/",
         checked: "2026-12-27"
+    },
+
+    bcVacation: {
+        authors: ["Province of British Columbia"],
+        year: "2026",
+        title: "Annual vacation",
+        publisher: "Province of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/time-off/vacation",
+        checked: "2026-12-27"
+    },
+
+    abVacation: {
+        authors: ["Government of Alberta"],
+        year: "2026",
+        title: "Vacation and vacation pay",
+        publisher: "Government of Alberta",
+        url: "https://www.alberta.ca/vacation-pay",
+        checked: "2026-12-27"
+    },
+
+    skVacation: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "Calculating and paying vacation pay",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/business/employment-standards/vacations-and-vacation-pay/annual-vacation-and-vacation-pay/calculating-and-paying-vacation-pay",
+        checked: "2026-12-27"
+    },
+
+    mbVacation: {
+        authors: ["Government of Manitoba"],
+        year: "2026",
+        title: "Vacations",
+        publisher: "Government of Manitoba",
+        url: "https://www.gov.mb.ca/labour/standards/doc,vacations,factsheet.html",
+        checked: "2026-12-27"
+    },
+
+    qcVacation: {
+        authors: ["CNESST"],
+        year: "2026",
+        title: "Annual vacation",
+        publisher: "CNESST",
+        url: "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation",
+        checked: "2026-12-27"
+    },
+
+    nsVacation: {
+        authors: ["Province of Nova Scotia"],
+        year: "2026",
+        title: "Vacation time and vacation pay",
+        publisher: "Province of Nova Scotia",
+        url: "https://novascotia.ca/lae/employmentrights/vacationleavepay.asp",
+        checked: "2026-12-27"
+    },
+
+    peVacation: {
+        authors: ["Government of Prince Edward Island"],
+        year: "2026",
+        title: "Vacation and vacation pay",
+        publisher: "Government of Prince Edward Island",
+        url: "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/vacation-and-vacation-pay",
+        checked: "2026-12-27"
+    },
+
+    nlVacation: {
+        authors: ["Government of Newfoundland and Labrador"],
+        year: "2026",
+        title: "Your rights at work: get the facts, labour standards",
+        publisher: "Government of Newfoundland and Labrador",
+        url: "https://www.gov.nl.ca/eccc/files/Your-Rights-At-Work.pdf",
+        checked: "2026-12-27"
+    },
+
+    ytVacation: {
+        authors: ["Government of Yukon"],
+        year: "2026",
+        title: "Employment Standards Act: annual vacation pay and vacation time",
+        publisher: "Government of Yukon",
+        url: "https://yukon.ca/sites/default/files/cs/cs-forms/cs-annual-vacation-and-vacation-time-fact-sheet.pdf",
+        checked: "2026-12-27"
+    },
+
+    bcSickLeave: {
+        authors: ["Province of British Columbia"],
+        year: "2026",
+        title: "Paid sick leave",
+        publisher: "Province of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/paid-sick-leave",
+        checked: "2026-12-27"
+    },
+
+    qcSickLeave: {
+        authors: ["CNESST"],
+        year: "2026",
+        title: "Non-work-related accident or illness",
+        publisher: "CNESST",
+        url: "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness",
+        checked: "2026-12-27"
+    },
+
+    usAkSickLeave: {
+        authors: ["Alaska Department of Labor and Workforce Development"],
+        year: "2026",
+        title: "Sick leave FAQ",
+        publisher: "Alaska Department of Labor and Workforce Development",
+        url: "https://www.labor.alaska.gov/lss/sick-leave-faq.html",
+        checked: "2026-12-27"
+    },
+
+    usAzSickLeave: {
+        authors: ["Industrial Commission of Arizona"],
+        year: "2026",
+        title: "Arizona earned paid sick time poster",
+        publisher: "Industrial Commission of Arizona",
+        url: "https://www.azica.gov/sites/default/files/AZ%20Earned%20Paid%20Sick%20Time%20Poster%202017.pdf",
+        checked: "2026-12-27"
+    },
+
+    usCaSickLeave: {
+        authors: ["California Department of Industrial Relations"],
+        year: "2026",
+        title: "California paid sick leave: frequently asked questions",
+        publisher: "California Department of Industrial Relations",
+        url: "https://www.dir.ca.gov/dlse/paid_sick_leave.htm",
+        checked: "2026-12-27"
+    },
+
+    usCoSickLeave: {
+        authors: ["Colorado Department of Labor and Employment"],
+        year: "2026",
+        title: "INFO #6B: rights and obligations under the Healthy Families and Workplaces Act",
+        publisher: "Colorado Department of Labor and Employment",
+        url: "https://cdle.colorado.gov/sites/cdle/files/info_%236b_rights_and_obligations_under_hfwa_2.27.2026.pdf",
+        checked: "2026-12-27"
+    },
+
+    usCtSickLeave: {
+        authors: ["Connecticut Department of Labor"],
+        year: "2026",
+        title: "Paid sick leave FAQs",
+        publisher: "Connecticut Department of Labor",
+        url: "https://portal.ct.gov/dol/divisions/legal/connecticut-leave-programs/paid-sick-leave-faqs",
+        checked: "2026-12-27"
+    },
+
+    usIlSickLeave: {
+        authors: ["Illinois Department of Labor"],
+        year: "2026",
+        title: "Paid Leave for All Workers Act",
+        publisher: "Illinois Department of Labor",
+        url: "https://labor.illinois.gov/laws-rules/paidleave.html",
+        checked: "2026-12-27"
+    },
+
+    usMaSickLeave: {
+        authors: ["Commonwealth of Massachusetts"],
+        year: "2026",
+        title: "Massachusetts law about sick leave",
+        publisher: "Commonwealth of Massachusetts",
+        url: "https://www.mass.gov/info-details/massachusetts-law-about-sick-leave",
+        checked: "2026-12-27"
+    },
+
+    usMdSickLeave: {
+        authors: ["Maryland Department of Labor"],
+        year: "2026",
+        title: "Maryland Healthy Working Families Act: frequently asked questions",
+        publisher: "Maryland Department of Labor",
+        url: "https://labor.maryland.gov/paidleave/paidleavefaqs.shtml",
+        checked: "2026-12-27"
+    },
+
+    usMeSickLeave: {
+        authors: ["Maine Legislature"],
+        year: "2026",
+        title: "Title 26, section 637: earned paid leave",
+        publisher: "Maine Legislature",
+        url: "https://legislature.maine.gov/legis/statutes/26/title26sec637-2.pdf",
+        checked: "2026-12-27"
+    },
+
+    usMiSickLeave: {
+        authors: ["Michigan Department of Labor and Economic Opportunity"],
+        year: "2026",
+        title: "Earned Sick Time Act FAQ",
+        publisher: "Michigan Department of Labor and Economic Opportunity",
+        url: "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/frequently-asked-questions/wage-and-hour/earned-sick-time-faqs",
+        checked: "2026-12-27"
+    },
+
+    usMnSickLeave: {
+        authors: ["Minnesota Department of Labor and Industry"],
+        year: "2026",
+        title: "FAQs: earned sick and safe time",
+        publisher: "Minnesota Department of Labor and Industry",
+        url: "https://www.dli.mn.gov/sick-leave-FAQs",
+        checked: "2026-12-27"
+    },
+
+    usNeSickLeave: {
+        authors: ["Nebraska Department of Labor"],
+        year: "2026",
+        title: "Paid sick time FAQs",
+        publisher: "Nebraska Department of Labor",
+        url: "https://dol.nebraska.gov/LaborStandards/PaidSickTime/PSTFAQs",
+        checked: "2026-12-27"
+    },
+
+    usNjSickLeave: {
+        authors: ["New Jersey Department of Labor and Workforce Development"],
+        year: "2026",
+        title: "Earned sick leave",
+        publisher: "New Jersey Department of Labor and Workforce Development",
+        url: "https://www.nj.gov/labor/myworkrights/leave-benefits/sick-leave/",
+        checked: "2026-12-27"
+    },
+
+    usNmSickLeave: {
+        authors: ["New Mexico State Records Center and Archives"],
+        year: "2026",
+        title: "11.1.6 NMAC: Healthy Workplaces Act",
+        publisher: "New Mexico State Records Center and Archives",
+        url: "https://www.srca.nm.gov/parts/title11/11.001.0006.html",
+        checked: "2026-12-27"
+    },
+
+    usNvSickLeave: {
+        authors: ["Nevada Office of the Labor Commissioner"],
+        year: "2026",
+        title: "SB 312 paid leave",
+        publisher: "Nevada Office of the Labor Commissioner",
+        url: "https://labor.nv.gov/uploadedfiles/labornvgov/content/employer/sb%20312%20paid%20leave%20english.pdf",
+        checked: "2026-12-27"
+    },
+
+    usNySickLeave: {
+        authors: ["State of New York"],
+        year: "2026",
+        title: "Paid sick leave eligibility and information",
+        publisher: "State of New York",
+        url: "https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave",
+        checked: "2026-12-27"
+    },
+
+    usOrSickLeave: {
+        authors: ["Oregon Bureau of Labor and Industries"],
+        year: "2026",
+        title: "Sick time",
+        publisher: "Oregon Bureau of Labor and Industries",
+        url: "https://www.oregon.gov/boli/workers/pages/sick-time.aspx",
+        checked: "2026-12-27"
+    },
+
+    usRiSickLeave: {
+        authors: ["Rhode Island Department of Labor and Training"],
+        year: "2026",
+        title: "Rhode Island's sick and safe leave",
+        publisher: "Rhode Island Department of Labor and Training",
+        url: "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/pdf/ls/HSFWfactsheet.pdf",
+        checked: "2026-12-27"
+    },
+
+    usVtSickLeave: {
+        authors: ["Vermont Department of Labor"],
+        year: "2026",
+        title: "Vermont earned sick time law: frequently asked questions",
+        publisher: "Vermont Department of Labor",
+        url: "https://labor.vermont.gov/sites/labor/files/doc_library/Earned%20Sick%20Time%20FAQ%20modified.pdf",
+        checked: "2026-12-27"
+    },
+
+    usWaSickLeave: {
+        authors: ["Washington State Department of Labor & Industries"],
+        year: "2026",
+        title: "Paid sick leave minimum requirements",
+        publisher: "Washington State Department of Labor & Industries",
+        url: "https://lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
+        checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;
 

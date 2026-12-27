@@ -1,4 +1,4 @@
-import { figureOn, legalFigure, staffPayPeriods } from "./LegalFigures.ts";
+import { figureOn, legalFigure, legalFigureWhere, staffPayPeriods } from "./LegalFigures.ts";
 import type { Source } from "../Sources.ts";
 
 /*
@@ -59,16 +59,29 @@ export function workingWeekInfo(country: string, place: string, day: string, mon
         points.push(law.label + ": " + law.rule.hours + " hours a week" + (law.rule.hard ? ", so the box takes no more. " : ". ") + (law.note ?? ""));
         points.push({ title: "Source", source: law.source });
     } else if (country === "US") {
-        points.push("Federal law sets no limit on the hours a week; each hour past 40 is overtime.");
+        points.push("Federal law sets no limit on the hours a week. Each hour past 40 is overtime.");
     } else if (country === "CA") {
         points.push("Each province and territory sets its own hours of work.");
     }
-    const sick = legalFigure("sick-pay", country);
-    const value = sick ? (figureOn<Record<string, number>>("sick-pay", country, day)?.value ?? sick.values[0].value as Record<string, number>) : null;
+    // (A state's or province's own paid sick leave first, "US-CA", "CA-BC": the law by place proposal, 2026-12-27. One point for each thing, so the "i"
+    // reads easily: the amount, how it is earned, who it holds for, the Log.)
+    const sick = legalFigureWhere("sick-pay", country, place);
+    const value = sick ? (figureOn<Record<string, number>>("sick-pay", sick.country, day)?.value ?? sick.values[0].value as Record<string, number>) : null;
     if (sick && value) {
-        const what = value.weekly !== undefined ? "up to " + money(value.weekly) + " a week" : value.days + " days a year";
-        points.push(sick.label + ": " + what + ". " + (sick.note ?? "") + " Sick days are kept in the Log, so they are not planned or costed.");
+        const what = value.weekly !== undefined ? "up to " + money(value.weekly) + " a week"
+            : value.days !== undefined ? value.days + " days a year"
+            : value.hours !== undefined ? "up to " + value.hours + " hours a year" : "no yearly limit";
+        points.push(sick.label + ": " + what + ".");
+        if (value.per !== undefined) {
+            points.push("1 hour is earned for each " + value.per + " hours worked.");
+        }
+        if (sick.note) {
+            points.push(sick.note);
+        }
+        points.push("Sick days are kept in the Log, so they are not planned or costed.");
         points.push({ title: "Source", source: sick.source });
+    } else if (country === "US") {
+        points.push("Federal law sets no paid sick leave. Some states and cities set their own.");
     }
     return points;
 }

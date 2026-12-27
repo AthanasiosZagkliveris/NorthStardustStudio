@@ -36,7 +36,21 @@ describe("workingWeek", () => {
         expect(texts(workingWeekInfo("IE", "", "2027-03-01", money)).join(" ")).toContain("48 hours a week, so the box takes no more");
         expect(texts(workingWeekInfo("IE", "", "2027-03-01", money)).join(" ")).toContain("5 days a year");
         expect(texts(workingWeekInfo("NZ", "", "2027-03-01", money)).join(" ")).toContain("After 6 months");
-        expect(texts(workingWeekInfo("US", "TX", "2027-03-01", money))).toEqual(["Federal law sets no limit on the hours a week; each hour past 40 is overtime."]);
+        expect(texts(workingWeekInfo("US", "TX", "2027-03-01", money))).toEqual(["Federal law sets no limit on the hours a week. Each hour past 40 is overtime.", "Federal law sets no paid sick leave. Some states and cities set their own."]);
         expect(texts(workingWeekInfo("CA", "ON", "2027-03-01", money))).toEqual(["Each province and territory sets its own hours of work."]);
+    });
+
+    it("names a state's or province's own paid sick leave, one point for each thing (the law by place proposal)", () => {
+        const california = texts(workingWeekInfo("US", "CA", "2027-03-01", money));
+        expect(california).toContain("Paid sick leave (California): up to 40 hours a year.");
+        expect(california).toContain("1 hour is earned for each 30 hours worked.");
+        expect(texts(workingWeekInfo("US", "WA", "2027-03-01", money))).toContain("Paid sick leave (Washington): no yearly limit.");
+        expect(texts(workingWeekInfo("US", "WA", "2027-03-01", money))).toContain("1 hour is earned for each 40 hours worked.");
+        expect(texts(workingWeekInfo("CA", "BC", "2027-03-01", money))).toContain("Paid sick leave (British Columbia): 5 days a year.");
+        expect(texts(workingWeekInfo("CA", "QC", "2027-03-01", money))).toContain("Paid sick days (Quebec): 2 days a year.");
+        // (No point holds a semicolon or an em dash: owner, 2026-12-27.)
+        for (const place of ["CA", "NY", "WA", "NE", "AK"]) {
+            expect(texts(workingWeekInfo("US", place, "2027-03-01", money)).join(" ")).not.toMatch(/[;—]/);
+        }
     });
 });
