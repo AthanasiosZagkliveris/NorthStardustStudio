@@ -361,6 +361,12 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     every figure as it was. WRITE_GOLDEN=1.
     2026-12-27 (owner, 03:00 UTC+2, "Which shops sell it? - Needs to be tailored out"): a Physical product picked up from your shop no longer ticks Your own
     shop or studio again (Questions 16, O40); Lumen's throws drop the tick. Only the export's words moved; every figure as it was. WRITE_GOLDEN=1.
+    2026-12-27, the cards each Offering makes (owner's go, 06:33 UTC+2): Lumen's Weaving on the looms is Make the products: Handwoven Throws, from 18 March
+    (two weeks before the opening, by April's sales and each throw's 0.4 weeks), so the opening stock is 7 throws at £1,200 (was 12 from Weave the first
+    throws, gone); Source yarns and Order yarn, frames, tea and cake are Find suppliers & agree terms and Suppliers & stock for the throws; the workshops'
+    Prepare the service, Set up & clear away sessions and Suppliers & stock and the throws' Set up the workshop are new. Quillfield's audit guide,
+    handover pack and monitoring are each Prepare the service, and its Discovery calls and proposals are three Quote & agree the work cards (the same 29
+    hours a month). WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

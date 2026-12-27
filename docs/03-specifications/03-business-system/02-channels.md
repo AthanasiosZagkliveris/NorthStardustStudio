@@ -846,20 +846,20 @@ The channels plan, Part B (owner, 2026-12-19 00:27 UTC+2: channels make only the
 
 | Card | Where it stands | Rhythm | Subchannels |
 | --- | --- | --- | --- |
-| A1 Promote on social media and in groups | Offering's Capability, Marketing | Weekly, from the Plan Start | Social Media, Community, Online / Live › Live Stream |
+| A1 Promote on social media and in groups | Offering's Capability, Marketing | Weekly, Before Opening Date | Social Media, Community, Online / Live › Live Stream |
 | A2 Online representation | Offering's Capability, Sales | Weekly, from the Opening | Website (its pages), Marketplace, Online Reviews |
 | A3 Customer communication | Offering's Capability, Sales | Daily, from the Opening | Email, Phone & Messaging, Online / Live (calls, webinars), File Delivery, Samples & Trials (trials, demos), Website › Contact Page and Live Chat, Referral & Affiliates › Customer Referral |
 | A4 Operating a studio or shop | Offering's Capability, Sales; Infrastructure, Operational when its places serve every Offering | Weekly, from the Opening | In Person › Studio / Shop and Pickup / Collection |
-| A5 Markets, fairs and events | Offering's Capability, Marketing | Monthly, from the Plan Start | In Person (markets, fairs, events), Samples & Trials › Taster Session / Free Class |
+| A5 Markets, fairs and events | Offering's Capability, Marketing | Monthly, Before Opening Date | In Person (markets, fairs, events), Samples & Trials › Taster Session / Free Class |
 | A6 Visit customers and trade buyers | Offering's Capability, Sales | Monthly, from the Opening | Retail & Wholesale, In Person › Sales Visit and Customer Location |
 | A7 Pack and send orders | Offering's Capability, Sales | Weekly, from the Opening | Physical Delivery, Samples & Trials › Free Sample |
 | A8 Bookkeeping | Infrastructure, Operational | Monthly, from the Opening | Direct Payment (invoice, transfer, link, card, cash) |
-| A9 Collaborations | Offering's Capability, Marketing | Monthly, from the Plan Start | Referral & Affiliates (Referral Partner, Affiliate, Influencer) |
-| A10 Run adverts and printed mail | Offering's Capability, Marketing | Monthly, from the Plan Start | Advertising, Print & Mail |
+| A9 Collaborations | Offering's Capability, Marketing | Monthly, Before Opening Date | Referral & Affiliates (Referral Partner, Affiliate, Influencer) |
+| A10 Run adverts and printed mail | Offering's Capability, Marketing | Monthly, Before Opening Date | Advertising, Print & Mail |
 
 "Other" and a category the founder named make no card.
 
-- **Made by itself, once.** A subchannel makes its card when it appears (from an answer or by hand): a routine named as above, its Description the subchannels it serves ("Instagram and Pinterest"), its Offerings the subchannels' Offerings, its start the Plan Start or the Opening. The card is recorded as made (`channelActivitiesMade`), so one the founder deletes is not made again.
+- **Made by itself, once.** A subchannel makes its card when it appears (from an answer or by hand): a routine named as above, its Description the subchannels it serves ("Instagram and Pinterest"), its Offerings the subchannels' Offerings, its Starts Before Opening Date (the plan's first day) or the Opening Date. The card is recorded as made (`channelActivitiesMade`), so one the founder deletes is not made again.
 - **Kept in step while untouched.** While the card keeps its name, its Offerings follow the subchannels' while it has no hours, Team or resources, and its Description while the app wrote it; when the last subchannel under it goes, an untouched card goes with it. A card the founder edited stays, whatever the channels do.
 - **Its look (owner, 2026-12-19 11:46 UTC+2).** A card the channels made is drawn as every card a channel makes (Infrastructure & Capability s4, "Channel-made cards"): in the channel's teal (`CHANNEL_TILE_HUE`), its tile line teal too; its name is shown, not typed (the work's own name, so it stays in step), the title's "i" glued to its last word. Its other fields, and its x, stay the founder's.
 - **Hours.** A made card asks for its hours: it is incomplete (Review) until they are typed.

@@ -3211,65 +3211,6 @@
                     }
                   },
                   {
-                    "id": "activity-qf-calls-admin",
-                    "category": "operational",
-                    "name": "Discovery calls and proposals",
-                    "description": "",
-                    "performerIds": [
-                      "founder-q7m2x4ke"
-                    ],
-                    "responsibleId": "founder-q7m2x4ke",
-                    "completed": false,
-                    "offeringIds": [],
-                    "type": "",
-                    "madeBy": "",
-                    "timing": "routine",
-                    "frequency": "monthly",
-                    "startDate": "2027-02-01",
-                    "endDate": "",
-                    "startsOn": "opening",
-                    "offeringShares": {},
-                    "resources": [],
-                    "performerPeople": {},
-                    "hours": {
-                      "founder-q7m2x4ke": "29"
-                    },
-                    "placements": {
-                      "founder-q7m2x4ke": {
-                        "slots": [
-                          {
-                            "id": "slot-qf-calls-1",
-                            "hours": "7.25",
-                            "times": "1",
-                            "start": "",
-                            "on": "2-wed"
-                          },
-                          {
-                            "id": "slot-qf-calls-2",
-                            "hours": "7.25",
-                            "times": "1",
-                            "start": "",
-                            "on": "3-wed"
-                          },
-                          {
-                            "id": "slot-qf-calls-3",
-                            "hours": "7.25",
-                            "times": "1",
-                            "start": "",
-                            "on": "4-wed"
-                          },
-                          {
-                            "id": "slot-qf-calls-4",
-                            "hours": "7.25",
-                            "times": "1",
-                            "start": "",
-                            "on": "3-fri"
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  {
                     "id": "activity-qf-books",
                     "category": "operational",
                     "name": "Bookkeeping",
@@ -4121,8 +4062,8 @@
                 {
                   "id": "activity-a8u2d5kx",
                   "category": "production",
-                  "name": "Create audit guide",
-                  "description": "The interview guide: standard questions, a workflow scoring sheet and a roadmap report template.",
+                  "name": "Prepare the service: AI Workflow Audit",
+                  "description": "Get your equipment ready, and write your method, questions and report templates.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4142,13 +4083,14 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "16"
-                  }
+                  },
+                  "offeringActivity": "prepare:offering-a4k9r2td"
                 },
                 {
                   "id": "activity-b1h6q3zr",
                   "category": "production",
-                  "name": "Define handover pack",
-                  "description": "Documentation template, training checklist and a 30-day fix window.",
+                  "name": "Prepare the service: Automation Build",
+                  "description": "Get your equipment ready, and set up your method, templates and tools.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4168,13 +4110,14 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "12"
-                  }
+                  },
+                  "offeringActivity": "prepare:offering-b7w3m5qx"
                 },
                 {
                   "id": "activity-c5m9r7wj",
                   "category": "production",
-                  "name": "Set up monitoring",
-                  "description": "Retainer monitoring: error alerts from Make and Zapier into one dashboard, and a monthly usage report template.",
+                  "name": "Prepare the service: Automation Care Retainer",
+                  "description": "Get your equipment ready, and write the checklist and set up the kit.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4199,7 +4142,8 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "24"
-                  }
+                  },
+                  "offeringActivity": "prepare:offering-c2p8j6nv"
                 },
                 {
                   "id": "activity-l8i3n6kd",
@@ -4457,7 +4401,7 @@
                   "frequency": "monthly",
                   "startDate": "2027-01-01",
                   "endDate": "",
-                  "startsOn": "plan",
+                  "startsOn": "before",
                   "offeringShares": {
                     "offering-a4k9r2td": "34",
                     "offering-b7w3m5qx": "33",
@@ -4483,6 +4427,90 @@
                     }
                   },
                   "channelActivity": "A5"
+                },
+                {
+                  "id": "activity-qf-quote-audit",
+                  "category": "sales",
+                  "name": "Quote & agree the work: AI Workflow Audit",
+                  "description": "Talk through what each client needs, price the work, send the quote or proposal, then agree and sign the terms.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-a4k9r2td"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "quote:offering-a4k9r2td",
+                  "hours": {
+                    "founder-q7m2x4ke": "2.75"
+                  }
+                },
+                {
+                  "id": "activity-qf-quote-build",
+                  "category": "sales",
+                  "name": "Quote & agree the work: Automation Build",
+                  "description": "Talk through what each client needs, price the work, send the quote or proposal, then agree and sign the terms.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-b7w3m5qx"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "quote:offering-b7w3m5qx",
+                  "hours": {
+                    "founder-q7m2x4ke": "2.75"
+                  }
+                },
+                {
+                  "id": "activity-qf-quote-care",
+                  "category": "sales",
+                  "name": "Quote & agree the work: Automation Care Retainer",
+                  "description": "Talk through what each client needs, price the work, send the quote or proposal, then agree and sign the terms.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-c2p8j6nv"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "quote:offering-c2p8j6nv",
+                  "hours": {
+                    "founder-q7m2x4ke": "1.25"
+                  }
                 }
               ],
               "professionals": [
@@ -4863,6 +4891,14 @@
               "A5",
               "A8",
               "A9"
+            ],
+            "offeringActivitiesMade": [
+              "prepare:offering-a4k9r2td",
+              "quote:offering-a4k9r2td",
+              "prepare:offering-b7w3m5qx",
+              "quote:offering-b7w3m5qx",
+              "prepare:offering-c2p8j6nv",
+              "quote:offering-c2p8j6nv"
             ]
           }
         },

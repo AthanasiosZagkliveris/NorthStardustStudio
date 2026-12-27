@@ -211,10 +211,10 @@ describe("the Taskbook", () => {
         expect([...week.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
         expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
-        const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Weaving on the looms, Oliver Grant"));
+        const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant"));
         // (Oliver weaves 11:30 to 13:30 and 14:00 to 17:00 around the examples' break; the First Tuesday's change keeps only his morning, so three afternoons show.)
-        expect(weaving).toContain("Weaving on the looms, Oliver Grant, 11:30 to 13:30, 02:00 Hrs");
-        expect(weaving.filter(label => label === "Weaving on the looms, Oliver Grant, 14:00 to 17:00, 03:00 Hrs")).toHaveLength(3);
+        expect(weaving).toContain("Make the products: Handwoven Throws, Oliver Grant, 11:30 to 13:30, 02:00 Hrs");
+        expect(weaving.filter(label => label === "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:00, 03:00 Hrs")).toHaveLength(3);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
         expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday", "Second Wednesday", "Last Friday"]);

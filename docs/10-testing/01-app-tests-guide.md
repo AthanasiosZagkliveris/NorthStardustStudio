@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,047 tests in 296 files.**
+**3,056 tests in 298 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,391 | 120 |
+| [Business rules](#business-rules-every-test) | 1,400 | 122 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2062,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,391 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+122 files, 1,400 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 540 tests)
 
@@ -2966,7 +2966,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,487; Quillfield has none) (the opening stock plan, C4)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 7 throws, £1,200; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -2995,7 +2995,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps every row, different items in different amounts, a row being typed too
   - has no rows where nothing was typed
 
-### src/framework/engine/capability/ (9 files, 61 tests)
+### src/framework/engine/capability/ (11 files, 70 tests)
 
 #### activityHours.test.ts (5)
 
@@ -3022,6 +3022,24 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **dates away** (2)
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
   - lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook
+
+#### offeringActivities.test.ts (7)
+
+- **the cards each Offering's answers make** (5)
+  - by Type and answers
+  - makes them named for the Offering, in their places, dated
+  - follows the Offering's name and answers; goes while untouched, stays once edited
+  - a card the founder deleted is not made again for that Offering
+  - the founder's own card can stand in its place
+- **the dates Tiles works out** (2)
+  - makes the first month's sales before the opening, at the making's rate, and orders the Lead weeks before
+  - names a card that starts before the one it waits for has ended
+
+#### offeringActivityHelp.test.ts (2)
+
+- **what an Offering-made card often needs (owner, 2026-12-27 06:56 UTC+2)** (2)
+  - lists a Service's preparation by what they have at the end
+  - lists the making by the product's kind, and a common list for the rest
 
 #### partnerGroups.test.ts (4)
 
@@ -4015,7 +4033,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 7 throws, £797.40 of materials and £402.46 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved

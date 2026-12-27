@@ -11,7 +11,7 @@ import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, firstMonthUnits, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -19,6 +19,9 @@ import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
 import PeriodCell from "../../fields/PeriodCell.tsx";
 import { capabilityCards, resourceChannels, withLinkedExistingCard, withoutChannelLink } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { cardsToUseInstead, channelActivityById, channelActivitySources, untouchedChannelActivity, usedInstead } from "../../../../framework/engine/channels/channelActivities.ts";
+import { cardsToUseForOffering, offeringActivityOf, offeringWorkOf, untouchedOfferingActivity, usedOfferingInstead } from "../../../../framework/engine/capability/offeringActivities.ts";
+import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
+import { madeCardHelp } from "../../../../framework/engine/capability/offeringActivityHelp.ts";
 import { channelCards, channelFacts } from "../../tiles/channelInventory.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
@@ -191,8 +194,10 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart), rampPlan, capability,
-        openingStockInputOf(foundation, openingDate));
+    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart);
+    const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate));
+    /** Each Offering's sales in the Opening Date's month: what Make the products makes before the opening (madeCardDates). */
+    const firstMonthSales = firstMonthUnits(rampRevenue, rampPlan.planStart, openingDate);
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
         Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group are hidden where they hold no card: never deleted, back when a Type or form changes.
@@ -274,6 +279,33 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
             title: [made.work, ...links, ...instead],
             resources: list("Resources", made.resources),
             team: list("Partners and suppliers", made.team)
+        };
+    }
+    /**
+     * THE "i" OF AN ACTIVITY CARD AN OFFERING MADE (the Offering-made cards plan, steps 2 and 3), undefined on every other card: beside the title, what the work
+     * is, then the founder's cards that may stand in its place ("Use an existing activity"); beside Resources and Team, what this work often needs, by the
+     * Offering's Type and kind (madeCardHelp).
+     */
+    function offeringActivityInfo(activity: BusinessActivityValue): { title: InfoPoint[]; resources: InfoPoint[]; team: InfoPoint[] } | undefined {
+        const of = offeringActivityOf(activity);
+        if (!of) {
+            return undefined;
+        }
+        const instead: InfoPoint[] = untouchedOfferingActivity(activity)
+            ? cardsToUseForOffering(capability, activity).map(own => ({
+                title: own.name.trim(),
+                text: "(use it instead: this card goes and is not made again)",
+                onOpen: () => onChange(usedOfferingInstead(capability, activity.id, own.id))
+            }))
+            : [];
+        const offering = offeringWorkOf(businessFoundationSegments(foundation), segmentIdentityOf(asLegalEntityValue(legalEntity).organisation)).find(entry => entry.id === of.offeringId);
+        const help = offering ? madeCardHelp(of.made.id, offering.type, offering.answers) : undefined;
+        // (One sentence: the first in its capital, the rest from a small letter, "A venue (Site Hire), an assistant tutor or instructor.")
+        const sentence = (entries: readonly string[]) => entries.map((entry, at) => at === 0 ? entry : entry.charAt(0).toLowerCase() + entry.slice(1)).join(", ");
+        return {
+            title: [activity.description.trim() || of.made.name, ...instead],
+            resources: help && help.resources.length > 0 ? ["Resources this work often needs: " + sentence(help.resources).replace(/^./, c => c.toLowerCase()) + "."] : [],
+            team: help && help.team.length > 0 ? ["Partners and suppliers this work often needs: " + sentence(help.team).replace(/^./, c => c.toLowerCase()) + "."] : []
         };
     }
     /** The channel a card is linked to, by its link: "Social Media › Instagram", opening the channel's card on Customer Engagement. */
@@ -1087,6 +1119,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return billingOf(place, groupId, optionId) === "percentage" && cost.price.trim() === "" && rate !== "" ? { ...cost, price: rate } : cost;
     }
 
-    return { channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
+    return { offeringActivityInfo, firstMonthSales, channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
 
 }

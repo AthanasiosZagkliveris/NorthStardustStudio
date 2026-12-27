@@ -52,7 +52,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { channelActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
     /** The path that opens an Offering's card on Foundation & Engagement: the Offering, then its Segment. */
     function offeringPath(offeringId: string): string[] {
         const segment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === offeringId));
@@ -412,7 +412,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             <>
             <OptionalField
                 label="Resources"
-                info={[...(channelActivityInfo(activity)?.resources ?? []), ...ACTIVITY_RESOURCES_HELP]}
+                info={[...(channelActivityInfo(activity)?.resources ?? offeringActivityInfo(activity)?.resources ?? []), ...ACTIVITY_RESOURCES_HELP]}
                 inline
                 filled={activity.resources.some(entry => entry.id !== "")}
                 onClear={() => onActivity({ resources: [] })}
