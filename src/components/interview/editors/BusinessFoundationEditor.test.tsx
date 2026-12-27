@@ -297,7 +297,12 @@ describe("BusinessFoundationEditor asks the questions that left Positioning", ()
         }
         render(<Held identity={{ ...proxy, buyerCategory: ["b2c:direct"], endUser: [] }} saved={saved} />);
         fireEvent.click(toggles(/Profile 1$/)[0]);
-        expect(heads()).toEqual(expect.arrayContaining(["Description", "Motivations", "Needs"]));
+        // (Needs sits in Motivations, between Challenges and Objections: the Profile & Segment plan, change 1.)
+        expect(heads()).toEqual(expect.arrayContaining(["Description", "Motivations"]));
+        expect(heads()).not.toContain("Needs");
+        const boxes = screen.getAllByRole("heading", { level: 4 }).map(heading => (heading.textContent ?? "").trim().replace(/i$/, ""));
+        expect(["Goals", "Challenges", "Needs", "Objections"].map(title => boxes.indexOf(title))).toEqual([...["Goals", "Challenges", "Needs", "Objections"].map(title => boxes.indexOf(title))].sort((a, b) => a - b));
+        expect(boxes).toEqual(expect.arrayContaining(["Goals", "Challenges", "Needs", "Objections"]));
         expect(heads()).not.toContain("The end user");
         expect(screen.getByRole("group", { name: "What does this person want to achieve?" })).toBeTruthy();
         expect(screen.queryByLabelText("How old is the end user?")).toBeNull();

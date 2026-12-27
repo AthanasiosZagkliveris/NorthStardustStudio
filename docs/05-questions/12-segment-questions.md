@@ -1,4 +1,4 @@
-# 12. The Segment's questions: every question and option as built
+# 12. The Segment's questions: every question and option
 
 Status: **specification**, written 2026-11-01. Every question of the Segment card in the order it is asked, with its control, when it is asked, its options and what its "i" says. Since 2026-11-08 (owner, "Move all three") the end user's outcome was asked here (The end user, 9); the same day it moved on to each Profile's end-user part (Questions 13, 2.1, E4: owner, 2026-11-08, "If the buyer is proxy, the profile should contain questions for both buyer and end user."), where the answer saved here is its start. The Segment holds its Differentiation, asked once under its Competitors (Questions 14, K14). **Who the questions are about:** the questions are written for "your customers" (a direct buyer); when the buyer is a Proxy or Dual-Intent buyer, the buyer's boxes say "your buyers" and the end user's box says "your end users" (`segmentWho`).
 
@@ -9,7 +9,7 @@ The rules that hold for all of them: a radio is one choice, ticks are several (w
 
 
 
-**Connections.** Under each question: *Comes from* is what it takes from Identity or from the Segment's own earlier answers (built); *Read by* is what reads it. Built: the Market document and the export list every answer as it stands once settled against Identity as it is now (an answer to a question Identity no longer asks, or to an option it no longer offers, is left out of them at once, and is removed from the Segment on its next choice), the Business Plan's Market Analysis counts as covered when a market question is answered, and the Segment's own questions follow one another as stated. *Not built yet* is what the design plans to read it (Questions 2, 6.3a and 6.5; Guide 3, section 8.3): until it is built, nothing else reads the answer.
+**Connections.** Under each question: *Comes from* is what it takes from Identity or from the Segment's own earlier answers (built); *Read by* is what reads it. Built: the Market document and the export list every answer as it stands once settled against Identity as it is now (an answer to a question Identity no longer asks, or to an option it no longer offers, is left out of them at once, and is removed from the Segment on its next choice), the Business Plan's Market Analysis counts as covered when a market question is answered, and the Segment's own questions follow one another as stated. *Not built yet* is what the design plans to read it (Questions 2, 6.3a and 6.5; Guide 2, section 8.3): until it is built, nothing else reads the answer.
 
 **Built (2026-11-04; owner, 2026-11-04): degree and comfort questions use the 1 to 5 rating unless named ranges exist.** A question that asks how comfortable people are with something, or a level or degree (how high, how fast, how crowded), becomes a rating from 1 to 5 (`RatingScale`, Design 4): the numbers 1 to 5 over its five rounds, and what 1 and 5 mean in its "i" ("1 = Uneasy, 5 = Confident."; owner, 2026-11-04: an end word could stand over two rounds), after what the options mean and before the reference (owner, 2026-11-16). A question whose options name ranges or kinds keeps its options. Each changed question says how answers saved before it was a rating are read (`asSegmentAnswers`, `SegmentQuestions.ts`); the documents print a rating as "1 of 5 (Uneasy)" or "3 of 5", the word only at 1 and 5 (`ratingWords`).
 
@@ -371,21 +371,15 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 ### 2. How do your customers like to socialise?
 
-- **Control:** one choice (a radio).
+- **Control:** a 1 to 5 rating (`RatingField`, Interface 1), from one end to the other as the gender mix is (owner's go 2026-12-26 23:16 UTC+2; Vagias, 2006).
 - **Asked when:** The buyer is people.
-- **Options:**
-  - Mostly online (gaming, community servers, chat apps)
-  - Online & in person
-  - Mostly in person (events, hospitality, clubs, sports)
-  - ("Mostly on their own" removed, owner 2026-11-04: it contradicted the question, which asks how they socialise, and nothing read it; a saved answer of it is dropped when read.)
+- **Options:** 1 Online · 2 Mostly online · 3 Online & in person · 4 Mostly in person · 5 In person. A saved answer keeps its words: Mostly online reads as 2, Online & in person as 3, Mostly in person as 4.
 - **The "i" says:**
   - Where they spend their free time. It decides how they meet brands and products.
-  - Mostly online: gaming, community servers, chat apps
-  - Mostly in person: events, hospitality, clubs, sports
+  - Rated 1, online; 2, mostly online (gaming, community servers, chat apps); 3, online & in person; 4, mostly in person (events, hospitality, clubs, sports); 5, in person.
 - **Connections:**
   - *Comes from:* Early Positioning: the relationship (people).
-  - *Read by (built):* The Market document and the export; the Profile's C4 (events) is asked when this is Online & in person or Mostly in person (Questions 13).
-  - *Read by (not built yet):* The Profile's social and interest hubs.
+  - *Read by (built):* The Market document and the export; where they discover new products (3), ordered: 1 or 2 puts Online communities / forums and Creators / influencers / experts first, 4 or 5 Friends, family & colleagues, Events / trade shows and Seeing it in person / passing by first, 3 orders nothing (after share none and online comfort 1 or 2, before the reach); the Profile's C4 (events) is asked at 3 to 5, and C3 puts Discord and Reddit first at 1 or 2 (Questions 13).
 
 ### 5. What makes your customers go shopping?
 

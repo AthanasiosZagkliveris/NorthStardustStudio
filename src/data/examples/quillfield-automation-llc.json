@@ -16,8 +16,9 @@
             "missionWho": "small professional firms in the north-east United States",
             "missionWhat": "build reliable automations that fit how they work",
             "missionWhy": "they get back the hours they lose to repetitive admin",
-            "visionCustomers": "every small firm uses automation as safely as a large one",
-            "visionBusiness": "a trusted name for practical automation, with a small team of specialists"
+            "missionAlso": "their staff, who spend their days on skilled client work in place of copying data",
+            "visionCustomers": "every small firm will use automation and AI as safely and confidently as a large one",
+            "visionBusiness": "a trusted name for practical automation, with a small team of specialists and hundreds of client firms"
           }
         },
         {
@@ -3238,31 +3239,59 @@
                         "slots": [
                           {
                             "id": "slot-qf-calls-1",
-                            "on": "2-wed",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
-                            "start": ""
+                            "start": "",
+                            "on": "2-wed"
+                          },
+                          {
+                            "id": "slot-qf-calls-1-pm",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00",
+                            "on": "2-wed"
                           },
                           {
                             "id": "slot-qf-calls-2",
-                            "on": "3-wed",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
-                            "start": ""
+                            "start": "",
+                            "on": "3-wed"
+                          },
+                          {
+                            "id": "slot-qf-calls-2-pm",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00",
+                            "on": "3-wed"
                           },
                           {
                             "id": "slot-qf-calls-3",
-                            "on": "4-wed",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
-                            "start": ""
+                            "start": "",
+                            "on": "4-wed"
+                          },
+                          {
+                            "id": "slot-qf-calls-3-pm",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00",
+                            "on": "4-wed"
                           },
                           {
                             "id": "slot-qf-calls-4",
-                            "on": "3-fri",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
-                            "start": ""
+                            "start": "",
+                            "on": "3-fri"
+                          },
+                          {
+                            "id": "slot-qf-calls-4-pm",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00",
+                            "on": "3-fri"
                           }
                         ]
                       }
@@ -3292,20 +3321,20 @@
                     "hours": {
                       "founder-q7m2x4ke": "4"
                     },
-                    "channelActivity": "A8",
                     "placements": {
                       "founder-q7m2x4ke": {
                         "slots": [
                           {
                             "id": "slot-qf-books-1",
-                            "on": "first-working",
                             "hours": "4",
                             "times": "1",
-                            "start": ""
+                            "start": "",
+                            "on": "first-working"
                           }
                         ]
                       }
-                    }
+                    },
+                    "channelActivity": "A8"
                   },
                   {
                     "id": "activity-task-jordan-domain",
@@ -3335,11 +3364,11 @@
                         "slots": [
                           {
                             "id": "slot-qf-domain-1",
-                            "on": "2-thu",
-                            "month": "12",
                             "hours": "0.25",
                             "times": "1",
-                            "start": ""
+                            "start": "15:45",
+                            "on": "2-thu",
+                            "month": "12"
                           }
                         ]
                       }
@@ -4242,10 +4271,17 @@
                       "slots": [
                         {
                           "id": "slot-qf-social-1",
-                          "on": "2-thu",
-                          "hours": "6",
+                          "hours": "4.25",
                           "times": "1",
-                          "start": ""
+                          "start": "",
+                          "on": "2-thu"
+                        },
+                        {
+                          "id": "slot-qf-social-1-pm",
+                          "hours": "1.75",
+                          "times": "1",
+                          "start": "14:00",
+                          "on": "2-thu"
                         }
                       ]
                     }
@@ -4420,20 +4456,20 @@
                   "hours": {
                     "founder-q7m2x4ke": "2"
                   },
-                  "channelActivity": "A2",
                   "placements": {
                     "founder-q7m2x4ke": {
                       "slots": [
                         {
                           "id": "slot-qf-online-1",
-                          "on": "2-fri",
                           "hours": "2",
                           "times": "1",
-                          "start": ""
+                          "start": "",
+                          "on": "2-fri"
                         }
                       ]
                     }
-                  }
+                  },
+                  "channelActivity": "A2"
                 },
                 {
                   "id": "activity-qf-events",
@@ -4468,20 +4504,20 @@
                   "hours": {
                     "founder-q7m2x4ke": "2"
                   },
-                  "channelActivity": "A5",
                   "placements": {
                     "founder-q7m2x4ke": {
                       "slots": [
                         {
                           "id": "slot-qf-events-1",
-                          "on": "4-fri",
                           "hours": "2",
                           "times": "1",
-                          "start": ""
+                          "start": "",
+                          "on": "4-fri"
                         }
                       ]
                     }
-                  }
+                  },
+                  "channelActivity": "A5"
                 }
               ],
               "professionals": [
@@ -4675,7 +4711,7 @@
             },
             "openingHours": {
               "from": "09:00",
-              "to": "17:00",
+              "to": "17:30",
               "days": {
                 "mon": {
                   "open": true,
@@ -4729,6 +4765,85 @@
             "usualStarts": {
               "founder-q7m2x4ke": "09:00"
             },
+            "taskbookChanges": [
+              {
+                "id": "change-qf-calls-training-1",
+                "section": "events",
+                "activityId": "activity-qf-calls-admin",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 7.25,
+                "date": "2027-04-14",
+                "moveTo": "2027-04-13"
+              },
+              {
+                "id": "change-qf-calls-training-2",
+                "section": "events",
+                "activityId": "activity-qf-calls-admin",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 7.25,
+                "date": "2027-04-16",
+                "moveTo": "2027-04-12"
+              },
+              {
+                "id": "change-qf-calls-juneteenth",
+                "section": "events",
+                "activityId": "activity-qf-calls-admin",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 7.25,
+                "date": "2027-06-18",
+                "moveTo": "2027-06-17"
+              },
+              {
+                "id": "change-qf-social-holiday",
+                "section": "events",
+                "activityId": "activity-l8i3n6kd",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 6,
+                "date": "2027-07-08",
+                "moveTo": "2027-07-15"
+              },
+              {
+                "id": "change-qf-online-holiday",
+                "section": "events",
+                "activityId": "activity-qf-online",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 2,
+                "date": "2027-07-09",
+                "moveTo": "2027-07-12"
+              },
+              {
+                "id": "change-qf-social-veterans",
+                "section": "events",
+                "activityId": "activity-l8i3n6kd",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 6,
+                "date": "2027-11-11",
+                "moveTo": "2027-11-15"
+              },
+              {
+                "id": "change-qf-events-thanksgiving",
+                "section": "events",
+                "activityId": "activity-qf-events",
+                "personId": "founder-q7m2x4ke",
+                "hours": "",
+                "start": "",
+                "basis": 2,
+                "date": "2027-11-26",
+                "moveTo": "2027-11-24"
+              }
+            ],
             "skillsNeeded": [
               "bookkeeping",
               "legal",
@@ -4747,85 +4862,6 @@
               "A5",
               "A8",
               "A9"
-            ],
-            "taskbookChanges": [
-              {
-                "id": "change-qf-calls-training-1",
-                "section": "events",
-                "activityId": "activity-qf-calls-admin",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-04-14",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-04-13",
-                "basis": 7.25
-              },
-              {
-                "id": "change-qf-calls-training-2",
-                "section": "events",
-                "activityId": "activity-qf-calls-admin",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-04-16",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-04-12",
-                "basis": 7.25
-              },
-              {
-                "id": "change-qf-calls-juneteenth",
-                "section": "events",
-                "activityId": "activity-qf-calls-admin",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-06-18",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-06-17",
-                "basis": 7.25
-              },
-              {
-                "id": "change-qf-social-holiday",
-                "section": "events",
-                "activityId": "activity-l8i3n6kd",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-07-08",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-07-15",
-                "basis": 6
-              },
-              {
-                "id": "change-qf-online-holiday",
-                "section": "events",
-                "activityId": "activity-qf-online",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-07-09",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-07-12",
-                "basis": 2
-              },
-              {
-                "id": "change-qf-social-veterans",
-                "section": "events",
-                "activityId": "activity-l8i3n6kd",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-11-11",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-11-15",
-                "basis": 6
-              },
-              {
-                "id": "change-qf-events-thanksgiving",
-                "section": "events",
-                "activityId": "activity-qf-events",
-                "personId": "founder-q7m2x4ke",
-                "date": "2027-11-26",
-                "hours": "",
-                "start": "",
-                "moveTo": "2027-11-24",
-                "basis": 2
-              }
             ]
           }
         },

@@ -12,17 +12,15 @@ const segmentQuestion = (id: string) => SEGMENT_QUESTIONS.find(entry => entry.id
 
 describe("the Segment's long lists", () => {
 
-    it("offers every marketplace that sells in the country, whatever the Offerings' forms (owner, 2026-12-23: the Segment narrows the Offering), Other always", () => {
-        const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
-        expect(offered(["physical"])).toEqual(offered([]));
-        expect(offered(["service"])).toEqual(offered([]));
+    it("offers every marketplace that sells in the country (owner, 2026-12-26 22:47 UTC+2: the Offering never shapes the Segment), Other always", () => {
+        const offered = () => ids(segmentOptions(segmentQuestion("marketplaces"), {}, OPEN, false));
         // (K1, 2026-12-23: the 43 marketplaces of the plan's 2.2, Faire for businesses only, five waiting for their fees (Wolf & Badger, OnBuy, Redbubble,
         // Skillshare, Domestika); Other. Vimeo On Demand and Substack, not marketplaces, removed from the list (owner, 2026-12-24 22:41 UTC+2).)
-        expect(offered([])).toHaveLength(40);
-        expect(offered([])).not.toContain("faire");
-        expect(offered([])).not.toContain("vimeo");
-        expect(offered([])).not.toContain("substack");
-        expect(offered([])[offered([]).length - 1]).toBe("other");
+        expect(offered()).toHaveLength(40);
+        expect(offered()).not.toContain("faire");
+        expect(offered()).not.toContain("vimeo");
+        expect(offered()).not.toContain("substack");
+        expect(offered()[offered().length - 1]).toBe("other");
     });
 
 });

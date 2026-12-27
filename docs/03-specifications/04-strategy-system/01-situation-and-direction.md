@@ -1,4 +1,4 @@
-# 4. Strategy System — Situation & Direction
+# Strategy System: Situation & Direction
 
 Status: **current design**, written 2026-11-20. The Strategy System's one page and its one chapter: the four Master Tiles, what each asks, the cards of the Strategic Period, what the page reads and writes, and the rules it follows. The questions, their options and "i" are Questions 21's; the layout is the rulebook's; this file names them and does not repeat them.
 

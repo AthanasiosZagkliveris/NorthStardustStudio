@@ -106,10 +106,10 @@ describe("the Taskbook", () => {
         } finally {
             vi.useRealTimers();
         }
-        // (Oliver's bookkeeping is arranged on the First Tuesday, 5 January, from 13:30, after his morning's work, in one block; the accountant, a partner, is not
+        // (Oliver's bookkeeping is arranged on the First Tuesday, 5 January, from 14:00, after his morning's work and the 13:30 to 14:00 break, in one block; the accountant, a partner, is not
         // in the Taskbook (owner, 2026-12-21); the workshop Saturdays go to one of the founders a week.)
         const days = taskbookPlanDays(id, "2027-01-01", "2027-01-10");
-        expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["founder-z2jgpf8v", "2027-01-05", "13:30", "16:30"]]);
+        expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["founder-z2jgpf8v", "2027-01-05", "14:00", "17:00"]]);
         expect(days.some(day => day.activityId === "activity-lm-bookkeeping" && day.pastClosing)).toBe(false);
         expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
@@ -165,7 +165,7 @@ describe("the Taskbook", () => {
         const market = overview.days.find(day => day.date === "2026-11-28")!;
         expect(market.entries.find(entry => entry.kind === "added")).toMatchObject({ personId: "founder-3aux8uyh", done: 6 });
         const monday = overview.days.find(day => day.date === "2026-12-21")!;
-        expect(monday.open["founder-z2jgpf8v"]).toBe(8);
+        expect(monday.open["founder-z2jgpf8v"]).toBe(8.5);
         vi.useFakeTimers({ toFake: ["Date"] });
         vi.setSystemTime(new Date("2026-12-18T12:00:00"));
         try {
@@ -197,7 +197,7 @@ describe("the Taskbook", () => {
         const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
         expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 01:00 hour from 09:30, Tuesday 01:30 hours from 09:30, Wednesday 01:30 hours from 09:30, Thursday 02:00 hours from 09:30");
         // (Arranged in the Taskbook's rows: each row's day, its Hrs and its own Start.)
-        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 03:00 hours from 13:30");
+        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 03:00 hours from 14:00");
     });
 
 
@@ -209,8 +209,9 @@ describe("the Taskbook", () => {
         expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
         const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Weaving on the looms, Oliver Grant"));
-        expect(weaving).toContain("Weaving on the looms, Oliver Grant, 11:30 to 16:30, 05:00 Hrs");
-        expect(weaving.some(label => label.includes("02:00 Hrs"))).toBe(false);
+        // (Oliver weaves 11:30 to 13:30 and 14:00 to 17:00 around the examples' break; the First Tuesday's change keeps only his morning, so three afternoons show.)
+        expect(weaving).toContain("Weaving on the looms, Oliver Grant, 11:30 to 13:30, 02:00 Hrs");
+        expect(weaving.filter(label => label === "Weaving on the looms, Oliver Grant, 14:00 to 17:00, 03:00 Hrs")).toHaveLength(3);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
         expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday", "Second Wednesday", "Last Friday"]);

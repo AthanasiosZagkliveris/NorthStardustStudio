@@ -1,4 +1,4 @@
-# NorthStardust: index of the app
+# Tiles: index of the app
 
 Status: **index**, written 2026-10-29. An alphabetical list of the places and things in the app: where to find each in the app, and which document describes it. The order of the pages and how the app is entered are in `01-contents.md`; the meaning of the terms is in `03-glossary.md`; the alphabetical index of the documents is `docs/index.md`.
 

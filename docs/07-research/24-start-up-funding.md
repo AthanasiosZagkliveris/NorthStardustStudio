@@ -1,4 +1,4 @@
-# 24. Receiving funding
+# 24. How start-up funding reaches a founder
 
 Status: **research**, written 2026-12-11. How start-up funding actually reaches a founder in the six countries TILES serves (the UK first, the EU, the US, Canada, Australia and New Zealand); what the documents already say about funding, in one place with their owners; the Funding tile's every section, field, option and wording compared with the findings; the gaps; and a proposal, Periodic laid out as the Payment Plan's Instalments. Asked by the owner on 2026-12-11 (09:07 UTC+2): "Do online research regarding the funding. Check what options receiving it exist (specially in related countries). Are the existed in the app enough, or represent the reality, or need any changes? Could the periodic to be improved as layout, and to look like more to the costs one?"; and (09:19 UTC+2): "Check the docs if there is any information regarding the funding. After summarise the online research regarding the funding, create a proper document. Compare your findings with the app's funding card/section, and report back."
 

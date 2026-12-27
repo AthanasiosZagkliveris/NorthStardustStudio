@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { asBusinessFoundationValue } from "./answers/AnswerUtils.ts";
 import { firstSourceKind, journeySuggestions, withAnswerChannels } from "./JourneySuggestions.ts";
-import { segmentForms, segmentMarketplaceOptions } from "./answers/EffectiveAnswers.ts";
+import { segmentMarketplaceOptions } from "./answers/EffectiveAnswers.ts";
 import { SEGMENT_QUESTIONS, appStoresByIncome, segmentOptions } from "./choices/SegmentQuestions.ts";
 import { offeringKept, offeringOptions } from "./choices/OfferingQuestions.ts";
 import { competitorReviewStarts, competitorSettle } from "./choices/CompetitorQuestions.ts";
@@ -26,18 +26,14 @@ describe("C1: the app stores", () => {
         expect(labels).toEqual(expect.arrayContaining(["Apple App Store", "Google Play"]));
     });
 
-    test("a phone or tablet app is the app form; the Segment offers both stores whatever its Offerings (owner, 2026-12-23), the household income orders the two", () => {
-        const app = offering("Digital product", { o31: ["software"], o33: ["phone"] });
-        const web = offering("Digital product", { o31: ["software"], o33: ["browser"] });
-        expect(segmentForms(segmentOf({}, [app]))).toEqual(["digital", "app"]);
-        expect(segmentForms(segmentOf({}, [web]))).toEqual(["digital"]);
-        const ids = (forms: string[], income?: string) => segmentOptions(marketplaces, income ? { income: [income] } : {}, { forms, country: "GB" } as never, false).map(option => option.id);
-        expect(ids(["physical"])).toEqual(expect.arrayContaining(["apple", "googleplay", "etsy"]));
-        const stores = (income?: string) => ids([], income).filter(id => id === "apple" || id === "googleplay");
+    test("the Segment offers both stores whatever its Offerings (owner, 2026-12-26 22:47 UTC+2: the Offering never shapes the Segment), the household income orders the two", () => {
+        const ids = (income?: string) => segmentOptions(marketplaces, income ? { income: [income] } : {}, { country: "GB" } as never, false).map(option => option.id);
+        expect(ids()).toEqual(expect.arrayContaining(["apple", "googleplay", "etsy"]));
+        const stores = (income?: string) => ids(income).filter(id => id === "apple" || id === "googleplay");
         expect(stores("5")).toEqual(["apple", "googleplay"]);
         expect(stores("1")).toEqual(["googleplay", "apple"]);
         // (Only the two stores swap: the list keeps its order around them.)
-        expect(ids([], "1").indexOf("googleplay")).toBe(ids([], "5").indexOf("apple"));
+        expect(ids("1").indexOf("googleplay")).toBe(ids("5").indexOf("apple"));
         expect(appStoresByIncome("3")).toEqual({ made: ["apple", "googleplay"], offered: [] });
     });
 

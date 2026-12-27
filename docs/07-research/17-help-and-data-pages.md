@@ -56,7 +56,7 @@ Related: Research 16 (the list and the batches), Research 11 (the Terms of Use),
   4. Keep a copy with Export; your browser can clear its storage.
   5. Delete your data: remove an Organisation, or clear the site's data.
   6. Your rights, and how to reach us; the full Privacy Policy.
-- **In the app (just-in-time):** the Beta questionnaire's first question links to the data page; the Organisations screen already asks the founder to Export each Organisation when the browser refuses to keep the data safe (Guide 3, section 5, item 2).
+- **In the app (just-in-time):** the Beta questionnaire's first question links to the data page; the Organisations screen already asks the founder to Export each Organisation when the browser refuses to keep the data safe (Guide 2, section 5, item 2).
 - **Design:** the website's legal page style (privacy.html), one column, the six answers as short headed paragraphs.
 - **Effort:** half a day (writing, building, the owner's approval, publishing).
 

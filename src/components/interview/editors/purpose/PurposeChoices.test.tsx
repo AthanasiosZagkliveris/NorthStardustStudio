@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import MissionChoices from "./MissionChoices";
 import ValuesChoices from "./ValuesChoices";
-import { MISSION_QUESTIONS, PB13_LABEL, VALUE_KINDS, VISION_QUESTIONS } from "../../../../framework/engine/choices/MissionChoices";
+import { MISSION_QUESTIONS, PB13_LABEL, STATEMENT_LABELS, VALUE_KINDS, visionQuestions } from "../../../../framework/engine/choices/MissionChoices";
 
 /* THE MISSION'S AND THE VISION'S QUESTIONS AND THE VALUES' CHOICES ON SCREEN (Questions 9, sections 8 and 9; PB13 to PB18): an answer writes the draft into an empty text, never into a written one. */
 
@@ -12,10 +12,10 @@ afterEach(cleanup);
 
 let saved: Record<string, unknown> = {};
 
-function Texts({ text, start }: { text: "mission" | "vision"; start: Record<string, unknown> }) {
+function Texts({ text, start, openingDate }: { text: "mission" | "vision"; start: Record<string, unknown>; openingDate?: string }) {
     const [value, setValue] = useState(start);
     saved = value;
-    return <MissionChoices text={text} value={value} onChange={setValue} />;
+    return <MissionChoices text={text} value={value} onChange={setValue} openingDate={openingDate} />;
 }
 
 function Values({ start }: { start: Record<string, unknown> }) {
@@ -29,7 +29,7 @@ const tickFirst = (label: string) => {
     act(() => { fireEvent.click(box); });
 };
 
-describe("the Mission's and the Vision's questions, PB14 to PB18", () => {
+describe("the Mission's and the Vision's questions, PB14 to PB19", () => {
 
     const type = (label: string, words: string) => act(() => { fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value: words } }); });
 
@@ -37,13 +37,34 @@ describe("the Mission's and the Vision's questions, PB14 to PB18", () => {
         render(<Texts text="mission" start={{}} />);
         type(MISSION_QUESTIONS[0].label, "busy dog owners in Cork");
         type(MISSION_QUESTIONS[1].label, "walk and mind their dogs");
-        expect(saved.mission).toBe("We walk and mind their dogs for busy dog owners in Cork.");
+        expect(saved.mission).toBe("For busy dog owners in Cork, we walk and mind their dogs.");
+    });
+
+    it("draw the text itself as a labelled box, always shown, with no tick to hide it", () => {
+        render(<Texts text="mission" start={{}} />);
+        type(MISSION_QUESTIONS[1].label, "walk and mind their dogs");
+        expect(screen.getByRole("textbox", { name: STATEMENT_LABELS.mission })).toHaveProperty("value", "We walk and mind their dogs.");
+        expect(screen.queryByRole("checkbox")).toBeNull();
+        expect(screen.queryByText("Notes")).toBeNull();
+    });
+
+    it("ask PB19 last in the Mission and write its sentence into the draft", () => {
+        render(<Texts text="mission" start={{}} />);
+        type(MISSION_QUESTIONS[3].label, "the local shelter");
+        expect(saved.mission).toBe("We also help the local shelter.");
     });
 
     it("draw the Vision's two questions and write its draft into an empty Vision", () => {
         render(<Texts text="vision" start={{}} />);
-        type(VISION_QUESTIONS[1].label, "a team of six walkers");
+        type(visionQuestions()[1].label, "a team of six walkers");
         expect(saved.vision).toBe("We will be a team of six walkers.");
+    });
+
+    it("ask the Vision by the year the Opening Date gives, and start its draft with it", () => {
+        render(<Texts text="vision" start={{}} openingDate="2040-03-01" />);
+        type(visionQuestions(2045)[0].label, "every dog owner will have a walker they trust");
+        expect(saved.vision).toBe("By 2045, every dog owner will have a walker they trust.");
+        expect(screen.getByRole("textbox", { name: STATEMENT_LABELS.vision })).toBeTruthy();
     });
 
     it("never write into a Mission the founder wrote", () => {

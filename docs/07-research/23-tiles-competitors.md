@@ -1,8 +1,8 @@
-# 23. Competitors
+# 23. Tiles' competitors: the planning apps
 
 Status: **research**, written 2026-12-11. Everything the documents know about the apps TILES competes with, in one place: who they are, what they charge, what they offer, how they look and welcome a new person, their terms, how they promote themselves, what their users say, how large they are, and TILES set against them. Asked by the owner on 2026-12-11 (05:09 UTC+2): "Let's gather any information that exists in the docs for the competitors and place them in a single document. Make it well structured in a logical order." This document owns these facts; the documents that used them point here (section 13).
 
-Related: Research 16 (what TILES lacks, the matrix of effort against value and the Beta batches, M1 to M19 and B1 to B4), `12-marketing/04-pricing-strategy.md` (the price for TILES), `12-marketing/01-marketing-plan.md` (the channels for TILES), Guide 3 (the future features), Research 8 (the Beta questionnaire), Research 18 (the welcome).
+Related: Research 16 (what TILES lacks, the matrix of effort against value and the Beta batches, M1 to M19 and B1 to B4), `12-marketing/04-pricing-strategy.md` (the price for TILES), `12-marketing/01-marketing-plan.md` (the channels for TILES), Guide 2 (the future features), Research 8 (the Beta questionnaire), Research 18 (the welcome).
 
 ## Contents
 
@@ -314,7 +314,7 @@ What TILES lacks against the competitors, each with its importance (M1 to M19), 
 
 ## 12. Sources
 
-The letter says where the source was first cited: A Research 16, P the pricing strategy, F Guide 3, C Research 15, T Research 11, W Research 18, B Research 8, K the marketing plan, S this document. The numbers are those of the first document, so a citation there still finds its source here.
+The letter says where the source was first cited: A Research 16, P the pricing strategy, F Guide 2, C Research 15, T Research 11, W Research 18, B Research 8, K the marketing plan, S this document. The numbers are those of the first document, so a citation there still finds its source here.
 
 **The apps compared (A)**
 
@@ -382,7 +382,7 @@ Gathered on 2026-12-11 from the documents below; each now points here for these 
 |---|---|
 | 1, 2, 4.1, 5, 9, 11.1, 11.3, 11.4 | Research 16, sections 1 to 6, 7.1 and 7.2 |
 | 3, 11.2 | `12-marketing/04-pricing-strategy.md`, sections 1 to 3 |
-| 4.2 to 4.5 | Guide 3, sections 1 to 4 ("What comparable tools offer") |
+| 4.2 to 4.5 | Guide 2, sections 1 to 4 ("What comparable tools offer") |
 | 4.6 | Research 15, section 2 |
 | 6.1 | Research 18, section 2; Research 8, section 6.2; `12-marketing/03-promo-video.md`, section 3 |
 | 6.2 | Research 18, section 5 |

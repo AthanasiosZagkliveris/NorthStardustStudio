@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sameTask } from "./sameTask";
 import { asBusinessFoundationValue } from "./AnswerBusinessFoundation";
-import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, noPhysicalOffering, offeringIsPhysical, offeringStarts, offeringStartsById, segmentForms, segmentTrials, withFieldSet } from "./EffectiveAnswers";
+import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, noPhysicalOffering, offeringIsPhysical, offeringStarts, offeringStartsById, withFieldSet } from "./EffectiveAnswers";
 import { SEGMENT_QUESTIONS, segmentAnswerLines, segmentAnswerStarts, segmentQuestionsOf, segmentSettle } from "../choices/SegmentQuestions";
 import { segmentContextFor, settledSegmentAnswers, type SegmentIdentity } from "../SegmentContext";
 import { offeringChoose, offeringShown, valuePropositionOpenItems } from "../choices/OfferingQuestions";
@@ -205,19 +205,6 @@ describe("an Offering without a physical item (Questions 2, 11.7)", () => {
     });
 });
 
-describe("1.5: lists filtered by the Offerings' forms show everything until every Offering has its Type", () => {
-    const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[]) => asBusinessFoundationValue({
-        segments: [{ id: "s", name: "Makers", questions: {}, profiles: [{ id: "p", name: "A", questions: {} }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
-    }).segments[0];
-
-    it("filters by the forms only once each Offering has one; a class is a Service teaching a skill by the session or course", () => {
-        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "" }]))).toEqual([]);
-        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service" }]))).toEqual(["physical", "service"]);
-        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service", questions: { o34: ["skill"], o25: ["course"] } }]))).toEqual(["physical", "classes"]);
-        expect(segmentForms(segmentOf([{ id: "a", category: "Digital product" }]))).toEqual(["digital"]);
-    });
-});
-
 describe("a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)", () => {
     const people: SegmentIdentity = { relationships: ["b2c"], marketType: "single", audience: ["adult"], stage: "manage" };
     const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[], questions: Record<string, string[]> = {}, profile: Record<string, string[]> = {}) => asBusinessFoundationValue({
@@ -274,20 +261,6 @@ describe("B1: Calendar Time starts from O15 less the sending", () => {
         ]);
         expect(offeringStartsById([segment], "kit", people).duration).toBe("3");
         expect(offeringStartsById([segment], "cushion", people).duration).toBe("1");
-    });
-});
-
-describe("B2: every way to try it first while no Offering says what it is", () => {
-    const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[], questions: Record<string, string[]> = {}) => asBusinessFoundationValue({
-        segments: [{ id: "s", name: "Makers", questions, profiles: [{ id: "p", name: "A", questions: {} }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
-    }).segments[0];
-
-    it("gives no list of ways (so all show) until an Offering has a Type or a form", () => {
-        expect(segmentTrials(segmentOf([]))).toBeUndefined();
-        expect(segmentTrials(segmentOf([{ id: "x", category: "" }]))).toBeUndefined();
-        // (A Service not ticked as a class or event: a demo or a taster; 2026-12-18, no groups.)
-        expect(segmentTrials(segmentOf([{ id: "x", category: "Service" }]))).toEqual(["demo", "taster"]);
-        expect(segmentTrials(segmentOf([{ id: "x", category: "Physical product" }]))).toEqual(["sample", "catalogue"]);
     });
 });
 

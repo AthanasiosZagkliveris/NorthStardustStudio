@@ -1,4 +1,4 @@
-# 15. The Value Proposition tile: the draft and the open items, as built in part
+# 15. The Value Proposition tile: the draft and the open items
 
 Status: **specification**, written 2026-11-03. The Value Proposition tile (Business System, page 1): what it asks, the draft sentence it writes in, and the open items it lists, with what each reads. The text is built; the draft and the open items are **built** (owner, 2026-11-07: "Update the Value Proposition and Offering card according to their docs"; `OfferingQuestions.ts`), with what is not yet built named in each section.
 

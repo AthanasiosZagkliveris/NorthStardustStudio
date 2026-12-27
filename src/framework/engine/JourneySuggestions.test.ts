@@ -4,8 +4,8 @@ import { asBusinessEngagementValue, asBusinessFoundationValue, createBusinessCha
 import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources, offeringRoute, firstSourceKind, segmentHelpPlaces } from "./JourneySuggestions.ts";
 import { createDemand, createDemandSource } from "./DemandCapacity.ts";
 import { relationshipTypeLabel } from "./businessFoundation/engagementReaders.ts";
-import { effectiveProfileAnswers, segmentTrials } from "./answers/EffectiveAnswers.ts";
-import { PROFILE_QUESTIONS, TRIAL_OPTIONS, profileOptionsShown } from "./choices/ProfileQuestions.ts";
+import { effectiveProfileAnswers } from "./answers/EffectiveAnswers.ts";
+import { PROFILE_QUESTIONS, profileOptionsShown } from "./choices/ProfileQuestions.ts";
 import { subchannelHidden } from "./businessFoundation/channelCategories.ts";
 import lumenText from "../../data/examples/lumen-and-loom-studio.json?raw";
 import quillText from "../../data/examples/quillfield-automation-llc.json?raw";
@@ -322,25 +322,17 @@ describe("discovery and trial options", () => {
         expect(pick({ ...base, offerings: [] })).toEqual(["Samples & Trials › Demo"]);
     });
 
-    test("D1 offers the ways the Segment's Offerings fit, each its channel at Evaluation; the old demo migrates to them", () => {
+    test("D1 offers every way to try it whatever the Offerings, each its channel at Evaluation; the old demo becomes A demo (owner, 2026-12-26 22:47 UTC+2)", () => {
         const segment = withForms([["Digital product", ""]]);
         const profile = (d1: string[]) => ({ ...segment, profiles: [{ ...segment.profiles[0], questions: { ...(segment.profiles[0].questions ?? {}), d1 } }] });
-        expect(segmentTrials(segment)).toEqual(["trial", "demo"]);
-        expect(effectiveProfileAnswers(profile(["a-demo-trial-or-sample"]).profiles[0], profile([]), undefined).d1).toEqual(["a-free-trial", "a-demo"]);
+        expect(effectiveProfileAnswers(profile(["a-demo-trial-or-sample"]).profiles[0], profile([]), undefined).d1).toEqual(["a-demo"]);
         expect(named(journeySuggestions(profile(["a-free-trial", "a-demo"])), "evaluation")).toEqual(expect.arrayContaining(["Samples & Trials › Free Trial", "Samples & Trials › Demo"]));
         expect(funnelIsTrial(profile(["a-free-trial"]))).toBe(true);
         expect(funnelIsTrial(profile(["a-catalogue-or-brochure"]))).toBe(false);
-        // (A Service not ticked as a class or event: a demo or a taster, and the old demo migrates to both.)
-        const none = withForms([["Service", ""]]);
-        expect(segmentTrials(none)).toEqual(["demo", "taster"]);
-        expect(effectiveProfileAnswers({ ...none.profiles[0], questions: { d1: ["a-demo-trial-or-sample", "your-website"] } }, none, undefined).d1).toEqual(expect.arrayContaining(["a-demo", "your-website"]));
-        // A physical item: a sample and a catalogue, and a demo for a business Segment.
-        expect(segmentTrials(withForms([["Physical product", ""]]))).toEqual(["sample", "catalogue"]);
         const d1 = PROFILE_QUESTIONS.find(entry => entry.id === "d1")!;
-        const shown = (trials: string[], chosen: string[] = []) => profileOptionsShown(d1, {}, { frame: "people", stage: "manage", lifeStages: [], endsUser: false, userStages: [], relations: [], scales: [], trials }, { d1: chosen }).map(option => option.id).filter(id => id in TRIAL_OPTIONS);
-        expect(shown(["sample", "catalogue"])).toEqual(["a-free-sample", "a-catalogue-or-brochure"]);
-        // (A saved way no longer fitting stays shown.)
-        expect(shown(["sample"], ["a-free-trial"])).toEqual(["a-free-sample", "a-free-trial"]);
+        const tries = ["a-free-sample", "a-free-trial", "a-demo", "a-taster-session-or-free-class", "a-catalogue-or-brochure"];
+        const shown = profileOptionsShown(d1, {}, { frame: "people", stage: "manage", lifeStages: [], endsUser: false, userStages: [], relations: [], scales: [] }, {}).map(option => option.id);
+        expect(shown).toEqual(expect.arrayContaining(tries));
     });
 
     test("a Free Sample is hidden from its picker while no Offering is physical", () => {

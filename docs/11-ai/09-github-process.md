@@ -1,4 +1,4 @@
-# 11. The GitHub process
+# The GitHub process
 
 Status: **playbook**, written 2026-12-12. The steps every change takes on GitHub, from a branch to `main` and the app, in order, with the document that owns each rule; read it before opening a pull request, and come back to it when unsure what comes next.
 

@@ -1,6 +1,6 @@
 # 2. To-do list: the Beta and Version 1
 
-Status: **living list**, written 2026-10-14 (as "What has not been done yet"). The one list of the work still to do for the **Beta** and **Version 1**, each item marked with its stage. Every idea for after Version 1 is Guide 3 (`../02-guide/03-future-features.md`). Sections 5.1 to 5.11 hold the open work, 5.12 counts every planned connection between answers ("Read by (not built yet)"), 5.13 points to the work whose design lives in another document, and 5.16 holds the steps only the owner can take. Remove an item when it is done and record it in the log (`01-log.md`); an item moves to Guide 3, or comes from it, only by the owner's word. Everything here is a plan or a proposal unless it says "decided".
+Status: **living list**, written 2026-10-14 (as "What has not been done yet"). The one list of the work still to do for the **Beta** and **Version 1**, each item marked with its stage. Every idea for after Version 1 is Guide 2 (`../02-guide/02-future-features.md`). Sections 5.1 to 5.11 hold the open work, 5.12 counts every planned connection between answers ("Read by (not built yet)"), 5.13 points to the work whose design lives in another document, and 5.16 holds the steps only the owner can take. Remove an item when it is done and record it in the log (`01-log.md`); an item moves to Guide 2, or comes from it, only by the owner's word. Everything here is a plan or a proposal unless it says "decided".
 
 ## Contents
 
@@ -54,7 +54,7 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 **The catalogue records** (V1; `03-catalogue-record.md` and the crawl behind it) still show Quillfield as an LLC (its "Form the LLC and get an EIN" activity); the next full crawl rewrites them. Quillfield is a sole proprietorship in the example now, and its figures moved with it (Funding Need $24,734, cash in hand $10,675, still short after the SBA loan's repayments $1,208; the golden files: `WRITE_GOLDEN=all`).
 
-**The checks** (V1): the wide layout check (`npm run check:layout:wide`) keeps no baseline and lists every finding; its accepted 1,147 findings of 2026-11-22 are gone (a sepia run at 1366x768 found 10 of the 121 it held there), and the nightly `layout-sepia` job checks sepia; two full runs give the same list (the review of 2026-11-21, `../14-archive/proposals/app-review-2026-11-21.md`, section 4, L1 and L3; what is left of it is in 5.6); the standard baseline (31 findings, all the 24px target size) is rewritten only by the owner's decision.
+**The checks** (V1): the wide layout check (`npm run check:layout:wide`) keeps no baseline and lists every finding; its accepted 1,147 findings of 2026-11-22 are gone (a sepia run at 1366x768 found 10 of the 121 it held there), and the nightly `layout-sepia` job checks sepia; two full runs give the same list (the review of 2026-11-21, `../14-archive/archive.md`, section 4, L1 and L3; what is left of it is in 5.6); the standard baseline (31 findings, all the 24px target size) is rewritten only by the owner's decision.
 
 **The library and the documents**: see 5.6 for the library (`npm run library:check` says whether it has drifted from the app). The names of files, symbols and scripts in Foundation 1 and Research 1 and 2 are checked (the document-reference test for Foundation 1); their statements, and 5.1 to 5.5, 5.7 and 5.8 below, are not re-checked line by line: where the log says an item is done, it is done. The clean-up and library plans of 2026-10-14 (old 5.6, 5.11 to 5.14) are in `../archive/plans/2026-10-14-cleanup-and-library-plans.md`.
 
@@ -70,7 +70,7 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 ## 5.2 The task plan F to K: what is not done
 
-The plan of 33 tasks is locked ([the log's archive, 4.5](../14-archive/log/log-archive-2026-07-to-10.md#45-the-task-plan-f-to-k-as-locked-on-2026-10-09)). F, G, H, I and J are committed; the engine files of I (Settings, cost nature, calculated lines, funds) are not individually re-verified, and the owner's one visual pass of J is not recorded. **Not done:** K1, VAT as a pass-through, import VAT included, rates in Settings (V1 **(owner decides)**: a VAT-registered founder's figures need it). K2, actuals (plan against actual), is after Version 1: Guide 3, section 10.
+The plan of 33 tasks is locked ([the log's archive, 4.5](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md#45-the-task-plan-f-to-k-as-locked-on-2026-10-09)). F, G, H, I and J are committed; the engine files of I (Settings, cost nature, calculated lines, funds) are not individually re-verified, and the owner's one visual pass of J is not recorded. **Not done:** K1, VAT as a pass-through, import VAT included, rates in Settings (V1 **(owner decides)**: a VAT-registered founder's figures need it). K2, actuals (plan against actual), is after Version 1: Guide 2, section 10.
 
 
 ## 5.3 Finish the Tile System
@@ -85,7 +85,7 @@ Every chapter is drawn as tiles; the page Financials is one chapter, Financial F
 
 ## 5.4 Workspace batches D and E
 
-The briefs (`docs/13-proposals/workspace-d-duplicate-scenarios-compare.md` and `workspace-e-founder-helpers.md`; nothing of either is built) say D and E wait until the structure is stable; it is. Stage **(owner decides)**: the road of 2026-10-14 put them after the Tile System and before the extraction. What they ask for is checked below against the code.
+The briefs (`docs/13-proposals/workspace-d-and-e.md`; nothing of either is built) say D and E wait until the structure is stable; it is. Stage **(owner decides)**: the road of 2026-10-14 put them after the Tile System and before the extraction. What they ask for is checked below against the code.
 
 **Already built** (the briefs asked to reuse them): `FieldKey`, `openField`, the field status line (with the unused "Changed in … · Reset" parts), the Workbook (its Review and its Glossary), the Notepad (the Notes tool), the undo toast, search, and `Sources.ts`. **Absent:** `planOutcomes`, scenarios, duplicate organisation and card, the Compare route, the lender check, the One-Pager.
 
@@ -105,7 +105,7 @@ Suggested order: `planOutcomes`, then D1 and D3, then D4 and D2; E1 after D3; E2
 
 ## 5.5 Business System requirements (proposal)
 
-From the analysis in Research 2, R10. Must (M) is the Beta, should (S) Version 1; the could (C) and new ideas with no place before Version 1 (A6, F4, F5, C5, C9, C10, C15, I3, I5, I8) moved to Guide 3, section 9, on 2026-11-27, X1 and X2 are with the extraction (5.7); A1 (the 320px minimum width, 2026-11-22) and A2 (one set of breakpoints: the screen tiers of the responsive layout, 2026-11-23, Design 2, section 4) are done. Each requirement has an id, a priority (**M** must, **S** should, **C** could) and a state (**Gap** missing today, **Fix** exists but is wrong or unused, **New** a new idea, **Decision** waits for the owner). The findings table is Research 2, R10.1.
+From the analysis in Research 2, R10. Must (M) is the Beta, should (S) Version 1; the could (C) and new ideas with no place before Version 1 (A6, F4, F5, C5, C9, C10, C15, I3, I5, I8) moved to Guide 2, section 9, on 2026-11-27, X1 and X2 are with the extraction (5.7); A1 (the 320px minimum width, 2026-11-22) and A2 (one set of breakpoints: the screen tiers of the responsive layout, 2026-11-23, Design 2, section 4) are done. Each requirement has an id, a priority (**M** must, **S** should, **C** could) and a state (**Gap** missing today, **Fix** exists but is wrong or unused, **New** a new idea, **Decision** waits for the owner). The findings table is Research 2, R10.1.
 
 ### 5.5.0 Starting points
 
@@ -225,7 +225,7 @@ The Delivery card as built is described in the Infrastructure & Capability speci
 
 | From | Can filter or pre-fill | Kind |
 |---|---|---|
-| Segment touch preference (F4, Guide 3) | Relationship type, channel categories | Proposal, user decides |
+| Segment touch preference (F4, Guide 2) | Relationship type, channel categories | Proposal, user decides |
 | Profile needs (by id) | Offering addressed needs, value proposition | Link |
 | Profile pain points (F2) | Offering emphasis, approach text | Link |
 | Offering type (F8) | Delivery fields, resource groups | **Decision** |
@@ -255,7 +255,7 @@ The rule (A4, Research 22 S7): a setting read by one card lives on that card; a 
 
 ### 5.5.7 What the business pages could create on the Strategy page
 
-Moved to Guide 3, section 9, on 2026-11-27 (after Version 1). The Current Situation text the pages already write stays as it is.
+Moved to Guide 2, section 9, on 2026-11-27 (after Version 1). The Current Situation text the pages already write stays as it is.
 
 ## 5.6 Clean-up, optimisation and library: what is left
 
@@ -274,7 +274,7 @@ The plans of 2026-10-14 for the clean-up round, the library automation and its s
 - The values of old 5.14 that are not on a step (gaps of 10, 14, 18, 20px and others; corners of 1, 2, 3, 7, 10, 12px; three window and container boundaries drawn twice) wait for the owner: each joins a step, becomes a step, or stays a literal in the lint's baseline.
 - The library: asset by asset, each with its contract, gallery entry and page code changed to use it (step 5), the style-reading tests converted as each asset gets its contract, then the page check last (step 6) with its baseline rewritten; the sync (`06-library-system.md`, step 7).
 - Optimisation, measured before and after: load (`Conversation`, `Landing` and the registry chunks; the two examples already load on demand; every editor is in one chunk), run (the biggest editors re-render on every key: profile first, memoise only where the profile shows it), code (files over 2,000 lines such as `FinancialModel.ts`, `AnswerBusinessCapability.ts` and `Conversation.tsx`; duplicated helpers; the non-tile paths under `asTiles` in four editors (5.3); the Operations and social-media branches in `Conversation`). The old figures (a bundle of 662 KB, 1.07 MB of CSS, 1,355 tests) are of 2026-10-14 and must be measured again. Bundle-size limits have no official value: the limit is a choice to make after the first measurement. Target for interaction: "good" Interaction to Next Paint is 200 ms or less (web.dev).
-- **What is left of the review of 2026-11-21** (`../14-archive/proposals/app-review-2026-11-21.md`, archived 2026-11-27; its ids): R1, the 37 merged branches deleted and GitHub's "Automatically delete head branches" turned on (the owner said yes; waits for the PC); S2, the editors split by page with `lazy()` (only before a hosted web version) **(owner decides)**; S4, the `!important` rules brought down one sheet at a time; C1, the ten files over 1,200 lines split by topic, one per pull request; C2, the old non-tile layout under `asTiles` (5.3); C4, the tool majors (Vite 8, Vitest 5, TypeScript 7, `@vitejs/plugin-react` 6, `jsdom` 31) on their own branch, and the two Tauri packages; L1, the wide check's findings fixed by rule at the shared component, the 24 px target first; L3, the wide check made to find the same things twice, then its baseline rewritten; D1, the layout rules (Design 2) split by subject.
+- **What is left of the review of 2026-11-21** (`../14-archive/archive.md`, archived 2026-11-27; its ids): R1, the 37 merged branches deleted and GitHub's "Automatically delete head branches" turned on (the owner said yes; waits for the PC); S2, the editors split by page with `lazy()` (only before a hosted web version) **(owner decides)**; S4, the `!important` rules brought down one sheet at a time; C1, the ten files over 1,200 lines split by topic, one per pull request; C2, the old non-tile layout under `asTiles` (5.3); C4, the tool majors (Vite 8, Vitest 5, TypeScript 7, `@vitejs/plugin-react` 6, `jsdom` 31) on their own branch, and the two Tauri packages; L1, the wide check's findings fixed by rule at the shared component, the 24 px target first; L3, the wide check made to find the same things twice, then its baseline rewritten; D1, the layout rules (Design 2) split by subject.
 
 
 ## 5.7 Extraction into the new app: what the audit found
@@ -360,7 +360,7 @@ For the owner to decide, or work not done: V1. Each item leaves this list when d
 **Left by the first-version build of the Organisation and Positioning tiles (2026-10-29)**
 - The Review's checks of the legal ages (Questions 4, section 6; the age terms themselves are asked by the Segment, Questions 12) and anything in Business 1 that reads the buyer's category, the relationship or the purpose (the user's own Profile, Questions 13) are not built.
 - The Country question lists the six and Other: a saved organisation of another country opens as Other with its country chosen. The legal-form wording and documents that follow the country's form (capital, the "limited company" phrase) still follow the profile of that country where the app has one.
-- The routing of the outcome for the user into the second Profile (P9, P17) is a future feature (Guide 3, section 8.2, item 13).
+- The routing of the outcome for the user into the second Profile (P9, P17) is a future feature (Guide 2, section 8.2, item 13).
 - The Canadian classification file (`src/data/classifications/ca-naics-2022.json`) has 694 industries and 923 Canadian industries; Statistics Canada publishes 695 and 922. Check it against the official structure file (Research 3, 5.7).
 - The card scan `tools/catalogue/scans/quillfield-1920-light.json` is not written by any script of the repository; it still names page 2 "2. Organisation" (two rows of Records 4, twelve of Design 8). A script for it is not built.
 
@@ -378,13 +378,13 @@ The questions documents mark each answer that a later page is meant to read, and
 | **The industry pack's examples** and the Segment's first customer question | Questions 7 (Organisation) and 13 |
 | **The Brand System's voice and the Positioning notes** (display only) | Questions 9 (Purpose & Beliefs) |
 | **The Business Plan's risks and operations text** | Questions 19 (Capacity & Delivery, section 4.2) |
-| **Competitor emphasis** (a thought for after Version 1, Guide 3, section 8.3, thought 2) | Questions 12 |
+| **Competitor emphasis** (a thought for after Version 1, Guide 2, section 8.3, thought 2) | Questions 12 |
 
 **Answers nothing reads, not even in a plan:** three questions of Questions 12 say "*Read by (not built yet):* Nothing yet": "Why are your customers not working?" (twice) and "How big are their clients' organisations?". For the owner: name a reader, or keep them as context the documents show.
 
 ## 5.13 Work whose design lives in another document
 
-Each line points to the one place its design lives; the item leaves this list when the log records it built. Every idea for after Version 1 is Guide 3.
+Each line points to the one place its design lives; the item leaves this list when the log records it built. Every idea for after Version 1 is Guide 2.
 
 | What | Where its design lives | State | Stage |
 |---|---|---|---|

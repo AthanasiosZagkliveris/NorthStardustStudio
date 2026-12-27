@@ -280,7 +280,7 @@ export const SOURCES = {
         title: "Register for VAT: When to register for VAT",
         publisher: "GOV.UK",
         url: "https://www.gov.uk/vat-registration/when-to-register",
-        checked: "2026-10-01"
+        checked: "2026-12-26"
     },
 
     ukMinimumWage: {
@@ -837,7 +837,7 @@ export const SOURCES = {
         title: "Standard industrial classification of economic activities (SIC)",
         publisher: "Companies House",
         url: "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic",
-        checked: "2026-10-01"
+        checked: "2026-12-26"
     },
 
     breakEvenPoint: {
@@ -846,7 +846,7 @@ export const SOURCES = {
         title: "Calculate your startup costs: break-even point",
         publisher: "U.S. Small Business Administration",
         url: "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     breakEvenInDollars: {
@@ -858,7 +858,7 @@ export const SOURCES = {
         details: "Houston, TX: OpenStax, Rice University",
         publisher: "OpenStax, Rice University",
         url: "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     contributionMargin: {
@@ -870,7 +870,7 @@ export const SOURCES = {
         details: "Houston, TX: OpenStax, Rice University",
         publisher: "OpenStax, Rice University",
         url: "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     capacityUtilisation: {
@@ -879,7 +879,7 @@ export const SOURCES = {
         title: "Industrial Production and Capacity Utilization (G.17): About",
         publisher: "Board of Governors of the Federal Reserve System",
         url: "https://www.federalreserve.gov/releases/g17/About.htm",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     loanRepayment: {
@@ -889,7 +889,7 @@ export const SOURCES = {
         details: "Fort Collins, CO: Colorado State University Extension",
         publisher: "Colorado State University Extension",
         url: "https://extension.colostate.edu/resource/long-term-loan-repayment-methods/",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     simpleInterest: {
@@ -901,7 +901,7 @@ export const SOURCES = {
         details: "Houston, TX: OpenStax, Rice University",
         publisher: "OpenStax, Rice University",
         url: "https://openstax.org/books/contemporary-mathematics/pages/6-3-simple-interest",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     cashRunway: {
@@ -911,7 +911,7 @@ export const SOURCES = {
         details: "New York: NYU Stern School of Business",
         publisher: "NYU Stern School of Business",
         url: "https://pages.stern.nyu.edu/~adamodar/pdfiles/blog/CashBurn.pdf",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     weeksToMonths: {
@@ -932,7 +932,7 @@ export const SOURCES = {
         details: "W3C Recommendation",
         publisher: "W3C",
         url: "https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     referrals: {
@@ -943,7 +943,7 @@ export const SOURCES = {
         details: "Baylor University, 1 December",
         publisher: "Baylor University, Keller Center for Research",
         url: "https://kellercenter.hankamer.baylor.edu/news/story/2019/maximizing-benefits-customer-referrals",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     websiteConversion: {
@@ -952,7 +952,7 @@ export const SOURCES = {
         title: "eCommerce Key Performance Indicators",
         publisher: "U.S. International Trade Administration",
         url: "https://www.trade.gov/ecommerce-key-performance-indicators",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     repeatCustomers: {
@@ -962,7 +962,7 @@ export const SOURCES = {
         details: "University Park, PA: Penn State Extension",
         publisher: "Penn State Extension",
         url: "https://extension.psu.edu/customer-acquisition-what-you-need-to-know",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     customerLifetime: {
@@ -973,7 +973,7 @@ export const SOURCES = {
         details: "9(2), pp. 139–155",
         publisher: "UCLA Anderson School of Management",
         url: "https://www.anderson.ucla.edu/sites/default/files/documents/areas/fac/marketing/JSR2006(0).pdf",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     geometricSeries: {
@@ -985,7 +985,7 @@ export const SOURCES = {
         details: "Houston, TX: OpenStax, Rice University",
         publisher: "OpenStax, Rice University",
         url: "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
-        checked: "2026-09-29"
+        checked: "2026-12-26"
     },
 
     texasAssetClasses: {
@@ -997,7 +997,7 @@ export const SOURCES = {
         details: "Austin, TX: Texas DFPS",
         publisher: "Texas DFPS",
         url: "https://dfps.texas.gov/handbooks/Asset_Management/Files/ASM_px_2.asp",
-        checked: "2026-10-10"
+        checked: "2026-12-26"
     },
 
     throughputConstraints: {
@@ -1185,62 +1185,11 @@ export const SOURCES = {
         checked: "2026-11-10"
     },
 
-    ukConsumerContracts: {
-        authors: ["UK Government"],
-        year: "2013",
-        title: "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 28",
-        details: "SI 2013/3134",
-        publisher: "legislation.gov.uk",
-        url: "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28",
-        checked: "2026-11-10"
-    },
 
-    euConsumerRights: {
-        authors: ["European Parliament and Council of the European Union"],
-        year: "2011",
-        title: "Directive 2011/83/EU on consumer rights",
-        details: "Official Journal of the European Union, L 304",
-        publisher: "EUR-Lex",
-        url: "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
-        checked: "2026-11-10"
-    },
 
-    ftcCoolingOff: {
-        authors: ["Federal Trade Commission"],
-        year: "2024",
-        title: "Rule Concerning Cooling-Off Period for Sales Made at Homes or at Certain Other Locations, 16 CFR Part 429",
-        details: "Washington, DC: U.S. Government Publishing Office",
-        publisher: "U.S. Government Publishing Office",
-        url: "https://www.govinfo.gov/content/pkg/CFR-2024-title16-vol1/pdf/CFR-2024-title16-vol1-part429.pdf",
-        checked: "2026-11-10"
-    },
 
-    ontarioConsumerProtection: {
-        authors: ["Government of Ontario"],
-        year: "2002",
-        title: "Consumer Protection Act, 2002, S.O. 2002, c. 30, Sched. A",
-        publisher: "Government of Ontario",
-        url: "https://www.ontario.ca/laws/statute/02c30",
-        checked: "2026-11-10"
-    },
 
-    acccDoorToDoor: {
-        authors: ["Australian Competition and Consumer Commission"],
-        year: "n.d.",
-        title: "Telemarketing and door-to-door sales",
-        publisher: "ACCC",
-        url: "https://www.accc.gov.au/business/selling-products-and-services/telemarketing-and-door-to-door-sales",
-        checked: "2026-11-10"
-    },
 
-    nzUninvitedSales: {
-        authors: ["Commerce Commission New Zealand"],
-        year: "n.d.",
-        title: "Door-to-door and telemarketing sales",
-        publisher: "Commerce Commission",
-        url: "https://comcom.govt.nz/consumers/dealing-with-typical-situations/mobile-traders-and-door-to-door-sales/door-to-door-and-telemarketing-sales",
-        checked: "2026-11-10"
-    },
 
     sbaLendingCriteria: {
         authors: ["U.S. Small Business Administration"],
@@ -1476,26 +1425,7 @@ export const SOURCES = {
         checked: "2026-12-15"
     },
 
-    capacityQueueing: {
-        authors: ["Gallien, J."],
-        year: "2002",
-        title: "Class 3: capacity",
-        in: "15.760B Introduction to Operations Management",
-        publisher: "MIT OpenCourseWare, Massachusetts Institute of Technology",
-        url: "https://www.ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/16dde953a29f89a4d2018361900ce886_lec3_capacity.pdf",
-        checked: "2026-12-15"
-    },
 
-    littlesLaw: {
-        authors: ["Little, J.D.C."],
-        year: "2011",
-        title: "Little's Law as viewed on its 50th anniversary",
-        in: "Operations Research",
-        details: "59(3), pp. 536-549",
-        publisher: "University of Massachusetts Amherst",
-        url: "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
-        checked: "2026-12-15"
-    },
 
     tenderWinRate: {
         authors: ["Flynn, A.", "Davis, P."],
@@ -1529,23 +1459,7 @@ export const SOURCES = {
         checked: "2026-12-15"
     },
 
-    employingFirstTime: {
-        authors: ["GOV.UK"],
-        year: "2026",
-        title: "Get ready to employ someone for the first time: step by step",
-        publisher: "UK Government",
-        url: "https://www.gov.uk/employing-staff",
-        checked: "2026-12-15"
-    },
 
-    sbaPersonalFinancialStatement: {
-        authors: ["U.S. Small Business Administration"],
-        year: "2021",
-        title: "Information Notice 5000-813332: SBA Form 413 updated and issued",
-        publisher: "U.S. Small Business Administration",
-        url: "https://www.sba.gov/sites/sbagov/files/2021-07/Information%20Notice%205000-813332_SBA%20Form%20413%20Updated%20and%20Issued-508.pdf",
-        checked: "2026-12-15"
-    },
 
     // (THE COUNTRY LAW OF AN "i" (Interface 9 s8 item 5; owner, 2026-12-15): who pays tax on a business's profit, and what an employer adds to pay, by country.)
     ukBusinessStructures: {

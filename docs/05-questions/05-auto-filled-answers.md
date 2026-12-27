@@ -52,8 +52,8 @@ Section names come from the headings of each doc. A doc cell holding "unverified
 | 12 | (retired 2026-12-23: PB10, now the free text PB14) | | | | Questions 9 §9 |
 | 13 | (retired 2026-12-23: PB11, now the free text PB15) | | | | Questions 9 §9 |
 | 14 | (retired 2026-12-23: PB12, now the free text PB16) | | | | Questions 9 §9 |
-| 15 | Identity > Purpose > Mission & Vision > Mission text | draft ("We [PB15] for [PB14], so that [PB16].") | PB14, PB15, PB16 | MissionChoices.ts:`missionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §9; spec Identity §6 |
-| 16 | Identity > Purpose > Mission & Vision > Vision text | draft ("In five to ten years, [PB17]. We will be [PB18].") | PB17, PB18 | MissionChoices.ts:`visionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §9; spec Identity §7 |
+| 15 | Identity > Purpose > Mission & Vision > Mission statement | draft ("For [PB14], we [PB15], so that [PB16]. We also help [PB19].") | PB14, PB15, PB16, PB19 | MissionChoices.ts:`missionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §9; spec Identity §6 |
+| 16 | Identity > Purpose > Mission & Vision > Vision statement | draft ("By [year], [PB17]. We will be [PB18]."; "In five to ten years" with no Opening Date) | PB17, PB18, the Opening Date and the stages (Settings) | MissionChoices.ts:`visionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §9; spec Identity §7 |
 | 17 | (retired 2026-12-23 with PB8) | | | | Questions 9 §9 |
 | 18 | Identity > Purpose > Values & Principles > Values text | draft (one line per kind ticked, e.g. "Care: ") | PB13 (the kinds of value) | MissionChoices.ts:`valuesDraft`; purpose/ValuesChoices.tsx (`useAutoDraft`) | Questions 9 §8 |
 | 19 | Identity > Purpose > Values & Principles > Principles text | draft (a "We always ..." line under each Value) | The Values' lines | MissionChoices.ts:`principlesDraft`; ValuesChoices.tsx:`PurposeDrafts` | Questions 9 §3.4, §8 |

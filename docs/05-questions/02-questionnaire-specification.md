@@ -239,7 +239,7 @@ The text describes the Customer Segment as a **connected information model** rat
 
 ### 6.3 Segment card (tile "Segment Description"): step 1, revised after the owner's review of 2026-10-23
 
-> **Moved (2026-11-01).** The earlier design of the Segment card (the ids G1 to G25, the worked cases, what the card gives the next parts) is in `docs/14-archive/proposals/segment-questions-g-list-2026-10-23.md`. What is built is 6.3a below and Questions 12; they govern. The table says where each old id went.
+> **Moved (2026-11-01).** The earlier design of the Segment card (the ids G1 to G25, the worked cases, what the card gives the next parts) is in `docs/14-archive/archive.md`. What is built is 6.3a below and Questions 12; they govern. The table says where each old id went.
 
 | Old id | The question | Now |
 |---|---|---|
@@ -277,7 +277,7 @@ The five boxes and what they ask:
 
 A **user** part (a life stage, then the questions that follow from the Positioning relationship) is asked when a relationship chosen in Positioning has a Proxy or Dual-Intent buyer. The kind of a Segment (people or businesses) and the two Segments made where Positioning chose both are in Questions 12. The code is `src/framework/engine/choices/SegmentQuestions.ts`; the card reads Identity through `segmentContext` (`src/framework/engine/SegmentContext.ts`).
 
-**Not built yet (the reads).** The answers are saved and shown in the Segment's documents (the Market document and the export); little else reads them. The reads that are planned are listed under each question in Questions 12 and in Guide 3, section 8.3.
+**Not built yet (the reads).** The answers are saved and shown in the Segment's documents (the Market document and the export); little else reads them. The reads that are planned are listed under each question in Questions 12 and in Guide 2, section 8.3.
 
 ### 6.4 Profile card (cards nested in the same tile): a typical person, asked specifically
 
@@ -315,11 +315,11 @@ Questions asked only at the Profile, with no Segment range: P9 to P22 (Questions
 
 ### 6.6 Competitor card (tile "Competitors")
 
-> **Questions 14 owns the Competitor card**: every question as built (K1 to K10), its options, its "i" and its connections. The tables of 2026-11-03 that stood here are in `docs/14-archive/proposals/competitor-and-value-proposition-2026-11-03.md`.
+> **Questions 14 owns the Competitor card**: every question as built (K1 to K10), its options, its "i" and its connections. The tables of 2026-11-03 that stood here are in `docs/14-archive/archive.md`.
 
 ### 6.7 Tile "Value Proposition"
 
-> **Questions 15 owns the Value Proposition tile**: the text, the draft sentence and the open items as built. The paragraph of 2026-11-03 that stood here is in `docs/14-archive/proposals/competitor-and-value-proposition-2026-11-03.md`.
+> **Questions 15 owns the Value Proposition tile**: the text, the draft sentence and the open items as built. The paragraph of 2026-11-03 that stood here is in `docs/14-archive/archive.md`.
 
 ### 6.8 Offering card (tile "Offerings")
 
@@ -633,7 +633,7 @@ The app must not build a segment such as "exclude a group" or "one group pays mo
 
 **Status** (2026-11-08): *built* (in the app as decided), *superseded by doc N* (the tile document decided otherwise and governs) or *open* (not built, or still to decide).
 
-The 28 rows that were *built* or *superseded* on 2026-11-21 are in [the archive](../14-archive/reports/questionnaire-decisions-done-2026-11-21.md); the rows below are open.
+The 28 rows that were *built* or *superseded* on 2026-11-21 are in [the archive](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md); the rows below are open.
 
 | # | Status | Change | Kind | Decision |
 |---|---|---|---|---|

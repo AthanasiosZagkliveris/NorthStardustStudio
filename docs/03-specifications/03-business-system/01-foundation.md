@@ -1,4 +1,4 @@
-# Business System — Page 1, Foundation & Engagement: Foundation
+# Business System: Foundation (Foundation & Engagement)
 
 Status: **specification**, written 2026-09-27. The text from "Describe and implement" on is the owner's requirement as given (its wording is used exactly); "As built" says how the app draws it today.
 
