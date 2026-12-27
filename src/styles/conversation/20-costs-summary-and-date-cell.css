@@ -189,19 +189,6 @@
 
 }
 
-/* A month field on its label's field in a dialog or a floated card is the same cell (Design 2, "One date field and one month field": --control-date wide wherever
-   asked): the Sales Forecast's Ready From stood stretched across its band, 2026-12-27. (The Strategic Period's month fields keep their own rules.) */
-:is(.floating-card-host, .section-tile-overlay) .business-foundation-field > .month-picker{
-
-    justify-self:start;
-
-    width:var(--control-date);
-    max-width:100%;
-
-    box-sizing:border-box;
-
-}
-
 /* The total at the foot of a Funding Need's list: a rule over it. */
 
 /* A Financial Foundation section's number stands on the middle of the title's line, as the title does. */

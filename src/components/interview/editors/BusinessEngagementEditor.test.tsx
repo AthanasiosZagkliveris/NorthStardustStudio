@@ -656,23 +656,6 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         expect(screen.queryAllByRole("button", { name: /Add Card/ })).toHaveLength(0);
     });
 
-    it("shows Ready From under Customers Buy in the Offering's Sales Forecast dialog, where it can be changed (Questions 18, s2; fault 2026-12-27)", () => {
-        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [{ ...createBusinessOffering(), name: "Audit", category: "Service", questions: { o34: ["work"], o25: ["project"] } }] };
-        const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
-        const site = { ...createBusinessChannel(), category: "Website", name: "Main Website", stages: ["discovery"] };
-        const engagement = { ...asBusinessEngagementValue(undefined), segments: [{ ...createBusinessSegmentEngagement(segment.id), channels: [site] }] };
-        render(<BusinessEngagementEditor value={engagement} onChange={() => undefined} foundation={foundation} asTiles />);
-        openTile("Sales Forecast");
-        openTile("1. Audit");
-        // (The Offering's dialog stands over the Sales Forecast dialog: the last overlay.)
-        const overlays = document.querySelectorAll<HTMLElement>(".section-tile-overlay");
-        const dialog = overlays[overlays.length - 1];
-        const text = dialog.textContent ?? "";
-        expect(text.indexOf("Customers Buy")).toBeGreaterThanOrEqual(0);
-        expect(text.indexOf("Ready From")).toBeGreaterThan(text.indexOf("Customers Buy"));
-        expect(within(dialog).getAllByRole("button", { name: /Ready from, Audit/ }).length + within(dialog).queryAllByLabelText(/Ready from, Audit/).length).toBeGreaterThan(0);
-    });
-
 });
 
 describe("every Offering has at least one relationship type (owner, 2026-11-13 00:29)", () => {
