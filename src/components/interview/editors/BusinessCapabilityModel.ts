@@ -1,5 +1,5 @@
 import { hoursMinutesText } from "../../controls/hoursInput.ts";
-import { BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
@@ -337,7 +337,9 @@ function sameAsFresh<T extends { id: string }>(card: T | undefined, fresh: T): b
 }
 
 // (An Offering card's category and group are where it stands, not something the user wrote.)
-export const blankSlot = (slot: BusinessResourceSlotValue | undefined) => sameAsFresh(slot && { ...slot, category: "", group: "" }, createBusinessResourceSlot());
+// (A Delivery Team card's Offering ticks are set for it, never left empty (Questions 19 s4.27): they are not something written either.)
+export const blankSlot = (slot: BusinessResourceSlotValue | undefined) => sameAsFresh(slot && { ...slot, category: "", group: "",
+    ...(slot.group === DELIVERY_TEAM_GROUP_ID ? { offeringIds: [], offeringShares: {} } : {}) }, createBusinessResourceSlot());
 // (Its category, and its group where it was added inside one -- a "+" under Pre-Operational --, are where it stands, not something the user wrote: a card left
 // with nothing written is taken away (layout rules section 11, "An empty card is taken away when it is left"; owner, 2026-12-03 11:09 UTC+2: "I have said,
 // empty cards, should be deleted!" -- a card added in its group stayed, its name and Responsible marked missing).)

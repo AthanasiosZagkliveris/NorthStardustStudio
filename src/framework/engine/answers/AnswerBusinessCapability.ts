@@ -114,6 +114,8 @@ export const BUSINESS_PEOPLE_STATUS_IDS = ["exists", "partners-suppliers", "acti
 
 /** The groups whose cards are people. */
 export const BUSINESS_PEOPLE_GROUP_IDS = ["admin-team", "delivery-team"] as const;
+/** The Delivery Team: the staff who make or serve an Offering, so each card always has one ticked (Questions 19 s4.27). */
+export const DELIVERY_TEAM_GROUP_ID = "delivery-team";
 
 /**
  * The groups whose cards are SPACES and VEHICLES (in both places): their statuses are Exists / Free, Rent, Activity and Buy. Rent names a supplier of one
@@ -962,7 +964,7 @@ function asBusinessResourceSlot(
         name: asText(slot.name),
         quantity: moved ? "" : quantity,
         hoursAvailable: businessDecimalText(asText(slot.hoursAvailable)),
-        // (A saved Weeks Off is left behind: Staff cards hold none since 2026-12-16, the law's paid leave being information only (Questions 19 s4.21).)
+        // (A saved Weeks Off is left behind: Staff cards hold none since 2026-12-16, the law's paid leave being information only (Questions 19 s4.27).)
         ...(Array.isArray(slot.datesAway) && slot.datesAway.length ? { datesAway: asDatesAway(slot.datesAway) } : {}),
         ...(Array.isArray(slot.tasks) && slot.tasks.length ? { tasks: asTasks(slot.tasks) } : {}),
         ...(["yes", "no"].includes(asText(slot.family)) ? { family: asText(slot.family) as "yes" | "no" } : {}),

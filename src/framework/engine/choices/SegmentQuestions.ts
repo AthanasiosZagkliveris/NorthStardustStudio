@@ -344,7 +344,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "gender", name: "Gender mix", box: "demographics", label: "What is the gender mix of your customers?", many: false,
         rating: GENDER_RATING, options: ratingOptions(GENDER_RATING),
-        info: ["Rated 1: 80% or more are men. Rated 2: 60 to 80% men. Rated 3: a balanced mix (40 to 60%). Rated 4: 60 to 80% women. Rated 5: 80% or more women.", "Choose 3 when what you sell suits everyone alike."]
+        info: ["Rated 1, 80% or more are men. Rated 2, 60 to 80% men. Rated 3, a balanced mix (40 to 60%). Rated 4, 60 to 80% women. Rated 5, 80% or more women.", "Choose 3 when what you sell suits everyone alike."]
     },
 
     /* ---- Box 2, Geographics ---- */
@@ -363,7 +363,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "area", name: "Kind of place", box: "geographics", label: "Where do your customers live or work?", many: false,
         rating: AREA_RATING, options: ratingOptions(AREA_RATING),
-        info: ["Rated 1: countryside or remote places. Rated 3: the suburbs and towns around a city. Rated 5: a city centre."]
+        info: ["Rated 1, countryside or remote places. Rated 3, the suburbs and towns around a city. Rated 5, a city centre."]
     },
 
     /* ---- Box 3, Business Data ---- */
@@ -410,7 +410,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "social", name: "Socialising", box: "purchasing", group: "Finding & Choosing", label: "How do your customers like to socialise?", many: false,
         rating: SOCIAL_RATING, options: ratingOptions(SOCIAL_RATING),
-        info: ["Where they spend their free time. It decides how they meet brands and products.", "Rated 1: online. Rated 2: mostly online (gaming, community servers, chat apps). Rated 3: online & in person. Rated 4: mostly in person (events, hospitality, clubs, sports). Rated 5: in person."]
+        info: ["Where they spend their free time. It decides how they meet brands and products.", "Rated 1, online. Rated 2, mostly online (gaming, community servers, chat apps). Rated 3, online & in person. Rated 4, mostly in person (events, hospitality, clubs, sports). Rated 5, in person."]
     },
     {
         id: "trigger", name: "What makes them shop", box: "purchasing", group: "Finding & Choosing", label: "What makes your customers go shopping?", many: true, max: 2,
@@ -557,7 +557,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         options: ratingOptions({ low: "Shrinking", high: "Booming" }),
         info: [
             "Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.",
-            "Rated 1: demand is falling or the market is changing deeply. Rated 3: it is flat and saturated. Rated 5: it is new and growing fast every year."
+            "Rated 1, demand is falling or the market is changing deeply. Rated 3, it is flat and saturated. Rated 5, it is new and growing fast every year."
         ]
     },
     {
@@ -579,7 +579,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         options: ratingOptions({ low: "Open", high: "Crowded" }),
         info: [
             "Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.",
-            "Rated 1: very few direct competitors in a new niche. Rated 3: many small players, none in control. Rated 5: big established players and price wars."
+            "Rated 1, very few direct competitors in a new niche. Rated 3, many small players, none in control. Rated 5, big established players and price wars."
         ]
     },
 

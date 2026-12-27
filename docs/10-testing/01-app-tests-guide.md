@@ -932,6 +932,18 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
 
+#### deliveryTeamOffering.test.tsx (7)
+
+- **a new Delivery Team card** (2)
+  - starts with the first Offering ticked and keeps its last tick
+  - is taken away when left with nothing else written
+- **a Staff card's pay periods (Questions 19 s4.27)** (5)
+  - offers the periods its country pays by
+  - shows the least pay in the period typed
+  - tells each country's pay law in the Price "i"
+  - shows the employer's own costs on the pay, by country (Questions 19 s4.28)
+  - names New Zealand's ACC work levy by the main activity (Questions 19 s4.28)
+
 #### Extras.test.tsx (13)
 
 - **where an extra is offered** (3)
@@ -2149,9 +2161,10 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (54)
+#### BusinessForecast.test.ts (55)
 
-- **the forecast's accounting conventions** (3)
+- **the forecast's accounting conventions** (4)
+  - a sole proprietor's own self-employment tax: on 92.35% of each plan year's profit, in no statement (Questions 19 s4.30)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
   - reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)
   - a company's founders are paid a salary; a grant is never capital
@@ -2266,7 +2279,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - activities: Operational stays; the other earlier categories are 'No category' in Infrastructure, with the old one named
   - reading it again moves nothing; an answer that carries the version is read as it is
 - **frequencies and quantity (F4)** (6)
-  - the eight frequencies: Quarterly, % of Rev and Every two years (Questions 10, decision 2) added; Per order and Other gone
+  - the nine frequencies: Quarterly, % of Rev and Every two years (Questions 10, decision 2) added, Weekly for a Staff card's pay (Questions 19 s4.27); Per order and Other gone
   - Per order is Per unit with the unit 'order'; Other is cleared and its words kept in the description
   - an asset purchase moves from One-time to Per unit (its quantity kept); a bought space, a lease and other groups stay as they are
   - a Per unit purchase is multiplied by its quantity; any other Per unit price is not
@@ -2881,12 +2894,16 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the references of the "i" (Interface 9, section 8)** (1)
   - cites every work of a "Based on:" line as {sourceId} of a registered reference
 
-#### staffPerHour.test.ts (3)
+#### staffPerHour.test.ts (6)
 
 - **a Staff card paid per hour** (3)
   - costs its pay an hour times its Working Hours each month, the same as that pay typed Monthly
   - counts every person on the card
   - does the same on an Admin Team card
+- **a Staff card paid by the week or the year (Questions 19 s4.27)** (3)
+  - costs a week's pay x 52 / 12 each month
+  - costs a year's pay / 12 each month, never once a year
+  - counts every person on the card
 
 #### ValueIds.test.ts (4)
 
@@ -3798,8 +3815,8 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
 - **employer on-costs and key-person or health cover (X3)** (4)
-  - gross salaries x the coefficient: 6,000 at 25% is 1,500 a month
-  - nothing while no coefficient is set, and it says so
+  - each country's own employer tax and pension on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI and 1.5% MyFutureFund, 774 a month
+  - Australia: no national employer tax, the 12% super guarantee
   - no on-costs on owners' drawings
   - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
@@ -3878,6 +3895,16 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **costGroups** (2)
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
+
+#### employerCosts.test.ts (6)
+
+- **employer costs by country** (6)
+  - Great Britain: 15% above the Secondary Threshold, the Employment Allowance off first
+  - Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates
+  - United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000
+  - Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here
+  - the pension duty: GB 3% between the limits from GBP 10,000 a year, IE 1.5% from EUR 20,000, AU 12%, NZ 3.5%
+  - New Zealand's ACC work levy: the main BIC code's unit rate plus Working Safer, per $100, up to the maximum liable earnings
 
 #### fairPay.test.ts (4)
 
@@ -4042,6 +4069,31 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
 
+#### ownContributions.test.ts (5)
+
+- **ownContributions** (5)
+  - Great Britain: Class 4, 6% between the profits limits and 2% above
+  - United States: self-employment tax on 92.35% of the earnings, Social Security up to the wage base
+  - Canada: both halves of CPP and CPP2; Quebec's QPP is the province's
+  - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
+  - nothing on a loss
+
+#### parentalLeave.test.ts (9)
+
+- **Parental days on the pay** (3)
+  - gives the share of each month's working days on Parental leave, and nothing for Training or Holiday
+  - stops that share of a monthly pay line in the forecast
+  - leaves Great Britain's employer 8% of Statutory Maternity Pay, or nothing under Small Employers' Relief
+- **holiday pay on hours that change** (2)
+  - adds GB 12.07%, IE 8% and NZ 8% for irregular hours, and NZ 8% on a fixed term under 12 months
+  - counts the holiday pay as pay for the employer's tax on it
+- **a Staff card's Parental dates in the costs** (2)
+  - stops the pay where the state pays the parent (a Galway café's barista)
+  - adds no Statutory Maternity Pay line for a small British employer, who claims back 109%
+- **the leave "i" by country** (2)
+  - says who pays Parental leave, in the business's own country only
+  - names holiday pay on hours that change only where the law sets a %
+
 #### priceRange.test.ts (6)
 
 - **priceRange** (3)
@@ -4074,6 +4126,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
+#### staffCheck.test.ts (4)
+
+- **staffCheck** (4)
+  - finds the Staff cards with their extra hours, never the founders' pay
+  - gives each card's full cost a month from its Start date
+  - is short when the Staff cards move break even later, or the cash below zero once they are paid
+  - says nothing with no Staff card
+
 #### survivalBudget.test.ts (7)
 
 - **the survival budget** (7)
@@ -4085,15 +4145,27 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-#### taskbookCosts.test.ts (4)
+#### taskbookCosts.test.ts (5)
 
-- **the Taskbook's costs** (4)
+- **the Taskbook's costs** (5)
   - costs nothing with no staff and no added Hrs (both examples)
   - pays a staff week's hours past the card's Working Hours at the hourly pay
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
+  - gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)
 
 ### src/framework/engine/legal/
+
+#### Contracts.test.ts (6)
+
+- **contractOf** (4)
+  - is fixed-term once the card has an End date, whatever the plan
+  - waits for 4 planned weeks before naming a contract
+  - reads the same hours each week as permanent, a public holiday week included
+  - reads hours that change week to week as irregular
+- **contractName and contractLoading** (2)
+  - names the irregular contract in each country's words
+  - adds the 25% casual loading in Australia only
 
 #### figuresChecked.test.ts (2)
 
@@ -4165,8 +4237,11 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (6)
+#### LegalStarts.test.ts (8)
 
+- **registering as an employer (Questions 19 s4.28)** (2)
+  - once a member of staff is paid, whatever the legal form, in each country
+  - not for a sole trader's own drawings
 - **the legal starts** (6)
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make no incorporation fee once the company is registered, and nothing for a sole trader
@@ -4246,6 +4321,21 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
+#### staffPayPeriods.test.ts (8)
+
+- **a Staff card's pay periods** (3)
+  - offers each country its own periods
+  - reads every period as a month's pay
+  - reads every period as an hour's pay over the Working Hours
+- **the age read from the pay (Questions 19 s4.27)** (2)
+  - names the oldest band whose rate the pay meets
+  - says nothing at the adult rate, under every rate or with one rate
+- **the least pay in the period typed (Questions 19 s4.27)** (1)
+  - gives an hour's rate as the week's, month's or year's for the Working Hours
+- **the dated starting rates (Questions 19 s4.27)** (2)
+  - ends New Zealand's starting-out rate after 6 months and the US youth wage after 90 days, from the Start date
+  - lets the US youth wage stand only where the state sets no more than the federal rate
+
 #### UsStates.test.ts (11)
 
 - **US_STATES rows** (2)
@@ -4266,6 +4356,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **amounts** (2)
   - writes every amount as plain dollars in digits
   - marks every formation and publication fee as one time
+
+#### workingWeek.test.ts (4)
+
+- **workingWeek** (4)
+  - reads a week where the country pays by the week, a month in Great Britain or for a Monthly pay
+  - keeps the hours a month: a week is x 52 / 12
+  - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
+  - names each country's own week and sick pay in the "i"
 
 ### src/framework/engine/status/
 
@@ -5072,6 +5170,14 @@ The look stays on the tokens, the design library agrees with the app, the docume
 
 - **the app's texts** (1)
   - name a page or a chapter by its name, never by a fixed number
+
+#### noSemicolon.test.ts (4)
+
+- **no semicolon and no em dash in the app's wording** (4)
+  - finds a semicolon between words, and passes code and entities over
+  - finds none in the source's strings
+  - finds none in the content Markdown
+  - finds none in the two examples
 
 ## Content files: every test
 

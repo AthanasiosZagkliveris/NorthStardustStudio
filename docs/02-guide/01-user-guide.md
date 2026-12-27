@@ -130,7 +130,7 @@ Open **Menu** and press **Settings**, or press **Ctrl+,**, inside an Organisatio
 
 - **Financial plan**: the plan's start (worked out from the Opening Date) and its length.
 - **Business stages**: the Opening Date as recorded, and how long each stage lasts: Planning, Launching, Managing, Growing.
-- **Pay & tax**, **Assets** (the useful life of each group), **Rates** (royalties and commissions), **Reserve** and the **Channel Fee Table**.
+- **Assets** (the useful life of each group), **Rates** (royalties and commissions), **Reserve** and the **Channel Fee Table**.
 
 Each setting has its "i" with what it means.
 

@@ -12,6 +12,8 @@ import { type BusinessCostValue, type BusinessCostOption, type BillingType, type
  */
 export const BUSINESS_COST_FREQUENCIES = [
     { id: "one-time", label: "One-time" },
+    // (Weekly: a Staff card's pay alone, where the country's pay is set by the week (Questions 19 s4.27); counted monthly, a week x 52 / 12.)
+    { id: "weekly", label: "Weekly" },
     { id: "monthly", label: "Monthly" },
     { id: "quarterly", label: "Quarterly" },
     { id: "annually", label: "Annually" },
@@ -23,7 +25,7 @@ export const BUSINESS_COST_FREQUENCIES = [
 ] as const;
 
 /** The choices of time alone: a cost paid once or every so often. */
-export const TIME_FREQUENCIES: ReadonlySet<string> = new Set(["one-time", "monthly", "quarterly", "annually", "biennially"]);
+export const TIME_FREQUENCIES: ReadonlySet<string> = new Set(["one-time", "weekly", "monthly", "quarterly", "annually", "biennially"]);
 
 /**
  * THE COST ROW'S LABEL names what it holds: "Frequency" for a time (One-time, Monthly, Quarterly, Annually, Every two years), "Charged" for one that is no
@@ -95,7 +97,8 @@ export const GROUP_FREQUENCIES: Record<string, readonly string[]> = {
     "infrastructure:licences": ["one-time", "annually", "per-unit"],
     "infrastructure:certificates": ["one-time", "annually"],
     "infrastructure:tickets-trips": ["per-unit", "per-project"],
-    "infrastructure:admin-team": ["monthly", "per-unit"],
+    // (PAY BY THE PERIOD OF ITS COUNTRY (Questions 19 s4.27): each country offers its own of these, staffPayPeriods in LegalFigures.ts.)
+    "infrastructure:admin-team": ["weekly", "monthly", "annually", "per-unit"],
     "infrastructure:alliances-networks": ["annually"],
     "infrastructure:goods-equipment": ["per-unit"],
     "infrastructure:business-services": ["monthly", "annually", "per-project"],
@@ -118,7 +121,7 @@ export const GROUP_FREQUENCIES: Record<string, readonly string[]> = {
     "offering:royalties": ["percent-revenue", "monthly", "annually", "one-time"],
     "offering:certificates": ["per-project", "annually"],
     "offering:tickets-trips": ["per-unit", "per-project"],
-    "offering:delivery-team": ["monthly", "per-unit"],
+    "offering:delivery-team": ["weekly", "monthly", "annually", "per-unit"],
     "offering:revenue-partners": ["percent-revenue", "per-project"],
     "offering:accreditation-bodies": ["annually"],
     "offering:producers-wholesalers": ["per-unit"],
@@ -246,7 +249,7 @@ export function frequencyIdsOf(place: "infrastructure" | "offering", groupId: st
     // or whenever there is as an existing option"): the Licences group, whose permits and licences may run two years; a card that already holds it keeps it
     // (useCapabilityCardFields). The Legal Entity's filings have it in their own list (LEGAL_ENTITY_EXPENSE_FREQUENCIES).)
     const withTwoYears = offered === undefined ? undefined : TWO_YEAR_GROUPS.has(groupId) && offered.includes("annually") ? [...offered, "biennially"] : offered;
-    return withTwoYears === undefined ? BUSINESS_COST_FREQUENCIES.map(entry => entry.id).filter(id => id !== "biennially") : BUSINESS_COST_FREQUENCIES.map(entry => entry.id).filter(id => withTwoYears.includes(id));
+    return withTwoYears === undefined ? BUSINESS_COST_FREQUENCIES.map(entry => entry.id).filter(id => id !== "biennially" && id !== "weekly") : BUSINESS_COST_FREQUENCIES.map(entry => entry.id).filter(id => withTwoYears.includes(id));
 }
 
 /**

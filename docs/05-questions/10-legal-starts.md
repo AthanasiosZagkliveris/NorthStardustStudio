@@ -35,6 +35,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 | GB8 | forecast taxable turnover for any rolling 12 months reaches £90,000, or is expected to within 30 days | **Tax status suggestion** "Register for VAT within 30 days of passing £90,000" (Review card, not a row); on "yes", Tax row "VAT registration number" | No fee stated | https://www.gov.uk/vat-registration |
 | GB9 | organisation based outside the UK and an Offering sold to a UK Segment | Tax status suggestion "Register for UK VAT from the first UK sale" (any turnover) | No fee stated | https://www.gov.uk/vat-registration |
 | GB10 | a company form (a sole director is already an employee), or any team member with a salary | Tax row "Employer PAYE reference": register before the first payday, at most 2 months before | No fee stated | https://www.gov.uk/register-employer |
+| GB10 (2026-12-27) | a sole trader or partnership with a member of staff paid registers too (Questions 19 s4.28) | same | No fee stated | same |
 | GB11 | a team member with a salary, other than family members only | Req (`other`) "Employers' liability insurance" (at least £5 million cover, certificate on display); Expense "Employers' liability insurance" linked, cost typed by the founder | Annually (premium from the insurer); the law sets the cover, not the price | https://www.gov.uk/employers-liability-insurance |
 | GB12 | a team member with a salary aged 22 to State Pension age earning £10,000 or more a year | Req (`other`) "Workplace pension (automatic enrolment)" from the first employee's start date | Employer contribution each pay period | https://www.gov.uk/workplace-pensions-employers |
 | GB13 | the organisation keeps customer or contact details electronically: any B2C Segment, any O6 = shipped / auto / byyou / access, any Offering form app / access, or an online engagement channel | Req (`additional`) "Data protection fee (ICO)"; Expense "Data protection fee" | Tier 1 (turnover up to £632,000 or up to 10 staff) **£52**; Tier 2 (up to £36m or 250 staff) £78; Tier 3 £3,763; £5 less by Direct Debit; Annually | https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response ; ico.org.uk refused the fetch tool (403) |
@@ -76,6 +77,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 | IE3 | same | Req (`beneficial-owner`) "Register of Beneficial Ownership (RBO)" within 5 months of incorporation; changes within 14 days | Free, One time **(excerpt)** | https://cro.ie/registration/beneficial-ownership/ ; https://rbo.gov.ie/faqs/ |
 | IE4 | forecast turnover over €42,500 (services only) or €85,000 (goods, or 90% goods) in a rolling 12 months | Tax status suggestion "Register for VAT" | Free | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx (thresholds from Revenue's thresholds page and Finance Act 2024 notes, **(excerpt)**) |
 | IE5 | a company form (directors count), or any team member with a salary | Tax row "Employer registration (PAYE)", before the first payment | Free | https://www.revenue.ie/en/employing-people/becoming-an-employer-and-ongoing-obligations/registration-of-employers-for-paye-purposes/index.aspx **(excerpt)** |
+| IE5 (built 2026-12-27) | a member of staff paid, any legal form; or a company paying its directors | The tax row above, its words saying when; the pension and employer tax are cost lines on the Staff card (Questions 19 s4.28) | Free | as above |
 
 ### 2.4 Canada (CA)
 
@@ -85,6 +87,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 | CA2 | same | Req (`additional`) "Annual return"; Expense | $12 online, Annually | same |
 | CA3 | worldwide taxable revenue over $30,000 in a calendar quarter or four consecutive quarters | Tax status suggestion "Register for GST/HST within 29 days" | Free | https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html |
 | CA4 | any team member with a salary | Tax row "Payroll program account (RP)" on the BN, before the first remittance is due | Free | https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/open-manage-payroll-account/determine-need-register.html **(excerpt)** |
+| CA4 (built 2026-12-27) | a member of staff paid, any legal form; or a company paying its directors | The tax row above, its words saying when; the pension and employer tax are cost lines on the Staff card (Questions 19 s4.28) | Free | as above |
 
 ### 2.5 Australia (AU)
 
@@ -94,6 +97,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 | AU2 | same | Req (`additional`) "Annual review fee"; Expense | $342, Annually (from 1 July 2026) | same |
 | AU3 | GST turnover of $75,000 or more, actual or expected in the first year | Tax status suggestion "Register for GST within 21 days" | Free | https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst |
 | AU4 | any team member with a salary | Tax row "PAYG withholding", before the first pay; Req (`other`) "Superannuation on each pay run" (12% of qualifying earnings); Req (`other`) "Workers compensation insurance" (state scheme), Expense linked | Each pay run; insurance Annually | https://business.gov.au/people/employees/hiring-employees ; payday super in the 1 July 2026 page above |
+| AU4 (built 2026-12-27) | a member of staff paid, any legal form; or a company paying its directors | The tax row above, its words saying when; the pension and employer tax are cost lines on the Staff card (Questions 19 s4.28) | Free | as above |
 
 ### 2.6 New Zealand (NZ)
 
@@ -103,6 +107,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 | NZ2 | same | Req (`additional`) "Annual return", from the calendar year after incorporation; Expense | $49.74 excl. GST ($57.20 incl.), Annually | same |
 | NZ3 | turnover of $60,000 or more in the last or next 12 months | Tax status suggestion "Register for GST" | Free | https://www.ird.govt.nz/gst/registering-for-gst |
 | NZ4 | any team member with a salary | Tax row "Employer registration (IRD)", before the first pay; Req (`other`) "KiwiSaver employer contributions" (at least 3.5%) | Each pay | https://www.ird.govt.nz/employing-staff/am-i-an-employer **(excerpt)**; https://www.ird.govt.nz/kiwisaver/kiwisaver-employers/starting-employees-in-kiwisaver/auto-enrol-employees-into-kiwisaver **(excerpt)** |
+| NZ4 (built 2026-12-27) | a member of staff paid, any legal form; or a company paying its directors | The tax row above, its words saying when; the pension and employer tax are cost lines on the Staff card (Questions 19 s4.28) | Free | as above |
 
 ## 3. Cross-country rule shapes (for the engine)
 

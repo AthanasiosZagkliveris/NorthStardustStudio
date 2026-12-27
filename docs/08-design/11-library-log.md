@@ -6,6 +6,32 @@ Every change to an asset of the library: added, edited, placed (and where), move
 
 | Id | Date | Asset | Change | What | Where | Note |
 |---|---|---|---|---|---|---|
+| L0723 | 2026-12-27 | FLD.106 | edited | page tag: lookNotes, requires, summary, variants |  |  |
+| L0722 | 2026-12-27 | FLD.054 | edited | Linked Offerings: summary |  |  |
+| L0721 | 2026-12-27 | FLD.043 | edited | Team: summary |  |  |
+| L0720 | 2026-12-27 | FRM.001 | edited | frame: lookNotes, variants |  |  |
+| L0719 | 2026-12-27 | SYM.001 | edited | card symbol: lookNotes |  |  |
+| L0718 | 2026-12-27 | BUL.001 | edited | bullet: lookNotes, summary |  |  |
+| L0717 | 2026-12-27 | ARW.002 | edited | fold arrow: lookNotes, variants |  |  |
+| L0716 | 2026-12-27 | ARW.001 | edited | arrow: summary |  |  |
+| L0715 | 2026-12-27 | IMG.001 | edited | image holder: lookNotes, variants |  |  |
+| L0714 | 2026-12-27 | PCK.001 | edited | colour picker: lookNotes, summary |  |  |
+| L0713 | 2026-12-27 | DAT.002 | edited | calendar list: lookNotes, summary |  |  |
+| L0712 | 2026-12-27 | DAT.001 | edited | date cell: lookNotes, summary, variants |  |  |
+| L0711 | 2026-12-27 | DIV.001 | edited | divider: lookNotes, summary |  |  |
+| L0710 | 2026-12-27 | LST.001 | edited | list: lookNotes, summary |  |  |
+| L0709 | 2026-12-27 | TXT.001 | edited | text box: lookNotes, variants |  |  |
+| L0708 | 2026-12-27 | TIK.001 | edited | tick box: lookNotes, summary |  |  |
+| L0707 | 2026-12-27 | DRP.001 | edited | dropdown: lookNotes, summary, variants |  |  |
+| L0706 | 2026-12-27 | TXS.001 | edited | text: belongs, lookNotes, summary, variants |  |  |
+| L0705 | 2026-12-27 | BTN.008 | edited | text toggle: belongs, lookNotes |  |  |
+| L0704 | 2026-12-27 | BTN.007 | edited | link button: lookNotes, summary |  |  |
+| L0703 | 2026-12-27 | BTN.006 | edited | tool button: lookNotes, variants |  |  |
+| L0702 | 2026-12-27 | BTN.005 | edited | add card tile: belongs, lookNotes, summary, variants |  |  |
+| L0701 | 2026-12-27 | BTN.004 | edited | wide add button: lookNotes, summary, variants |  |  |
+| L0700 | 2026-12-27 | BTN.003 | edited | back button: lookNotes, summary |  |  |
+| L0699 | 2026-12-27 | BTN.002 | edited | info button: lookNotes |  |  |
+| L0698 | 2026-12-27 | BTN.001 | edited | box button: belongs, lookNotes, summary, variants |  |  |
 | L0697 | 2026-12-13 | BTN.002 | edited | info button: lookNotes |  |  |
 | L0696 | 2026-12-11 | TXT.001 | edited | text box: variants |  |  |
 | L0695 | 2026-12-08 | TXS.001 | edited | text: summary |  | Text sizes by screen group (owner, 2026-12-08: "use this table as design system"): fixed steps per phone, tablet, laptop, monitor |

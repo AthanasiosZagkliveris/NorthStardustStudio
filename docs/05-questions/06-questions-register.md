@@ -272,7 +272,7 @@ None.
 - **Box 1, 9. What is the gender mix of your customers?**
   - Options: the points 1 to 5 (Mostly men to Mostly women).
   - "i":
-    - Rated 1: 80% or more are men. Rated 2: 60 to 80% men. Rated 3: a balanced mix (40 to 60%). Rated 4: 60 to 80% women. Rated 5: 80% or more women.
+    - Rated 1, 80% or more are men. Rated 2, 60 to 80% men. Rated 3, a balanced mix (40 to 60%). Rated 4, 60 to 80% women. Rated 5, 80% or more women.
     - Choose 3 when what you sell suits everyone alike.
     - 1 = Mostly men, 5 = Mostly women.
 
@@ -314,7 +314,7 @@ None.
 - **Box 2, 2. Where do your customers live or work?**
   - Options: the points 1 to 5 (Rural to Urban).
   - "i":
-    - Rated 1: countryside or remote places. Rated 3: the suburbs and towns around a city. Rated 5: a city centre.
+    - Rated 1, countryside or remote places. Rated 3, the suburbs and towns around a city. Rated 5, a city centre.
     - 1 = Rural, 5 = Urban.
 
 ### 3.4 Business Data
@@ -376,7 +376,7 @@ None.
   - Options: the points 1 to 5 (Online to In person).
   - "i":
     - Where they spend their free time. It decides how they meet brands and products.
-    - Rated 1: online. Rated 2: mostly online (gaming, community servers, chat apps). Rated 3: online & in person. Rated 4: mostly in person (events, hospitality, clubs, sports). Rated 5: in person.
+    - Rated 1, online. Rated 2, mostly online (gaming, community servers, chat apps). Rated 3, online & in person. Rated 4, mostly in person (events, hospitality, clubs, sports). Rated 5, in person.
     - 1 = Online, 5 = In person.
 - **Box 4, 5. What makes your customers go shopping?**
   - Options: Boredom or entertainment; A need / problem to solve; Sales, seasons or planned gifts.
@@ -453,7 +453,7 @@ None.
   - Options: the points 1 to 5 (Shrinking to Booming).
   - "i":
     - Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.
-    - Rated 1: demand is falling or the market is changing deeply. Rated 3: it is flat and saturated. Rated 5: it is new and growing fast every year.
+    - Rated 1, demand is falling or the market is changing deeply. Rated 3, it is flat and saturated. Rated 5, it is new and growing fast every year.
     - 1 = Shrinking, 5 = Booming.
 - **Box 5, 3. What is changing most for your customers?**
   - Options: Technology; Rules & law; The economy; Society & lifestyle; Supply & delivery; Environment & climate.
@@ -470,7 +470,7 @@ None.
   - Options: the points 1 to 5 (Open to Crowded).
   - "i":
     - Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.
-    - Rated 1: very few direct competitors in a new niche. Rated 3: many small players, none in control. Rated 5: big established players and price wars.
+    - Rated 1, very few direct competitors in a new niche. Rated 3, many small players, none in control. Rated 5, big established players and price wars.
     - 1 = Open, 5 = Crowded.
 
 ### 3.7 Retired codes

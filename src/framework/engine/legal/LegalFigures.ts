@@ -328,6 +328,93 @@ const ROWS: readonly LegalFigure[] = [
     // (an Australian award may): no row, so no Staff card there pays more for its Working Hours.
     { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt; some states also count a day's hours.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 40, times: 1.5 } }], source: SOURCES.usOvertime, checked: "2026-12-16", review: { months: 12 } },
+    // THE EMPLOYER'S OWN TAX ON PAY, NATIONAL (Questions 19 s4.28; plan "Staff cards", PR 2): read by EmployerCosts.ts, a line of its own beside the pay. A
+    // state's, a province's or a sector's comes with the place rules into the same lines. Australia sets none nationally (payroll tax is each state's).
+    { id: "employer-tax", country: "GB", label: "Employer's National Insurance", unit: "per year", note: "15% of each employee's pay above the Secondary Threshold; the Employment Allowance takes the first of it off each tax year.",
+        values: [{ from: "2025-04-06", value: { rate: 15, threshold: 5000, allowance: 10500 } }], source: SOURCES.gbEmployerRates2026, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "employer-tax", country: "IE", label: "Employer's PRSI", unit: "per week", note: "Class A: the lower rate up to the weekly band, the higher above it; none under the floor.",
+        values: [
+            { from: "2026-01-01", value: { lower: 9, higher: 11.25, band: 552, floor: 38 } },
+            { from: "2026-10-01", value: { lower: 9.15, higher: 11.4, band: 552, floor: 38 } }
+        ], source: SOURCES.iePrsiGuide2026, checked: "2026-12-27", review: { yearlyOn: "10-15" } },
+    { id: "employer-tax", country: "US", label: "Employer's Social Security, Medicare & FUTA", unit: "per year", note: "Social Security up to the wage base, Medicare on all pay, FUTA on the first $7,000 after the full state credit.",
+        values: [
+            { from: "2026-01-01", value: { socialSecurity: 6.2, base: 184500, medicare: 1.45, futa: 0.6, futaBase: 7000 } },
+            { from: "2027-01-01", value: { socialSecurity: 6.2, base: 192300, medicare: 1.45, futa: 0.6, futaBase: 7000 } }
+        ], source: SOURCES.usSocialSecurityBase, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
+    { id: "employer-tax", country: "CA", label: "Employer's CPP, CPP2 & EI", unit: "per year", note: "CPP above the basic exemption up to the YMPE, CPP2 up to the YAMPE, EI at 1.4 times the employee's rate up to the maximum insurable earnings; Quebec's QPP and QPIP are the province's.",
+        values: [
+            { from: "2026-01-01", value: { cpp: 5.95, exemption: 3500, ympe: 74600, cpp2: 4, yampe: 85000, ei: 1.63, eiQc: 1.3, mie: 68900, eiTimes: 1.4 } },
+            { from: "2027-01-01", value: { cpp: 5.75, exemption: 3500, ympe: 76700, cpp2: 4, yampe: 87400, ei: 1.64, eiQc: 1.29, mie: 70800, eiTimes: 1.4 } }
+        ], source: SOURCES.caCppRates, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
+    // THE EMPLOYER'S PENSION DUTY, NATIONAL (Questions 19 s4.28, PR 2 S2): read by EmployerCosts.ts. The United States and Canada set none beyond the CPP above.
+    // HOLIDAY PAY ON HOURS THAT CHANGE (Questions 19 s4.29): a % of the pay of an irregular hours worker in Great Britain (rolled-up holiday pay, leave years from
+    // 1 April 2024), of an Irish employee's hours worked (8%, the WRC), and New Zealand's pay-as-you-go 8% (irregular work, or a genuine fixed term under 12 months).
+    { id: "holiday-pay-rate", country: "GB", label: "Rolled-up holiday pay", unit: "% of pay", note: "Irregular hours and part-year workers, leave years from 1 April 2024.",
+        values: [{ from: "2024-04-01", value: 12.07 }], source: SOURCES.gbHolidayPayReforms2024, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "IE", label: "Annual leave on hours worked", unit: "% of hours worked", note: "8% of the hours worked in a leave year, at most 4 working weeks.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months; never less than 8%.",
+        values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.nzPayAsYouGoHolidayPay, checked: "2026-12-27", review: { months: 12 } },
+    // THE OWNERS' OWN CONTRIBUTIONS (Questions 19 s4.30): what an owner who takes drawings pays personally on their share of the profit, read by
+    // ownContributions.ts. Great Britain's Class 4 (Class 2 is treated as paid from £7,105 of profit); the United States' self-employment tax on 92.35% of the
+    // net earnings, at both halves of the Social Security and Medicare rates of the employer-tax row; Canada's both halves of CPP and CPP2 read from the
+    // employer-tax row too, so no figure is held twice.
+    { id: "self-employed-contributions", country: "GB", label: "Class 4 National Insurance", unit: "per year", note: "6% of profits between the Lower and Upper Profits Limits, 2% above.",
+        values: [{ from: "2024-04-06", value: { lower: 12570, upper: 50270, main: 6, additional: 2 } }], source: SOURCES.gbSelfEmployedNi, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "self-employed-contributions", country: "US", label: "Self-employment tax", unit: "per year", note: "On 92.35% of the net earnings, once they come to $400 or more: Social Security 12.4% up to the wage base, Medicare 2.9% on all.",
+        values: [{ from: "2026-01-01", startKnown: false, value: { share: 92.35, least: 400 } }], source: SOURCES.usSelfEmploymentTax, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
+    // THE WEEKLY HOURS THE LAW HOLDS (Questions 19 s4.32; plan "Staff cards", PR 4 S5): a hard limit where `hard` is true -- Ireland's 48 a week on average,
+    // the Northwest Territories' and Nunavut's 60 a week (10 a day) -- so a Staff card's Working Hours take no more; elsewhere the law's week, for the "i".
+    { id: "weekly-hours", country: "GB", label: "Maximum weekly working hours", unit: "hours a week", note: "On average, normally over 17 weeks; the worker may opt out.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: false, averaged: "17 weeks" } }], source: SOURCES.gbMaximumWeeklyHours, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "IE", label: "Maximum average working week", unit: "hours a week", note: "On average over 4 months, 6 for seasonal work.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: true, averaged: "4 months" } }], source: SOURCES.ieHoursAndWages, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "CA-NT", label: "Maximum hours of work", unit: "hours a week", note: "10 a day and 60 a week without an extended hours order.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 60, hard: true, day: 10 } }], source: SOURCES.ntEmploymentStandards, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "CA-NU", label: "Maximum hours of work", unit: "hours a week", note: "10 a day and 60 a week (Labour Standards Act, s. 5) without a permit.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 60, hard: true, day: 10 } }], source: SOURCES.nuGeneralHolidays, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "AU", label: "Maximum weekly hours (National Employment Standards)", unit: "hours a week", note: "For a full-time employee, plus reasonable additional hours.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 38, hard: false } }], source: SOURCES.auMaximumWeeklyHours, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "NZ", label: "Maximum hours in the employment agreement", unit: "hours a week", note: "Not counting overtime, unless the employer and employee agree otherwise.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, hard: false } }], source: SOURCES.nzHoursOfWork, checked: "2026-12-27", review: { months: 12 } },
+    // PAID SICK LEAVE, NATIONAL (Questions 19 s4.32): Sick is kept in the Log, never planned, so it is named in the Working Hours "i" only. The United States'
+    // and each Canadian province's are the place rules'.
+    { id: "sick-pay", country: "GB", label: "Statutory Sick Pay", unit: "per week", note: "Paid by the employer, for up to 28 weeks.",
+        values: [{ from: "2026-04-06", startKnown: false, value: { weekly: 123.25, weeks: 28 } }], source: SOURCES.gbStatutorySickPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "sick-pay", country: "IE", label: "Statutory sick leave", unit: "days a year", note: "Certified sick days at 70% of the usual daily pay, at most €110 a day, after 13 weeks' service.",
+        values: [{ from: "2024-01-01", value: { days: 5, share: 70, cap: 110, serviceWeeks: 13 } }], source: SOURCES.ieSickLeave, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
+    { id: "sick-pay", country: "AU", label: "Paid sick & carer's leave", unit: "days a year", note: "For full-time employees, pro rata for part-time; casuals get none paid.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { days: 10 } }], source: SOURCES.auSickCarersLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "NZ", label: "Sick leave", unit: "days a year", note: "After 6 months with the same employer; unused days roll over to at most 20.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { days: 10, afterMonths: 6, most: 20 } }], source: SOURCES.nzSickLeave, checked: "2026-12-27", review: { months: 12 } },
+    // STATUTORY MATERNITY PAY (Great Britain, Questions 19 s4.29): 90% of average weekly earnings for 6 weeks, then the flat rate or 90% if lower, to 39 weeks;
+    // the employer claims back 92%, or 109% under Small Employers' Relief (Class 1 National Insurance of £45,000 or less in the last tax year).
+    { id: "maternity-pay", country: "GB", label: "Statutory Maternity Pay", unit: "per week", note: "Claimed back from HMRC: 92%, or 109% for a small employer (Recover statutory payments, GOV.UK).",
+        values: [{ from: "2026-04-06", startKnown: false, value: { flat: 194.32, share: 90, firstWeeks: 6, weeks: 39, reclaim: 92, smallReclaim: 109, smallLimit: 45000 } }], source: SOURCES.gbMaternityPayEmployers, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
+    { id: "employer-pension", country: "GB", label: "Workplace pension", unit: "per year", note: "At least 3% of pay between the lower and upper limits, for a worker earning at least £10,000 a year.",
+        values: [{ from: "2026-04-06", startKnown: false, value: { rate: 3, lower: 6240, upper: 50270, trigger: 10000 } }], source: SOURCES.gbWorkplacePensionPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll; pay over €80,000 is not counted.",
+        values: [
+            { from: "2026-01-01", value: { rate: 1.5, cap: 80000, trigger: 20000 } },
+            { from: "2029-01-01", value: { rate: 3, cap: 80000, trigger: 20000 } },
+            { from: "2032-01-01", value: { rate: 4.5, cap: 80000, trigger: 20000 } },
+            { from: "2035-01-01", value: { rate: 6, cap: 80000, trigger: 20000 } }
+        ], source: SOURCES.ieMyFutureFund, checked: "2026-12-27", review: { yearlyOn: "10-15" } },
+    { id: "employer-pension", country: "AU", label: "Super guarantee", unit: "per year", note: "12% of ordinary time earnings, up to the maximum contribution base.",
+        values: [
+            { from: "2025-07-01", value: { rate: 12, cap: 250000 } },
+            { from: "2026-07-01", value: { rate: 12, cap: 270830 } }
+        ], source: SOURCES.auSuperGuarantee, checked: "2026-12-27", review: { yearlyOn: "05-15" } },
+    { id: "employer-pension", country: "NZ", label: "KiwiSaver employer contribution", unit: "per year", note: "The compulsory rate on a member's gross pay.",
+        values: [{ from: "2026-04-01", value: { rate: 3.5 } }], source: SOURCES.nzKiwiSaverRate, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
+    // NEW ZEALAND'S ACC WORK LEVY (Questions 19 s4.28): the levy year's Working Safer levy and the maximum liable earnings; each classification unit's rate is in
+    // src/data/levies (ACC's levy rates table, from the guidebook the owner uploaded 2026-12-27). ACC's site refuses a machine, so the nightly refresh hands it to a person.
+    { id: "acc-work-levy", country: "NZ", label: "ACC work levy", unit: "per $100 of liable earnings", note: "The classification unit's rate plus WorkSafe's Working Safer levy, up to the maximum liable earnings ($156,641 from 1 April 2026, Inland Revenue IR335).",
+        values: [{ from: "2026-04-01", value: { workingSafer: 0.08, maxLiable: 156641 } }], source: SOURCES.nzAccLevyGuidebook, checked: "2026-12-27", review: { yearlyOn: "03-01" } },
+    // THE SALARY LEVEL FOR THE OVERTIME EXEMPTION (US, Questions 19 s4.27): a salaried manager or professional paid under it is owed overtime; in the Pay "i".
+    { id: "salary-level", country: "US", label: "Salary level for the overtime exemption", unit: "per week",
+        values: [{ from: "2026-12-27", startKnown: false, value: 684 }], source: SOURCES.usSalaryLevel, checked: "2026-12-27", review: { months: 12 } },
     { id: "overtime-week", country: "CA", label: "Overtime pay (Ontario)", unit: "hours a week", note: "Other provinces set their own week.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 44, times: 1.5 } }], source: SOURCES.onOvertime, checked: "2026-12-16", review: { months: 12 } },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
@@ -356,7 +443,8 @@ const ROWS: readonly LegalFigure[] = [
         country: "US",
         label: "Federal minimum wage",
         unit: "per hour",
-        values: [{ from: "2009-07-24", value: { "0": 7.25 } }],
+        // (The youth rate: under 20, for the first 90 calendar days of the job, where no state or local law sets more (Fact Sheet #32; Questions 19 s4.27).)
+        values: [{ from: "2009-07-24", value: { "0": 7.25, youth: 4.25 } }],
         source: SOURCES.usStateMinimumWage,
         checked: "2026-12-14",
         review: { yearlyOn: "01-02" }
@@ -612,14 +700,90 @@ export function minimumWageRange(country: string, date: Date | string, region?: 
     const national = bandsIn(country);
     const regional = region ? bandsIn(country + "-" + region) : undefined;
     const ages = [...new Set([...Object.keys(national ?? {}), ...Object.keys(regional ?? {})].filter(key => /^\d+$/.test(key)).map(Number))];
+    const adult = minimumWageOn(country, date, 200, { region });
+    // (The US youth rate holds only where the state's own rate is no higher than the federal one: Fact Sheet #32.)
+    const youthAllowed = adult !== null && national?.["0"] !== undefined && adult <= national["0"];
     const rates = [
         ...ages.map(age => minimumWageOn(country, date, age, { region })),
         minimumWageOn(country, date, 16, { region, apprentice: { firstYear: true } }),
         // (A rate the card names, as New Zealand's starting-out and training rate, is in the national bands under its own key.)
-        ...Object.entries(national ?? {}).filter(([key]) => !/^\d+$/.test(key) && key !== "apprentice").map(([, rate]) => rate)
+        ...Object.entries(national ?? {}).filter(([key]) => !/^\d+$/.test(key) && key !== "apprentice" && (key !== "youth" || youthAllowed)).map(([, rate]) => rate)
     ].filter((rate): rate is number => rate !== null);
-    const adult = minimumWageOn(country, date, 200, { region });
     return adult === null || rates.length === 0 ? null : { lowest: Math.min(...rates, adult), adult };
+}
+
+/**
+ * THE AGE READ FROM THE PAY (Questions 19 s4.27; owner, 2026-12-14, Questions 20 s19: "No need any age band"): the oldest age band whose minimum the pay an hour
+ * meets, named as the law names it ("18 to 20", "21 and over"), so no age is asked. null where the pay meets the adult rate (nothing to say), is under every
+ * rate, or the country holds one rate.
+ */
+export function payBandOf(country: string, date: Date | string, hourly: number | null, region?: string): string | null {
+    const bands = figureExpectedOn<WageBands>("minimum-wage", country, date)?.value;
+    const adult = minimumWageOn(country, date, 200, { region });
+    if (!bands || hourly === null || adult === null || Math.round(hourly * 100) >= Math.round(adult * 100)) {
+        return null;
+    }
+    const ages = Object.keys(bands).filter(key => /^\d+$/.test(key)).map(Number).sort((a, b) => a - b);
+    const met = ages.filter(age => (minimumWageOn(country, date, age, { region }) ?? Infinity) * 100 <= Math.round(hourly * 100) + 0.5);
+    if (met.length === 0 || ages.length < 2) {
+        return null;
+    }
+    const from = met[met.length - 1];
+    const next = ages[ages.indexOf(from) + 1];
+    return next === undefined ? from + " and over" : from === 0 ? "under " + next : next - 1 === from ? String(from) : from + " to " + (next - 1);
+}
+
+/**
+ * THE LEAST PAY IN THE PERIOD TYPED (Questions 19 s4.27): an hour's rate as a week's, a month's or a year's for the card's Working Hours a month; the rate an
+ * hour where the pay is Per hour, or the hours are not known.
+ */
+export function payInPeriod(hourly: number, frequency: string, hoursAMonth = ""): { amount: number; per: "an hour" | "a week" | "a month" | "a year" } {
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    const months = frequency === "weekly" ? 12 / 52 : frequency === "monthly" ? 1 : frequency === "annually" ? 12 : 0;
+    if (!(months > 0) || !(hours > 0)) {
+        return { amount: hourly, per: "an hour" };
+    }
+    return { amount: Math.ceil(hourly * hours * months * 100) / 100, per: frequency === "weekly" ? "a week" : frequency === "monthly" ? "a month" : "a year" };
+}
+
+/**
+ * THE DAY A STARTING RATE ENDS (Questions 19 s4.27), counted from the card's Start date: New Zealand's starting-out rate after 6 months of the job
+ * (Employment New Zealand), the US youth wage after 90 calendar days (Fact Sheet #32). null where the country has none or the Start date is not typed.
+ */
+export function startingRateEnds(country: string, start: string): { day: string; band: "starting-out" | "youth" } | null {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+        return null;
+    }
+    const [year, month, day] = start.split("-").map(Number);
+    if (country === "NZ") {
+        const last = new Date(year, month - 1 + 6 + 1, 0).getDate();
+        return { day: dayOf(new Date(year, month - 1 + 6, Math.min(day, last))), band: "starting-out" };
+    }
+    if (country === "US") {
+        return { day: dayOf(new Date(year, month - 1, day + 90)), band: "youth" };
+    }
+    return null;
+}
+
+/**
+ * THE PAY "i" OF A STAFF CARD, BY COUNTRY (Questions 19 s4.27; owner, 2026-12-27 07:49 UTC+2: "even the helpful information should be tailored to each country"):
+ * what the country's own law adds to its minimum wage, with its source. Empty where it adds nothing.
+ */
+export function payNotes(country: string, date: Date | string): ({ text: string; source?: undefined } | { text?: undefined; source: Source })[] {
+    switch (country) {
+        case "GB": return [{ text: "An apprentice under 19, or in the first year of the apprenticeship, can be paid the apprentice rate." }];
+        case "NZ": return [{ text: "The starting-out rate holds for a 16 or 17 year old in their first 6 months with you, and the training rate for an employee on recognised training." }];
+        case "US": {
+            const level = figureOn<number>("salary-level", "US", date)?.value ?? (legalFigure("salary-level", "US")?.values[0].value as number | undefined);
+            return [
+                { text: "The youth wage, $4.25 an hour, holds for an employee under 20 in their first 90 calendar days, where the state sets no more." },
+                { source: SOURCES.usYouthMinimumWage },
+                ...(level ? [{ text: "A salaried manager or professional is owed overtime unless paid at least $" + level + " a week." }, { source: SOURCES.usSalaryLevel }] : [])
+            ];
+        }
+        case "AU": return [{ text: "Most jobs are covered by a modern award, whose rates by age and level can be higher: type the award's rate." }];
+        default: return [];
+    }
 }
 
 /** A Staff card's pay an hour: its price where it is paid Per hour, a Monthly price over the hours a month they give; null where neither is known. */
@@ -632,7 +796,42 @@ export function hourlyPayOf(cost: { price: string; frequency: string; unit: stri
     if (cost.frequency === "per-unit" && cost.unit === "hour") {
         return price;
     }
-    return cost.frequency === "monthly" && hours > 0 ? price / hours : null;
+    const month = payAMonth(cost, hoursAMonth);
+    return month !== null && hours > 0 ? month / hours : null;
+}
+
+/**
+ * A STAFF CARD'S PAY A MONTH (Questions 19 s4.27), whatever period it is typed in: an hour's pay times the Working Hours a month, a week's x 52 / 12, a year's / 12,
+ * a month's as it is. null where it is not a pay of these, or an hour's pay has no hours.
+ */
+export function payAMonth(cost: { price: string; frequency: string; unit: string }, hoursAMonth = ""): number | null {
+    const price = Number.parseFloat(cost.price.replace(/,/g, ""));
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    if (!(price > 0)) {
+        return null;
+    }
+    switch (cost.frequency) {
+        case "per-unit": return cost.unit === "hour" && hours > 0 ? price * hours : null;
+        case "weekly": return price * 52 / 12;
+        case "monthly": return price;
+        case "annually": return price / 12;
+        default: return null;
+    }
+}
+
+/**
+ * THE PERIODS A COUNTRY'S PAY IS TYPED IN (Questions 19 s4.27; owner, 2026-12-27 04:31 UTC+2: "type the payment per hr, month, year (whatever works for each
+ * country)"): Great Britain pays by the hour, the month or the year (GOV.UK's National Minimum Wage pay reference period is at most a month); Ireland by all four
+ * (Revenue's PAYE weekly and monthly bands); the United States, Canada, Australia and New Zealand by the hour, the week or the year. A card's own saved period
+ * stays offered.
+ */
+export function staffPayPeriods(country: string): readonly string[] {
+    switch (country) {
+        case "GB": return ["per-unit", "monthly", "annually"];
+        case "IE": return ["per-unit", "weekly", "monthly", "annually"];
+        case "US": case "CA": case "AU": case "NZ": return ["per-unit", "weekly", "annually"];
+        default: return ["per-unit", "weekly", "monthly", "annually"];
+    }
 }
 
 /**

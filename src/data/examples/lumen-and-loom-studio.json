@@ -43,7 +43,7 @@
               "subdivision": "",
               "legalForm": "Private Company Limited by Shares (Ltd)",
               "legalFormOther": "",
-              "mainActivity": "Handweaving and sale of wool throws, and needle-weaving workshops (SIC 13921: manufacture of soft furnishings, SIC 85520: cultural education).",
+              "mainActivity": "Handweaving and sale of wool throws, and needle-weaving workshops (SIC 13921: manufacture of soft furnishings and SIC 85520: cultural education).",
               "activityCode": "13921",
               "activityCodeOn": true,
               "activities": [
@@ -5821,7 +5821,6 @@
   "financialPagesSwapped": true,
   "globalSettings": {
     "openingDate": "2025-04-01",
-    "onCostRate": "0",
     "channelFees": [
       {
         "id": "fee-stripe-terminal-gb",

@@ -4,6 +4,7 @@ import { breakRuleOf } from "../legal/BreakRules.ts";
 import { breakTaken } from "../capability/taskbookBreaks.ts";
 import type { BusinessCapabilityValue, BusinessResourceSlotValue } from "../capability/types.ts";
 import { figureOn, hourlyPayOf, legalFigure } from "../legal/LegalFigures.ts";
+import { contractOf, type ContractKind } from "../legal/Contracts.ts";
 
 /**
  * WHAT THE TASKBOOK'S HOURS COST (the organisation planner, section 7; owner, 2026-12-19 12:46 UTC+2: "extra working hours counted and costed per country law,
@@ -65,6 +66,52 @@ function overtimeWeek(country: string, date: string): { hours: number; times: nu
  * The Taskbook's cost lines from `from` to `to` (both included): nothing unless the Organisation has staff, or a change adds Hrs, so a plan with neither (both
  * examples) moves no figure.
  */
+/**
+ * THE HOURS THE TASKBOOK PLANS A STAFF CARD EACH WEEK (Questions 19 s4.28, the contract read from the plan): its weeks from `from` to `to`, Monday first,
+ * each with its planned hours (0 for a week with none).
+ */
+export function staffWeeks(capability: BusinessCapabilityValue, slotId: string, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = ""): number[] {
+    const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
+    const slot = staff.find(entry => entry.id === slotId);
+    if (!slot) {
+        return [];
+    }
+    const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+    const blocks = planPerson({
+        personId: slotId, activities, changes: capability.taskbookChanges ?? [], context: { openingHours: capability.openingHours, holidays }, away: leaveDays(slot.datesAway), partner: false,
+        usualStart: capability.usualStarts?.[slotId] ?? "", breaks: breakRuleOf(country, subdivision),
+        sharedBreak: breakTaken(capability.breaks, true) ? capability.breaks : undefined, staffBreak: capability.breaks?.staff[slotId]
+    }, from, to).filter(block => !block.skipped && !block.removed && !block.isBreak);
+    const weeks = new Map<string, number>();
+    for (let monday = mondayOf(from); monday <= to; monday = new Date(Date.parse(monday + "T00:00:00Z") + 7 * 86400000).toISOString().slice(0, 10)) {
+        weeks.set(monday, 0);
+    }
+    for (const block of blocks) {
+        weeks.set(mondayOf(block.date), (weeks.get(mondayOf(block.date)) ?? 0) + block.hours);
+    }
+    return [...weeks.values()];
+}
+
+/**
+ * A STAFF CARD'S CONTRACT (Questions 19 s4.28): from its End date and the 13 weeks the Taskbook plans from its Start date (from `today` where it has none),
+ * with a fixed term's length in whole months (holiday pay reads it, s4.29). Null for a card that is not staff, or while the plan is too short to tell.
+ */
+export function staffContract(capability: BusinessCapabilityValue, slotId: string, country: string, holidays: ReadonlySet<string>, today: string, subdivision = ""): { contract: ContractKind | null; termMonths: number | null } {
+    const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
+    const slot = staff.find(entry => entry.id === slotId);
+    if (!slot) {
+        return { contract: null, termMonths: null };
+    }
+    const iso = /^\d{4}-\d{2}-\d{2}$/;
+    const from = iso.test(slot.startDate ?? "") ? slot.startDate : today;
+    const to = new Date(Date.parse(from + "T00:00:00Z") + (13 * 7 - 1) * 86400000).toISOString().slice(0, 10);
+    const contract = contractOf(slot.endDate ?? "", staffWeeks(capability, slotId, country, holidays, from, to, subdivision));
+    // (Whole months from the Start date to the day after the End date: 1 January to 31 December is 12.)
+    const after = iso.test(slot.endDate ?? "") ? new Date(Date.parse(slot.endDate + "T00:00:00Z") + 86400000).toISOString().slice(0, 10) : "";
+    const termMonths = contract === "fixed-term" && after ? (Number(after.slice(0, 4)) - Number(from.slice(0, 4))) * 12 + Number(after.slice(5, 7)) - Number(from.slice(5, 7)) - (Number(after.slice(8)) < Number(from.slice(8)) ? 1 : 0) : null;
+    return { contract, termMonths };
+}
+
 export function taskbookCosts(capability: BusinessCapabilityValue, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = ""): TaskbookCostLine[] {
     const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
     const changes = capability.taskbookChanges ?? [];

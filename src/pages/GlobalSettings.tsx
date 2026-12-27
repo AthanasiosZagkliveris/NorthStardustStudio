@@ -47,7 +47,6 @@ import FinancialPlanSettings from "../components/interview/editors/FinancialPlan
 import { STAGES, addMonthsIso, dayWords, monthsBetweenIso, stageEnds, stageOf, stageMessages, type StageKey } from "../framework/engine/BusinessStage";
 import { INFO as LEGAL_INFO } from "../components/interview/editors/legal/shared";
 import InfoNote, { type InfoPoint } from "../components/interview/fields/InfoNote";
-import { lawReference } from "../framework/engine/legal/LawSources";
 import FieldLabel, { LabelWords } from "../components/controls/FieldLabel";
 import { USEFUL_LIFE_MEANING, USEFUL_LIFE_SOURCES, usefulLifePoints } from "../framework/engine/UsefulLifeReferences";
 import { SOURCES } from "../framework/engine/Sources";
@@ -75,7 +74,7 @@ const AMORTISATION_POINTS = [
 const AMORTISATION_SOURCES = [SOURCES.frs102Intangibles, SOURCES.ias38Examples, SOURCES.section197Amortisation, SOURCES.smallCompanyIntangibleLives];
 
 /** The Settings' sections in the page's order, each found by its `data-rail` id (Research 22, S5). */
-const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Pay & tax", "Assets", "Reserve"];
+const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Assets", "Reserve"];
 /** The section last viewed, kept on this device so Settings reopens there (Research 22, S5; Apple: "Restore the most recently viewed pane"). */
 const LAST_SECTION_KEY = "northstardust-settings-section";
 
@@ -537,13 +536,6 @@ export default function GlobalSettings() {
                     {figureField("Royalty on sales", "The default rate. A card may set its own for its contract.", settings.royaltyRate, (next) => change({ royaltyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Affiliate network or influencer commission", "The default rate.", settings.affiliateRate, (next) => change({ affiliateRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Sales agent or B2B broker commission", "The default rate.", settings.agentRate, (next) => change({ agentRate: next }), NUMBER_LIMITS.percent, "%")}
-                </section>
-
-                <section className="settings-section" aria-label="Pay & tax" data-rail={railId("Pay & tax")}>
-                    {sectionTitle("Pay & tax")}
-                    {figureField("Employer on-cost coefficient", ["Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you." : ""),
-                        ...lawReference("employer-costs", legalEntity.organisation.country),
-                        ...(legalEntity.organisation.country === "US" ? [{ title: "Source", source: SOURCES.usStateUiContacts }] : [])], settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
                 </section>
 
                 <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>

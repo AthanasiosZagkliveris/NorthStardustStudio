@@ -49,6 +49,8 @@
 
 import type { LegalEntityValue } from "../answers/AnswerUtils.ts";
 import type { CalculatedResult } from "./CalculatedLines.ts";
+import { employerPlaceOf } from "./EmployerCosts.ts";
+import { ownContributions } from "./ownContributions.ts";
 import {
     monthlyEquivalent,
     scheduledAmount,
@@ -114,6 +116,11 @@ export interface Forecast {
      * where founders are paid a salary (a cost already).
      */
     profitKept: ForecastTable | null;
+    /**
+     * Where the owners take drawings: what each pays personally on their share of the profit (ownContributions.ts, Questions 19 s4.30). Null where the
+     * country holds none, or the founders are paid a salary.
+     */
+    ownContributions: ForecastTable | null;
     balanceSheet: ForecastTable;
     cashFlow: ForecastTable;
     /** Equipment bought and deposits paid: the capital-expenditure budget. */
@@ -126,6 +133,7 @@ function forecastTables(forecast: Forecast): ForecastTable[] {
     return [
         forecast.profitAndLoss,
         ...(forecast.profitKept ? [forecast.profitKept] : []),
+        ...(forecast.ownContributions ? [forecast.ownContributions] : []),
         forecast.balanceSheet,
         forecast.cashFlow
     ];
@@ -534,7 +542,12 @@ export function financialForecast(
     // What each calculated line costs in cash, month by month: paid when due, like every other cost here.
     const calculatedCosts = calc
         ? [
-            { label: "Employer on-costs", values: calc.onCosts.values, cogs: false },
+            // (Each employer cost the law sets, its own line, all cards together: Questions 19 s4.28.)
+            ...[...new Set(calc.employerLines.map(line => line.name.slice(line.name.indexOf(": ") + 2)))].map(label => ({
+                label,
+                values: calc.employerLines.filter(line => line.name.endsWith(": " + label)).reduce((sum, line) => sum.map((amount, index) => amount + (line.values[index] ?? 0)), calc.onCosts.values.map(() => 0)),
+                cogs: false
+            })),
             { label: "Key-person & health insurance", values: calc.employeeInsurance.values, cogs: false }
         ].filter(entry => entry.values.some(amount => Math.abs(amount) > 0.005))
         : [];
@@ -663,6 +676,21 @@ export function financialForecast(
                 flow(taxRate !== null ? "Profit for the period (after tax)" : "Profit for the period (before tax)", netProfit),
                 flow("Less: owner's drawings", negative(drawings)),
                 { ...flow("Profit kept in the business", kept), total: true }
+            ]
+        }
+        : null;
+
+    /* THE OWNERS' OWN CONTRIBUTIONS (Questions 19 s4.30): paid by each owner on their share of the profit, so never a line of the statements above. */
+    const own = drawingsTaken
+        ? ownContributions(legalEntity.organisation.country, employerPlaceOf(legalEntity.organisation).place, legalEntity.founders, cut(profit), start)
+        : null;
+    const ownTable: ForecastTable | null = own && own.owners.some(owner => some(owner.values))
+        ? {
+            title: "Owners' Own Contributions",
+            note: "What each owner pays personally on their share of the profit: " + own.label + ". It is not a cost of the business, so the drawings need to cover it.",
+            rows: [
+                ...own.owners.map(owner => flow(owner.name + ": " + own.label, owner.values)),
+                ...(own.owners.length > 1 ? [{ ...flow("Total", own.owners.reduce((sum, owner) => sum.map((amount, index) => amount + owner.values[index]), cut(zeros()))), total: true }] : [])
             ]
         }
         : null;
@@ -833,6 +861,7 @@ export function financialForecast(
         months: Array.from({ length }, (_, index) => planMonthLabel(start, index + 1)),
         profitAndLoss,
         profitKept,
+        ownContributions: ownTable,
         balanceSheet,
         cashFlow,
         capitalExpenditure,
@@ -845,7 +874,7 @@ export function financialForecast(
                         "It is depreciated (amortised) evenly over its useful life (the amortisation period the user gave), from the Opening Date for one bought before it and from the month it is ready for one bought after it. A deposit is an asset and never a cost.",
                     "Startup and Pre-Operating Expenses dated before the opening are paid in the months they fall, and written off in one row, Accumulated Start-up & Pre-Operating Expenses, in the first operating month. " +
                         "Opening stock is inventory, and reaches the cost of sales as the units are sold.",
-                    "Employer on-costs, channel fees, royalties and partner commissions are calculated from Settings and the sales.",
+                    "Employer costs are each country's own tax on the pay. Channel fees, royalties and partner commissions are calculated from Settings and the sales.",
                     ...calc.notes
                 ]
                 : [
@@ -863,6 +892,10 @@ export function financialForecast(
                 ? [taxRate !== null
                     ? "Profit kept in the business is the profit after tax less the drawings. It matches Sustainability's revenue less costs, month by month, except where the profit and loss also counts one-time costs, depreciation, grants, loan interest or income tax as they fall."
                     : "Profit kept in the business matches Sustainability's revenue less costs, month by month, except where the profit and loss also counts one-time costs, depreciation, grants or loan interest as they fall."]
+                : []),
+            ...(ownTable && own
+                ? ["Owners' own contributions (" + own.label + ") are worked out on each owner's share of each plan year's profit before tax, by the Ownership on the Legal Entity, else in equal shares, at the rates of " + own.source.publisher + ". " +
+                    "They are paid by the owners personally, so they are in no statement of the business."]
                 : []),
             "The cash flow is grouped into operating, investing and financing activities (direct method). Interest paid is an operating payment.",
             "Cash below zero is shown as a current liability, Cash shortfall (unfunded): money the plan still has to find.",

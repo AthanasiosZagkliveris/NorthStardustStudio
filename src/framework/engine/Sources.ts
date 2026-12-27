@@ -150,6 +150,7 @@ const ACCEPTED_DOMAINS = [
     "cso.ie",             // Central Statistics Office, Ireland's national statistics office (NACE; LegalFigures.ts, Research 25)
     "statcan.gc.ca",      // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
     "startuploans.co.uk", // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
+    "acc.co.nz",          // ACC, the Accident Compensation Corporation, New Zealand's Crown entity for injury cover (its levy rates; legal/LegalFigures.ts, Research 25 F25)
     "workplacerelations.ie", // Workplace Relations Commission, Ireland's statutory employment rights body (annual leave; LegalFigures.ts, Questions 19 s4.8)
     "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
 ];
@@ -530,6 +531,254 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    usYouthMinimumWage: {
+        authors: ["U.S. Department of Labor"],
+        year: "2008",
+        title: "Fact Sheet #32: Youth Minimum Wage - Fair Labor Standards Act",
+        publisher: "U.S. Department of Labor, Wage and Hour Division",
+        url: "https://www.dol.gov/agencies/whd/fact-sheets/32-minimum-wage-youth",
+        checked: "2026-12-27"
+    },
+    gbEmployerRates2026: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Rates and thresholds for employers 2026 to 2027",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        checked: "2026-12-27"
+    },
+    iePrsiGuide2026: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "Pay Related Social Insurance (PRSI) 2026 Contribution Rates and User Guide (SW 14); Advance Notice, rates from 1 October 2026",
+        publisher: "gov.ie",
+        url: "https://assets.gov.ie/static/documents/64de05a7/20260623_20250620_Mid_Year_Advance_Notice_-_June_2026_final.pdf_FINAL_3.pdf",
+        checked: "2026-12-27"
+    },
+    usSocialSecurityBase: {
+        authors: ["Social Security Administration"],
+        year: "2026",
+        title: "Contribution and benefit base",
+        publisher: "Social Security Administration",
+        url: "https://www.ssa.gov/oact/cola/cbb.html",
+        checked: "2026-12-27"
+    },
+    usFuta: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Topic no. 759, Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return",
+        publisher: "IRS",
+        url: "https://www.irs.gov/taxtopics/tc759",
+        checked: "2026-12-27"
+    },
+    caCppRates: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "CPP contribution rates, maximums and exemptions; Second additional CPP (CPP2) contribution rates and maximums",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+        checked: "2026-12-27"
+    },
+    caEiRates: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "EI premium rates and maximums",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+        checked: "2026-12-27"
+    },
+    ieMaternityBenefit: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "Maternity Benefit",
+        publisher: "gov.ie",
+        url: "https://www.gov.ie/en/department-of-social-protection/services/maternity-benefit/",
+        checked: "2026-12-27"
+    },
+    caEiMaternityParental: {
+        authors: ["Employment and Social Development Canada"],
+        year: "2026",
+        title: "EI maternity and parental benefits",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html",
+        checked: "2026-12-27"
+    },
+    auPaymentDuringParentalLeave: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Payment during parental leave",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/leave/parental-leave/during-parental-leave/payment-during-parental-leave",
+        checked: "2026-12-27"
+    },
+    nzPaidParentalLeave: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Paid parental leave",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/paid-parental-leave",
+        checked: "2026-12-27"
+    },
+    gbMaximumWeeklyHours: {
+        authors: ["Department for Business and Trade"],
+        year: "2026",
+        title: "Maximum weekly working hours",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/maximum-weekly-working-hours/weekly-working-hours-and-rest",
+        checked: "2026-12-27"
+    },
+    ieHoursAndWages: {
+        authors: ["Workplace Relations Commission"],
+        year: "2026",
+        title: "Hours and wages",
+        publisher: "Workplace Relations Commission",
+        url: "https://www.workplacerelations.ie/en/what_you_should_know/hours-and-wages",
+        checked: "2026-12-27"
+    },
+    ntEmploymentStandards: {
+        authors: ["Government of the Northwest Territories"],
+        year: "2026",
+        title: "Employment standards fact sheet",
+        publisher: "Government of the Northwest Territories",
+        url: "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+        checked: "2026-12-27"
+    },
+    auMaximumWeeklyHours: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Maximum weekly hours fact sheet",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/maximum-weekly-hours",
+        checked: "2026-12-27"
+    },
+    nzHoursOfWork: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Hours of work",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/pay-and-hours/hours-and-breaks/hours-of-work",
+        checked: "2026-12-27"
+    },
+    gbStatutorySickPay: {
+        authors: ["Department for Work and Pensions"],
+        year: "2026",
+        title: "Statutory Sick Pay (SSP)",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/statutory-sick-pay",
+        checked: "2026-12-27"
+    },
+    ieSickLeave: {
+        authors: ["Workplace Relations Commission"],
+        year: "2026",
+        title: "Sick leave",
+        publisher: "Workplace Relations Commission",
+        url: "https://workplacerelations.ie/en/what_you_should_know/leave/sick-leave/",
+        checked: "2026-12-27"
+    },
+    auSickCarersLeave: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Sick and carer's leave",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/leave/sick-and-carers-leave",
+        checked: "2026-12-27"
+    },
+    nzSickLeave: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Sick leave entitlements",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/leave-and-holidays/sick-leave/sick-leave-entitlements/",
+        checked: "2026-12-27"
+    },
+    gbSelfEmployedNi: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Self-employed National Insurance rates",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-employed-national-insurance-rates",
+        checked: "2026-12-27"
+    },
+    usSelfEmploymentTax: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Topic no. 554, Self-employment tax",
+        publisher: "IRS",
+        url: "https://www.irs.gov/taxtopics/tc554",
+        checked: "2026-12-27"
+    },
+    gbHolidayPayReforms2024: {
+        authors: ["Department for Business and Trade"],
+        year: "2024",
+        title: "Holiday pay and entitlement reforms from 1 January 2024",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
+        checked: "2026-12-27"
+    },
+    nzPayAsYouGoHolidayPay: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Pay-as-you-go annual holiday payments",
+        publisher: "Ministry of Business, Innovation and Employment",
+        url: "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/leave-and-holiday-pay/pay-as-you-go-annual-holiday-payments",
+        checked: "2026-12-27"
+    },
+    gbMaternityPayEmployers: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Statutory Maternity Pay and Leave: employer guide, Pay",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/employers-maternity-pay-leave/pay",
+        checked: "2026-12-27"
+    },
+    gbRecoverStatutoryPayments: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Recover statutory payments",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/recover-statutory-payments",
+        checked: "2026-12-27"
+    },
+    gbWorkplacePensionPay: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Workplace pensions: what you, your employer and the government pay; Joining a workplace pension",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+        checked: "2026-12-27"
+    },
+    ieMyFutureFund: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "Auto-enrolment retirement savings system for employers; MyFutureFund Contributions",
+        publisher: "gov.ie",
+        url: "https://www.gov.ie/en/department-of-social-protection/publications/auto-enrolment-retirement-savings-system-for-employers/",
+        checked: "2026-12-27"
+    },
+    nzAccLevyGuidebook: {
+        authors: ["ACC"],
+        year: "2026",
+        title: "Levy Guidebook 2026/27: your guide to 2026/27 levy rates and classification units",
+        publisher: "Accident Compensation Corporation",
+        url: "https://www.acc.co.nz/assets/business/Levy-Guidebook-2026-2027.pdf",
+        checked: "2026-12-27"
+    },
+    nzKiwiSaverRate: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Changes to the KiwiSaver contribution rate",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/updates/news-folder/2026/changes-to-the-kiwisaver-contribution-rate",
+        checked: "2026-12-27"
+    },
+    usSalaryLevel: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Earnings thresholds for the Executive, Administrative, and Professional exemption from minimum wage and overtime protections under the FLSA",
+        publisher: "U.S. Department of Labor, Wage and Hour Division",
+        url: "https://www.dol.gov/agencies/whd/overtime/salary-levels",
+        checked: "2026-12-27"
+    },
     usStateMinimumWage: {
         authors: ["U.S. Department of Labor"],
         year: "2026",

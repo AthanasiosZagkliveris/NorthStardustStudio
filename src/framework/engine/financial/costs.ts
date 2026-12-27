@@ -6,9 +6,10 @@ import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
-import { overtimeOf } from "../legal/LegalFigures.ts";
+import { overtimeOf, payAMonth } from "../legal/LegalFigures.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../legal/PublicHolidays.ts";
 import { taskbookCosts } from "./taskbookCosts.ts";
+import { STATE_PAID_PARENTAL, maternityPayLeft, unpaidShares } from "./parentalLeave.ts";
 
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
 import { survivalDay, survivalResult } from "./survivalBudget.ts";
@@ -80,6 +81,8 @@ export interface CostLine {
     /** The Start date and the End date of the card the cost was read from (ISO dates; "" when it has none): they place the cost around the Opening Date. */
     startDate?: string;
     endDate?: string;
+    /** A Staff card's pay not paid in a month ("YYYY-MM" to 0..1): its Parental days where the state pays the parent (parentalLeave.ts, Questions 19 s4.29). */
+    unpaid?: Record<string, number>;
     /** Where the card is filed on Page 3, for the cost nature: its place and group, its billing type and cost option, and whether it buys a physical asset. */
     place?: "infrastructure" | "offering";
     groupId?: string;
@@ -405,14 +408,22 @@ export function consolidateCosts(
        monthly pay line, the same as that pay typed Monthly. A card with no Working Hours has no pay to count yet. Any other card keeps its own cost. */
     const staffHours = (slot: BusinessResourceSlotValue, groupId: string): string | null | undefined => {
         if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId) || slot.cost.frequency !== "per-unit" || slot.cost.unit !== "hour") {
-            return undefined;
+            return staffPeriod(slot, groupId) ? slot.quantity : undefined;
         }
         const hours = parseDecimal(slot.hoursAvailable);
         const people = parseDecimal(slot.quantity) ?? 1;
         return hours !== null && hours > 0 && people > 0 ? String(Math.round(hours * people * 100) / 100) : null;
     };
-    const staffCost = (slot: BusinessResourceSlotValue, hours: string | null): BusinessCostValue =>
-        ({ ...slot.cost, price: hours === null ? "" : slot.cost.price, frequency: "monthly" });
+    // (PAY TYPED BY THE WEEK OR THE YEAR (Questions 19 s4.27) is paid monthly: a week x 52 / 12, a year / 12, never once a year as an Annually cost is.)
+    const staffPeriod = (slot: BusinessResourceSlotValue, groupId: string) =>
+        (BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId) && (slot.cost.frequency === "weekly" || slot.cost.frequency === "annually");
+    const staffCost = (slot: BusinessResourceSlotValue, hours: string | null): BusinessCostValue => {
+        if (slot.cost.frequency === "weekly" || slot.cost.frequency === "annually") {
+            const month = payAMonth(slot.cost);
+            return { ...slot.cost, price: month === null ? "" : String(Math.round(month * 100) / 100), frequency: "monthly" };
+        }
+        return { ...slot.cost, price: hours === null ? "" : slot.cost.price, frequency: "monthly" };
+    };
 
 
     /* Founders' salaries -- given for the founder's Frequency (a week,
@@ -675,6 +686,31 @@ export function consolidateCosts(
         }
     });
 
+    /* PARENTAL LEAVE ON A STAFF CARD'S PAY (Questions 19 s4.29): where the state pays the parent, the pay stops on those days; in Great Britain the employer
+       pays Statutory Maternity Pay in its place and claims it back (92%, or 109% for a small employer: nothing left), what is left a line of its own. */
+    const country = sources.legalEntity.organisation.country;
+    if ((STATE_PAID_PARENTAL as readonly string[]).includes(country)) {
+        const staffSlots = [...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots), ...capability.offering.resources.filter(slot => slot.category === "hr")];
+        // (Small Employers' Relief: the year's Class 1 National Insurance at £45,000 or less, read from the staff's pay a year.)
+        const ni = staffSlots.reduce((sum, slot) => sum + Math.max(0, (payAMonth(slot.cost, slot.hoursAvailable) ?? 0) * 12 - 5000) * 0.15 * (parseDecimal(slot.quantity) ?? 1), 0);
+        staffSlots.forEach(slot => {
+            const shares = unpaidShares(slot.datesAway);
+            const pay = lines.find(line => line.id === slot.id);
+            if (!pay || Object.keys(shares).length === 0) return;
+            pay.unpaid = shares;
+            if (country === "GB") {
+                const monthPay = payAMonth(slot.cost, slot.hoursAvailable) ?? 0;
+                const left = maternityPayLeft(slot.datesAway, monthPay, parseDecimal(slot.quantity) ?? 1, ni <= 45000);
+                Object.entries(left).forEach(([month, amount]) => {
+                    read(slot.id + ":maternity-pay:" + month, (slot.name.trim() || "Staff") + ": Statutory Maternity Pay not claimed back", pay.origin, pay.sourceLabel, String(amount), "", "one-time", "",
+                        pay.group === "offering" ? "offering" : "operating", slot.offeringIds ?? [], null, { month: month.slice(5, 7), year: month.slice(0, 4) }, pay.sourcePath);
+                    const line = lines[lines.length - 1];
+                    if (line.group === "establishment") line.group = "operating";
+                });
+            }
+        });
+    }
+
     /* Where each card is filed, its billing type and whether it buys a physical asset: what the cost nature rules ask. */
     const filed = new Map<string, Pick<CostLine, "place" | "groupId" | "billing" | "costOption" | "physicalAsset" | "usefulLife" | "amortisationYears" | "rateOverride" | "cardQuantity" | "paymentPlan">>();
     const fileSlot = (slot: BusinessResourceSlotValue, place: "infrastructure" | "offering", groupId: string) => filed.set(slot.id, {
@@ -912,9 +948,16 @@ export function costSchedule(line: CostLine, start: StrategyMonthValue): number[
     const stop = line.endDate ? planMonthIndex(line.endDate, start) : null;
     const last = stop === null ? MODEL_MONTHS - 1 : Math.min(MODEL_MONTHS - 1, stop);
 
+    // (A Staff card's Parental days where the state pays the parent: that share of the month's pay is not paid, Questions 19 s4.29.)
+    const startAt = monthOrdinal(start);
+    const unpaidIn = (index: number) => {
+        if (!line.unpaid || startAt === null) return 0;
+        const ordinal = startAt + index;
+        return line.unpaid[Math.floor(ordinal / 12) + "-" + String(ordinal % 12 + 1).padStart(2, "0")] ?? 0;
+    };
     const every = (step: number) => {
         for (let index = first; index <= last; index += step) {
-            months[index] += paid;
+            months[index] += paid * (1 - unpaidIn(index));
         }
     };
 
