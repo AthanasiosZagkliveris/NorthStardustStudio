@@ -15,23 +15,12 @@
  * next free code (one line in the card's CODES map); a retired code stays listed as retired with what replaced it (the card's RETIRED list).
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
-import { execSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const R = fileURLToPath(new URL("../../../", import.meta.url));
 const OUT = "docs/05-questions/06-questions-register.md";
 const SCRIPT = "tools/scripts/docs/questions-register.mjs";
-const SOURCES = [
-    "src/framework/engine/choices/SegmentQuestions.ts",
-    "src/framework/engine/choices/ProfileQuestions.ts",
-    "src/framework/engine/choices/CompetitorQuestions.ts",
-    "src/framework/engine/choices/OfferingQuestions.ts",
-    "src/components/interview/editors/legal/shared.tsx",
-    "src/components/interview/editors/foundation/shared.tsx"
-];
-/** The line of Questions 6 that names the commit it reflects: docs:check does not compare it (it moves with every commit to the sources). */
-const REFLECTS = "Reflects the code at commit ";
 
 /* ---------------------------------------------------------------------------------------------------------------------------------------------
    THE CODE MAP: one line per question. [saved id, doc code, asked when, starting value]. The order of a card's questions is the code's order
@@ -222,7 +211,7 @@ const OFFERING_CODES = {
     o22: ["O22", "a Service in a live online session; ends in Other, written in as a numbered list"],
     o21: ["O21", "a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list"],
     o39: ["O39", "a Service sold by the session or visit, the course or hours or days of work, given live online or in person; more than one way offered (one is kept); options from the Segment's Where do your customers buy? and its booking marketplaces that fit the end result", "On your booking page, where offered"],
-    o40: ["O40", "the Segment's Where do your customers buy? has In a shop; a Service hides Shops that stock it, Distributors or wholesalers and Your own shop or studio (Where? At your place counts as it), and A space inside another shop unless given in person; picked up from your shop, studio or workshop hides Your own shop or studio (it counts as it); made after the order hides Distributors or wholesalers, a subscription hides both; ordered by who buys, where they are, the role, where it is given and the codes", "The Offering before's answer"],
+    o40: ["O40", "a business Segment's Where do your customers buy? has From a shop or supplier; Distributors or wholesalers and Resellers; a Service, made after the order or a subscription hides Distributors; a people Segment asks no shop (your own place is From where? or Where?); a saved tick stays shown", "The Offering before's answer"],
     o38: ["O38", "the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors", "the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides"],
     o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38)", "a Service sold as a project: A deposit; else Before they get it"],
     o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"]
@@ -539,7 +528,7 @@ function rows(code) {
     {
         const hybrid = { type: "Hybrid", worries: P.PROFILE_QUESTIONS.find(question => question.id === "e3").options.map(option => option.id) };
         const TYPES = ["Physical product", "Digital product", "Service"];
-        const byType = id => TYPES.map(type => [type, list(O.offeringOptions(id, { type, pay: ["invoicepo"] }))]).filter(([, words]) => words !== "");
+        const byType = id => TYPES.map(type => [type, list(O.offeringOptions(id, { type, pay: ["invoicepo"], ...(id === "o40" ? { frame: "business" } : {}) }))]).filter(([, words]) => words !== "");
         const optionsOf = id => id === "o8" ? "from the Profiles' E3 ticks (Support left out: the Segment's Support & Communication, 1, answers it): " + list(O.offeringOptions("o8", hybrid))
             : id === "o4" ? list(O.offeringOptions("o4", {})) + " (the list of B1 and K8)"
                 : id === "o30" ? byType(id).map(([type, words]) => type + ": " + words).join(". ") + " (On invoice terms only where the Segment pays by invoice)"
@@ -555,7 +544,7 @@ function rows(code) {
                     const [code, asked, starts] = OFFERING_CODES[id] ?? missing("Offering", id);
                     // (Each Type offers its own options: the register lists every option of the three, each once.)
                     const shown = id === "o8" ? O.offeringOptions(id, hybrid) : [...new Map(["Physical product", "Digital product", "Service"]
-                        .flatMap(type => O.offeringOptions(id, { ...(id === "o30" ? { pay: ["invoicepo"] } : {}), type })).map(option => [option.id, option])).values()];
+                        .flatMap(type => O.offeringOptions(id, { ...(id === "o30" ? { pay: ["invoicepo"] } : {}), ...(id === "o40" ? { frame: "business" } : {}), type })).map(option => [option.id, option])).values()];
                     return {
                         code, id, label: question.label, control: control(question, shown), max: question.max ?? "", asked, starts: starts ?? "",
                         status: "built", owner: "Questions 16, " + code.split(" ")[0], options: optionsOf(id),
@@ -589,15 +578,13 @@ function missing(card, id) {
     throw new Error(card + ": the question `" + id + "` has no code. Add one line for it to the card's CODES map in " + SCRIPT + " (the next free code; never reuse one).");
 }
 
-function render(cards, commit) {
+function render(cards) {
     const md = [
         "# 6. The questions register",
         "",
         "Generated by `node " + SCRIPT + "` (run by `npm run docs:index`; checked by `npm run docs:check`) from the question definitions in the code (`src/framework/engine/choices/SegmentQuestions.ts`, `ProfileQuestions.ts`, `CompetitorQuestions.ts`, `OfferingQuestions.ts`, `src/components/interview/editors/legal/shared.tsx`, `src/components/interview/editors/foundation/shared.tsx`) and the code map kept in the script. Do not edit by hand.",
         "",
         "Status: **generated**, written 2026-11-08. Every question of the Foundation's cards, card by card in page order and box by box in the card's order: its position, its permanent code, the key it is saved under, its words, control, limit, when it is asked, its starting value, its status and the document that owns it; under each box, its options and its \"i\".",
-        "",
-        REFLECTS + "`" + commit + "` (the last commit that changed the files the questions are read from; `npm run docs:check` does not compare this line).",
         "",
         "Related: Questions 7 (the Organisation), Questions 8 (Positioning), Questions 12 (the Segment), Questions 13 (the Profile), Questions 14 (the Competitor), Questions 15 (the Value Proposition), Questions 16 (the Offering), Questions 1, section 11 (the form of a tile document), [the standard of the documents](../standard.md).",
         "",
@@ -728,16 +715,15 @@ function citations(known) {
     return found;
 }
 
-const git = args => { try { return execSync("git " + args, { cwd: R, encoding: "utf8" }).trim(); } catch { return ""; } };
 
 async function main() {
     const check = process.argv.includes("--check");
     const code = await loadCode();
     cited = text => typeof text === "string" ? code.citedWords(text) : text;
     const cards = rows(code);
-    const commit = git("log -1 --format=%h -- " + SOURCES.map(path => "\"" + path + "\"").join(" ")) || "uncommitted";
-    const text = render(cards, commit);
-    const strip = value => value.replace(/\r\n/g, "\n").split("\n").filter(line => !line.startsWith(REFLECTS)).join("\n");
+    // (The register holds no commit or date: it changes only when a question does, so two pull requests that change different questions do not conflict in it; standard, section 2, item 2.)
+    const text = render(cards);
+    const strip = value => value.replace(/\r\n/g, "\n");
     const problems = [];
     if (check) {
         const saved = existsSync(R + OUT) ? readFileSync(R + OUT, "utf8") : "";

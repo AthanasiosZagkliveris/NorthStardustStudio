@@ -30,7 +30,6 @@ import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
 import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
-import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
@@ -40,7 +39,7 @@ type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEnga
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, onOpenFinancialFoundation, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, onOpenFinancialFoundation, openFoundationAt, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -629,24 +628,12 @@ export function useEngagementDemand(earlier: Earlier) {
             (next) => updateDemand(offeringId, { cancel: next }),
             NUMBER_LIMITS.cancelPercent
         );
-        // (READY FROM, every Offering's (the plan "Offering cards", section 5.8, 2026-12-22: "Can your customers buy it today?" left the Offering card): the month it is
-        // ready to sell, starting at the Opening Date's month; a later month starts its sales then.)
+        // (No Ready From here: the app asks none (owner, 2026-12-27 05:51 UTC+2, "Regarding the Ready From, do not change the app, but update the docs and code"); a saved
+        // one is read by the forecast alone, Questions 18 s2.)
         const buying = (
             <div className="business-demand-fields business-demand-buying">
                 <CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, by: "business", control: buyPicker }]} />
                 {cancelField}
-                <CardBody parts={[{ field: "Ready From", info: ["The month it is ready to sell. Its revenue on Financials begins no earlier.", "It starts at the Opening Date's month: change it where the Offering is ready later."], by: "business", control: <>
-                        <MonthYearPicker
-                            hideLabel
-                            label={"Ready from, " + offeringLabel}
-                            // (READY FROM STARTS AT THE OPENING DATE'S MONTH (2.5, the second batch of the review; owner, 2026-11-18 00:46): a start, saved once chosen.)
-                            value={demand.readyFrom ?? (/^\d{4}-\d{2}/.test(openingDate) ? { month: String(Number(openingDate.slice(5, 7))), year: openingDate.slice(0, 4) } : { month: "", year: "" })}
-                            disabled={disabled}
-                            firstYear={new Date().getFullYear()}
-                            isAllowed={() => true}
-                            onChange={(next) => updateDemand(offeringId, { readyFrom: next })}
-                        />
-                    </> }]} />
             </div>
         );
         const resultBlock = demand.sources.length > 0 && (
