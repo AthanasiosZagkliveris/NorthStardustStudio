@@ -3008,6 +3008,14 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
   - nothing on a loss
 
+#### planStartDay.test.ts (4)
+
+- **an activity's period begins on the plan's worked-out first day** (4)
+  - Lumen: the plan begins in February 2025, not the saved April 2025
+  - Lumen & Loom Studio: no running card starts before its period
+  - Quillfield Automation: no running card starts before its period
+  - a Start date before the plan's first day still gets the note
+
 #### priceRange.test.ts (6)
 
 - **priceRange** (3)

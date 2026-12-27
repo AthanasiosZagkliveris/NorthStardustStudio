@@ -8,7 +8,7 @@ import LegalEntityEditor from "../LegalEntityEditor.tsx";
 import FoundersProfileEditor from "../FoundersProfileEditor.tsx";
 import BrandInventoryEditor from "../BrandInventoryEditor.tsx";
 
-import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { asBusinessCapabilityValue, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import type { FoundersProfileValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import type { AnswerScope } from "./scope.ts";
 import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
@@ -92,7 +92,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
             frameTitle={frameTitle}
             asTiles
             targetAudience={targetAudience}
-            offeringFacts={{ capability: businessCapability, onChangeCapability: onChangeBusinessCapability, legalEntity: legalEntity ? asLegalEntityValue(legalEntity) : undefined, onChangeLegalEntity, onOpenLegalEntity, sessionMinimums, madeDates: { planStart: planStartDayOf(financialFoundation), opening: asGlobalSettings(globalSettings).openingDate } }}
+            offeringFacts={{ capability: businessCapability, onChangeCapability: onChangeBusinessCapability, legalEntity: legalEntity ? asLegalEntityValue(legalEntity) : undefined, onChangeLegalEntity, onOpenLegalEntity, sessionMinimums, madeDates: { planStart: planStartDayOf(financialFoundation, asGlobalSettings(globalSettings).openingDate, asBusinessCapabilityValue(businessCapability), asLegalEntityValue(legalEntity)), opening: asGlobalSettings(globalSettings).openingDate } }}
             onChange={onChange}
             disabled={disabled}
         />
@@ -120,7 +120,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
             onOpenFinancialFoundation={onOpenFinancialFoundation}
             currency={organisationCurrency}
             globalSettings={globalSettings}
-            planStartDay={planStartDayOf(financialFoundation)}
+            planStartDay={planStartDayOf(financialFoundation, asGlobalSettings(globalSettings).openingDate, asBusinessCapabilityValue(businessCapability), asLegalEntityValue(legalEntity))}
             asTiles
             onChange={onChange}
             disabled={disabled}

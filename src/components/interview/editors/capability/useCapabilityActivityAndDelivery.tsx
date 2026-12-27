@@ -20,7 +20,7 @@ import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove,
 import { activityHoursByOffering, activityHoursPeriod, datedSessions, monthByWork, peopleASession, plannedOfferings, plannedShares, plansDelivery, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
-import { asFinancialFoundationValue, moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { asFinancialFoundationValue, moneyFormatter, monthFirstDay, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { chargedFeeFor } from "../../../../framework/engine/financial/CalculatedLines.ts";
 import { createGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
@@ -56,7 +56,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { rampPlan, channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
     /** The path that opens an Offering's card on Foundation & Engagement: the Offering, then its Segment. */
     function offeringPath(offeringId: string): string[] {
         const segment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === offeringId));
@@ -166,8 +166,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         window.setTimeout(() => openPair(activityId, id), 0);
     }
 
-    /** The first day of the plan (Plan Start is a month on 4. Finances); "" until it is given. */
-    const planStartDay = planStartDayOf(financialFoundation);
+    /** The first day of the plan, the month the forecast works out (rampPlan); "" until it is known. */
+    const planStartDay = monthFirstDay(rampPlan.planStart);
     /**
      * Who performs an activity: one picker per person, since an
      * activity can take several. A person already chosen is not

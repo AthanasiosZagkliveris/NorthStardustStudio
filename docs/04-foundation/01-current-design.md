@@ -630,7 +630,7 @@ A card that starts before the opening and continues after it splits by date: its
 
 ### 13. Activity groups and the payment plan
 
-An activity card connects several resources, activities and partners. It records them and presents their estimated cost and total. It holds no price and carries no cost nature, and no card takes its cost nature from it. The user names the card. The dates of an activity stay inside the period of its group.
+An activity card connects several resources, activities and partners. It records them and presents their estimated cost and total. It holds no price and carries no cost nature, and no card takes its cost nature from it. The user names the card. The dates of an activity stay inside the period of its group. A group's period begins on the plan's first month as the forecast works it out (the Opening Date or the earliest cost, Questions 5 item 98), never on a month saved by an older answer: a card that starts before the opening to make the opening stock is inside it (owner's report, 2026-12-27, Lumen's Make the products card; check `planStartDay.test.ts`). A Start date before that first day still gets its note.
 
 | Place | Activity group | What its cards link |
 |---|---|---|

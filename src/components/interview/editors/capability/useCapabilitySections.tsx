@@ -46,7 +46,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilitySections(earlier: Earlier) {
 
-    const { rampPlan, offeringActivityInfo, firstMonthSales, channelActivityInfo, productionSection, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
+    const { offeringActivityInfo, firstMonthSales, channelActivityInfo, productionSection, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
 
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
@@ -54,8 +54,7 @@ export function useCapabilitySections(earlier: Earlier) {
     // (THE DATES TILES WORKS OUT (madeCardDates.ts): a card that Starts Before Opening Date or with the Opening Date, or Ends on the Opening Date, follows the dates
     // it reads when they move: its dates are written again.)
     // (The plan's first day as the forecast reads it, the earliest cost's month where it comes first: rampPlan.)
-    const planFirstDay = /^\d{4}$/.test(rampPlan.planStart.year) && /^\d{1,2}$/.test(rampPlan.planStart.month) ? rampPlan.planStart.year + "-" + rampPlan.planStart.month.padStart(2, "0") + "-01" : planStartDay;
-    const dated = madeCardDates(capability, { planStart: planFirstDay, opening: openingDate, firstMonthUnits: firstMonthSales });
+    const dated = madeCardDates(capability, { planStart: planStartDay, opening: openingDate, firstMonthUnits: firstMonthSales });
     useEffect(() => {
         if (!disabled && dated !== capability) {
             onChange(dated);
