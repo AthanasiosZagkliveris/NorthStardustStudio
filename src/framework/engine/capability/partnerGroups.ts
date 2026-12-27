@@ -74,7 +74,7 @@ export const RESOURCE_SUPPLIER_GROUPS: Record<"infrastructure" | "offering", Rea
         "business-consumables": ["goods-equipment"],
         "insurances": ["business-services"],
         "licences": ["creative-it-services", "business-services"],
-        "certificates": ["technical-support", "business-services"],
+        "certificates": ["technical-support", "business-services", "alliances-networks"],
         "tickets-trips": ["business-services"],
         "admin-team": ["business-services"]
     },
@@ -86,15 +86,15 @@ export const RESOURCE_SUPPLIER_GROUPS: Record<"infrastructure" | "offering", Rea
         "production-machinery": ["contractors-advisers"],
         "devices-tools": ["platforms-payments", "contractors-advisers"],
         "delivery-vehicles": ["landlords-leasing-warehouses"],
-        "delivery-running-costs": [],
+        "delivery-running-costs": ["landlords-leasing-warehouses"],
         "sales-delivery-tools": ["platforms-payments"],
         "platforms-apis": ["platforms-payments"],
         "materials-stock": ["producers-wholesalers", "logistics-fulfilment"],
-        "insurances": [],
+        "insurances": ["logistics-fulfilment"],
         "licences": ["contractors-advisers", "accreditation-bodies"],
         "royalties": ["revenue-partners"],
         "certificates": ["accreditation-bodies", "contractors-advisers"],
-        "tickets-trips": [],
+        "tickets-trips": ["venues-organisers"],
         "delivery-team": ["contractors-advisers", "revenue-partners"]
     }
 };

@@ -3129,12 +3129,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - measures the machines' floor, with a quarter more for walkways, against the spaces' floor
   - reads a saved machine, keeping only known answers
 
-#### resourceSupplierGroups.test.ts (3)
+#### resourceSupplierGroups.test.ts (4)
 
-- **RESOURCE_SUPPLIER_GROUPS** (3)
+- **RESOURCE_SUPPLIER_GROUPS** (4)
   - names every resource group of each place, and only groups of that place
   - lists only the groups that connect: Business Consumables names Goods & Equipment alone
-  - a resource with no group that connects offers no Partners & Suppliers status; an unknown group offers every one
+  - every resource connects to a group, and every group to a resource except Agencies & Influencers (owner, 2026-12-27 16:50 UTC+2)
+  - an unknown resource group offers every group
 
 #### skills.test.ts (6)
 

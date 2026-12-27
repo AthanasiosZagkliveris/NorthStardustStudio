@@ -25,10 +25,19 @@ describe("RESOURCE_SUPPLIER_GROUPS", () => {
         expect(supplierGroupsFor("offering", "materials-stock")).toEqual(["producers-wholesalers", "logistics-fulfilment"]);
     });
 
-    it("a resource with no group that connects offers no Partners & Suppliers status; an unknown group offers every one", () => {
-        expect(resourceHasSupplierGroups("offering", "insurances")).toBe(false);
-        expect(resourceHasSupplierGroups("offering", "tickets-trips")).toBe(false);
-        expect(resourceHasSupplierGroups("infrastructure", "insurances")).toBe(true);
+    it("every resource connects to a group, and every group to a resource except Agencies & Influencers (owner, 2026-12-27 16:50 UTC+2)", () => {
+        for (const place of ["infrastructure", "offering"] as const) {
+            Object.keys(RESOURCE_SUPPLIER_GROUPS[place]).forEach(resource => expect(resourceHasSupplierGroups(place, resource)).toBe(true));
+            const used = new Set(Object.values(RESOURCE_SUPPLIER_GROUPS[place]).flat());
+            expect(placeGroups(place).filter(group => !used.has(group))).toEqual(place === "offering" ? ["agencies-influencers"] : []);
+        }
+        expect(supplierGroupsFor("infrastructure", "certificates")).toEqual(["technical-support", "business-services", "alliances-networks"]);
+        expect(supplierGroupsFor("offering", "delivery-running-costs")).toEqual(["landlords-leasing-warehouses"]);
+        expect(supplierGroupsFor("offering", "insurances")).toEqual(["logistics-fulfilment"]);
+        expect(supplierGroupsFor("offering", "tickets-trips")).toEqual(["venues-organisers"]);
+    });
+
+    it("an unknown resource group offers every group", () => {
         expect(resourceHasSupplierGroups("offering", "")).toBe(true);
     });
 
