@@ -1112,8 +1112,19 @@ export function figureNote<T>(id: string, country: string, date: Date | string, 
     return opening + (next ? " " + next.heading + ": " + next.rows[0].value + "." : "") + " " + figureChecked(id, country);
 }
 
-/** The day a row is next due for review: the first review day after its last check. */
+/**
+ * The day a row is next due for review: the first review day after its last check, or, where sooner, the day its next dated value starts (a published one
+ * or an official estimate, after the last check). A law whose change date is known is read on that day, so a page a machine cannot read reaches a person
+ * then too (owner, 2026-12-27: "if we know when they are going to change ... the best is to check it on that date. Otherwise checks could run periodically").
+ */
 export function nextReview(figure: LegalFigure): string {
+    const periodic = periodicReview(figure);
+    const change = figure.values.map(entry => entry.from).filter(from => from > figure.checked).sort()[0];
+    return change && change < periodic ? change : periodic;
+}
+
+/** The first review day after a row's last check, from its review period alone. */
+function periodicReview(figure: LegalFigure): string {
     const [year, month, day] = figure.checked.split("-").map(Number);
     if ("months" in figure.review) {
         // (Kept inside its month: a row checked on 31 August is due on the last day of February, not in March.)

@@ -160,7 +160,7 @@ describe("the figures register", () => {
     });
 
     it("dates the next review and lists the rows due", () => {
-        const row = (checked: string, review: LegalFigure["review"]): LegalFigure => ({ ...LEGAL_FIGURES[0], checked, review });
+        const row = (checked: string, review: LegalFigure["review"]): LegalFigure => ({ ...LEGAL_FIGURES[0], values: [{ from: "2020-01-01", value: 1 }], checked, review });
         expect(nextReview(row("2026-12-14", { yearlyOn: "12-01" }))).toBe("2027-12-01");
         expect(nextReview(row("2026-11-19", { yearlyOn: "12-01" }))).toBe("2026-12-01");
         expect(nextReview(row("2026-11-19", { months: 6 }))).toBe("2027-05-19");
@@ -169,6 +169,18 @@ describe("the figures register", () => {
         const due = row("2026-11-19", { yearlyOn: "12-01" });
         expect(figuresDue("2026-12-14", [due, row("2026-12-14", { months: 12 })])).toEqual([due]);
         expect(figuresDue("2026-12-14")).toEqual([]);
+    });
+
+    it("dates a row's review on its next value's start where that comes sooner (owner, 2026-12-27: check a law on the day it changes)", () => {
+        // (A Moncton bakery's minimum wage row, checked in December, with a new value from 1 April: read on 1 April, not a year on.)
+        const row: LegalFigure = { ...LEGAL_FIGURES[0], checked: "2026-12-27", review: { months: 12 }, values: [{ from: "2026-04-01", value: 15 }, { from: "2027-04-01", value: 15.5 }] };
+        expect(nextReview(row)).toBe("2027-04-01");
+        expect(figuresDue("2027-03-31", [row])).toEqual([]);
+        expect(figuresDue("2027-04-01", [row])).toEqual([row]);
+        // (Read on that day, it goes back to its period: no loop.)
+        expect(nextReview({ ...row, checked: "2027-04-01" })).toBe("2028-04-01");
+        // (A value started before the last check changes nothing.)
+        expect(nextReview({ ...row, values: [{ from: "2026-04-01", value: 15 }] })).toBe("2027-12-27");
     });
 });
 

@@ -104,7 +104,8 @@ export async function readFigures({ figures = LEGAL_FIGURES, pages, now = new Da
         }
         const quote = quoteOf(page.text, value, nearOfRow(figure), figure.unit);
         // (The page's text goes with a missing row, for the refresh to see what the page says now; it is never saved.)
-        out.push(quote ? { ...base, result: "found", quote, fingerprint: page.fingerprint } : { ...base, result: "missing", reason: "the page no longer shows the value held", fingerprint: page.fingerprint, text: page.text });
+        // (The text goes with a found row too, for the refresh to see whether the page announces a next value: announcedOf.)
+        out.push(quote ? { ...base, result: "found", quote, fingerprint: page.fingerprint, text: page.text } : { ...base, result: "missing", reason: "the page no longer shows the value held", fingerprint: page.fingerprint, text: page.text });
     }
     return out;
 }
