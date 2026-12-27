@@ -594,7 +594,7 @@ export async function settingsSheet(page, ctx) {
     await page.waitForTimeout(1200);
     const found = await page.evaluate(() => {
         const out = [];
-        const order = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Pay & tax", "Assets", "Reserve"];
+        const order = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Assets", "Reserve"];
         const titles = [...document.querySelectorAll(".settings-page .settings-section .review-group-title")].filter(node => node.getClientRects().length);
         const names = titles.map(node => [...node.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim() || node.textContent.trim().replace(/i$/, ""));
         for (const [at, node] of titles.entries()) {

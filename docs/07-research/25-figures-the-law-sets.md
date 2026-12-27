@@ -40,8 +40,9 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 | F20 | The right to cancel a sale made at a distance | GB, IE | `legal/LegalSuggestions.ts` (`-cancel-digital`, `-cancel-service`) | 14 days | 2026-12-26 | — |
 | F21 | Product safety dates | US (the CPSC's small batch registration, each 1 January); GB (importer details on the packaging of a toy or protective equipment from the EEA) | `KeyDates.ts` | each 1 January; until 31 December 2027 | 2026-12-26 | GB 31 December 2027 |
 | F22 | The salary level for the overtime exemption (a Staff card's Pay "i") | US federal | `legal/LegalFigures.ts` row `salary-level` | $684 a week ($35,568 a year) | 2026-12-27 | none published |
+| F23 | The employer's own tax on pay | GB, IE, US, CA national (Quebec's QPP and QPIP, US state unemployment tax and Australian payroll tax are the place rules') | `legal/LegalFigures.ts` rows `employer-tax`, read by `financial/EmployerCosts.ts` | GB 15% above £5,000 a year, Employment Allowance £10,500; IE PRSI 9.15% up to €552 a week, 11.40% above (from 1 October 2026); US Social Security 6.2% to $184,500 (2026) and $192,300 (2027), Medicare 1.45%, FUTA 0.6% on $7,000; CA CPP 5.95% (2026) and 5.75% (2027) above $3,500 to the YMPE $74,600 / $76,700, CPP2 4% to $85,000 / $87,400, EI 1.4 times 1.63% / 1.64% to $68,900 / $70,800 | 2026-12-27 | GB new rates each 6 April; IE each 1 October; US, CA each 1 January |
 
-**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), employer on-costs (Global Settings, `onCostRate`), loan interest (Funding card), the Personal Survival Budget's own amounts (Questions 20 s13). National Insurance bands, the personal allowance, SEIS/EIS limits and the Start Up Loans rate are **not in the app**. They enter the register only when a card or check uses them (section 5.6).
+**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), loan interest (Funding card), the Personal Survival Budget's own amounts (Questions 20 s13). The personal allowance, SEIS/EIS limits and the Start Up Loans rate are **not in the app**. They enter the register only when a card or check uses them (section 5.6).
 
 ### 2.2 Lists, editions and rules held as text
 
@@ -102,6 +103,7 @@ Every row rests on the government's or regulator's own page. The pages of the fi
 | F20 | legislation.gov.uk, Consumer Contracts Regulations 2013 reg.30 (14 days); Ireland's Consumer Rights Act 2022 |
 | F21 | CPSC, *Small batch manufacturers* (registration for each calendar year); GOV.UK, *Toys (Safety) Regulations 2011: Great Britain* (importer details from the EEA until 31 December 2027) |
 | F22 | U.S. Department of Labor, *Earnings thresholds for the Executive, Administrative, and Professional exemption* (read 2026-12-27); youth wage: *Fact Sheet #32* |
+| F23 | GOV.UK, *Rates and thresholds for employers 2026 to 2027*; Department of Social Protection, *PRSI 2026 Contribution Rates and User Guide* and the Advance Notice from 1 October 2026; SSA, *Contribution and benefit base*; IRS, *Topic no. 759*; CRA, *CPP contribution rates, maximums and exemptions*, *CPP2 rates and maximums*, *EI premium rates and maximums* (all read 2026-12-27) |
 | L1 to L5 | GOV.UK (Companies House and the ONS), the CSO and Eurostat, the UN Statistics Division, the US Census Bureau and Statistics Canada, the ABS, and the NZ Business Industry Classification on business.govt.nz |
 | L6 | Each country's registrar (`LegalEntityJurisdictions.ts`) |
 | L7 | Each registration's government page (`LegalStarts.ts`, `LegalSuggestions.ts`) |

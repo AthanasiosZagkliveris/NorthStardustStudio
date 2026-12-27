@@ -535,6 +535,54 @@ export const SOURCES = {
         url: "https://www.dol.gov/agencies/whd/fact-sheets/32-minimum-wage-youth",
         checked: "2026-12-27"
     },
+    gbEmployerRates2026: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Rates and thresholds for employers 2026 to 2027",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        checked: "2026-12-27"
+    },
+    iePrsiGuide2026: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "Pay Related Social Insurance (PRSI) 2026 Contribution Rates and User Guide (SW 14); Advance Notice, rates from 1 October 2026",
+        publisher: "gov.ie",
+        url: "https://assets.gov.ie/static/documents/64de05a7/20260623_20250620_Mid_Year_Advance_Notice_-_June_2026_final.pdf_FINAL_3.pdf",
+        checked: "2026-12-27"
+    },
+    usSocialSecurityBase: {
+        authors: ["Social Security Administration"],
+        year: "2026",
+        title: "Contribution and benefit base",
+        publisher: "Social Security Administration",
+        url: "https://www.ssa.gov/oact/cola/cbb.html",
+        checked: "2026-12-27"
+    },
+    usFuta: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Topic no. 759, Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return",
+        publisher: "IRS",
+        url: "https://www.irs.gov/taxtopics/tc759",
+        checked: "2026-12-27"
+    },
+    caCppRates: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "CPP contribution rates, maximums and exemptions; Second additional CPP (CPP2) contribution rates and maximums",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+        checked: "2026-12-27"
+    },
+    caEiRates: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "EI premium rates and maximums",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+        checked: "2026-12-27"
+    },
     usSalaryLevel: {
         authors: ["U.S. Department of Labor"],
         year: "2026",

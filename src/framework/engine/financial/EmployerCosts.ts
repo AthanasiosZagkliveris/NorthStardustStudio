@@ -1,0 +1,215 @@
+import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
+import { subdivisionOption } from "../legal/LegalEntityJurisdictions.ts";
+
+/**
+ * WHAT AN EMPLOYER PAYS ON TOP OF THE PAY, BY COUNTRY (Questions 19 s4.28; owner's go 2026-12-27 07:49 UTC+2 on "Staff cards: the build plan", PR 2): each
+ * country's own employer tax on each person's pay, month by month, as a line of its own beside the pay. It replaces the one Settings % (Records 2 A4: a figure
+ * the law sets belongs where it applies). The rules read the figures register (`employer-tax`), so a new year's rate is a new dated value, never code.
+ *
+ * Each rule is one line: `applies` says whether it holds for the business, `monthly` what it costs for one person in a month, from that month's pay and the pay
+ * of the person's tax year so far. A state's, a province's or a sector's rule (the place rules) is one more entry with its `place`, into the same lines.
+ */
+
+/** What a rule reads for one person in one month. */
+interface EmployerFacts {
+    country: string;
+    /** The state's or province's code ("QC"), "" where none is chosen. */
+    place: string;
+    legalForm: string;
+    /** The month, "YYYY-MM". */
+    month: string;
+    /** One person's pay that month. */
+    monthPay: number;
+    /** That person's pay in the tax year before this month. */
+    yearPaySoFar: number;
+}
+
+interface EmployerRule {
+    /** The line's id, after the card's: "<cardId>:employer:<id>". */
+    id: string;
+    country: string;
+    /** A state's or province's code, for a rule that holds only there. */
+    place?: string;
+    /** The line's name after the card's: "Packer: Employer's National Insurance". */
+    label: string;
+    /** The register row it reads. */
+    figureId: string;
+    /** The first month of the tax year (1 = January; Great Britain's starts on 6 April, held as April). */
+    yearStarts: number;
+    applies: (facts: Pick<EmployerFacts, "country" | "place" | "legalForm">) => boolean;
+    /** One person's cost that month; 0 where none is due. */
+    monthly: (facts: EmployerFacts) => number;
+}
+
+type Rates = Record<string, number>;
+const ratesOn = (country: string, month: string): Rates | null =>
+    figureOn<Rates>("employer-tax", country, month + "-15")?.value
+    ?? ((legalFigure("employer-tax", country)?.values[0]?.value as Rates | undefined) ?? null);
+/** The part of this month's pay that falls between two yearly amounts, given the year so far. */
+const between = (facts: EmployerFacts, from: number, to: number) =>
+    Math.max(0, Math.min(facts.yearPaySoFar + facts.monthPay, to) - Math.max(facts.yearPaySoFar, from));
+
+const EMPLOYER_RULES: readonly EmployerRule[] = [
+    {
+        // (HMRC: 15% of pay above the Secondary Threshold, £5,000 a year, in each pay period: a month's twelfth. The Employment Allowance comes after, over
+        // the whole payroll: employerCosts.)
+        id: "ni", country: "GB", label: "Employer's National Insurance", figureId: "employer-tax", yearStarts: 4,
+        applies: facts => facts.country === "GB",
+        monthly: facts => {
+            const rates = ratesOn("GB", facts.month);
+            return rates ? Math.max(0, facts.monthPay - rates.threshold / 12) * rates.rate / 100 : 0;
+        }
+    },
+    {
+        // (Department of Social Protection, Class A: the lower rate where the week's pay is up to the band, the higher above it; none under the floor.)
+        id: "prsi", country: "IE", label: "Employer's PRSI", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "IE",
+        monthly: facts => {
+            const rates = ratesOn("IE", facts.month);
+            const week = facts.monthPay * 12 / 52;
+            return !rates || week < rates.floor ? 0 : facts.monthPay * (week <= rates.band ? rates.lower : rates.higher) / 100;
+        }
+    },
+    {
+        // (SSA: Social Security on pay up to the wage base, Medicare on all of it.)
+        id: "fica", country: "US", label: "Employer's Social Security & Medicare", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "US",
+        monthly: facts => {
+            const rates = ratesOn("US", facts.month);
+            return rates ? between(facts, 0, rates.base) * rates.socialSecurity / 100 + facts.monthPay * rates.medicare / 100 : 0;
+        }
+    },
+    {
+        // (IRS Topic 759: 6.0% on the first $7,000 of each person's pay a year, less the state credit of up to 5.4%: 0.6%.)
+        id: "futa", country: "US", label: "Federal unemployment tax (FUTA)", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "US",
+        monthly: facts => {
+            const rates = ratesOn("US", facts.month);
+            return rates ? between(facts, 0, rates.futaBase) * rates.futa / 100 : 0;
+        }
+    },
+    {
+        // (CRA: CPP on pay above the basic exemption (a month's twelfth) up to the YMPE, CPP2 from the YMPE to the YAMPE. Quebec has the QPP instead: the
+        // province's rule.)
+        id: "cpp", country: "CA", label: "Employer's CPP & CPP2", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "CA" && facts.place !== "QC",
+        monthly: facts => {
+            const rates = ratesOn("CA", facts.month);
+            if (!rates) {
+                return 0;
+            }
+            const pensionable = Math.max(0, between(facts, 0, rates.ympe) - rates.exemption / 12);
+            return pensionable * rates.cpp / 100 + between(facts, rates.ympe, rates.yampe) * rates.cpp2 / 100;
+        }
+    },
+    {
+        // (CRA: EI at 1.4 times the employee's rate, on pay up to the maximum insurable earnings; Quebec's lower rate there.)
+        id: "ei", country: "CA", label: "Employer's EI", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "CA",
+        monthly: facts => {
+            const rates = ratesOn("CA", facts.month);
+            return rates ? between(facts, 0, rates.mie) * (facts.place === "QC" ? rates.eiQc : rates.ei) * rates.eiTimes / 100 : 0;
+        }
+    }
+];
+
+/** One person's or one card's pay, month by month over the plan. */
+export interface PayStream {
+    /** The card's id, or a founder's salary line's. */
+    id: string;
+    name: string;
+    /** People on the card; each is paid the same. */
+    people: number;
+    /** A founder who is a director (a company's salary line). */
+    director: boolean;
+    /** The card's whole pay each plan month (every person). */
+    months: readonly number[];
+}
+
+export interface EmployerLine {
+    /** "<cardId>:employer:<rule id>". */
+    id: string;
+    cardId: string;
+    ruleId: string;
+    /** "<card name>: <rule label>". */
+    name: string;
+    values: number[];
+}
+
+/** "YYYY-MM" of a plan month. */
+function monthOf(start: { month: string; year: string }, index: number): string {
+    const first = Number(start.year) * 12 + Number(start.month) - 1 + index;
+    return Math.floor(first / 12) + "-" + String(first % 12 + 1).padStart(2, "0");
+}
+
+/** Whether a company's only person paid above the threshold is one director: Great Britain's Employment Allowance is not then given (HMRC). */
+function allowanceGiven(streams: readonly PayStream[], legalForm: string, threshold: number): boolean {
+    const company = /Limited by Shares|Limited by Guarantee|Community Interest Company/.test(legalForm);
+    const above = streams.filter(stream => stream.months.some(amount => amount / Math.max(1, stream.people) > threshold / 12));
+    return !(company && above.length === 1 && above[0].director && above[0].people === 1);
+}
+
+/**
+ * EVERY EMPLOYER LINE OF A PLAN: for each card and each rule that holds, its cost each month (every person on the card). Great Britain's Employment Allowance
+ * then takes the first £10,500 of the year's National Insurance off, the earliest months first, across the cards in their order.
+ */
+export function employerCosts(streams: readonly PayStream[], facts: { country: string; place: string; legalForm: string; start: { month: string; year: string }; allowance?: boolean }): EmployerLine[] {
+    const rules = EMPLOYER_RULES.filter(rule => rule.applies(facts) && (rule.place === undefined || rule.place === facts.place));
+    const lines: EmployerLine[] = [];
+    for (const stream of streams) {
+        const people = Math.max(1, stream.people);
+        for (const rule of rules) {
+            const values = stream.months.map(() => 0);
+            let yearSoFar = 0;
+            stream.months.forEach((amount, index) => {
+                const month = monthOf(facts.start, index);
+                if (Number(month.slice(5)) === rule.yearStarts) {
+                    yearSoFar = 0;
+                }
+                const monthPay = amount / people;
+                values[index] = monthPay > 0 ? Math.round(rule.monthly({ ...facts, month, monthPay, yearPaySoFar: yearSoFar }) * people * 100) / 100 : 0;
+                yearSoFar += monthPay;
+            });
+            if (values.some(value => value > 0)) {
+                lines.push({ id: stream.id + ":employer:" + rule.id, cardId: stream.id, ruleId: rule.id, name: (stream.name.trim() || "Staff") + ": " + rule.label, values });
+            }
+        }
+    }
+    // (THE EMPLOYMENT ALLOWANCE, Great Britain: off the year's employer's National Insurance, month by month until it is used.)
+    const gb = ratesOn("GB", monthOf(facts.start, 0));
+    const ni = lines.filter(line => line.ruleId === "ni");
+    if (facts.allowance !== false && facts.country === "GB" && gb && ni.length > 0 && allowanceGiven(streams, facts.legalForm, gb.threshold)) {
+        const months = ni[0].values.length;
+        let left = 0;
+        for (let index = 0; index < months; index++) {
+            const month = monthOf(facts.start, index);
+            if (index === 0 || Number(month.slice(5)) === 4) {
+                left = ratesOn("GB", month)?.allowance ?? 0;
+            }
+            for (const line of ni) {
+                const taken = Math.min(left, line.values[index]);
+                line.values[index] = Math.round((line.values[index] - taken) * 100) / 100;
+                left -= taken;
+            }
+        }
+    }
+    return lines.filter(line => line.values.some(value => value > 0));
+}
+
+/** The place and legal form the employer costs read, from the Legal Entity's organisation. */
+export function employerPlaceOf(organisation: { country: string; subdivision: string; legalForm: string }): { place: string; legalForm: string } {
+    return { place: subdivisionOption(organisation.country, organisation.subdivision)?.code ?? "", legalForm: organisation.legalForm };
+}
+
+/**
+ * A STAFF CARD'S OWN EMPLOYER COSTS IN ITS FIRST MONTH (Questions 19 s4.28), each rule's, before Great Britain's Employment Allowance (which is the whole payroll's):
+ * the line under its Pay. Empty where the country sets none or the pay is not known.
+ */
+export function cardEmployerCosts(monthPay: number, people: number, organisation: { country: string; subdivision: string; legalForm: string }, startDay: string): { label: string; amount: number }[] {
+    if (!(monthPay > 0) || !/^\d{4}-\d{2}/.test(startDay)) {
+        return [];
+    }
+    const stream: PayStream = { id: "card", name: "", people: Math.max(1, people), director: false, months: [monthPay * Math.max(1, people)] };
+    return employerCosts([stream], { country: organisation.country, ...employerPlaceOf(organisation), start: { year: startDay.slice(0, 4), month: startDay.slice(5, 7) }, allowance: false })
+        .map(line => ({ label: line.name.slice(line.name.indexOf(": ") + 2), amount: line.values[0] }));
+}

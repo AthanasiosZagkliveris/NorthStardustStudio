@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+
+import { employerCosts, type PayStream } from "./EmployerCosts";
+
+/* THE EMPLOYER'S OWN COSTS BY COUNTRY (Questions 19 s4.28): each rule from the figures register, month by month, per person. */
+
+const START = { month: "01", year: "2027" };
+const stream = (fields: Partial<PayStream> & { pay: number }): PayStream => ({ id: "card", name: "Barista", people: 1, director: false, months: Array.from({ length: 12 }, () => fields.pay), ...fields });
+const of = (lines: ReturnType<typeof employerCosts>, rule: string) => lines.find(line => line.ruleId === rule)?.values ?? [];
+
+describe("employer costs by country", () => {
+
+    it("Great Britain: 15% above the Secondary Threshold, the Employment Allowance off first", () => {
+        // (A Leeds coffee roaster: two baristas at GBP 2,000 a month; 15% of (2,000 - 416.67) = 237.50 each.)
+        const noAllowance = employerCosts([stream({ pay: 2000, people: 1, director: true })], { country: "GB", place: "", legalForm: "Private Limited by Shares", start: START });
+        expect(of(noAllowance, "ni")[0]).toBeCloseTo(237.5, 2);
+        const two = employerCosts([stream({ pay: 4000, people: 2 })], { country: "GB", place: "", legalForm: "Private Limited by Shares", start: START });
+        // (GBP 475 a month, all taken by the GBP 10,500 allowance until it runs out; a new allowance from April.)
+        expect(of(two, "ni").slice(0, 12).every(value => value === 0)).toBe(true);
+    });
+
+    it("Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates", () => {
+        // (A Tralee bakery, EUR 2,000 a month = EUR 461.54 a week, 9.15%; EUR 3,000 = EUR 692.31 a week, 11.40%.)
+        expect(of(employerCosts([stream({ pay: 2000 })], { country: "IE", place: "", legalForm: "", start: START }), "prsi")[0]).toBeCloseTo(183, 2);
+        expect(of(employerCosts([stream({ pay: 3000 })], { country: "IE", place: "", legalForm: "", start: START }), "prsi")[0]).toBeCloseTo(342, 2);
+    });
+
+    it("United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000", () => {
+        // (A Boise brewery manager at $20,000 a month: Social Security stops once $192,300 is reached in October; FUTA only in January.)
+        const lines = employerCosts([stream({ pay: 20000 })], { country: "US", place: "ID", legalForm: "", start: START });
+        expect(of(lines, "fica")[0]).toBeCloseTo(1530, 2);
+        expect(of(lines, "fica")[9]).toBeCloseTo(12300 * 0.062 + 290, 2);
+        expect(of(lines, "fica")[10]).toBeCloseTo(290, 2);
+        expect(of(lines, "futa")[0]).toBeCloseTo(42, 2);
+        expect(of(lines, "futa")[1]).toBe(0);
+    });
+
+    it("Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here", () => {
+        // (A Moncton print shop, CAD 5,000 a month: CPP 5.75% of (5,000 - 291.67) = 270.73; EI 1.64% x 1.4 x 5,000 = 114.80.)
+        const lines = employerCosts([stream({ pay: 5000 })], { country: "CA", place: "NB", legalForm: "", start: START });
+        expect(of(lines, "cpp")[0]).toBeCloseTo(270.73, 2);
+        expect(of(lines, "ei")[0]).toBeCloseTo(114.8, 2);
+        const quebec = employerCosts([stream({ pay: 5000 })], { country: "CA", place: "QC", legalForm: "", start: START });
+        expect(of(quebec, "cpp")).toEqual([]);
+        expect(of(quebec, "ei")[0]).toBeCloseTo(5000 * 0.0129 * 1.4, 2);
+    });
+
+    it("Australia and New Zealand: no national employer tax on pay here", () => {
+        expect(employerCosts([stream({ pay: 5000 })], { country: "AU", place: "VIC", legalForm: "", start: START })).toEqual([]);
+    });
+
+});

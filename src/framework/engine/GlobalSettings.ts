@@ -9,7 +9,7 @@ import { figureOn } from "./legal/LegalFigures.ts";
     every calculated line follows and nobody calculates an on-cost or a fee by hand. They belong to the Organization (its country sets most of them),
     are edited on their own screen, and are not part of the Legal Entity.
 
-    Holds: the employer on-cost coefficient, the Channel Fee Table, the default rates of royalties and commissions, the capitalisation limit, the default
+    Holds: the Channel Fee Table, the default rates of royalties and commissions, the capitalisation limit, the default
     useful life of each asset group, the target operating reserve months and the corporate income tax rate. (No insurance per employee: the key-person or
     health card's own price is the one figure, owner 2026-12-14.)
     (The Opening Date and the business stages' durations are kept here too: the Opening Date is set on the Organization tile.)
@@ -42,8 +42,6 @@ export interface GlobalSettingsValue {
     openingDate: string;
     /** How long each business stage lasts (BusinessStage.ts), whole numbers as typed: Launching and Managing in months, Growing in years. The Opening Date is where they start (Planning runs from the Plan Start to it, never typed). */
     stageDurations: { launching: string; managing: string; growing: string };
-    /** Employer on-costs: one percentage of the gross salaries, for the country. */
-    onCostRate: string;
     channelFees: ChannelFeeRow[];
     /** The version of the app's fee data the table holds (CHANNEL_FEE_DATA_VERSION); an older table is given the rows it lacks once. */
     channelFeeDataVersion: number;
@@ -186,7 +184,6 @@ export function createGlobalSettings(): GlobalSettingsValue {
     return {
         openingDate: "",
         stageDurations: defaultStageDurationTexts(),
-        onCostRate: "",
         channelFees: exampleChannelFees(),
         channelFeeDataVersion: CHANNEL_FEE_DATA_VERSION,
         royaltyRate: "10",
@@ -315,7 +312,6 @@ export function asGlobalSettings(value: unknown): GlobalSettingsValue {
                 growing: whole(saved.growing, defaults.growing)
             };
         })(),
-        onCostRate: figure(source.onCostRate),
         channelFees: Array.isArray(source.channelFees) ? savedChannelFees(source.channelFees, source.channelFeeDataVersion) : exampleChannelFees(),
         channelFeeDataVersion: CHANNEL_FEE_DATA_VERSION,
         royaltyRate: figure(source.royaltyRate),

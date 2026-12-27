@@ -1,3 +1,4 @@
+import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
@@ -175,7 +176,7 @@ export default function FinancialFoundationEditor({
     const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const calculated = calculatedLines(
-        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
+        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
         incomeTaxRate(page)
     );
     const funds = contingencyFunds(lines, natureContext, settings, chosenNatures, calculated);

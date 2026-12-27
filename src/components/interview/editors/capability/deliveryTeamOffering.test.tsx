@@ -17,7 +17,7 @@ const FOUNDATION = { segments: [{ offerings: [{ id: "lesson", name: "Group lesso
 
 function Harness({ onValue, country = "IE" }: { onValue: (value: Value) => void; country?: string }) {
     const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
-    return <BusinessCapabilityEditor value={value} onChange={(next) => { setValue(next); onValue(next as Value); }} foundation={FOUNDATION} legalEntity={{ organisation: { country } }} organisationCurrency={country === "GB" ? "GBP" : ""} />;
+    return <BusinessCapabilityEditor value={value} onChange={(next) => { setValue(next); onValue(next as Value); }} foundation={FOUNDATION} legalEntity={{ organisation: { country } }} organisationCurrency={({ GB: "GBP", IE: "EUR" } as Record<string, string>)[country] ?? ""} />;
 }
 
 // (An empty group box opens with its first card made.)
@@ -115,6 +115,18 @@ describe("a Staff card's pay periods (Questions 19 s4.27)", () => {
                 expect(text).not.toContain(other);
             }
         }
+    });
+
+    it("shows the employer's own costs on the pay, by country (Questions 19 s4.28)", () => {
+        // (A Tralee bike shop: EUR 3,000 a month, EUR 692.31 a week, so 11.40% PRSI.)
+        render(<Harness onValue={() => undefined} country="IE" />);
+        addDeliveryTeamCard();
+        fireEvent.click(screen.getByRole("button", { name: /Resource 1 status/ }));
+        fireEvent.click(screen.getByRole("option", { name: "Costs" }));
+        fireEvent.click(screen.getByRole("button", { name: /Resource 1 charged/ }));
+        fireEvent.click(screen.getByRole("option", { name: "Monthly" }));
+        fireEvent.change(screen.getByRole("textbox", { name: /Resource 1 price/ }), { target: { value: "3000" } });
+        expect(screen.getByText("Employer costs a month: Employer's PRSI €342.")).toBeTruthy();
     });
 
 });

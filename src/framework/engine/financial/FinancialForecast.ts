@@ -534,7 +534,12 @@ export function financialForecast(
     // What each calculated line costs in cash, month by month: paid when due, like every other cost here.
     const calculatedCosts = calc
         ? [
-            { label: "Employer on-costs", values: calc.onCosts.values, cogs: false },
+            // (Each employer cost the law sets, its own line, all cards together: Questions 19 s4.28.)
+            ...[...new Set(calc.employerLines.map(line => line.name.slice(line.name.indexOf(": ") + 2)))].map(label => ({
+                label,
+                values: calc.employerLines.filter(line => line.name.endsWith(": " + label)).reduce((sum, line) => sum.map((amount, index) => amount + (line.values[index] ?? 0)), calc.onCosts.values.map(() => 0)),
+                cogs: false
+            })),
             { label: "Key-person & health insurance", values: calc.employeeInsurance.values, cogs: false }
         ].filter(entry => entry.values.some(amount => Math.abs(amount) > 0.005))
         : [];
@@ -845,7 +850,7 @@ export function financialForecast(
                         "It is depreciated (amortised) evenly over its useful life (the amortisation period the user gave), from the Opening Date for one bought before it and from the month it is ready for one bought after it; a deposit is an asset and never a cost.",
                     "Startup and Pre-Operating Expenses dated before the opening are paid in the months they fall, and written off in one row, Accumulated Start-up & Pre-Operating Expenses, in the first operating month. " +
                         "Opening stock is inventory, and reaches the cost of sales as the units are sold.",
-                    "Employer on-costs, channel fees, royalties and partner commissions are calculated from Settings and the sales.",
+                    "Employer costs are each country's own tax on the pay; channel fees, royalties and partner commissions are calculated from Settings and the sales.",
                     ...calc.notes
                 ]
                 : [

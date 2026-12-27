@@ -308,6 +308,25 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     // (an Australian award may): no row, so no Staff card there pays more for its Working Hours.
     { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt; some states also count a day's hours.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 40, times: 1.5 } }], source: SOURCES.usOvertime, checked: "2026-12-16", review: { months: 12 } },
+    // THE EMPLOYER'S OWN TAX ON PAY, NATIONAL (Questions 19 s4.28; plan "Staff cards", PR 2): read by EmployerCosts.ts, a line of its own beside the pay. A
+    // state's, a province's or a sector's comes with the place rules into the same lines. Australia sets none nationally (payroll tax is each state's).
+    { id: "employer-tax", country: "GB", label: "Employer's National Insurance", unit: "per year", note: "15% of each employee's pay above the Secondary Threshold; the Employment Allowance takes the first of it off each tax year.",
+        values: [{ from: "2025-04-06", value: { rate: 15, threshold: 5000, allowance: 10500 } }], source: SOURCES.gbEmployerRates2026, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "employer-tax", country: "IE", label: "Employer's PRSI", unit: "per week", note: "Class A: the lower rate up to the weekly band, the higher above it; none under the floor.",
+        values: [
+            { from: "2026-01-01", value: { lower: 9, higher: 11.25, band: 552, floor: 38 } },
+            { from: "2026-10-01", value: { lower: 9.15, higher: 11.4, band: 552, floor: 38 } }
+        ], source: SOURCES.iePrsiGuide2026, checked: "2026-12-27", review: { yearlyOn: "10-15" } },
+    { id: "employer-tax", country: "US", label: "Employer's Social Security, Medicare & FUTA", unit: "per year", note: "Social Security up to the wage base, Medicare on all pay, FUTA on the first $7,000 after the full state credit.",
+        values: [
+            { from: "2026-01-01", value: { socialSecurity: 6.2, base: 184500, medicare: 1.45, futa: 0.6, futaBase: 7000 } },
+            { from: "2027-01-01", value: { socialSecurity: 6.2, base: 192300, medicare: 1.45, futa: 0.6, futaBase: 7000 } }
+        ], source: SOURCES.usSocialSecurityBase, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
+    { id: "employer-tax", country: "CA", label: "Employer's CPP, CPP2 & EI", unit: "per year", note: "CPP above the basic exemption up to the YMPE, CPP2 up to the YAMPE, EI at 1.4 times the employee's rate up to the maximum insurable earnings; Quebec's QPP and QPIP are the province's.",
+        values: [
+            { from: "2026-01-01", value: { cpp: 5.95, exemption: 3500, ympe: 74600, cpp2: 4, yampe: 85000, ei: 1.63, eiQc: 1.3, mie: 68900, eiTimes: 1.4 } },
+            { from: "2027-01-01", value: { cpp: 5.75, exemption: 3500, ympe: 76700, cpp2: 4, yampe: 87400, ei: 1.64, eiQc: 1.29, mie: 70800, eiTimes: 1.4 } }
+        ], source: SOURCES.caCppRates, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
     // THE SALARY LEVEL FOR THE OVERTIME EXEMPTION (US, Questions 19 s4.27): a salaried manager or professional paid under it is owed overtime; in the Pay "i".
     { id: "salary-level", country: "US", label: "Salary level for the overtime exemption", unit: "per week",
         values: [{ from: "2026-12-27", startKnown: false, value: 684 }], source: SOURCES.usSalaryLevel, checked: "2026-12-27", review: { months: 12 } },

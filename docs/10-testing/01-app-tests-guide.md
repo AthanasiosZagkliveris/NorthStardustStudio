@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,067 tests in 299 files.**
+**3,073 tests in 300 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,161 | 121 |
-| [Business rules](#business-rules-every-test) | 1,406 | 122 |
+| [Screens](#screens-every-test) | 1,162 | 121 |
+| [Business rules](#business-rules-every-test) | 1,411 | 123 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-121 files, 1,161 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+121 files, 1,162 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -684,7 +684,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (24 files, 281 tests)
+### src/components/interview/editors/capability/ (24 files, 282 tests)
 
 #### activities.test.tsx (12)
 
@@ -941,15 +941,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
 
-#### deliveryTeamOffering.test.tsx (5)
+#### deliveryTeamOffering.test.tsx (6)
 
 - **a new Delivery Team card** (2)
   - starts with the first Offering ticked and keeps its last tick
   - is taken away when left with nothing else written
-- **a Staff card's pay periods (Questions 19 s4.27)** (3)
+- **a Staff card's pay periods (Questions 19 s4.27)** (4)
   - offers the periods its country pays by
   - shows the least pay in the period typed
   - tells each country's pay law in the Price "i"
+  - shows the employer's own costs on the pay, by country (Questions 19 s4.28)
 
 #### Extras.test.tsx (13)
 
@@ -2072,7 +2073,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-122 files, 1,406 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+123 files, 1,411 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (48 files, 546 tests)
 
@@ -3775,7 +3776,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (18 files, 203 tests)
+### src/framework/engine/financial/ (19 files, 208 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3797,8 +3798,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
 - **employer on-costs and key-person or health cover (X3)** (4)
-  - gross salaries x the coefficient: 6,000 at 25% is 1,500 a month
-  - nothing while no coefficient is set, and it says so
+  - each country's own employer tax on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI, 684 a month
+  - nothing where the country sets no national employer tax on pay
   - no on-costs on owners' drawings
   - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
@@ -3877,6 +3878,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **costGroups** (2)
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
+
+#### employerCosts.test.ts (5)
+
+- **employer costs by country** (5)
+  - Great Britain: 15% above the Secondary Threshold, the Employment Allowance off first
+  - Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates
+  - United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000
+  - Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here
+  - Australia and New Zealand: no national employer tax on pay here
 
 #### fairPay.test.ts (4)
 

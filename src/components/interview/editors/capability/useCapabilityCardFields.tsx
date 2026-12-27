@@ -1,3 +1,4 @@
+import { cardEmployerCosts } from "../../../../framework/engine/financial/EmployerCosts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
@@ -6,7 +7,7 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum, payBandOf, payInPeriod, payNotes, staffPayPeriods, startingRateEnds } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum, payBandOf, payAMonth, payInPeriod, payNotes, staffPayPeriods, startingRateEnds } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { figuresInForce } from "../../../../framework/engine/legal/FiguresInForce.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
@@ -253,6 +254,19 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 )}
 
                 {wide?.after && <div className="business-capability-cost-after">{wide.after}</div>}
+
+                {/* (THE EMPLOYER'S OWN COSTS ON THIS PAY, Questions 19 s4.28: each the country's law sets, a month, before Great Britain's Employment Allowance.) */}
+                {staff && (() => {
+                    const month = payAMonth(cost, where?.hoursAMonth ?? "");
+                    const people = Number.parseFloat(quantity.replace(/,/g, "")) || 1;
+                    const lines = month === null ? [] : cardEmployerCosts(month, people, organisation, payDay);
+                    const money = moneyFormatter(organisationCurrency);
+                    return lines.length > 0 && (
+                        <p className="business-capability-total">
+                            {"Employer costs a month: " + lines.map(line => line.label + " " + money(line.amount)).join(", ") + (organisation.country === "GB" ? ", before the Employment Allowance." : ".")}
+                        </p>
+                    );
+                })()}
 
                 {/* (THE LEAST PAY IN THE PERIOD TYPED, Questions 19 s4.27: the lowest rate the law allows anyone and the adult rate, a line under the Pay.) */}
                 {wageRange && cost.frequency !== "" && (() => {
