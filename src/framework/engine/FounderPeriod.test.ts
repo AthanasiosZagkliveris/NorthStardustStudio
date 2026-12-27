@@ -356,6 +356,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-27, the examples' Notes checked (owner, 02:29 UTC+2, "Check the text in Notes for each example"): Notes that repeated a card's days, hours,
     dates, debts or channels say only what the card does not, and Quillfield's AI consultancies lose their UK prices. Lumen's throws can be picked up
     at the studio (owner, 02:31 UTC+2, "Why not to sell the throws at the shop?"). Only the export's words moved; every figure as it was. WRITE_GOLDEN=1.
+    The same day (owner, 03:07 UTC+2, "No need to repeat existing information. If a note does not need text, there is no reason to create one"): Notes that
+    only repeated a card's cost, stock, dates, people or debts are empty, and the rest drop the repeated amounts. The plan's and the export's words moved;
+    every figure as it was. WRITE_GOLDEN=1.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

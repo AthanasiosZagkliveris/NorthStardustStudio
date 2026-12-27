@@ -206,7 +206,7 @@
                 "links": [
                   "formation-registration-number"
                 ],
-                "description": "Registered at Companies House.",
+                "description": "",
                 "fromRequirement": ""
               },
               {
@@ -2575,7 +2575,7 @@
                       "name": "Workshop kitchen kit",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "A kettle, a small fridge, mugs, plates and a tray for the Saturday workshops' tea and cake: about £200 (an estimate).",
+                      "description": "A kettle, a small fridge, mugs, plates and a tray for the Saturday workshops' tea and cake.",
                       "status": "costs",
                       "cost": {
                         "price": "200",
@@ -2617,7 +2617,7 @@
                       "name": "Workshop stools",
                       "quantity": "8",
                       "hoursAvailable": "",
-                      "description": "Eight stackable stools for the workshop table, about £15 each (an estimate).",
+                      "description": "Stackable stools for the workshop table.",
                       "status": "costs",
                       "cost": {
                         "price": "15",
@@ -2751,7 +2751,7 @@
                       "name": "Phone photo kit",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "A phone tripod, a paper backdrop and a reflector for product photos and Instagram stories: about £45.",
+                      "description": "A phone tripod, a paper backdrop and a reflector for product photos and Instagram stories.",
                       "status": "costs",
                       "cost": {
                         "price": "45",
@@ -2861,7 +2861,7 @@
                     "id": "activity-rf2dybpu",
                     "category": "operational",
                     "name": "Register trade mark and ICO",
-                    "description": "The trade mark filed online with the IPO, and the studio registered with the ICO.",
+                    "description": "",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-lawyer"
@@ -2987,7 +2987,7 @@
                     "id": "activity-lm-studio-admin",
                     "category": "operational",
                     "name": "Order yarn, frames, tea and cake",
-                    "description": "The week's yarn and frame looms, and the tea, coffee and cake for Saturday's workshop.",
+                    "description": "",
                     "performerIds": [
                       "founder-z2jgpf8v"
                     ],
@@ -3355,7 +3355,7 @@
                 "startDate": "2025-04-01",
                 "endDate": "",
                 "name": "Lawyer",
-                "description": "Shareholders' agreement and the shop's terms & conditions: about £800 before VAT, £960 with it (Sprintlaw's fixed fees start at £800 + VAT).",
+                "description": "Shareholders' agreement and the shop's terms & conditions, at Sprintlaw's fixed fee of £800 + VAT.",
                 "responsibleId": "founder-z2jgpf8v",
                 "cost": {
                   "price": "960",
@@ -3389,7 +3389,7 @@
                 "startDate": "2025-03-01",
                 "endDate": "",
                 "name": "Landlord – Maker Yard",
-                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year, £1,250 a month, the service charge included: it pays the heating, the water and shared kitchenette, and the electricity up to a fair-use limit. A deposit of three months' rent. Room for the two looms, the finishing table and the Saturday workshop table. The lease was signed and the first month paid on 1 March 2025, a month before the opening, to fit out the studio and weave the first throws.",
+                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year, the service charge included: it pays the heating, the water and shared kitchenette, and the electricity up to a fair-use limit. Room for the two looms, the finishing table and the Saturday workshop table. Taken a month before the opening, to fit out the studio and weave the first throws.",
                 "responsibleId": "founder-z2jgpf8v",
                 "cost": {
                   "price": "1250",
@@ -3441,7 +3441,7 @@
                   "name": "Yarn",
                   "quantity": "9",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A square metre of throw takes about 1,350 m, 0.5 kg: £42.50. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg (£63.75). Opening stock 9 kg, bought in March for the first 12 throws.",
+                  "description": "British wool DK yarn, bought by the cone for the throws. A square metre of throw takes about 1,350 m, 0.5 kg: £42.50. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg (£63.75). The opening stock is for the first 12 throws.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -3487,7 +3487,7 @@
                   "name": "Tea, coffee and cake",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "For each participant: a hot drink, coffee or tea, and a slice of cake, about £3.",
+                  "description": "For each participant: a hot drink, coffee or tea, and a slice of cake.",
                   "status": "costs",
                   "cost": {
                     "price": "3",
@@ -3531,7 +3531,7 @@
                   "name": "Frame looms: Rico Design",
                   "quantity": "24",
                   "hoursAvailable": "",
-                  "description": "A small wooden frame loom for each participant, theirs to take home with the piece woven on it: about £15.52 each. Opening stock 24, about a month of workshops.",
+                  "description": "A small wooden frame loom for each participant, theirs to take home with the piece woven on it. The opening stock covers about a month of workshops.",
                   "status": "costs",
                   "cost": {
                     "price": "15.52",
@@ -3575,7 +3575,7 @@
                   "name": "Workshop yarn: Woolyknit",
                   "quantity": "5",
                   "hoursAvailable": "",
-                  "description": "Woolyknit British Wool DK, £28 for a 500 g cone (£56 a kg), in 5 colours, 20 g of each for every participant: 100 g, £5.60. Opening stock 10 cones, 2 of each colour (5 kg, £280), about 50 participants.",
+                  "description": "Woolyknit British Wool DK, £28 for a 500 g cone, in 5 colours, 20 g of each for every participant: 100 g, £5.60. The opening stock is 2 cones of each colour, for about 50 participants.",
                   "status": "costs",
                   "cost": {
                     "price": "56",
@@ -3619,7 +3619,7 @@
                   "name": "Packaging & care card",
                   "quantity": "12",
                   "hoursAvailable": "",
-                  "description": "Recycled tissue, a kraft box and a printed care card with the maker's name. Opening stock 12, one for each of the first throws.",
+                  "description": "Recycled tissue, a kraft box and a printed care card with the maker's name, one for each throw.",
                   "status": "costs",
                   "cost": {
                     "price": "2.20",
@@ -3665,7 +3665,7 @@
                   "name": "Woven fibre labels",
                   "quantity": "12",
                   "hoursAvailable": "",
-                  "description": "A sewn-in woven label with the fibre (100% wool) and the weaver's name, the law for every textile sold in the UK: Dutch Label Shop, £15 for 30, £0.50 a throw. Opening stock 12, one for each of the first throws.",
+                  "description": "A sewn-in woven label with the fibre (100% wool) and the weaver's name, the law for every textile sold in the UK: Dutch Label Shop, £15 for 30.",
                   "status": "costs",
                   "cost": {
                     "price": "0.50",
@@ -3711,7 +3711,7 @@
                   "name": "Second-hand floor looms",
                   "quantity": "2",
                   "hoursAvailable": "",
-                  "description": "Two used 4- to 8-shaft floor looms about 90 cm wide (an 80 cm wide finished throw), from guild small ads and eBay: about £925 to £1,282 each, so about £1,100. One weaver to a loom.",
+                  "description": "Used 4- to 8-shaft floor looms about 90 cm wide (an 80 cm wide finished throw), from guild small ads and eBay at about £925 to £1,282 each. One weaver to a loom.",
                   "status": "costs",
                   "cost": {
                     "price": "1100",
@@ -3772,7 +3772,7 @@
                   "name": "Warping mill",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A wall-mounted warping mill for the long warps, about £195.",
+                  "description": "A wall-mounted warping mill for the long warps.",
                   "status": "costs",
                   "cost": {
                     "price": "195",
@@ -3816,7 +3816,7 @@
                   "name": "Boat shuttles",
                   "quantity": "2",
                   "hoursAvailable": "",
-                  "description": "Two boat shuttles with bobbins, one for each loom: £43 each.",
+                  "description": "Boat shuttles with bobbins, one for each loom.",
                   "status": "costs",
                   "cost": {
                     "price": "43",
@@ -3860,7 +3860,7 @@
                   "name": "Handmade Chelsea stand",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November (makers in their first three years): £400.",
+                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November (makers in their first three years).",
                   "status": "costs",
                   "cost": {
                     "price": "400",
@@ -4011,7 +4011,7 @@
                   "id": "activity-l7ai37v1",
                   "category": "production",
                   "name": "Weave the first throws",
-                  "description": "The first 12 throws of the catalogue, woven in March before the opening, in its set patterns and three sizes: Maya and Oliver at a loom each.",
+                  "description": "The first 12 throws of the catalogue, in its set patterns and three sizes.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4301,7 +4301,7 @@
                   "id": "activity-lm-weaving",
                   "category": "production",
                   "name": "Weaving on the looms",
-                  "description": "The two floor looms through the week, Maya at hers and Oliver at his: about 12 hours a throw (warping, weaving and finishing).",
+                  "description": "Warping, weaving and finishing.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4768,7 +4768,7 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Courier – Royal Mail",
-                  "description": "Royal Mail Tracked 48 through Click & Drop, the label printed on the studio's own printer: a medium parcel up to 2 kg, £5.70 bought online; one throw a parcel.",
+                  "description": "Royal Mail Tracked 48 through Click & Drop, the label printed on the studio's own printer: a medium parcel up to 2 kg, bought online; one throw a parcel.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "5.70",
@@ -4802,7 +4802,7 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Card fees – Square",
-                  "description": "Card payments in person, in the studio, at Handmade Chelsea and at the Christmas open studio, with Square's Tap to Pay on the phone: 1.75% a payment, no monthly fee and no card reader needed (squareup.com/gb/en/payments/our-fees). The forecast takes the rate from the Channel Fee Table, with a 0.5% allowance for chargebacks.",
+                  "description": "Card payments in person, in the studio, at Handmade Chelsea and at the Christmas open studio, with Square's Tap to Pay on the phone: no monthly fee and no card reader needed (squareup.com/gb/en/payments/our-fees).",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "1.75",
@@ -4836,7 +4836,7 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Marketplace fees – Etsy",
-                  "description": "Etsy takes 6.5% of each order (with its postage), 4% + 20p for the card payment and $0.20 for each listing, renewed every four months (help.etsy.com, Fees and Taxes). A one-time shop set-up fee, set by country, is paid when the shop opens. The forecast takes 10.5% + 20p an order from the Channel Fee Table.",
+                  "description": "Etsy takes 6.5% of each order (with its postage), 4% + 20p for the card payment and $0.20 for each listing, renewed every four months (help.etsy.com, Fees and Taxes). A one-time shop set-up fee, set by country, is paid when the shop opens.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "10.5",
@@ -5324,7 +5324,7 @@
                 "dependantCosts": {},
                 "debtsOn": false,
                 "debts": [],
-                "notes": "Lives with Oliver in a rented flat in Hackney; they share the rent and the bills."
+                "notes": ""
               },
               "founder-z2jgpf8v": {
                 "lives": "partner",
@@ -5345,7 +5345,7 @@
                     "month": "100"
                   }
                 ],
-                "notes": "Lives with Maya; they share the rent and the bills."
+                "notes": ""
               }
             }
           }
