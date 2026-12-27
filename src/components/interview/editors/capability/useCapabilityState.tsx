@@ -21,7 +21,7 @@ import { capabilityCards, resourceChannels, withLinkedExistingCard, withoutChann
 import { cardsToUseInstead, channelActivityById, channelActivitySources, untouchedChannelActivity, usedInstead } from "../../../../framework/engine/channels/channelActivities.ts";
 import { cardsToUseForOffering, offeringActivityOf, offeringWorkOf, untouchedOfferingActivity, usedOfferingInstead } from "../../../../framework/engine/capability/offeringActivities.ts";
 import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
-import { madeCardHelp } from "../../../../framework/engine/capability/offeringActivityHelp.ts";
+import { madeCardHelp, madeCardDocuments, documentsPoints, musicLicenceOf, smallFirst } from "../../../../framework/engine/capability/offeringActivityHelp.ts";
 import { channelCards, channelFacts } from "../../tiles/channelInventory.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
@@ -272,12 +272,14 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
             }))
             : [];
         const list = (lead: string, entries: { channels: readonly string[]; common: readonly string[] }): InfoPoint[] => [
-            ...(entries.channels.length > 0 ? [lead + " its channels need: " + entries.channels.join(", ") + "."] : []),
-            ...(entries.common.length > 0 ? ["Other common ones: " + entries.common.join(", ") + "."] : [])
+            ...(entries.channels.length > 0 ? [lead + " its channels need: " + entries.channels.map(smallFirst).join(", ") + "."] : []),
+            ...(entries.common.length > 0 ? ["Other common ones: " + entries.common.map(smallFirst).join(", ") + "."] : [])
         ];
+        const country = asLegalEntityValue(legalEntity).organisation.country;
+        const documents = documentsPoints((made.documents ?? []).map(entry => ({ group: entry.group, names: entry.names.map(name => name === "music" ? musicLicenceOf(country) : name) })));
         return {
             title: [made.work, ...links, ...instead],
-            resources: list("Resources", made.resources),
+            resources: [...list("Resources", made.resources), ...documents],
             team: list("Partners and suppliers", made.team)
         };
     }
@@ -304,7 +306,10 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         const sentence = (entries: readonly string[]) => entries.map((entry, at) => at === 0 ? entry : entry.charAt(0).toLowerCase() + entry.slice(1)).join(", ");
         return {
             title: [activity.description.trim() || of.made.name, ...instead],
-            resources: help && help.resources.length > 0 ? ["Resources this work often needs: " + sentence(help.resources).replace(/^./, c => c.toLowerCase()) + "."] : [],
+            resources: [
+                ...(help && help.resources.length > 0 ? ["Resources this work often needs: " + sentence(help.resources).replace(/^./, c => c.toLowerCase()) + "."] : []),
+                ...(offering ? documentsPoints(madeCardDocuments(of.made.id, offering.type, offering.answers, asLegalEntityValue(legalEntity).organisation.country, offering.business === true)) : [])
+            ],
             team: help && help.team.length > 0 ? ["Partners and suppliers this work often needs: " + sentence(help.team).replace(/^./, c => c.toLowerCase()) + "."] : []
         };
     }

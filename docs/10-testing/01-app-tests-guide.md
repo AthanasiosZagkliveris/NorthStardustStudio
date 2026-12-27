@@ -3050,11 +3050,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - makes the first month's sales before the opening, at the making's rate, and orders the Lead weeks before
   - names a card that starts before the one it waits for has ended
 
-#### offeringActivityHelp.test.ts (2)
+#### offeringActivityHelp.test.ts (5)
 
 - **what an Offering-made card often needs (owner, 2026-12-27 06:56 UTC+2)** (2)
   - lists a Service's preparation by what they have at the end
   - lists the making by the product's kind, and a common list for the rest
+- **the Documents & Rights a made card's Resources "i" names (owner, 2026-12-27 11:03 and 11:30 UTC+2)** (3)
+  - names a Service's cover and the children check in the country's own words
+  - names the music licence by country on a session card, and nothing on a card with no documents
+  - keeps short forms in capitals and puts every other name in a small letter
 
 #### partnerGroups.test.ts (4)
 

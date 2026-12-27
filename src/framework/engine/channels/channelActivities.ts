@@ -30,6 +30,8 @@ interface ChannelActivity {
     resources: { channels: readonly string[]; common: readonly string[] };
     /** The Team "i": the partners and suppliers its channels need, then the other common ones. */
     team: { channels: readonly string[]; common: readonly string[] };
+    /** The Documents & Rights its work needs, by group: names only ("music" stands for the country's music licence). */
+    documents?: readonly { group: "Insurances" | "Licences" | "Royalties" | "Certificates"; names: readonly string[] }[];
 }
 
 const MARKETING: ChannelActivityPlace = { scope: "offering", category: "marketing" };
@@ -41,6 +43,7 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
         id: "A1", name: "Promote on social media and in groups", place: MARKETING, frequency: "weekly", startsOn: "before",
         work: "Plan, make and post what you share on your social pages and in groups, and answer comments.",
         resources: { channels: [], common: ["Phone photo kit", "A design app (often free)", "A scheduler (often free)"] },
+        documents: [{ group: "Licences", names: ["Music and images for your posts"] }],
         team: { channels: [], common: ["Advert space (social adverts)", "An influencer", "A photographer"] }
     },
     {
@@ -58,25 +61,29 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
     {
         id: "A4", name: "Operating a studio or shop", place: SALES, frequency: "weekly", startsOn: "opening",
         work: "Open and close, serve visitors, take payment and hand over collections in your opening hours.",
-        resources: { channels: ["Studio or shop", "Shop fit-out and signage", "Card reader"], common: ["Utilities", "Cleaning", "Shop insurance"] },
+        resources: { channels: ["Studio or shop", "Shop fit-out and signage", "Card reader"], common: ["Utilities", "Cleaning"] },
+        documents: [{ group: "Insurances", names: ["Property & stock cover", "Public liability"] }, { group: "Licences", names: ["music"] }],
         team: { channels: ["Landlord (when rented)"], common: ["Staff for opening hours"] }
     },
     {
         id: "A5", name: "Markets, fairs and events", place: MARKETING, frequency: "monthly", startsOn: "before",
         work: "Book, prepare, travel to and run your stall or stand, then pack down.",
-        resources: { channels: ["Stall or stand fee", "Venue hire", "Stall kit", "Market trader licence (sometimes)", "Event travel", "Card reader"], common: ["Van hire", "Public liability insurance"] },
+        resources: { channels: ["Stall or stand fee", "Venue hire", "Stall kit", "Event travel", "Card reader"], common: ["Van hire"] },
+        documents: [{ group: "Licences", names: ["A market trader licence (sometimes)"] }, { group: "Insurances", names: ["Public liability"] }, { group: "Certificates", names: ["An electrical safety test of stall kit (markets often ask)"] }],
         team: { channels: ["Event organiser", "Venue"], common: [] }
     },
     {
         id: "A6", name: "Visit customers and trade buyers", place: SALES, frequency: "monthly", startsOn: "opening",
         work: "Travel to meet shops, trade buyers and customers at their place; pitch, take orders and re-orders.",
         resources: { channels: ["Mileage", "Samples given away", "Printing (a price list)"], common: ["A vehicle", "Parking"] },
+        documents: [{ group: "Insurances", names: ["Business use on your motor cover"] }],
         team: { channels: [], common: [] }
     },
     {
         id: "A7", name: "Pack and send orders", place: SALES, frequency: "weekly", startsOn: "opening",
         work: "Pack, label and send each order, and sort out lost parcels.",
         resources: { channels: ["Packaging"], common: ["Label printer", "Scales", "Shipping software"] },
+        documents: [{ group: "Insurances", names: ["Goods in transit"] }],
         team: { channels: ["Courier", "Fulfilment service"], common: [] }
     },
     {
@@ -95,6 +102,7 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
         id: "A10", name: "Run adverts and printed mail", place: MARKETING, frequency: "monthly", startsOn: "before",
         work: "Plan and run an advert or a printed mailing, then check what it brought in.",
         resources: { channels: ["Printing"], common: [] },
+        documents: [{ group: "Licences", names: ["Images for your adverts"] }],
         team: { channels: ["Printer", "Advert space"], common: ["A designer"] }
     }
 ];
