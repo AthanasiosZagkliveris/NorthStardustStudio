@@ -2171,7 +2171,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,473
+  - the gap is found: $10,700 in hand against $26,494
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
