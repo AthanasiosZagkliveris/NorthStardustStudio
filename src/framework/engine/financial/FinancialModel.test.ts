@@ -1,7 +1,7 @@
 import { workspacesOf } from "../answers/AnswerUtils.ts";
 import { describe, expect, test } from "vitest";
 import { asBusinessCapabilityValue, asLegalEntityValue, brandInventorySectionsEmpty, strategyFoundationSectionsEmpty, legalEntitySectionsEmpty, legalEntityTotalCapital, legalEntityTotalOwnership, resourceUnitCount, titleWithPeriod } from "../answers/AnswerUtils.ts";
-import { asFinancialSustainabilityValue, optionsAverage, optionsSentence, asFinancialFoundationValue, breakEvenInputs, consolidateCosts, costSchedule, createFundingSource, createRevenueStream, financialPlanPeriod, offeringCosts, financialPosition, similarCostNames, fundingStanding, loanSchedule, monthlyPrice, numberAsText, parsePercent, parseAmount, planMonth, streamVolumes, type CostSources, type FinancialFoundationValue } from "./FinancialModel.ts";
+import { asFinancialSustainabilityValue, optionsAverage, optionsSentence, asFinancialFoundationValue, breakEvenInputs, consolidateCosts, costSchedule, createFundingSource, createRevenueStream, deliveryShare, financialPlanPeriod, offeringCosts, financialPosition, similarCostNames, fundingStanding, loanSchedule, monthlyPrice, numberAsText, parsePercent, parseAmount, planMonth, streamVolumes, type CostSources, type FinancialFoundationValue } from "./FinancialModel.ts";
 import { createOwnCost } from "../../../test/financialTestUtils.ts";
 
 const START = { month: "01", year: "2027" };
@@ -496,6 +496,15 @@ describe("guards for figures saved before the limits", () => {
     test("items per order below 1 count as 1", () => {
         const stream = { ...createRevenueStream(), price: "10", itemsPerOrder: "0.5", deliveryCharge: "4" };
         expect(monthlyPrice(stream)).toBe(14);
+    });
+
+    // (D3, owner's go 2026-12-28 13:24 UTC+2: Free Over beside the Delivery Charge.)
+    test("an average order at or above Free Over pays no Delivery Charge; below it, or with Free Over empty, it pays the charge", () => {
+        const stream = { ...createRevenueStream(), price: "60", itemsPerOrder: "2", deliveryCharge: "6" };
+        expect(monthlyPrice(stream)).toBe(63);
+        expect(monthlyPrice({ ...stream, freeOver: "100" })).toBe(60);
+        expect(deliveryShare({ ...stream, freeOver: "120" })).toBe(0);
+        expect(monthlyPrice({ ...stream, freeOver: "150" })).toBe(63);
     });
 
     test("items per order and months to normal stop at their limits", () => {

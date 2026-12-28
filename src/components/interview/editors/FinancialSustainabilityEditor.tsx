@@ -354,7 +354,9 @@ export default function FinancialSustainabilityEditor({
     function summaryPrice(stream: RevenueStreamValue): string {
         const price = parseAmount(stream.price);
         const unit = (stream.unit === "Other" ? stream.unitOther : stream.unit).trim();
-        const amount = price === null ? stream.price.trim() : format(price);
+        // (The price as typed, its pence kept, as the cards and documents print it: owner, 2026-12-13, "Values, and texts should be the same"; the tile read
+        // £58 beside the card's £58.33, owner's go 2026-12-28.)
+        const amount = price === null ? stream.price.trim() : moneyFormatter(currency)(price);
         return amount && (unit ? amount + " / " + unit : amount);
     }
 
@@ -845,6 +847,14 @@ export default function FinancialSustainabilityEditor({
                                 (next) => changeStream(stream.id, { deliveryCharge: next }),
                                 "0 if free",
                                 ["What the customer pays towards delivery, per order. It is counted as revenue, shared by the " + plural(unit, 2) + " in the order."]
+                            )}
+                            {moneyInput(
+                                "Free Over",
+                                what + " delivery free over an order value",
+                                stream.freeOver ?? "",
+                                (next) => changeStream(stream.id, { freeOver: next }),
+                                "Always charged",
+                                ["The order value from which delivery is free.", "An average order, the Price times Items per Order, at or above it pays no Delivery Charge."]
                             )}
                     </div>
                     </>

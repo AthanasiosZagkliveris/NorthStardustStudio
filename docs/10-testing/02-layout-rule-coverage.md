@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**147 rows: 131 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
+**148 rows: 131 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 1 have neither yet.**
 
 ## Checked
 
@@ -167,3 +167,4 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 | Design 2 | Rule |
 |---|---|
+| s4 | Channel fee notes in an "i" (2026-12-28) |

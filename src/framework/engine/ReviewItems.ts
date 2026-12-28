@@ -15,7 +15,7 @@ import { asGlobalSettings, stageDurationsOf } from "./GlobalSettings.ts";
 import { clearOpenings, valueInSentence } from "./choices/CompetitorQuestions.ts";
 import { BUSINESS_FOUNDATION_SUBSECTIONS } from "./answers/AnswerBusinessFoundation.ts";
 import { sectionSegment } from "./fields/FieldKeys.ts";
-import { BUSINESS_CAPABILITY_SECTIONS } from "./answers/AnswerBusinessCapability.ts";
+import { BUSINESS_CAPABILITY_SECTIONS, asBusinessCapabilityValue } from "./answers/AnswerBusinessCapability.ts";
 import { asFoundersProfileValue } from "./answers/AnswerFounders.ts";
 import { neededSkills } from "./capability/skills.ts";
 import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
@@ -409,6 +409,14 @@ function missing(input: ReviewInput): ReviewItem[] {
  * require changes"); one saved as a Hybrid asks for an Offering for the other part, until its Segment has one or its Type is chosen again; one that was food or drink
  * says Tiles does not cover food (Questions 4 s17).
  */
+/** How long until they have it?, as the most weeks it allows and its words (Longer allows any). */
+const MAKER_WEEKS_TOLD: Readonly<Record<string, { weeks: number; words: string }>> = {
+    now: { weeks: 0, words: "straight away" },
+    week: { weeks: 1, words: "within a week" },
+    weeks: { weeks: 4, words: "one to four weeks" },
+    months: { weeks: 13, words: "one to three months" }
+};
+
 function offeringItems(input: ReviewInput): ReviewItem[] {
     const page = pageOf(input.sessions[3], AnswerType.BusinessFoundation);
     if (!page) {
@@ -419,6 +427,8 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
     const identity = segmentIdentityOf(organisation, f.stage);
     const codes = organisation.activities.map(activity => activity.code);
     const where = input.titles[3] + " → " + pageName(page) + ": ";
+    const capabilityPage = pageOf(input.sessions[3], AnswerType.BusinessCapability);
+    const saved = asBusinessCapabilityValue(capabilityPage ? input.sessions[3]?.getResponse(capabilityPage.number) : undefined);
     const items: ReviewItem[] = [];
     for (const segment of f.segments) {
         segment.offerings.forEach((offering, at) => {
@@ -433,6 +443,21 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
             const otherPart = segment.offerings.some(other => other.id !== offering.id && (product ? other.category === "Service" : other.category === "Physical product" || other.category === "Digital product"));
             if (offering.wasHybrid && !otherPart) {
                 items.push({ group: "second-look", capability: "foundation", place, text: where + name + " was a product and a service: add an Offering for the other part." });
+            }
+            // (THE MAKER SENDS IN TIME (D2, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): where the maker sends each order, its card's
+            // Weeks to deliver hold the making and the sending, so they fit in How long until they have it?)
+            const answers = effectiveOfferingAnswers(offering, segment, identity);
+            const told = MAKER_WEEKS_TOLD[answers.o15?.[0] ?? ""];
+            // (Every Maker card the founder keeps, used yet or not: the capability as saved.)
+            if (answers.o26s?.[0] === "maker" && told !== undefined) {
+                [...saved.offering.providers, ...saved.offering.professionals]
+                    .filter(partner => partner.group === "producers-wholesalers" && partner.offeringIds.includes(offering.id))
+                    .forEach(maker => {
+                        const weeks = Number.parseFloat(maker.leadWeeks);
+                        if (Number.isFinite(weeks) && weeks > told.weeks) {
+                            items.push({ group: "second-look", capability: "foundation", place, text: where + name + ": " + (maker.name.trim() || "its maker") + " takes " + countWords(weeks) + (weeks === 1 ? " week" : " weeks") + " to deliver, longer than customers are told (" + told.words + ")." });
+                        }
+                    });
             }
             if (offering.wasFood) {
                 items.push({ group: "second-look", capability: "foundation", place, text: where + name + " was food or drink, which Tiles does not cover: its rules and its waste are left out of the plan." });

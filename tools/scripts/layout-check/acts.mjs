@@ -503,10 +503,19 @@ export async function settingsTables(page, ctx) {
                 out.push({ rule: "a Settings table's head row is tinted; an app fee's name and note are text", detail: "untinted head: " + ((head.textContent ?? "").trim().slice(0, 30) || "a column head") });
             }
         }
-        for (const report of [...document.querySelectorAll(".settings-page .settings-fee-report")].filter(shown)) {
-            const row = report.closest("tr");
+        // (An app fee's name is text, and its note stands in an "i" beside it: owner, 2026-12-28 10:58 UTC+2, "Place the notes in i next to the related part".)
+        for (const name of [...document.querySelectorAll(".settings-page .settings-fee-name")].filter(shown)) {
+            const row = name.closest("tr");
             if (row && row.querySelector("td:first-child input, td:first-child textarea, .settings-fee-note textarea")) {
                 out.push({ rule: "a Settings table's head row is tinted; an app fee's name and note are text", detail: "an app fee in a cell: " + (row.textContent ?? "").trim().slice(0, 40) });
+            }
+            if (!name.querySelector(".info-note-button")) {
+                out.push({ rule: "a Settings table's head row is tinted; an app fee's name and note are text", detail: "an app fee's note is not in an \"i\" beside its name: " + (name.textContent ?? "").trim().slice(0, 40) });
+            }
+        }
+        for (const head of [...document.querySelectorAll(".settings-page .settings-fee-table thead th")].filter(shown)) {
+            if ((head.textContent ?? "").trim() === "Note") {
+                out.push({ rule: "a Settings table's head row is tinted; an app fee's name and note are text", detail: "the Channel Fee Table has a Note column" });
             }
         }
         return out;
