@@ -64,6 +64,8 @@ export interface CardNote {
     info?: InfoPoint[];
     /** The note box's own classes, where they differ from the shared Notes box. */
     className?: string;
+    /** It loads ticked though empty (OptionalField's `ticked`). */
+    ticked?: boolean;
 }
 
 /** A line between two groups of fields, drawn by `Line`. */
@@ -172,7 +174,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         );
     }
     if ("note" in part) {
-        const note = <OptionalNote key={"note-" + part.note} label={part.note} fieldId={part.fieldId} className={part.className} info={part.info} ariaLabel={part.ariaLabel} placeholder={part.placeholder} disabled={part.disabled} value={part.value} onChange={part.onChange} />;
+        const note = <OptionalNote key={"note-" + part.note} label={part.note} fieldId={part.fieldId} className={part.className} info={part.info} ariaLabel={part.ariaLabel} placeholder={part.placeholder} disabled={part.disabled} value={part.value} onChange={part.onChange} ticked={part.ticked} />;
         return part.bare ? note : <div key={"note-" + part.note} className="legal-entity-field-wide">{note}</div>;
     }
     if ("line" in part) {

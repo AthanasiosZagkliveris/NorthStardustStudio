@@ -2,25 +2,21 @@ import CardBody from "../cards/CardBody.tsx";
 import { CSSProperties, ReactNode, useLayoutEffect } from "react";
 import { HANDED_TILES_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import CardShell from "../cards/CardShell.tsx";
-import { legalExpenseMissing, legalRequirementMissing } from "../../../framework/engine/cards/SystemCardCompleteness.ts";
-import type { FloorLink } from "../tiles/capabilityFloor.ts";
 import SectionTiles, { DialogHeading, type SectionTile } from "../tiles/SectionTiles.tsx";
-import CardBoxes, { type CardBox, type CardBoxAdd } from "../cards/CardBoxes.tsx";
-import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
-import SubTiles from "../tiles/SubTiles.tsx";
+import CardBoxes from "../cards/CardBoxes.tsx";
 import FoundersProfileEditor from "./FoundersProfileEditor.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
-import { FOUNDERS_PROFILE_SECTIONS, LEGAL_ENTITY_SECTIONS, LegalEntityValue, asLegalEntityValue, createLegalEntityExpense, createLegalEntityRequirement } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { LEGAL_REQUIREMENT_TYPES, legalFormOptions, registrationAuthorityFor } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import { moneyText } from "../../../framework/engine/export/ExportRenderers.ts";
+import { FOUNDERS_PROFILE_SECTIONS, LEGAL_ENTITY_SECTIONS, asLegalEntityValue } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { legalFormOptions } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { railId } from "../rails/railItems.ts";
 import { InfoPoint } from "../fields/InfoNote.tsx";
 
-import { INFO, LegalEntityEditorProps, shownDay } from "./legal/shared.tsx";
+import { INFO, LegalEntityEditorProps } from "./legal/shared.tsx";
 export { formationIssues } from "./legal/shared.tsx";
 import { useLegalState } from "./legal/useLegalState.tsx";
 import { useLegalFieldsAndSections } from "./legal/useLegalFieldsAndSections.tsx";
 import { useLegalCardsAndSections } from "./legal/useLegalCardsAndSections.tsx";
+import { useRegistrationCards } from "./legal/useRegistrationCards.tsx";
 
 /**
  * The Identity System's Legal Entity section (see
@@ -84,9 +80,9 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
 
     const part1 = useLegalState(props);
     const part2 = { ...part1, ...useLegalFieldsAndSections({ ...part1 }) };
-    const part3 = { ...part1, ...part2, ...useLegalCardsAndSections({ ...part1, ...part2 }) };
+    const part3 = { ...part1, ...part2, ...useLegalCardsAndSections({ ...part1, ...part2 }), ...useRegistrationCards(part1) };
     const foundersOnly = props.foundersOnly === true;
-    const { amountLabel, chosenSubdivision, countryChosen, profiled, soleFounderSettled, updateFounder, foundersProfile, onChangeFoundersProfile, organizationOnly, audienceOnly, audience, asTiles, cardsOnly, columnsDivider, currency, disabled, entity, expenseCard, frameTitle, latest, linkTargets, profile, requirementCard, section0, section1, section2, section3, section4, section5, showInstructions, update } = part3;
+    const { registrationCardList, registrationBoxes, registrationAdd, registrationMissing, registrationCardFor, registrationHolds, amountLabel, soleFounderSettled, updateFounder, foundersProfile, onChangeFoundersProfile, organizationOnly, audienceOnly, audience, asTiles, cardsOnly, columnsDivider, disabled, entity, frameTitle, section0, section1, section2, section3, section4, section5, showInstructions, update } = part3;
 
     /* THE PAGE AS TILES (the page's tile system), one for each of its six sections. A tile opens its section in its dialog: Organization and Founders & Ownership with no
        frame around them, Formation & Registration and Tax & Business Registration in theirs; Additional Legal Requirements and Legal Entity Expenses open a box for each card
@@ -124,103 +120,10 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
         );
         /** A card floating over its tile keeps the page's Legal Entity scope. */
         const floating = (card: ReactNode) => <div className="column-tile-content legal-entity"><div className="legal-entity-body">{card}</div></div>;
-        const typeLabel = (requirement: LegalEntityValue["requirements"][number]) => LEGAL_REQUIREMENT_TYPES.find(type => type.id === requirement.type)?.label ?? "";
-        /** The circles of a tile: one for each expense linked to any of these registrations. */
-        const expenseCircles = (targets: readonly string[]): FloorLink[] => entity.expenses
-            .filter(expense => targets.some(target => target !== "" && expense.links.includes(target)))
-            .map(expense => ({ id: expense.id, name: expense.name.trim() || "Unnamed expense", type: "expense" as const }));
-        /** The circles of an expense: one for each registration (a number, a requirement) it is for. */
-        const registrationCircles = (expense: LegalEntityValue["expenses"][number]): FloorLink[] => linkTargets
-            .filter(target => expense.links.includes(target.id))
-            .map(target => ({ id: target.id, name: target.label, type: "registration" as const }));
-        // WHAT A CARD STILL LACKS (SystemCardCompleteness.ts): a card with something written but not what it needs lights its tile, flashing red.
-        const missingById = new Map<string, readonly string[]>();
-        entity.requirements.forEach(requirement => { const lacks = legalRequirementMissing(requirement); if (lacks.length > 0) { missingById.set(requirement.id, lacks); } });
-        entity.expenses.forEach(expense => { const lacks = legalExpenseMissing(expense); if (lacks.length > 0) { missingById.set(expense.id, lacks); } });
-        const requirementBoxes: CardBox[] = entity.requirements.map((requirement, index) => ({
-            id: requirement.id,
-            missing: missingById.get(requirement.id),
-            number: index + 1,
-            name: requirement.name,
-            unnamed: "Unnamed requirement",
-            centred: true,
-            // The Type and the Reference or Number (and, where an expense is linked to it, that it has expenses).
-            lines: [typeLabel(requirement), requirement.reference.trim(), entity.expenses.some(expense => expense.links.includes(requirement.id)) ? "**Has expenses**" : ""].filter(line => line.length > 0),
-            own: true,
-            links: expenseCircles([requirement.id]),
-            content: () => null
-        }));
-        /** "Companies House: 16234587" as its name and, under it, the number; a requirement or a name alone is said as it is. */
-        const shortRegistration = (label: string): string[] => label.includes(": ") ? [label.slice(0, label.lastIndexOf(": ")), label.slice(label.lastIndexOf(": ") + 2)] : [label];
-        const linkedLabel = (expense: LegalEntityValue["expenses"][number]) => linkTargets.find(target => expense.links.includes(target.id))?.label ?? "";
-        const expenseBoxes: CardBox[] = entity.expenses.map((expense, index) => ({
-            id: expense.id,
-            missing: missingById.get(expense.id),
-            number: index + 1,
-            name: expense.name,
-            unnamed: "Unnamed expense",
-            plain: true,
-            // The start date, the registration number it belongs to (RN: ...), and its cost.
-            lines: [shownDay(expense.date), ...shortRegistration(linkedLabel(expense)), [expense.cost ? "**" + moneyText(expense.cost, currency) + "**" : "", expense.frequency].filter(Boolean).join(" ")].filter(line => line.length > 0),
-            own: true,
-            links: registrationCircles(expense),
-            content: () => null
-        }));
-        const addOf = (kind: "requirement" | "expense"): CardBoxAdd => ({
-            label: kind === "requirement" ? "legal requirement" : "expense",
-            disabled,
-            onAdd: () => {
-                const made = kind === "requirement" ? createLegalEntityRequirement() : createLegalEntityExpense();
-                update(kind === "requirement"
-                    ? { requirements: [...asLegalEntityValue(latest.current.value).requirements, made as ReturnType<typeof createLegalEntityRequirement>] }
-                    : { expenses: [...asLegalEntityValue(latest.current.value).expenses, made as ReturnType<typeof createLegalEntityExpense>] });
-                return made.id;
-            },
-            isBlank: (id: string) => {
-                const card = kind === "requirement"
-                    ? asLegalEntityValue(latest.current.value).requirements.find(candidate => candidate.id === id)
-                    : asLegalEntityValue(latest.current.value).expenses.find(candidate => candidate.id === id);
-                return !card || JSON.stringify({ ...card, id: "" }) === JSON.stringify({ ...(kind === "requirement" ? createLegalEntityRequirement() : createLegalEntityExpense()), id: "" });
-            },
-            onRemove: (ids: string[]) => update(kind === "requirement"
-                ? { requirements: asLegalEntityValue(latest.current.value).requirements.filter(candidate => !ids.includes(candidate.id)) }
-                : { expenses: asLegalEntityValue(latest.current.value).expenses.filter(candidate => !ids.includes(candidate.id)) })
-        });
-        /** A requirement and the expense it made are drawn together, the requirement above. */
-        const pairOf = (id: string) => {
-            const made = entity.expenses.find(expense => expense.fromRequirement !== "" && (expense.id === id || expense.fromRequirement === id));
-            return made && entity.requirements.some(requirement => requirement.id === made.fromRequirement)
-                ? { parent: { id: made.fromRequirement, caption: "Additional legal requirement" }, child: { id: made.id, caption: "Expense" } }
-                : null;
-        };
-        const cardOf = (id: string): ReactNode => {
-            const requirement = entity.requirements.findIndex(candidate => candidate.id === id);
-            if (requirement >= 0) {
-                return floating(requirementCard(entity.requirements[requirement], requirement, true));
-            }
-            const expense = entity.expenses.findIndex(candidate => candidate.id === id);
-            return expense >= 0 ? floating(expenseCard(entity.expenses[expense], expense, true)) : null;
-        };
+        // WHAT A CARD STILL LACKS: its tile flashes red (useRegistrationCards.tsx).
+        const missingById = registrationMissing;
         /** The page holds the founders' tiles (a page of the Identity System that is given the Founders Profile's saver). */
         const holdsFounders = onChangeFoundersProfile !== undefined;
-        const expenseEntries = entity.expenses.filter(expense => expense.name.trim().length > 0);
-        // The lines of the Formation's and the Tax's tiles. (They name no card, so they are no links: what a registration is linked to is a circle on the tile.)
-        // (Every line, no cap: the tile's list scrolls where they do not all fit, as every tile's list does.)
-        // THE REGISTRATION NUMBERS' LIST IS WHAT ITS DIALOG HOLDS (owner, 2026-11-09): each row that has something written, in the dialog's order and in its words,
-        // "<name>: <number>" -- the registry's (the authority as the dialog shows it, the country's own), the further numbers, the tax identification number
-        // under its label, the consumption tax where the dialog asks it and it is ticked, the further tax registrations. No status line: the list starts with the entries.
-        const entry = (name: string, number: string) => [name.trim(), number.trim()].filter(text => text.length > 0).join(": ");
-        const taxIdLabel = profile.taxIdName ? "Tax Identification Number (" + profile.taxIdName + ")" : "Tax Identification Number";
-        const consumptionAsked = countryChosen && profiled && !chosenSubdivision?.noConsumptionTax;
-        const formationEntries = [
-            entry(registrationAuthorityFor(entity.organisation.country, entity.organisation.subdivision) || entity.formation.authority, entity.formation.registrationNumber),
-            ...(entity.formation.status === "planned" ? [] : entity.formation.additionalNumbers.map(number => entry(number.label, number.number)))
-        ].filter(text => text.length > 0);
-        const taxEntries = [
-            entity.tax.identificationNumber.trim() ? entry(taxIdLabel, entity.tax.identificationNumber) : "",
-            consumptionAsked && entity.tax.consumptionTaxStatus === "yes" ? entry(profile.consumptionTax, entity.tax.consumptionTaxNumber) : "",
-            ...entity.tax.additionalRegistrations.map(registration => entry(registration.label, registration.number))
-        ].filter(text => text.length > 0);
         // THE FOUNDERS & OWNERSHIP TILE stands on 1. Definition (owner, 2026-11-09): the Definition draws it (AnswerRenderer) with this dialog
         // (`foundersOnly`); its face is `foundersTileFace`. It is no tile of the Legal Entity section.
         // (The dialog holds the Ownership, with the founders' profile tiles under it; without the Founders Profile saver, the Ownership alone.)
@@ -262,67 +165,25 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
         }
         const tiles: SectionTile[] = [
             // (No Capability tile: the skills the business still needs are asked on Capacity & Delivery, 3. Infrastructure & Capability; owner, 2026-11-16 20:25.)
-            // (REGISTRATIONS & EXPENSES, ONE MASTER TILE (the owner's approved plan of 2026-11-18, step 3): the registrations and what they cost, three sub tiles --
-            // Registration Numbers, Additional Legal Requirements, Expenses -- where there were two master tiles. Its id is the Registrations tile's, so every link,
-            // note and card opened by it lands; no saved data changes.)
+            // (REGISTRATIONS & COMPLIANCE, ONE MASTER TILE OF CARDS (owner, 2026-12-28: "make only tiles, and merge the expenses to the cards"; one category, its name
+            // "Registrations & Compliance"): every registration, tax registration, filing, register, officer and duty, a box each, each fee on its card
+            // (useRegistrationCards.tsx). Its id is the Registrations tile's, so every link, note and card opened by it lands.)
             {
-                id: "legal-entity-registrations", title: "Registrations & Expenses", large: true, rail: rail(2), also: [rail(3), rail(4), rail(5)], view: true,
-                // What its dialog holds, in the dialog's words: its three sub tiles, each line a link to its own.
-                // (Two sub tiles since 2026-11-19 16:52: the Registrations, which hold the Additional Legal Requirements as nested tiles, and the Expenses.)
-                items: ["Registrations", "Expenses"],
-                // (A second bullet, in the link's colour, where a registration of that section is linked to an expense.)
-                itemMarks: [{ bullet: true }, { bullet: true }],
-                links: [{ box: "registration-numbers" }, { box: "expenses" }],
-                holds: [...entity.requirements.map(requirement => requirement.id), ...entity.expenses.map(expense => expense.id)],
-                boxHolds: { "registration-numbers": entity.requirements.map(requirement => requirement.id), expenses: entity.expenses.map(expense => expense.id) },
-                cardFor: cardOf,
-                pairOf,
+                id: "legal-entity-registrations", title: "Registrations & Compliance", large: true, rail: rail(2), also: [rail(3), rail(4), rail(5)], view: true,
+                // (Every card by the name its box shows, each a link to it.)
+                items: registrationCardList.map(card => card.name.trim() || "Unnamed card"),
+                itemMarks: registrationCardList.map(() => ({ bullet: true })),
+                links: registrationCardList.map(card => ({ card: card.id })),
+                holds: registrationHolds,
+                cardFor: (id: string) => {
+                    const card = registrationCardFor(id);
+                    return card ? floating(card) : null;
+                },
+                add: registrationAdd,
                 content: () => (
                     <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={rail(2)}>
-                        {/* (The Expenses' help, which their own tile's "i" carried, is the dialog's: a sub tile has no "i" of its own.) */}
-                        <DialogHeading title="Registrations & Expenses" info={INFO.expenses} band />
-                        <SubTiles
-                            label="Registrations & Expenses"
-                            tiles={[
-                                {
-                                    // THE REGISTRATIONS, ONE DIALOG CARD (owner, 2026-11-19 16:52 UTC+2: "Unify the Registrations and Additional Legal Requirements, to one
-                                    // dialogue card, with the registrations as sections and the Additional Legal Requirements as nested Tiles"): the registry's numbers, then
-                                    // the tax's, a band each, then the requirements, a titled section of nested tiles (DialogSectionBand, the Themes' pattern). Its id stays
-                                    // the Registration Numbers', so every link, note and card opened by it lands; no saved data changes.
-                                    id: "registration-numbers",
-                                    // (A sub tile's title is one line, as every tile's: a long one is cut and slides under the pointer, never broken.)
-                                    title: "Registrations",
-                                    // (Its numbers, then each requirement by the name its tile shows, a link to its card.)
-                                    items: [...formationEntries, ...taxEntries, ...entity.requirements.map(requirement => requirement.name.trim() || "Unnamed requirement")],
-                                    itemMarks: [...formationEntries, ...taxEntries, ...entity.requirements].map(() => ({ bullet: true })),
-                                    links: [...[...formationEntries, ...taxEntries].map(() => undefined), ...entity.requirements.map(requirement => ({ card: requirement.id }))],
-                                    circles: expenseCircles(["formation-registration-number", ...entity.formation.additionalNumbers.map(number => number.id), "tax-consumption-number", ...entity.tax.additionalRegistrations.map(registration => registration.id), ...entity.requirements.map(requirement => requirement.id)]),
-                                    add: addOf("requirement"),
-                                    content: () => (
-                                        <div className="legal-entity-body legal-entity-subview">
-                                            {/* In bands (owner, 2026-11-09: one style for every card of the Foundation): the registry's numbers, then the tax's, tinted. */}
-                                            <div className="legal-entity-audience legal-entity-bands">
-                                                <CardBody parts={[{ band: [{ shared: section2 }], key: "band" }]} />
-                                                <CardBody parts={[{ tint: true, band: [{ shared: section3 }], key: "band" }]} />
-                                            </div>
-                                            <DialogSectionBand title="Additional Legal Requirements" tiles>
-                                                <CardBoxes items={requirementBoxes} label="Legal requirements" what="Requirement" add={addOf("requirement")} autoStart={false} />
-                                            </DialogSectionBand>
-                                        </div>
-                                    )
-                                },
-                                {
-                                    id: "expenses",
-                                    title: "Expenses",
-                                    // (Every expense by the name its box shows, each a link to its card.)
-                                    items: expenseEntries.map(expense => expense.name.trim()),
-                                    itemMarks: expenseEntries.map(() => ({ bullet: true })),
-                                    links: expenseEntries.map(expense => ({ card: expense.id })),
-                                    add: addOf("expense"),
-                                    content: () => <CardBoxes items={expenseBoxes} label="Expenses" what="Expense" add={addOf("expense")} />
-                                }
-                            ]}
-                        />
+                        <DialogHeading title="Registrations & Compliance" info={INFO.expenses} band />
+                        <CardBoxes items={registrationBoxes} label="Registrations & Compliance" what="Card" add={registrationAdd} autoStart={false} />
                     </div>
                 )
             }

@@ -147,13 +147,13 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 - **the Legal Entity expense in the value** (3)
   - has a Date, read as an ISO date
-  - links exactly one registration: an earlier answer with several keeps the first
+  - links exactly one card: an earlier answer with several keeps the first, and a fee whose card is gone becomes a card (one fee per card, 2026-12-28)
   - a one-time expense falls in the month of its own date, else the month of the formation
 - **the Legal Entity expense card** (5)
   - sets the Date straight after the name, before the Cost
   - draws the Frequency filling its place beside the Cost, as the cost row's Frequency in the other floated cards (owner, 2026-12-09)
   - types the Date into the expense
-  - chooses one linked registration from a dropdown; choosing another replaces it
+  - asks no linked registration: the fee sits on its card (one fee per card, owner 2026-12-28), and one with no card is given one
   - keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights
 - **what cannot be in the Formation's date** (1)
   - says a registered company's date is not in the future, nor after the Opening Date
@@ -463,6 +463,16 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - gives nothing outside the six countries
   - lays each holiday on the Calendar from last year to three years on, the substitute days named
 
+#### RegistrationCards.test.ts (6)
+
+- **the Registrations & Compliance cards** (6)
+  - Lumen & Loom: the app's three cards first, a fee on each card that has one, nothing required left empty
+  - Quillfield: a sole proprietorship has no registry card; the Assumed Name card holds its fee; the Sales Tax card is not registered
+  - splits a card with two fees in two: the second becomes a card of its own, named by it, the first left as it was
+  - reads today's Types into the six
+  - flags what a card lacks: the app's own from the start (owner, 2026-12-28 22:51 UTC+2), a founder's only once it holds something
+  - says a fee's day on its tile: Due the next time from today, Paid once passed or ended
+
 #### RoomCapacity.test.ts (1)
 
 - **the i beside Max** (1)
@@ -592,7 +602,7 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
 
-#### LegalEntityEditor.test.tsx (35)
+#### LegalEntityEditor.test.tsx (34)
 
 - **LegalEntityEditor folding** (3)
   - puts Expand all on the subsection's heading row
@@ -618,15 +628,14 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
   - takes up to four activities: the + goes at four
   - folds a finished activity to its code (with the scheme's initials) and its last category, and shows the saved ones folded
   - saves only the final code, and a change of country empties every activity
-- **LegalEntityEditor as tiles** (8)
+- **LegalEntityEditor as tiles** (7)
   - is one master tile, Registrations & Expenses (the Organisation and Founders & Ownership are tiles of Definition & Purpose; owner, 2026-11-09; the plan of 2026-11-18, step 3)
   - has no Capability tile, with the Founders Profile given too: the skills the business still needs are asked on Capacity & Delivery (owner, 2026-11-16 20:25)
   - opens a one-owner form's founder card straight: the name a cell, the capital an optional tick beside it that takes only a figure, no number, no ownership table
-  - opens a box for each expense, with the add box, in the Expenses sub tile of Registrations & Expenses
+  - opens Registrations & Compliance as one run of cards, a fee on its card, with one Add card (owner, 2026-12-28)
   - lists every expense and every founder on their tiles, no display cap (the list scrolls; owner, 2026-11-09)
-  - opens Registrations & Expenses as two sub tiles: Registrations (the formation's and the tax's numbers, the requirements nested), Expenses (owner, 2026-11-19 16:52)
-  - Lumen & Loom (UK): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line
-  - Quillfield (US): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line
+  - Lumen & Loom (UK): the Registrations & Compliance tile lists its cards in the dialog's order and words, the numbers' cards first
+  - Quillfield (US): the Registrations & Compliance tile lists its cards in the dialog's order and words, the numbers' cards first
 - **LegalEntityEditor the country, the legal form and the activities (the six countries and Other)** (3)
   - lists the six countries and Other; Other opens the list of every other country
   - gives Other the four generic legal forms and the typed activities; a country of the six keeps its own

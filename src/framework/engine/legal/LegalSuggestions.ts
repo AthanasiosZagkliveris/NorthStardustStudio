@@ -100,7 +100,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     // A REGULATED PROFESSION (Questions 10, stage 4): by the activity code, else the founder's answer in Definition (LF2); its body's registration, in every country.
     const code = f.legalEntity.organisation.activities[0]?.code ?? "";
     if ((professionFromCode(country, code) ?? f.legalEntity.organisation.regulatedProfession === "yes") && !said(f, /professional (body|registration)/i)) {
-        out.push({ rule: "professional", text: "Professional registration: a regulated profession works under its body's registration: an accountant's, a solicitor's, an architect's, a financial adviser's, a health professional's. Add it under Additional Legal Requirements with its number.", source: "" });
+        out.push({ rule: "professional", text: "Professional registration: a regulated profession works under its body's registration: an accountant's, a solicitor's, an architect's, a financial adviser's, a health professional's. Add it under Registrations & Compliance as a Registration card with its number.", source: "" });
     }
 
     // PRODUCT SAFETY, from the activity codes, in each of the six countries (the Offering cards plan, section 10; it replaces GB16, which named only four kinds,

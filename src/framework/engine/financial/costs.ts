@@ -123,9 +123,9 @@ function fromCapabilityFrequency(frequency: string, unit = "", purchase = false)
         : frequency === "other" ? "other" : "monthly";
 }
 
-/** The Legal Entity's ("One time", "Monthly", "Annually", "Every two years"). */
+/** The Legal Entity's ("One time", "Monthly", "Annually", "Every two years", "Every 10 years": paid once in a plan of three years, on its date). */
 function fromLegalFrequency(frequency: string): CostFrequency {
-    return frequency === "One time" ? "one-time"
+    return frequency === "One time" || frequency === "Every 10 years" ? "one-time"
         : frequency === "Annually" ? "annually"
         : frequency === "Every two years" ? "biennially"
             : frequency === "Monthly" ? "monthly"
@@ -383,7 +383,7 @@ export function consolidateCosts(
             [],
             null,
             // (A one-time expense falls in the month of its own date; with none, in the month of the formation.)
-            expense.frequency === "One time" ? monthOfDate(expense.date) ?? formationMonth : null,
+            expense.frequency === "One time" ? monthOfDate(expense.date) ?? formationMonth : expense.frequency === "Every 10 years" ? monthOfDate(expense.date) : null,
             ["legal-expense-" + expense.id, "legal-section-5"]
         );
     });
@@ -680,7 +680,8 @@ export function consolidateCosts(
         dates.set("salary-" + founder.id, { start: founder.startDate, end: "" });
         dates.set("owner-pay-" + founder.id, { start: founder.startDate, end: "" });
     });
-    sources.legalEntity.expenses.forEach(expense => dates.set("legal-" + expense.id, { start: expense.date, end: "" }));
+    // (A repeating fee stops on its card's End date.)
+    sources.legalEntity.expenses.forEach(expense => dates.set("legal-" + expense.id, { start: expense.date, end: expense.endDate ?? "" }));
     lines.forEach(line => {
         const own = dates.get(line.id.split(":")[0]);
         if (own) {

@@ -26,8 +26,9 @@ describe("the Legal Entity expense in the value", () => {
         expect(asLegalEntityValue({ expenses: [{ id: "e", name: "Filing", date: "March" }] }).expenses[0].date).toBe("");
     });
 
-    it("links exactly one registration: an earlier answer with several keeps the first", () => {
-        expect(asLegalEntityValue({ expenses: [{ id: "e", links: ["a", "b"] }] }).expenses[0].links).toEqual(["a"]);
+    it("links exactly one card: an earlier answer with several keeps the first, and a fee whose card is gone becomes a card (one fee per card, 2026-12-28)", () => {
+        expect(asLegalEntityValue({ requirements: [{ id: "a", name: "Licence" }], expenses: [{ id: "e", links: ["a", "b"] }] }).expenses[0].links).toEqual(["a"]);
+        expect(asLegalEntityValue({ expenses: [{ id: "e", name: "Agent fee", links: ["a", "b"] }] }).expenses[0].links).toEqual(["requirement-from-e"]);
     });
 
     it("a one-time expense falls in the month of its own date, else the month of the formation", () => {
@@ -80,12 +81,11 @@ describe("the Legal Entity expense card", () => {
         expect(value().expenses[0].date).toBe("2027-03-15");
     });
 
-    it("chooses one linked registration from a dropdown; choosing another replaces it", () => {
+    it("asks no linked registration: the fee sits on its card (one fee per card, owner 2026-12-28), and one with no card is given one", () => {
         const value = open([{ id: "e", name: "Filing fee" }]);
-        fireEvent.click(screen.getByRole("button", { name: /^Expense 1 linked registration/ }));
-        fireEvent.click(screen.getByRole("option", { name: /: 12345678/ }));
-        expect(value().expenses[0].links).toEqual(["formation-registration-number"]);
-        expect(screen.queryAllByRole("checkbox", { name: /Registration Number/ })).toHaveLength(0);
+        expect(screen.queryAllByRole("button", { name: /^Expense 1 linked registration/ })).toHaveLength(0);
+        expect(value().requirements.find(requirement => requirement.id === "requirement-from-e")).toMatchObject({ name: "Filing fee", type: "filing", offerInExpenses: true });
+        expect(value().expenses[0]).toMatchObject({ links: ["requirement-from-e"], fromRequirement: "requirement-from-e" });
     });
 
     it("keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights", () => {
