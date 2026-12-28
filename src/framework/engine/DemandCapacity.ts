@@ -189,27 +189,19 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
 
 /**
  * TYPICAL RANGES IN A RATE'S "i" (Questions 2, rule 6; owner, 2026-11-17 00:10): only where a checked source supports them, each with its reference last, and the
- * placeholder the typical figure; no figure is ever filled in. Online shop visitors (a Visitors source through a Website channel), landing page enquiries (a
- * Sales funnel's prospects through a Landing Page), the funnel's buy rate and the tenders won. None for cancellations, shop footfall, marketplaces, trials or
- * buying again.
+ * placeholder the typical figure; no figure is ever filled in. Online shop visitors (a Visitors source through a Website channel) and the tenders won. None
+ * for landing page enquiries, the funnel's buy rate, cancellations, shop footfall, marketplaces, trials or buying again.
  */
 const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string }[] = [
+    // (ONLINE SHOP VISITS THAT BUY (owner, 2026-12-28 11:24 UTC+2, "C - Go on"; Research 1 s2.1, when strong data is hard to find): two peer-reviewed studies
+    // of shops' own data, 2.08% (one fashion shop, 2018) and 3.02% and 3.24% (a shoe and a bed shop, February 2015), a guide with its data years. A phone
+    // visit buys less often than a computer one (Yuen, Townsend and Tsiros, 2026, 1.89% and 3.31%), a support in Questions 18 s2.6. The vendors' landing
+    // page and win-rate benchmarks (Unbounce 2024, HubSpot 2024) went: no study supports them, and those fields keep their own help.)
     {
         type: "marketplace", key: "buy", channel: channel => channel.category === "Website" && channel.name.trim() !== "Landing Page",
-        text: "Most online shops turn about 1.3% of visits into a sale. One in five is below 0.5% and one in five above 2.8%.",
-        source: "Based on: Littledata (2026), conversion rates of 450 Shopify stores. Retail website design and conversion {websiteDesignConversion}.",
-        placeholder: "e.g. 1.3"
-    },
-    {
-        type: "funnel", key: "prospects", channel: channel => channel.category === "Website" && channel.name.trim() === "Landing Page",
-        text: "A typical landing page turns about 6.6% of visits into an enquiry.",
-        source: "Based on: Unbounce (2024), Conversion Benchmark Report, 41,000 landing pages."
-    },
-    {
-        type: "funnel", key: "buy",
-        text: "Sellers win about 1 in 5 of their qualified opportunities.",
-        source: "Based on: HubSpot (2024), Sales Trends Report, 1,400 sales professionals.",
-        placeholder: "e.g. 20"
+        text: "Online shops in two studies turned about 2 to 3% of visits into a sale. A guide, from data of 2015 and 2018.",
+        source: "Based on: {shopperIntentPrediction}, {inStoreMarketingConversion}. Retail website design and conversion {websiteDesignConversion}.",
+        placeholder: "e.g. 2.5"
     },
     {
         type: "contracts", key: "win",

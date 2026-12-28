@@ -3,7 +3,7 @@ import { InterviewSession } from "../interview";
 import { AnswerType } from "../enums/AnswerType.ts";
 import { frameworkRegistry } from "./FrameworkRegistry.ts";
 import { systems } from "../../data/systems";
-import { asBusinessCapabilityValue, asBusinessFoundationValue, createBusinessActivity } from "./answers/AnswerUtils.ts";
+import { asBusinessCapabilityValue, asBusinessFoundationValue, createBusinessActivity, createBusinessPartner } from "./answers/AnswerUtils.ts";
 import { asLegalEntityValue } from "./answers/AnswerLegal.ts";
 import { figuresOnceEach, nothingOpen, reviewItems } from "./ReviewItems.ts";
 import { positioningLacks } from "./OpenItems.ts";
@@ -251,6 +251,30 @@ describe("the Review page's items", () => {
         expect(reviewItems({ sessions, titles, organisationName: "Quillfield" }).filter(item => item.group === "open")).toEqual([
             { group: "open", capability: "foundation", text: at + first.name.trim() + ": what one sale is: not chosen yet.", place }
         ]);
+    });
+
+    // (D2, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal.)
+    test("where the maker sends, a maker that takes longer to deliver than customers are told is one second look", () => {
+        const sessions = load();
+        const business = sessions[3]!;
+        const page = pageOf(business, AnswerType.BusinessFoundation);
+        const foundation = asBusinessFoundationValue(business.getResponse(page.number));
+        const segment = foundation.segments[0];
+        const [first, ...rest] = segment.offerings;
+        const questions = { ...first.questions, o26: ["make"], o26m: ["other"], o26s: ["maker"], o15: ["weeks"] };
+        business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, offerings: [{ ...first, questions }, ...rest] }, ...foundation.segments.slice(1)] });
+        const capabilityPage = pageOf(business, AnswerType.BusinessCapability);
+        const capability = asBusinessCapabilityValue(business.getResponse(capabilityPage.number));
+        const maker = (weeks: string) => ({ ...createBusinessPartner("Maker: Kent Weaving Mill", "providers"), group: "producers-wholesalers", offeringIds: [first.id], leadWeeks: weeks });
+        const late = (weeks: string) => {
+            business.saveResponse(capabilityPage.number, { ...capability, offering: { ...capability.offering, providers: [...capability.offering.providers, maker(weeks)] } });
+            return reviewItems({ sessions, titles, organisationName: "Lumen" }).filter(item => /longer than customers are told/.test(item.text));
+        };
+        expect(late("6").map(item => item.text)).toEqual([
+            "3. Business System → " + page.number + ". Foundation: " + first.name.trim() + ": Maker: Kent Weaving Mill takes 6 weeks to deliver, longer than customers are told (one to four weeks)."
+        ]);
+        expect(late("6")[0].group).toBe("second-look");
+        expect(late("4")).toEqual([]);
     });
 
     test("a second named Segment with no Offering and no competitor of its own is open; one with either is not (phase 5f)", () => {

@@ -300,7 +300,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         ? launched?.funds ?? contingencyFunds(lines, natureContext, settings, chosenNatures, calculated)
         : undefined;
 
-    const position = financialPosition(financial, lines, legalEntity, currency, format, revenuePage, launched?.launch);
+    const position = financialPosition(financial, lines, legalEntity, currency, format, revenuePage, launched?.launch, calculated);
     // (With the break even where each founder is paid at least the adult minimum wage for their hours, the hours their work takes (Questions 19 s4.19):
     // the Revenue Streams dialog's "Break even with a fair pay".)
     // (What is ready on the opening day serves the first sales: Plan C2.)

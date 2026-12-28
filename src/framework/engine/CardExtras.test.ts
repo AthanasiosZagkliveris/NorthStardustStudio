@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { asBusinessCapabilityValue, asLegalEntityValue, createBusinessPartner } from "./answers/AnswerUtils";
+import { asBusinessCapabilityValue, asLegalEntityValue, createBusinessPartner, sendingShown } from "./answers/AnswerUtils";
 import { calculatedLines } from "./financial/CalculatedLines";
 import { financialForecast } from "./financial/FinancialForecast";
 import { asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, createRevenueStream } from "./financial/FinancialModel";
@@ -40,6 +40,18 @@ describe("customs duty and other duties (percent of cost)", () => {
         const clearance = lines.find(line => line.id === "mill:clearance-handling")!;
         expect(clearance.amount).toBe(40);
         expect(clearance.frequency).toBe("per-project");
+    });
+
+    // (M1, owner's go 2026-12-28 13:24 UTC+2: the maker's charge for each order it sends to your customers.)
+    it("Sending to customers is a cost of each order, shown where the maker sends an Offering it serves or a figure is typed", () => {
+        const { lines } = consolidated(producer({ extras: { "sending-to-customers": "4.5" } }));
+        const sending = lines.find(line => line.id === "mill:sending-to-customers")!;
+        expect(sending.amount).toBe(4.5);
+        expect(sending.frequency).toBe("per-order");
+        expect(sending.offeringIds).toEqual(["o1"]);
+        expect(sendingShown({ offeringIds: ["o1"], extras: {} }, new Set(["o1"]))).toBe(true);
+        expect(sendingShown({ offeringIds: ["o1"], extras: {} }, new Set(["o2"]))).toBe(false);
+        expect(sendingShown({ offeringIds: ["o1"], extras: { "sending-to-customers": "4.5" } }, new Set())).toBe(true);
     });
 
     it("an extra not ticked (no figure) adds nothing", () => {

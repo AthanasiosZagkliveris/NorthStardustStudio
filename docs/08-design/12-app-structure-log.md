@@ -6,6 +6,155 @@ Every change of the tables, that is, of the structure of the app: a placement pl
 
 | Id | Date | Change | Where | Asset | Not in the library | What | Note |
 |---|---|---|---|---|---|---|---|
+| A1558 | 2026-12-28 | placed | F F194 |  |  | row added |  |
+| A1557 | 2026-12-28 | edited | F F193 |  |  | row changed: component, component_id, name |  |
+| A1556 | 2026-12-28 | edited | F F192 |  |  | row changed: name |  |
+| A1555 | 2026-12-28 | edited | F F191 |  |  | row changed: name |  |
+| A1554 | 2026-12-28 | edited | F F190 |  |  | row changed: name |  |
+| A1553 | 2026-12-28 | edited | F F189 |  |  | row changed: component, component_id, name, used_in |  |
+| A1552 | 2026-12-28 | edited | F F188 |  |  | row changed: component, component_id, name |  |
+| A1551 | 2026-12-28 | edited | F F187 |  |  | row changed: name |  |
+| A1550 | 2026-12-28 | edited | F F186 |  |  | row changed: name |  |
+| A1549 | 2026-12-28 | edited | F F185 |  |  | row changed: name |  |
+| A1548 | 2026-12-28 | edited | F F184 |  |  | row changed: component, component_id, name |  |
+| A1547 | 2026-12-28 | edited | F F183 |  |  | row changed: component, component_id, name |  |
+| A1546 | 2026-12-28 | edited | F F182 |  |  | row changed: name |  |
+| A1545 | 2026-12-28 | edited | F F181 |  |  | row changed: name |  |
+| A1544 | 2026-12-28 | edited | F F180 |  |  | row changed: name |  |
+| A1543 | 2026-12-28 | edited | F F179 |  |  | row changed: component, component_id, name |  |
+| A1542 | 2026-12-28 | edited | F F178 |  |  | row changed: component, component_id, name |  |
+| A1541 | 2026-12-28 | edited | F F177 |  |  | row changed: name |  |
+| A1540 | 2026-12-28 | edited | F F176 |  |  | row changed: name |  |
+| A1539 | 2026-12-28 | edited | F F175 |  |  | row changed: name |  |
+| A1538 | 2026-12-28 | edited | F F174 |  |  | row changed: component, component_id, name |  |
+| A1537 | 2026-12-28 | edited | F F173 |  |  | row changed: component, component_id, name |  |
+| A1536 | 2026-12-28 | edited | F F172 |  |  | row changed: name |  |
+| A1535 | 2026-12-28 | edited | F F171 |  |  | row changed: name |  |
+| A1534 | 2026-12-28 | edited | F F170 |  |  | row changed: name |  |
+| A1533 | 2026-12-28 | edited | F F169 |  |  | row changed: component, component_id, name |  |
+| A1532 | 2026-12-28 | edited | F F168 |  |  | row changed: component, component_id, name |  |
+| A1531 | 2026-12-28 | edited | F F167 |  |  | row changed: component, component_id, name |  |
+| A1530 | 2026-12-28 | edited | F F166 |  |  | row changed: name |  |
+| A1529 | 2026-12-28 | edited | F F165 |  |  | row changed: name |  |
+| A1528 | 2026-12-28 | edited | F F164 |  |  | row changed: name |  |
+| A1527 | 2026-12-28 | edited | F F163 |  |  | row changed: component, component_id, name |  |
+| A1526 | 2026-12-28 | edited | F F162 |  |  | row changed: component, component_id, name |  |
+| A1525 | 2026-12-28 | edited | F F161 |  |  | row changed: name |  |
+| A1524 | 2026-12-28 | edited | F F160 |  |  | row changed: name |  |
+| A1523 | 2026-12-28 | edited | F F159 |  |  | row changed: name |  |
+| A1522 | 2026-12-28 | edited | F F158 |  |  | row changed: component, component_id, name |  |
+| A1521 | 2026-12-28 | edited | F F157 |  |  | row changed: component, component_id, name |  |
+| A1520 | 2026-12-28 | edited | F F156 |  |  | row changed: name |  |
+| A1519 | 2026-12-28 | edited | F F155 |  |  | row changed: name |  |
+| A1518 | 2026-12-28 | edited | F F154 |  |  | row changed: name |  |
+| A1517 | 2026-12-28 | edited | F F153 |  |  | row changed: component, component_id, name, used_in |  |
+| A1516 | 2026-12-28 | edited | F F152 |  |  | row changed: component, component_id, name |  |
+| A1515 | 2026-12-28 | edited | F F151 |  |  | row changed: component, component_id, name |  |
+| A1514 | 2026-12-28 | edited | F F150 |  |  | row changed: name |  |
+| A1513 | 2026-12-28 | edited | F F149 |  |  | row changed: component, component_id, name |  |
+| A1512 | 2026-12-28 | edited | F F148 |  |  | row changed: component, component_id, name, used_in |  |
+| A1511 | 2026-12-28 | edited | F F147 |  |  | row changed: component, component_id, name, used_in |  |
+| A1510 | 2026-12-28 | edited | F F146 |  |  | row changed: component, component_id, name |  |
+| A1509 | 2026-12-28 | edited | F F145 |  |  | row changed: component, component_id, name |  |
+| A1508 | 2026-12-28 | edited | F F144 |  |  | row changed: component, component_id, name |  |
+| A1507 | 2026-12-28 | edited | F F143 |  |  | row changed: component, component_id, name |  |
+| A1506 | 2026-12-28 | edited | F F142 |  |  | row changed: component, component_id, name |  |
+| A1505 | 2026-12-28 | edited | F F141 |  |  | row changed: component, component_id, name |  |
+| A1504 | 2026-12-28 | edited | F F140 |  |  | row changed: component, component_id, name |  |
+| A1503 | 2026-12-28 | edited | F F139 |  |  | row changed: component, component_id, name |  |
+| A1502 | 2026-12-28 | edited | F F138 |  |  | row changed: component, component_id, name |  |
+| A1501 | 2026-12-28 | edited | F F137 |  |  | row changed: component, component_id, name |  |
+| A1500 | 2026-12-28 | edited | F F136 |  |  | row changed: component, component_id, name |  |
+| A1499 | 2026-12-28 | edited | F F135 |  |  | row changed: component, component_id, name, used_in |  |
+| A1498 | 2026-12-28 | edited | F F134 |  |  | row changed: component, component_id, name, used_in |  |
+| A1497 | 2026-12-28 | edited | F F133 |  |  | row changed: component, component_id |  |
+| A1496 | 2026-12-28 | edited | F F132 |  |  | row changed: component, component_id, name |  |
+| A1495 | 2026-12-28 | edited | F F131 |  |  | row changed: component, component_id, name |  |
+| A1494 | 2026-12-28 | edited | F F130 |  |  | row changed: component, component_id, name |  |
+| A1493 | 2026-12-28 | edited | F F129 |  |  | row changed: component, component_id, name |  |
+| A1492 | 2026-12-28 | edited | F F128 |  |  | row changed: component, component_id, name |  |
+| A1491 | 2026-12-28 | edited | F F127 |  |  | row changed: component, component_id, name |  |
+| A1490 | 2026-12-28 | edited | F F126 |  |  | row changed: component, component_id, name |  |
+| A1489 | 2026-12-28 | edited | F F125 |  |  | row changed: component, component_id, name |  |
+| A1488 | 2026-12-28 | edited | F F124 |  |  | row changed: component, component_id, name |  |
+| A1487 | 2026-12-28 | edited | F F123 |  |  | row changed: component, component_id, name |  |
+| A1486 | 2026-12-28 | edited | F F122 |  |  | row changed: component, component_id, name |  |
+| A1485 | 2026-12-28 | edited | F F121 |  |  | row changed: component, component_id, name |  |
+| A1484 | 2026-12-28 | edited | F F120 |  |  | row changed: component, component_id, name |  |
+| A1483 | 2026-12-28 | edited | F F119 |  |  | row changed: component, component_id, name |  |
+| A1482 | 2026-12-28 | edited | F F118 |  |  | row changed: component, component_id, name |  |
+| A1481 | 2026-12-28 | edited | F F117 |  |  | row changed: component, component_id, name |  |
+| A1480 | 2026-12-28 | edited | F F116 |  |  | row changed: component, component_id, name |  |
+| A1479 | 2026-12-28 | edited | F F115 |  |  | row changed: component, component_id, name |  |
+| A1478 | 2026-12-28 | edited | F F114 |  |  | row changed: component, component_id, name |  |
+| A1477 | 2026-12-28 | edited | F F113 |  |  | row changed: component, component_id, name |  |
+| A1476 | 2026-12-28 | edited | F F112 |  |  | row changed: component, component_id, used_in |  |
+| A1475 | 2026-12-28 | edited | F F111 |  |  | row changed: name, used_in |  |
+| A1474 | 2026-12-28 | edited | F F110 |  |  | row changed: component, component_id, name |  |
+| A1473 | 2026-12-28 | edited | F F109 |  |  | row changed: component, component_id, name |  |
+| A1472 | 2026-12-28 | edited | F F108 |  |  | row changed: component, component_id, name |  |
+| A1471 | 2026-12-28 | edited | F F107 |  |  | row changed: component, component_id, name |  |
+| A1470 | 2026-12-28 | edited | F F106 |  |  | row changed: component, component_id, name |  |
+| A1469 | 2026-12-28 | edited | F F105 |  |  | row changed: component, component_id, name |  |
+| A1468 | 2026-12-28 | edited | F F104 |  |  | row changed: component, component_id, name |  |
+| A1467 | 2026-12-28 | edited | F F103 |  |  | row changed: component, component_id, name |  |
+| A1466 | 2026-12-28 | edited | F F102 |  |  | row changed: component, component_id, name |  |
+| A1465 | 2026-12-28 | edited | F F101 |  |  | row changed: component, component_id, name |  |
+| A1464 | 2026-12-28 | edited | F F100 |  |  | row changed: component, component_id, name |  |
+| A1463 | 2026-12-28 | edited | F F099 |  |  | row changed: component, component_id, name |  |
+| A1462 | 2026-12-28 | edited | F F098 |  |  | row changed: component, component_id, name |  |
+| A1461 | 2026-12-28 | edited | F F097 |  |  | row changed: component, component_id, name |  |
+| A1460 | 2026-12-28 | edited | F F096 |  |  | row changed: component, component_id, name |  |
+| A1459 | 2026-12-28 | edited | F F095 |  |  | row changed: component, component_id, name |  |
+| A1458 | 2026-12-28 | edited | F F094 |  |  | row changed: component, component_id, name |  |
+| A1457 | 2026-12-28 | edited | F F093 |  |  | row changed: component, component_id, name |  |
+| A1456 | 2026-12-28 | edited | F F092 |  |  | row changed: component, component_id, name |  |
+| A1455 | 2026-12-28 | edited | F F091 |  |  | row changed: component, component_id, name |  |
+| A1454 | 2026-12-28 | edited | F F090 |  |  | row changed: component, component_id, name |  |
+| A1453 | 2026-12-28 | edited | F F089 |  |  | row changed: component, component_id, name |  |
+| A1452 | 2026-12-28 | edited | F F088 |  |  | row changed: component, component_id, name |  |
+| A1451 | 2026-12-28 | edited | F F087 |  |  | row changed: component, component_id, name |  |
+| A1450 | 2026-12-28 | edited | F F086 |  |  | row changed: component, component_id, name |  |
+| A1449 | 2026-12-28 | edited | F F085 |  |  | row changed: component, component_id, name |  |
+| A1448 | 2026-12-28 | edited | F F084 |  |  | row changed: component, component_id, name, used_in |  |
+| A1447 | 2026-12-28 | edited | F F083 |  |  | row changed: component, component_id, name, used_in |  |
+| A1446 | 2026-12-28 | edited | F F082 |  |  | row changed: component, component_id, name |  |
+| A1445 | 2026-12-28 | edited | F F081 |  |  | row changed: component, component_id, name |  |
+| A1444 | 2026-12-28 | edited | F F080 |  |  | row changed: component, component_id, name, used_in |  |
+| A1443 | 2026-12-28 | edited | F F079 |  |  | row changed: component, component_id, name |  |
+| A1442 | 2026-12-28 | edited | F F078 |  |  | row changed: component, component_id, name, used_in |  |
+| A1441 | 2026-12-28 | edited | F F077 |  |  | row changed: component, component_id, name |  |
+| A1440 | 2026-12-28 | edited | F F076 |  |  | row changed: component, component_id, functions, name |  |
+| A1439 | 2026-12-28 | edited | F F075 |  |  | row changed: functions, name |  |
+| A1438 | 2026-12-28 | edited | F F074 |  |  | row changed: component, component_id, functions, name |  |
+| A1437 | 2026-12-28 | edited | F F073 |  |  | row changed: component, component_id, functions, name |  |
+| A1436 | 2026-12-28 | edited | F F072 |  |  | row changed: component, component_id, functions, name |  |
+| A1435 | 2026-12-28 | edited | F F071 |  |  | row changed: component, component_id, functions, name, used_in |  |
+| A1434 | 2026-12-28 | edited | F F070 |  |  | row changed: component, component_id, functions, name, used_in |  |
+| A1433 | 2026-12-28 | edited | K K072 |  |  | row changed: fields_in_order |  |
+| A1432 | 2026-12-28 | edited | K K071 |  |  | row changed: fields_in_order |  |
+| A1431 | 2026-12-28 | edited | K K070 |  |  | row changed: fields_in_order |  |
+| A1430 | 2026-12-28 | edited | K K069 |  |  | row changed: fields_in_order |  |
+| A1429 | 2026-12-28 | edited | K K068 |  |  | row changed: fields_in_order |  |
+| A1428 | 2026-12-28 | edited | K K067 |  |  | row changed: fields_in_order |  |
+| A1427 | 2026-12-28 | edited | K K066 |  |  | row changed: fields_in_order |  |
+| A1426 | 2026-12-28 | edited | K K065 |  |  | row changed: fields_in_order |  |
+| A1425 | 2026-12-28 | edited | K K064 |  |  | row changed: fields_in_order |  |
+| A1424 | 2026-12-28 | edited | K K063 |  |  | row changed: fields_in_order |  |
+| A1423 | 2026-12-28 | edited | K K062 |  |  | row changed: fields_in_order |  |
+| A1422 | 2026-12-28 | edited | K K061 |  |  | row changed: fields_in_order |  |
+| A1421 | 2026-12-28 | edited | K K060 |  |  | row changed: fields_in_order |  |
+| A1420 | 2026-12-28 | edited | K K059 |  |  | row changed: fields_in_order |  |
+| A1419 | 2026-12-28 | edited | K K058 |  |  | row changed: fields_in_order |  |
+| A1418 | 2026-12-28 | edited | K K057 |  |  | row changed: fields_in_order |  |
+| A1417 | 2026-12-28 | edited | K K056 |  |  | row changed: fields_in_order |  |
+| A1416 | 2026-12-28 | edited | K K055 |  |  | row changed: fields_in_order |  |
+| A1415 | 2026-12-28 | edited | K K054 |  |  | row changed: fields_in_order |  |
+| A1414 | 2026-12-28 | edited | K K053 |  |  | row changed: fields_in_order |  |
+| A1413 | 2026-12-28 | edited | K K051 |  |  | row changed: fields_in_order |  |
+| A1412 | 2026-12-28 | edited | K K049 |  |  | row changed: fields_in_order |  |
+| A1411 | 2026-12-28 | edited | K K047 |  |  | row changed: fields_in_order |  |
+| A1410 | 2026-12-28 | edited | K K046 |  |  | row changed: field_count, fields_in_order |  |
 | A1409 | 2026-12-02 | edited | S S4 |  |  | row changed: pages |  |
 | A1408 | 2026-12-02 | edited | S S3 |  |  | row changed: pages |  |
 | A1407 | 2026-12-02 | edited | S S2 |  |  | row changed: pages |  |

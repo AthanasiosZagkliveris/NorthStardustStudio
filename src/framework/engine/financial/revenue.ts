@@ -17,8 +17,19 @@ export function monthlyPrice(stream: RevenueStreamValue): number | null {
         return null;
     }
     // What the customer pays for delivery, shared by the order's items.
-    const delivery = (parseAmount(stream.deliveryCharge) ?? 0) / itemsPerOrder(stream);
+    const delivery = deliveryChargeOf(stream) / itemsPerOrder(stream);
     return (price + delivery) * chargeFactor(stream);
+}
+
+/**
+ * WHAT ONE ORDER PAYS FOR DELIVERY (D3, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): the Delivery Charge, or nothing where the
+ * average order (the Price times Items per Order) reaches Free Over.
+ */
+export function deliveryChargeOf(stream: RevenueStreamValue): number {
+    const charge = parseAmount(stream.deliveryCharge) ?? 0;
+    const freeOver = parseAmount(stream.freeOver ?? "");
+    const price = parseAmount(stream.price);
+    return freeOver !== null && freeOver > 0 && price !== null && price * itemsPerOrder(stream) >= freeOver ? 0 : charge;
 }
 
 /**
@@ -26,7 +37,7 @@ export function monthlyPrice(stream: RevenueStreamValue): number | null {
  * monthlyPrice above the price as typed.
  */
 export function deliveryShare(stream: RevenueStreamValue): number {
-    const delivery = (parseAmount(stream.deliveryCharge) ?? 0) / itemsPerOrder(stream);
+    const delivery = deliveryChargeOf(stream) / itemsPerOrder(stream);
     return delivery * chargeFactor(stream);
 }
 

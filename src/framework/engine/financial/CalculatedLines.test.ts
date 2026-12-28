@@ -336,10 +336,10 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeRowFor("Stripe Terminal reader", table)?.commission).toBe("1.4");
         expect(channelFeeRowFor("Stripe", table)).toMatchObject({ commission: "1.5", fixedFee: "0.20", country: "GB" });
         expect(channelFeeRowFor("PayPal", table)).toMatchObject({ commission: "2.9", fixedFee: "0.30" });
-        expect(channelFeeRowFor("PayPal", table)?.note).toContain("checked 15/11/2026");
+        expect(channelFeeRowFor("PayPal", table)?.note).toContain("Checked 15/11/2026");
         expect(channelFeeRowFor("Stripe", table, "US")).toMatchObject({ commission: "2.9", fixedFee: "0.30", currency: "USD" });
         expect(channelFeeRowFor("PayPal", table, "NZ")).toMatchObject({ commission: "3.4", fixedFee: "0.45", currency: "NZD" });
-        expect(table.filter(row => row.status === "checked").every(row => row.note.includes("checked 15/11/2026") || row.note.includes("checked 17/11/2026") || row.note.includes("checked 23/12/2026") || row.note.includes("checked 14/12/2026") || row.note.includes("checked 22/12/2026"))).toBe(true);
+        expect(table.filter(row => row.status === "checked").every(row => /Checked (15\/11|17\/11|14\/12|22\/12|23\/12)\/2026/.test(row.note))).toBe(true);
         // (PayPal Point of Sale, Zettle's US name, takes its own row before PayPal's; owner, 2026-11-17 07:16.)
         expect(channelFeeRowFor("PayPal Point of Sale", table, "US")).toMatchObject({ commission: "2.29", fixedFee: "0.09" });
     });
