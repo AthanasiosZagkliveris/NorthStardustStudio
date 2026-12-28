@@ -130,11 +130,8 @@ describe("the references of the \"i\" (Interface 9, section 8)", () => {
      */
     const UNCITED: readonly string[] = [
         "Nielsen Norman Group",           // the four dimensions of tone of voice: a consultancy's page (Brand, BA6)
-        "Unbounce (2024)",                // landing-page enquiry rate: a vendor's benchmark (Sales Forecast)
-        "HubSpot (2024)",                 // sales win rate: a vendor's report (Sales Forecast)
         "(LinkedIn)",                     // seniority levels: a platform's list (Profile)
         "Totaljobs",                      // hiring time: a job board's index (Capacity & Delivery), beside its cited GOV.UK steps
-        "Littledata (2026)",              // online shop conversion: a vendor's benchmark, beside its cited study
         "Choo, Project Production Institute" // the 85% ceiling: an institute's page (.org), beside its cited figures
     ];
 

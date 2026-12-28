@@ -25,7 +25,6 @@ import {
     stageDurationsOf,
     AMORTISATION_GROUPS,
     DEFAULT_AMORTISATION,
-    DEFAULT_USEFUL_LIFE,
     USEFUL_LIFE_CATEGORIES,
     USEFUL_LIFE_GROUPS,
     channelFeePoints,
@@ -49,7 +48,7 @@ import { STAGES, addMonthsIso, dayWords, monthsBetweenIso, stageEnds, stageOf, s
 import { INFO as LEGAL_INFO } from "../components/interview/editors/legal/shared";
 import InfoNote, { type InfoPoint } from "../components/interview/fields/InfoNote";
 import FieldLabel, { LabelWords } from "../components/controls/FieldLabel";
-import { USEFUL_LIFE_MEANING, USEFUL_LIFE_SOURCES, usefulLifePoints } from "../framework/engine/UsefulLifeReferences";
+import { USEFUL_LIFE_MEANING, defaultUsefulLife, usefulLifeGuide, usefulLifePoints, usefulLifeSources } from "../framework/engine/UsefulLifeReferences";
 import { SOURCES } from "../framework/engine/Sources";
 
 /**
@@ -563,7 +562,7 @@ export default function GlobalSettings() {
                                         <InfoNote
                                             label="Useful Life"
                                             fullList
-                                            points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years. An asset of the group can have its own under it, and an empty one takes the group's.", ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
+                                            points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years. An asset of the group can have its own under it, and an empty one takes the group's.", ...usefulLifeGuide(feeCountry), ...usefulLifeSources(feeCountry).map(source => ({ title: "Source", source }))]}
                                         />
                                     </th>
                                 </tr>
@@ -578,7 +577,10 @@ export default function GlobalSettings() {
                                         </tr>
                                         {category.groups.filter(groupId => assetsOf(groupId).length > 0).map(groupId => {
                                             const group = USEFUL_LIFE_GROUPS.find(entry => entry.id === groupId)!;
-                                            const groupYears = settings.usefulLife[group.id] ?? "";
+                                            // (A group not typed takes the country's own life: owner, 2026-12-28 11:24 UTC+2, "C - Go on"; UsefulLifeReferences.ts.)
+                                            const countryYears = defaultUsefulLife(feeCountry)[group.id] ?? "";
+                                            const typedYears = settings.usefulLife[group.id] ?? "";
+                                            const groupYears = typedYears || countryYears;
                                             return (
                                                 <Fragment key={group.id}>
                                                     <tr className="settings-assets-group" data-band={band()}>
@@ -588,11 +590,11 @@ export default function GlobalSettings() {
                                                                 label={group.label + " useful life"}
                                                                 fullList
                                                                 size="wide"
-                                                                points={[...usefulLifePoints(group.id), ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
+                                                                points={[...usefulLifeGuide(feeCountry), ...usefulLifePoints(group.id, feeCountry), ...usefulLifeSources(feeCountry).map(source => ({ title: "Source", source }))]}
                                                             />
-                                                            {groupYears !== (DEFAULT_USEFUL_LIFE[group.id] ?? "") && (
-                                                                <RowResetButton label={"Reset " + group.label + " to " + (DEFAULT_USEFUL_LIFE[group.id] ?? "") + " years"}
-                                                                    onClick={() => change({ usefulLife: { ...settings.usefulLife, [group.id]: DEFAULT_USEFUL_LIFE[group.id] ?? "" } })} />
+                                                            {typedYears !== "" && typedYears !== countryYears && (
+                                                                <RowResetButton label={"Reset " + group.label + " to " + countryYears + " years"}
+                                                                    onClick={() => change({ usefulLife: Object.fromEntries(Object.entries(settings.usefulLife).filter(([id]) => id !== group.id)) })} />
                                                             )}
                                                         </th>
                                                         <td />

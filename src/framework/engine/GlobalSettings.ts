@@ -1,6 +1,7 @@
 import { parseAmount } from "./financial/Amounts.ts";
 import { randomId } from "./answers/Readers.ts";
 import { DEFAULT_STAGE_DURATIONS, type StageDurations } from "./BusinessStage.ts";
+import { defaultUsefulLife } from "./UsefulLifeReferences.ts";
 import { CHANNEL_FEE_DATA, FEE_COUNTRIES, K1_PROVIDERS, feeTaxed, type ChannelFeeStatus } from "./channels/ChannelFeeData.ts";
 import { figureWhere } from "./legal/LegalFigures.ts";
 
@@ -53,8 +54,11 @@ export interface GlobalSettingsValue {
     agentRate: string;
     /** A one-time purchase is CapEx at or above it, OpEx below. */
     capitalisationLimit: string;
-    /** Years, by asset group id: the useful life of a card that sets none of its own. */
+    /** Years, by asset group id, as the founder typed them: the useful life of a card that sets none of its own. A group not typed takes the country's
+     *  default (usefulLifeOf, UsefulLifeReferences.ts). */
     usefulLife: Record<string, string>;
+    /** 2 once the saved lives no longer hold the Texas figures every country took before 2026-12-28 (TEXAS_USEFUL_LIFE). */
+    usefulLifeVersion?: number;
     /** Years, by intangible group id (AMORTISATION_GROUPS): the amortisation of a card that sets none of its own. */
     amortisation: Record<string, string>;
     /** Months of OpEx the Operational Contingency Fund builds up to. */
@@ -99,8 +103,12 @@ export const AMORTISATION_GROUPS: readonly { id: string; label: string; years: s
 /** The default years of each intangible group, edited in the Global Settings. */
 export const DEFAULT_AMORTISATION: Record<string, string> = Object.fromEntries(AMORTISATION_GROUPS.map(group => [group.id, group.years]));
 
-/** The default useful life of each group, in years, from the Texas state asset schedule in UsefulLifeReferences.ts (the figure its main items share); the user edits them. */
-export const DEFAULT_USEFUL_LIFE: Record<string, string> = {
+/**
+ * THE TEXAS LIVES EVERY COUNTRY TOOK BEFORE 2026-12-28 (owner, 2026-12-28 11:24 UTC+2, "C - Go on": each country's own lives, UsefulLifeReferences.ts): a table
+ * saved before then holds them as if typed. Read once, a group that still holds its Texas figure takes the country's default, and the table is marked
+ * (`usefulLifeVersion` 2) so a figure typed after that stays as typed.
+ */
+const TEXAS_USEFUL_LIFE: Readonly<Record<string, string>> = {
     "furniture-fittings": "10",
     "devices-tools": "6",
     "company-vehicles": "5",
@@ -212,7 +220,8 @@ export function createGlobalSettings(): GlobalSettingsValue {
         affiliateRate: "15",
         agentRate: "10",
         capitalisationLimit: "",
-        usefulLife: { ...DEFAULT_USEFUL_LIFE },
+        usefulLife: {},
+        usefulLifeVersion: 2,
         amortisation: { ...DEFAULT_AMORTISATION },
         targetReserveMonths: "3",
         startupContingencyRate: "10",
@@ -348,7 +357,9 @@ export function asGlobalSettings(value: unknown): GlobalSettingsValue {
         affiliateRate: figure(source.affiliateRate),
         agentRate: figure(source.agentRate),
         capitalisationLimit: figure(source.capitalisationLimit),
-        usefulLife: Object.fromEntries(USEFUL_LIFE_GROUPS.map(group => [group.id, figure(life[group.id])]).filter(([, years]) => years !== "")),
+        usefulLife: Object.fromEntries(USEFUL_LIFE_GROUPS.map(group => [group.id, figure(life[group.id])])
+            .filter(([group, years]) => years !== "" && (source.usefulLifeVersion === 2 || years !== TEXAS_USEFUL_LIFE[group]))),
+        usefulLifeVersion: 2,
         // (Absent in an older save: the defaults; present, as it was saved.)
         amortisation: source.amortisation === undefined
             ? { ...DEFAULT_AMORTISATION }
@@ -388,8 +399,9 @@ export const COUNTRY_CAPITALISATION_LIMITS: Readonly<Record<string, number>> = {
 export const capitalisationLimitOf = (settings: GlobalSettingsValue, country = ""): number | null =>
     settingNumber(settings.capitalisationLimit) ?? COUNTRY_CAPITALISATION_LIMITS[country.toUpperCase()] ?? null;
 
-/** The default useful life of an asset group, in years; null where none is set. */
-export const usefulLifeOf = (settings: GlobalSettingsValue, groupId: string): number | null => settingNumber(settings.usefulLife[groupId] ?? "");
+/** The useful life of an asset group, in years: the founder's, else the country's default (UsefulLifeReferences.ts); null where neither gives one. */
+export const usefulLifeOf = (settings: GlobalSettingsValue, groupId: string, country = ""): number | null =>
+    settingNumber(settings.usefulLife[groupId] ?? "") ?? settingNumber(defaultUsefulLife(country)[groupId] ?? "");
 
 /** The default amortisation of the intangible group a cost option belongs to, in years; null where it has none or none is set. */
 export function amortisationOfCostOption(settings: GlobalSettingsValue, costOption: string): number | null {

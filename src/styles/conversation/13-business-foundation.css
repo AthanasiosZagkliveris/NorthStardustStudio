@@ -1530,8 +1530,11 @@
 /* (A band of a card in its content box keeps the x's column clear in its padding (a founder's, and every card in bands: an Activity's, a Resource's): the line between its
    questions runs over that too, to the band's side -- EDGE TO EDGE (layout rules section 6, 18: "A divider line runs from edge to edge of its card"; owner, 2026-11-14
    19:09 and 2026-11-20 19:00 UTC+2: "Dividing lines from edge to edge!").) */
+/* (A Customer Source's line between two places (Design 2 s11, "Sales Forecast"; owner, 2026-12-28) stands in its field band too, and runs to the band's side.) */
 .floating-card-body .column-tile-content > .business-foundation-card > .business-segment-grid-single .legal-entity-org-section[data-section] > .business-capability-card-rule,
-.card-box-open > .business-capability-slot .business-segment-grid-single .legal-entity-org-section[data-section] > .business-capability-card-rule{
+.card-box-open > .business-capability-slot .business-segment-grid-single .legal-entity-org-section[data-section] > .business-capability-card-rule,
+.floating-card-body .column-tile-content > .business-foundation-card > .business-segment-grid-single .legal-entity-org-section .business-demand-side > .business-capability-card-rule,
+.card-box-open > .business-capability-slot .business-segment-grid-single .legal-entity-org-section .business-demand-side > .business-capability-card-rule{
 
     margin-right:calc(-1 * (var(--card-x-column) + var(--space-field)));
 

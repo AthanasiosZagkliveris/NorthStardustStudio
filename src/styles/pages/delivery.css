@@ -99,6 +99,20 @@
 
 }
 
+/* EACH PLACE OF A VISITORS SOURCE, ONE GROUP (owner, 2026-12-28: "Make sure the Sales forecast follow the app's design system"; Design 2 s11, "Sales Forecast"):
+   its name and its rows a field gap apart, as every row of the card; the Line between two places takes the card's field gap on either side (12, 1, 12). */
+.business-demand-side .business-demand-place{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-field);
+
+    min-width:0;
+
+}
+
 /* (Its controls fill their column, to the card's content edge, and a read-only value (its Channels) takes the card's width under its label: no dead space beside
    them; owner, 2026-11-18 10:38.) */
 .business-demand-side .business-field-side > :not(:first-child){
