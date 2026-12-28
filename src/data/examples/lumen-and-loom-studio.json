@@ -2062,6 +2062,24 @@
                 "actionIds": [
                   "action-channel-lnclassb01-purchase-1"
                 ]
+              },
+              {
+                "id": "channel-resource-resource-lnfair-electrics",
+                "segmentId": "segment-8lu427u5",
+                "channelId": "channel-lnfair1",
+                "resourceId": "resource-lnfair-electrics",
+                "actionIds": [
+                  "action-lumen-fair-discovery-1"
+                ]
+              },
+              {
+                "id": "channel-resource-resource-lnfair-trips",
+                "segmentId": "segment-8lu427u5",
+                "channelId": "channel-lnfair1",
+                "resourceId": "resource-lnfair-trips",
+                "actionIds": [
+                  "action-lumen-fair-discovery-1"
+                ]
               }
             ]
           }
@@ -3890,7 +3908,7 @@
                   "name": "Handmade Chelsea stand",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November, open to makers in their first three years.",
+                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November, open to makers in their first three years: £400 before VAT, with £250 paid on booking and the rest by early October (Handmade in Britain, 2024, exhibitor contract).",
                   "status": "costs",
                   "cost": {
                     "price": "400",
@@ -3908,6 +3926,94 @@
                   "deposit": "",
                   "category": "workspace",
                   "group": "site-hire",
+                  "startDate": "2025-09-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lnfair-electrics",
+                  "name": "Handmade Chelsea stand lighting",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Two spotlights and a socket for the stand, fitted by the fair's own electrical contractor, as the stand comes without power: £120 before VAT. The phone and card reader charge from the socket (Handmade in Britain, 2024, exhibitor contract).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "120",
+                    "frequency": "annually",
+                    "frequencyOther": "",
+                    "unit": "",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "workspace",
+                  "group": "site-hire",
+                  "startDate": "2025-09-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lnfair-trips",
+                  "name": "Fair trips: taxi & Tube",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Lumen has no van. A black cab carries the throws, the frame loom and the display to Chelsea Old Town Hall and back, about 9.5 miles each way: about £115 for both trips (TfL's fares reach £41 to £45 for 6 miles on a Saturday or evening, so the longer trip is an estimate). The founder on each day's opening goes by Tube, about £18 for the three days (an estimate) (Transport for London, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "133",
+                    "frequency": "annually",
+                    "frequencyOther": "",
+                    "unit": "",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "documents",
+                  "group": "tickets-trips",
                   "startDate": "2025-09-01",
                   "endDate": "",
                   "activityId": "",
@@ -4691,7 +4797,7 @@
                   "id": "activity-lm-fair-2027",
                   "category": "marketing",
                   "name": "Run the Handmade Chelsea stand",
-                  "description": "Set up the stand with a loom for live weaving and the throws for visitors to touch. Oliver sets it up and runs the Friday, his studio work that day put aside, and Maya takes the Saturday while Oliver teaches the workshop.",
+                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and the Saturday, and Oliver the Friday, each going by Tube. On the Saturday Oliver clears the stand from 18:00, brings everything back by taxi and unpacks it. No workshop runs that Saturday (Handmade in Britain, 2024).",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -4712,23 +4818,47 @@
                     {
                       "id": "resource-lnfair",
                       "units": ""
+                    },
+                    {
+                      "id": "resource-lnfair-electrics",
+                      "units": ""
+                    },
+                    {
+                      "id": "resource-lnfair-trips",
+                      "units": ""
                     }
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "8",
-                    "founder-3aux8uyh": "5"
+                    "founder-z2jgpf8v": "19",
+                    "founder-3aux8uyh": "15"
                   },
                   "channelActivity": "A5",
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
-                          "id": "slot-lm-fair-fri",
-                          "hours": "8",
+                          "id": "slot-lm-fair-wed",
+                          "hours": "7.5",
                           "times": "1",
-                          "start": "09:00",
-                          "on": "day-7",
+                          "start": "13:00",
+                          "on": "2-wed",
+                          "month": "11"
+                        },
+                        {
+                          "id": "slot-lm-fair-fri",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "10:30",
+                          "on": "2-fri",
+                          "month": "11"
+                        },
+                        {
+                          "id": "slot-lm-fair-clear",
+                          "hours": "4",
+                          "times": "1",
+                          "start": "17:30",
+                          "on": "2-sat",
                           "month": "11"
                         }
                       ]
@@ -4736,11 +4866,19 @@
                     "founder-3aux8uyh": {
                       "slots": [
                         {
-                          "id": "slot-lm-fair-sat",
-                          "hours": "5",
+                          "id": "slot-lm-fair-thu",
+                          "hours": "7.5",
                           "times": "1",
-                          "start": "10:00",
-                          "on": "day-8",
+                          "start": "10:30",
+                          "on": "2-thu",
+                          "month": "11"
+                        },
+                        {
+                          "id": "slot-lm-fair-sat",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "10:30",
+                          "on": "2-sat",
                           "month": "11"
                         }
                       ]
@@ -5196,56 +5334,6 @@
             },
             "taskbookChanges": [
               {
-                "id": "change-lm-fair-care",
-                "section": "events",
-                "activityId": "activity-lm-care",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.3333,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-shop",
-                "section": "events",
-                "activityId": "activity-lm-shop",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.6667,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-listings",
-                "section": "events",
-                "activityId": "activity-lm-listings",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.5,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-tidy",
-                "section": "events",
-                "activityId": "activity-lm-tidy",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 1.5,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 5,
-                "date": "2027-11-05"
-              },
-              {
                 "id": "change-lm-books-weave",
                 "section": "monthly",
                 "activityId": "activity-lm-weaving",
@@ -5467,6 +5555,271 @@
                 "start": "",
                 "basis": 5,
                 "date": "2025-03-28"
+              },
+              {
+                "id": "change-lm-fair-2025-wed",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-12",
+                "moveTo": "2025-11-05"
+              },
+              {
+                "id": "change-lm-fair-2025-thu",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-13",
+                "moveTo": "2025-11-06"
+              },
+              {
+                "id": "change-lm-fair-2025-fri",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-14",
+                "moveTo": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-sat",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-15",
+                "moveTo": "2025-11-08"
+              },
+              {
+                "id": "change-lm-fair-2025-clear",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "",
+                "start": "",
+                "basis": 4,
+                "date": "2025-11-15",
+                "moveTo": "2025-11-08"
+              },
+              {
+                "id": "change-lm-fair-2025-11-05-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.1667",
+                "start": "",
+                "basis": 6.1667,
+                "date": "2025-11-05"
+              },
+              {
+                "id": "change-lm-fair-2025-11-06-maya-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "0",
+                "start": "",
+                "basis": 8.0,
+                "date": "2025-11-06"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.3333,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.6667,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 5.0,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2026-11-11-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.1667",
+                "start": "",
+                "basis": 6.1667,
+                "date": "2026-11-11"
+              },
+              {
+                "id": "change-lm-fair-2026-11-12-maya-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "0",
+                "start": "",
+                "basis": 8.0,
+                "date": "2026-11-12"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.3333,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.6667,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 5.0,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2027-11-10-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.1667",
+                "start": "",
+                "basis": 6.1667,
+                "date": "2027-11-10"
+              },
+              {
+                "id": "change-lm-fair-2027-11-11-maya-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "0",
+                "start": "",
+                "basis": 8.0,
+                "date": "2027-11-11"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.3333,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.6667,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 5.0,
+                "date": "2027-11-12"
               }
             ],
             "skillsNeeded": [

@@ -87,12 +87,25 @@ function madeAfterOpening(input: StockLineInput, cards: readonly BusinessActivit
         if (next <= openingDay || routine.length === 0) {
             continue;
         }
-        const steps = routine.map(({ card, perMonth }) => {
+        // (CARDS IN TURN (the sales plan's D2): a card that runs before or after the month makes nothing in it and is no step of that month's making. Cards
+        // whose days in the month overlap are steps of one making, the slowest setting it; cards one after another add up, so making that changes over the
+        // year, one card a period, counts each period's own.)
+        const steps = routine.flatMap(({ card, perMonth }) => {
             const from = Math.max(first, openingDay, dayOf(card.startDate) ?? first);
             const to = Math.min(next, (dayOf(card.endDate) ?? next - 1) + 1);
-            return to > from ? perMonth * (to - from) / (next - first) : 0;
+            return to > from ? [{ from, to, part: perMonth * (to - from) / (next - first) }] : [];
+        }).sort((a, b) => a.from - b.from);
+        const groups: { to: number; parts: number[] }[] = [];
+        steps.forEach(step => {
+            const last = groups[groups.length - 1];
+            if (last && step.from < last.to) {
+                last.parts.push(step.part);
+                last.to = Math.max(last.to, step.to);
+            } else {
+                groups.push({ to: step.to, parts: [step.part] });
+            }
         });
-        made[index] = Math.min(...steps);
+        made[index] = groups.reduce((sum, group) => sum + Math.min(...group.parts), 0);
     }
     // (One-off cards: each ready when it ends; several ending in one month are steps of one batch, the fewest.)
     const batches = new Map<number, number[]>();
