@@ -2277,7 +2277,7 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **Production on an activity card (Questions 19 s4.24)** (5)
   - offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)
-  - makes whole runs only, times the Rate's units and the Unit's Qty
+  - makes whole runs only on a machine's Hrs, times the Rate's units and the Unit's Qty
   - gives a one-off its whole period and no month
   - makes nothing while the Unit, its Hrs or the Rate are missing
   - reads a saved section, keeping numbers only and each input once
@@ -2292,7 +2292,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - finds stock that its supplier's lead time has arrive after the work that uses it
 - **Machines on Production cards (the production plan, rules 5 to 11)** (9)
   - reads the rate from the machine's card and runs the Unit's Hrs on each of its Qty, never more than its card holds; helpers add nothing
-  - gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow
+  - gives a hand machine its people's hours over the run (part-made work carries over), a crew's over the crew, and a machine that needs no one a steady flow
   - adds up what every Unit row uses an hour, over its Hrs, with a linked helper's Hrs following the first row
   - gives each of the Unit's Qty a Taskbook lane: the second kiln is <id>#2, a linked helper none
   - gives a space no Hrs and a steady flow from its typed rate
@@ -3001,7 +3001,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £895.68 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £783.72 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3287,7 +3287,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,368; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,256; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics

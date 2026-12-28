@@ -13,7 +13,7 @@ describe("Production on an activity card (Questions 19 s4.24)", () => {
             expect(productionAllowed({ category: "production", offeringActivity: made + ":o-1" })).toBe(false);
         }
     });
-    it("makes whole runs only, times the Rate's units and the Unit's Qty", () => {
+    it("makes whole runs only on a machine's Hrs, times the Rate's units and the Unit's Qty", () => {
         const printer = { ...routine("daily"), production: { unitId: "p", hours: "20", rateUnits: "1", rateHours: "4", inputs: [] } };
         expect(productionMakes(printer, { quantity: "1" })).toEqual({ runs: 5, perPeriod: 5, perMonth: 108.33 });
         // (Austin: 20 hours, 12 in 6 hours, is 3 whole runs, 36; never 40.)
@@ -137,10 +137,11 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
         // (A saved second row of the same Unit, as cards held it until then, reads as a Qty of 2.)
         expect(asProduction({ unitId: "kiln", hours: "24", more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] })).toMatchObject({ qty: "2", more: [{ id: "vent", hours: "", linked: true }] });
     });
-    it("gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow", () => {
+    it("gives a hand machine its people's hours over the run (part-made work carries over), a crew's over the crew, and a machine that needs no one a steady flow", () => {
         const looms = { id: "looms", quantity: "2", machine: machine({ works: "one" as const, rated: true, rates: { mugs: { units: "1", time: "12", per: "hrs" as const } } }) };
         const weave = card({ unitId: "looms", hours: "" }, { performerIds: ["maya", "oliver"], hours: { maya: "36", oliver: "28" } });
-        expect(productionMakes(weave, looms)?.perPeriod).toBe(5);
+        // (64 hours by hand at 1 in 12: 5.33 a week, the part-made throw carried over; never 3 + 2 whole throws.)
+        expect(productionMakes(weave, looms)?.perPeriod).toBe(5.33);
         const ironer = { id: "ironer", quantity: "1", machine: machine({ works: "crew" as const, crew: "2", rated: true, rates: { mugs: { units: "60", time: "1", per: "hrs" as const } } }) };
         expect(productionMakes(card({ unitId: "ironer", hours: "" }, { performerIds: ["a", "b"], hours: { a: "10", b: "10" } }), ironer)?.perPeriod).toBe(600);
         // (Crocks: 300 in 60 Months, busy the whole week: 300 x 168 / 43,800 = 1.15 a week.)
@@ -203,9 +204,10 @@ describe("the lines under a Production card's Unit (owner, 2026-12-27: \"It is a
         expect(productionRateText("Gas kiln", { machine: { ...emptyMachine(), powered: true, works: "self" as const } }, { units: 80, hours: 12 }, "12 Hrs")).toBe("Gas kiln: 80 in 12 Hrs, about 6.67 an hour.");
     });
     it("the month is in whole units, as Capacity & Delivery counts them", () => {
-        // (Lumen: Maya 38:30 and Oliver 29:30 a week at 1 throw in 12 hours: 3 + 2 whole throws a week, 21.67 a month: 21, not 22.)
+        // (Lumen: Maya 38:30 and Oliver 29:30 a week at 1 throw in 12 hours: 68 hours make 5.67 throws a week, a part-woven throw finished the week after,
+        // 24.55 a month: 24, not 25 and not the 21 of whole throws a person a week.)
         const card = { timing: "routine" as const, frequency: "weekly", performerIds: ["maya", "oliver"], hours: { maya: "38.5", oliver: "29.5" }, offeringIds: ["throws"], production: { ...asProduction({}), unitId: "loom" } };
         const unit = { id: "loom", quantity: "2", machine: { ...loom.machine, rated: true, rates: { throws: { units: "1", time: "12", per: "hrs" as const } } } };
-        expect(productionMakesText(card as never, unit, "throws")).toBe("Makes 5 throws a week, about 21 a month.");
+        expect(productionMakesText(card as never, unit, "throws")).toBe("Makes 5.67 throws a week, about 24 a month.");
     });
 });
