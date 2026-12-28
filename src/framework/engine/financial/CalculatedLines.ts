@@ -28,12 +28,14 @@ import {
     usefulLifeOf,
     amortisationOfCostOption
 } from "../GlobalSettings.ts";
-import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingSplit } from "../DemandCapacity.ts";
+import { giftsOf, MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingSplit } from "../DemandCapacity.ts";
 import { eventRuns } from "./eventSales.ts";
 import { planMonth } from "./period.ts";
 import { productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
 import { peopleASession } from "../capability/activityHours.ts";
 import { openingStock } from "../capability/openingStock.ts";
+import { stockLines } from "./stockLine.ts";
+import { planLength } from "./period.ts";
 import type { OpeningStockInput } from "./expectedSales.ts";
 import type { BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
 import { BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER } from "../businessFoundation/channelCategories.ts";
@@ -97,7 +99,20 @@ export interface CalculatedResult {
      * The cash paid for opening stock, by month; what of it reaches COGS as it is sold; the production overhead moved into it from the Pre-Operating
      * Expenses on the opening month; and the materials drawn from it, taken off the sales' variable costs (C3).
      */
-    inventory: { purchased: number[]; released: number[]; absorbed: number[]; covered: number[] };
+    inventory: {
+        purchased: number[]; released: number[]; absorbed: number[]; covered: number[];
+        /** MONEY FOLLOWS STOCK (S2): the materials bought for what is made after the opening, in the month they are ordered (Lead weeks ahead, never below
+         * the Min order). */
+        bought: number[];
+        /** The materials of the units sold after the opening that were not in the opening stock: they leave the stock, where today's variable cost pays for them. */
+        used: number[];
+        /** The materials of the units given away (S8): a cost when given. */
+        given: number[];
+        /** Each order, by stock card (its supplier) and plan month (from 0), in money and in units: what the supplier terms read. */
+        orders: MaterialOrder[];
+        /** The stock cards whose orders these are: the minimum order rule (X6) leaves them to this. */
+        orderedLineIds: string[];
+    };
     /** The ids of the lines whose cost before the opening is a Startup or Pre-Operating Expense: written off in the first operating month. */
     startupLineIds: string[];
     /** By line id, the part of a Startup or Pre-Operating line's payments before the opening month that covers days from the opening on: expensed then (C3). */
@@ -679,6 +694,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     const overheadBefore = overheadLines.reduce((sum, line) => sum + (natureOf(line).before?.amount ?? 0), 0);
     const offeringIds = new Set<string>([...stockLines.flatMap(line => line.offeringIds.filter(id => id !== "*")), ...Object.keys(units)]);
     let absorbedTotal = 0;
+    const coveredBy: Record<string, number[]> = {};
     offeringIds.forEach(offeringId => {
         const own = stockLines.filter(line => line.offeringIds.includes(offeringId));
         // (A stock card's cash is shared by the Offerings it is linked to; what one sale uses of it is each Offering's in full, as the forecast's own.)
@@ -715,6 +731,8 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             overheadHeld -= overhead;
             released[index] += materials + overhead;
             covered[index] += materialsPerUnit > 0 ? materials * runningPast / materialsPerUnit : 0;
+            coveredBy[offeringId] = coveredBy[offeringId] ?? zeros();
+            coveredBy[offeringId][index] += materialsPerUnit > 0 ? materials * runningPast / materialsPerUnit : 0;
         }
     });
     for (let index = 0; index < MODEL_MONTHS; index++) {
@@ -722,6 +740,8 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         absorbed[index] = round(absorbed[index]);
         covered[index] = round(covered[index]);
     }
+
+    const stock = materialOrders(input, counted, natureOf, coveredBy);
 
     /* The Startup and Pre-Operating Expenses written off in the first operating month (X12). */
     const startupLineIds = counted.filter(line => {
@@ -755,7 +775,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         assets,
         depreciation: { opex: depreciation.opex.map(round), cogs: depreciation.cogs.map(round) },
         amortisation: { opex: amortisation.opex.map(round), cogs: amortisation.cogs.map(round) },
-        inventory: { purchased, released, absorbed, covered },
+        inventory: { purchased, released, absorbed, covered, ...stock },
         startupLineIds,
         prepaidAtOpening,
         inventoryLineIds,
@@ -788,4 +808,88 @@ export function openingStockMonths(inventory: { purchased: readonly number[]; re
         }
     }
     return null;
+}
+
+/** One order of a stock card's materials (S2). */
+interface MaterialOrder {
+    lineId: string;
+    /** The Supplier card the stock card names, if any. */
+    supplierId: string | null;
+    /** The plan month (from 0) the order is placed and paid. */
+    month: number;
+    units: number;
+    amount: number;
+}
+
+/** About a month's days, for Lead weeks in months. */
+const DAYS_A_MONTH = 365.25 / 12;
+
+/**
+ * MONEY FOLLOWS STOCK (S2; owner's go 2026-12-28 13:47 UTC+2, "start the stock line", the doc "Stock in Tiles"): the materials of what is made after the
+ * opening are bought for the making, not for the sales.
+ * - Each Physical product's stock line (stockLines) gives the units made each month. Each stock card priced a unit and linked to it (Materials & Stock,
+ *   per unit) is ordered for them its Supplier's Lead weeks ahead (rounded to whole months), never less than the card's Min order; what an order leaves
+ *   over serves the next months. What the opening stock's cards bought beyond the opening stock is used first.
+ * - The units sold from the making take their materials out of the stock (`used`, the part the opening stock does not cover); the units given away take
+ *   theirs too, as a cost when given (`given`).
+ * So the cost of sales stays the units sold at their cost, while the cash pays for the orders and the balance sheet holds the materials not yet sold.
+ */
+function materialOrders(
+    input: CalculationInput,
+    counted: readonly CostLine[],
+    natureOf: (line: CostLine) => ReturnType<typeof natureSplitOf>,
+    coveredBy: Readonly<Record<string, number[]>>
+): Pick<CalculatedResult["inventory"], "bought" | "used" | "given" | "orders" | "orderedLineIds"> {
+    const bought = zeros();
+    const used = zeros();
+    const given = zeros();
+    const orders: MaterialOrder[] = [];
+    const orderedLineIds: string[] = [];
+    const { capability, foundation } = input;
+    const start = foundation.planStart;
+    const opening = input.openingStock ? { date: input.openingStock.date, physical: input.openingStock.physical, place: input.openingStock.place } : undefined;
+    if (!opening || !input.openingDate) {
+        return { bought, used, given, orders, orderedLineIds };
+    }
+    const length = Math.min(MODEL_MONTHS, planLength(foundation));
+    const lines = stockLines({ capability, revenuePage: input.revenuePage, planStart: start, length, opening, gifts: giftsOf(input.engagement?.demand) });
+    const suppliers = [...capability.providers, ...capability.offering.providers];
+    Object.values(lines).forEach(line => {
+        const cards = counted.filter(cost => cost.place === "offering" && cost.groupId === "materials-stock" && isPerUnitFrequency(cost.frequency)
+            && cost.offeringIds.includes(line.offeringId));
+        if (cards.length === 0) {
+            return;
+        }
+        const perUnit = cards.reduce((sum, cost) => sum + (cost.amount ?? 0), 0);
+        cards.forEach(cost => {
+            orderedLineIds.push(cost.id);
+            const amount = cost.amount ?? 0;
+            const slot = capability.offering.resources.find(entry => entry.id === cost.id);
+            const supplier = suppliers.find(entry => entry.id === slot?.providerId);
+            const weeks = Number.parseFloat(supplier?.leadWeeks ?? "");
+            const ahead = Number.isFinite(weeks) && weeks > 0 ? Math.round(weeks * 7 / DAYS_A_MONTH) : 0;
+            // (What the card bought before the opening beyond what the opening stock used: its units left over.)
+            const before = natureOf(cost).before?.nature === "inventory" ? (natureOf(cost).before?.amount ?? 0) / Math.max(1, cost.offeringIds.length) : 0;
+            let held = amount > 0 ? Math.max(0, before / amount - line.opening) : 0;
+            line.months.forEach((month, index) => {
+                if (month.made <= 1e-9 || amount <= 0) {
+                    return;
+                }
+                const short = month.made - held;
+                const units = short > 1e-9 ? Math.max(short, cost.minimumOrder ?? 0) : 0;
+                held += units - month.made;
+                if (units > 0) {
+                    const at = Math.max(0, index - ahead);
+                    bought[at] += units * amount;
+                    orders.push({ lineId: cost.id, supplierId: supplier?.id ?? null, month: at, units, amount: round(units * amount) });
+                }
+            });
+        });
+        // (The materials of what is sold beyond what the opening stock's materials covered, and of what is given away.)
+        line.months.forEach((month, index) => {
+            used[index] += Math.max(0, month.sold * perUnit - (coveredBy[line.offeringId]?.[index] ?? 0));
+            given[index] += month.given * perUnit;
+        });
+    });
+    return { bought: bought.map(round), used: used.map(round), given: given.map(round), orders, orderedLineIds };
 }
