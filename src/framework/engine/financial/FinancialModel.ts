@@ -53,3 +53,4 @@ export * from "./offeringEconomics.ts";
 export * from "./expectedSales.ts";
 export * from "./stressTest.ts";
 export * from "./whatItWouldTake.ts";
+export * from "./taxLosses.ts";

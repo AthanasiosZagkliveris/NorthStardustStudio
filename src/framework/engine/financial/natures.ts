@@ -152,16 +152,22 @@ export interface PreOperationalSchedule {
     openingInventory: number;
     /** The deposits paid before the opening (returned later): added after the contingency calculation too. */
     deposits: number;
+    /**
+     * What is paid before the opening for the time after it, a prepaid expense: the year of an annual policy paid in January for a February opening
+     * (owner's go 2026-12-28, error 3). It is cash to raise, outside the contingency's base, and the first trading months' cost, not a launch cost.
+     */
+    paidAhead: number;
     /** Percentage costs are COGS and never charged to the fund: left out. */
 }
 
 export function preOperationalSchedule(lines: readonly CostLine[], context: NatureContext, chosen: Readonly<Record<string, CostNature | undefined>> = {}): PreOperationalSchedule {
-    const totals = { capex: 0, startup: 0, preOperating: 0, openingInventory: 0, deposits: 0 };
+    const totals = { capex: 0, startup: 0, preOperating: 0, openingInventory: 0, deposits: 0, paidAhead: 0 };
     lines.forEach(line => {
         const part = natureSplitOf(line, context, chosen[line.id] ?? "").before;
         if (!part) {
             return;
         }
+        totals.paidAhead += paidAheadAtOpening(line, context.openingDate, part.amount);
         switch (part.nature) {
             case "capex": totals.capex += part.amount; break;
             case "startup": totals.startup += part.amount; break;
@@ -178,8 +184,32 @@ export function preOperationalSchedule(lines: readonly CostLine[], context: Natu
         preOperating: round(totals.preOperating),
         total: round(totals.capex + totals.startup + totals.preOperating),
         openingInventory: round(totals.openingInventory),
-        deposits: round(totals.deposits)
+        deposits: round(totals.deposits),
+        paidAhead: round(totals.paidAhead)
     };
+}
+
+/**
+ * What a recurring cost pays before the opening beyond the part of it dated before the opening (`before`, splitAtOpening): each payment falls on its Start
+ * date and every period after it (a month, a quarter, a year, two years), in full, while it is before the Opening Date and the card's End date.
+ */
+export function paidAheadAtOpening(line: CostLine, openingDate: string, before: number): number {
+    const step = line.frequency === "monthly" ? 1 : line.frequency === "quarterly" ? 3 : line.frequency === "annually" ? 12 : line.frequency === "biennially" ? 24 : null;
+    const start = line.startDate ?? "";
+    const openingDay = dayNumber(openingDate);
+    if (step === null || line.amount === null || openingDay === null || dayNumber(start) === null) {
+        return 0;
+    }
+    const endDay = dayNumber(line.endDate ?? "");
+    let paid = 0;
+    for (let period = 0; period < 1200; period++) {
+        const day = dayNumber(addMonths(start, period * step));
+        if (day === null || day >= openingDay || (endDay !== null && day > endDay)) {
+            break;
+        }
+        paid += line.amount;
+    }
+    return Math.max(0, Math.round((paid - before) * 100) / 100);
 }
 
 /** An ISO date a number of months later, on the same day, or the month's last day where it has fewer (31 January and a month is 28 or 29 February). */

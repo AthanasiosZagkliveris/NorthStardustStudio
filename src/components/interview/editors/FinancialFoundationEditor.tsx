@@ -190,7 +190,7 @@ export default function FinancialFoundationEditor({
 
     /* The Funding Need, calculated once: its section and every
        funding card's "Linked Funding Need" read the same list. */
-    const calculatedNeeds = fundingNeeds(page, lines, legalEntity, revenuePage, format, launched?.launch);
+    const calculatedNeeds = fundingNeeds(page, lines, legalEntity, revenuePage, format, launched?.launch, calculated);
 
     const offerings = uniqueChoices(
         businessFoundationSegments(foundation).flatMap(segment => segment.offerings),
@@ -498,7 +498,7 @@ export default function FinancialFoundationEditor({
         if (position.gap <= 0.005) {
             return null;
         }
-        const take = whatItWouldTake(revenuePage, page, lines, legalEntity, format);
+        const take = whatItWouldTake(revenuePage, page, lines, legalEntity, format, calculated);
         const levers = take.holds ? [] : [
             ...(take.prices !== null ? ["prices up " + take.prices + "%"] : []),
             ...(take.sales !== null ? ["sales up " + take.sales + "%"] : []),
@@ -509,7 +509,11 @@ export default function FinancialFoundationEditor({
             // (The shortfall itself is the Cash to break even tile's line; the note says what to do, not the figure again: Design 2 s16, "Reading for everyone", item 2.)
             take.holds && take.sought > 0.005
                 ? "The funding you are seeking covers what is not covered yet, once it is confirmed."
-                : "Ask for at least the amount not covered yet, and record it below.",
+                // (A loan sought leaves the cash short once its own repayments are counted: the amount not covered is then too little to ask for. Owner's go
+                // 2026-12-28, "Correct the financial cards", the wording: the Funding Request's "Still short after repayments" says the same figure.)
+                : take.sought > 0.005
+                    ? "With the funding you are seeking, the cash still falls short from " + take.shortBy + ", " + format(take.shortfall) + " at the lowest, its repayments counted. Ask for more, or on longer terms."
+                    : "Ask for at least the amount not covered yet, and record it below.",
             ...(levers.length > 0 ? ["Or any one of these keeps the cash above zero: " + levers.join(", ") + "."] : []),
             // (ONE COMBINED CHANGE (the funding doc, section 6): where no single change is enough, the same step on prices, sales and costs together.)
             ...(levers.length === 0 && take.together !== null ? ["No single change is enough. Together these keep the cash above zero: prices up " + take.together + "%, sales up " + take.together + "% and costs down " + take.together + "%."] : []),
@@ -565,10 +569,11 @@ export default function FinancialFoundationEditor({
                         label: "Launch budget",
                         value: format(funds.schedule.total),
                         anchor: "financial-pre-operational-budget",
-                        ...(openingDate !== "" && (funds.schedule.openingInventory > 0 || funds.schedule.deposits > 0 || funds.cashToRaise > 0) ? { detail: [
+                        ...(openingDate !== "" && (funds.schedule.openingInventory > 0 || funds.schedule.deposits > 0 || funds.schedule.paidAhead > 0.005 || funds.cashToRaise > 0) ? { detail: [
                             ...(funds.schedule.openingInventory > 0 ? ["Opening stock " + format(funds.schedule.openingInventory) + " is apart"] : []),
                             // (A deposit is returned later: an asset, never a launch expense; the opening stock plan, X1.)
                             ...(funds.schedule.deposits > 0 ? ["Deposits " + format(funds.schedule.deposits) + " are apart"] : []),
+                            ...(funds.schedule.paidAhead > 0.005 ? ["Prepaid expenses " + format(funds.schedule.paidAhead) + " are apart"] : []),
                             ...(funds.cashToRaise > 0 ? [format(funds.cashToRaise) + " to raise before the opening, with the contingency"] : [])
                         ] } : {}),
                         info: [
@@ -654,7 +659,7 @@ export default function FinancialFoundationEditor({
                                     <InfoNote
                                         label="Running costs shared"
                                         points={[
-                                            "The running costs a month, " + format(economics.running) + ": " + format(economics.own) + " serve one Offering alone and are its own. The other " + format(economics.shared) + " are shared.",
+                                            "The fixed costs a month, " + format(economics.running) + ", as Break Even counts them: the running costs, the equipment's wear and the loan interest. " + format(economics.own) + " serve one Offering alone and are its own. The other " + format(economics.shared) + " are shared.",
                                             economics.rate !== null
                                                 ? "Shared at " + format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
                                                 : "Shared by each Offering's revenue: give the founders' and staff's delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
@@ -1473,7 +1478,7 @@ export default function FinancialFoundationEditor({
     /* ---------- 4. Financial Position ---------- */
 
     /* Worked out once: its section and its tile's headline read the same figures. */
-    const position = financialPosition(page, lines, legalEntity, currency, format, revenuePage, launched?.launch);
+    const position = financialPosition(page, lines, legalEntity, currency, format, revenuePage, launched?.launch, calculated);
 
     const runway = !position.hasOutflows
         ? "n/a"

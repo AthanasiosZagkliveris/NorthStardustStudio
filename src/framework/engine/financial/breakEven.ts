@@ -11,6 +11,7 @@ import { type FinancialSustainabilityValue, type RevenueStreamValue } from "./re
 import { allFunding, cashTimeline, isNonCash, runwayOf, type CashMonth, type Signal } from "./position.ts";
 import { monthlyPrice, normalVolume, streamRevenue, streamVariableCost, streamVolumes } from "./revenue.ts";
 import type { CalculatedResult } from "./CalculatedLines.ts";
+import { lossPool, lossReliefCap } from "./taxLosses.ts";
 
 /* ==========================================================
    Page 5 -- break even
@@ -241,6 +242,8 @@ interface SustainabilityResult {
         label: string;
         revenue: number;
         costs: number;
+        /** Of the costs, what is paid in no cash: the equipment's wear (depreciation and amortisation). */
+        nonCash: number;
         position: "below" | "at" | "above";
     }[];
     /** First plan month at or above break even; null if not within the plan. */
@@ -259,6 +262,42 @@ interface SustainabilityResult {
     signals: Signal[];
 }
 
+/**
+ * Each stream's fees (channel fees, royalties, commissions: the calculated Percentage lines) as a share of its own revenue over the plan: the fees its
+ * Offering's sales pay, shared between the Offering's streams by their revenue. Fees that reach no stream's Offering are shared by every stream at the
+ * plan's average. None without the calculated lines.
+ */
+export function streamFeeShares(page: FinancialSustainabilityValue, start: FinancialFoundationValue["planStart"], planMonths: number, calculated?: CalculatedResult): Record<string, number> {
+    const shares: Record<string, number> = {};
+    if (!calculated || page.streams.length === 0) {
+        return shares;
+    }
+    const sum = (values: readonly number[]) => values.slice(0, planMonths).reduce((total, amount) => total + amount, 0);
+    const revenueOf = Object.fromEntries(page.streams.map(stream => [stream.id, sum(streamRevenue(stream, start).earned)]));
+    const offeringRevenue: Record<string, number> = {};
+    page.streams.forEach(stream => { offeringRevenue[stream.offeringId] = (offeringRevenue[stream.offeringId] ?? 0) + revenueOf[stream.id]; });
+    let unplaced = 0;
+    const offeringFees: Record<string, number> = {};
+    calculated.percentageLines.forEach(line => {
+        let placed = 0;
+        Object.entries(line.byOffering ?? {}).forEach(([offeringId, values]) => {
+            if ((offeringRevenue[offeringId] ?? 0) > 0) {
+                const amount = sum(values);
+                offeringFees[offeringId] = (offeringFees[offeringId] ?? 0) + amount;
+                placed += amount;
+            }
+        });
+        unplaced += sum(line.values) - placed;
+    });
+    const planRevenue = Object.values(revenueOf).reduce((total, amount) => total + amount, 0);
+    const average = planRevenue > 0 ? Math.max(0, unplaced) / planRevenue : 0;
+    page.streams.forEach(stream => {
+        const whole = offeringRevenue[stream.offeringId] ?? 0;
+        shares[stream.id] = (whole > 0 ? (offeringFees[stream.offeringId] ?? 0) / whole : 0) + average;
+    });
+    return shares;
+}
+
 export function sustainability(
     page: FinancialSustainabilityValue,
     foundation: FinancialFoundationValue,
@@ -267,7 +306,12 @@ export function sustainability(
     format: (amount: number) => string,
     calculated?: CalculatedResult,
     /** What the founders' pay falls short of a fair pay, a month (fairPayTopUp); none: the fair break even is the planned one. */
-    fairPay?: readonly number[]
+    fairPay?: readonly number[],
+    /**
+     * A case of the stress test (stressTest.ts): each stream's fees as a share of its revenue, from the plan as it stands, so the fees follow the case's
+     * revenue; and the factor its costs are made dearer by, which the employer costs and the equipment's wear follow too.
+     */
+    stress?: { feeShares: Readonly<Record<string, number>>; costFactor: number }
 ): SustainabilityResult {
 
     const start = foundation.planStart;
@@ -279,11 +323,20 @@ export function sustainability(
     const planMonths = planLength(foundation);
     const extraFixed = new Array<number>(MODEL_MONTHS).fill(0);
     const fees = new Array<number>(MODEL_MONTHS).fill(0);
+    const costFactor = stress?.costFactor ?? 1;
     if (calculated) {
         for (let index = 0; index < MODEL_MONTHS; index++) {
-            extraFixed[index] = (calculated.onCosts.values[index] ?? 0) + (calculated.employeeInsurance.values[index] ?? 0);
+            extraFixed[index] = ((calculated.onCosts.values[index] ?? 0) + (calculated.employeeInsurance.values[index] ?? 0)) * costFactor;
             fees[index] = calculated.percentageLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0);
         }
+    }
+    // (In a stress case the fees are each stream's share of its own revenue in that case: 20% fewer sales pay 20% less in fees.)
+    if (stress) {
+        fees.fill(0);
+        page.streams.forEach(stream => {
+            const share = stress.feeShares[stream.id] ?? 0;
+            streamRevenue(stream, start).earned.forEach((amount, index) => { fees[index] += amount * share; });
+        });
     }
     const paying = extraFixed.slice(0, planMonths).filter(amount => amount > 0);
     const staffMonthly = paying.length > 0 ? paying.reduce((sum, amount) => sum + amount, 0) / paying.length : 0;
@@ -298,14 +351,14 @@ export function sustainability(
     // (EQUIPMENT WEAR (P2 of the merged time & cost plan, 2026-12-16; Questions 20 s15.2; IAS 2 para 12-13): the depreciation and amortisation the forecast
     // works out join the running costs, each asset's cost over its life a month; an asset linked to Offerings is theirs, in the card's shares, the rest shared.)
     const wearOf = (calculated?.assets ?? []).filter(asset => asset.years !== null && asset.years > 0).map(asset => ({ line: lines.find(line => line.id === asset.id), monthly: asset.cost / (asset.years! * 12) }));
-    const wearMonthly = wearOf.reduce((sum, entry) => sum + entry.monthly, 0);
+    const wearMonthly = wearOf.reduce((sum, entry) => sum + entry.monthly * costFactor, 0);
     const ownWear: Record<string, number> = {};
     wearOf.forEach(entry => {
         const ids = entry.line?.offeringIds ?? [];
-        ids.forEach(id => { ownWear[id] = (ownWear[id] ?? 0) + entry.monthly * (entry.line?.offeringShares?.[id] ?? 1 / ids.length); });
+        ids.forEach(id => { ownWear[id] = (ownWear[id] ?? 0) + entry.monthly * costFactor * (entry.line?.offeringShares?.[id] ?? 1 / ids.length); });
     });
     const wearByMonth = calculated
-        ? new Array<number>(planMonths).fill(0).map((_, index) => (calculated.depreciation.opex[index] ?? 0) + (calculated.depreciation.cogs[index] ?? 0) + (calculated.amortisation.opex[index] ?? 0) + (calculated.amortisation.cogs[index] ?? 0))
+        ? new Array<number>(planMonths).fill(0).map((_, index) => ((calculated.depreciation.opex[index] ?? 0) + (calculated.depreciation.cogs[index] ?? 0) + (calculated.amortisation.opex[index] ?? 0) + (calculated.amortisation.cogs[index] ?? 0)) * costFactor)
         : [];
     const inputs: BreakEvenInputs = wearMonthly > 0.005
         ? {
@@ -318,13 +371,14 @@ export function sustainability(
         : staffed;
     const taxRate = calculated?.incomeTaxRate ?? 0;
 
-    // (The fees as a share of each sale: what the plan's fees come to against its revenue, so the contribution of a sale is net of them.)
-    const planRevenue = page.streams.reduce((sum, stream) => sum + streamRevenue(stream, start).earned.slice(0, planMonths).reduce((total, amount) => total + amount, 0), 0);
-    const feeShare = planRevenue > 0 ? fees.slice(0, planMonths).reduce((sum, amount) => sum + amount, 0) / planRevenue : 0;
+    // (EACH OFFERING'S OWN FEES (owner's go 2026-12-28, error 4; Questions 20 s15.2): the fees its own sales pay, against its own revenue, so the contribution of
+    // a sale is net of its own fees, never of another Offering's: ClassBento's 20% is the workshops', Etsy's 10.5% the throws'.)
+    const feeShares = stress?.feeShares ?? streamFeeShares(page, start, planMonths, calculated);
 
     const streams: StreamAnalysis[] = page.streams.map(stream => {
 
         const price = monthlyPrice(stream);
+        const feeShare = feeShares[stream.id] ?? 0;
         const variable = streamVariableCost(stream, inputs) + (price ?? 0) * feeShare;
         const contribution = price === null ? null : price - variable;
         const volume = normalVolume(stream);
@@ -366,22 +420,34 @@ export function sustainability(
         revenue.earned.forEach((amount, index) => { earned[index] += amount; });
         revenue.received.forEach((amount, index) => { received[index] += amount; });
         // (Each unit's own variable cost; the fees are the calculated lines' own, month by month, below.)
-        volumes.forEach((units, index) => { variableOut[index] += units * (entry.variable - (entry.price ?? 0) * feeShare); });
+        volumes.forEach((units, index) => { variableOut[index] += units * (entry.variable - (entry.price ?? 0) * (entry.feeShare ?? 0)); });
     });
     fees.forEach((amount, index) => { variableOut[index] += amount; });
 
     // (A fixed cost counts from the month its own Start date falls in, not from the plan's first month: the plan may start earlier, with a registration.)
     const fixedIn = (month: number) => inputs.timeline.reduce((sum, entry) => sum + (month >= entry.from && (entry.to === null || month <= entry.to) ? entry.amount : 0), 0);
+    // (The tax on a month's profit, as the forecast charges it: none in a month at a loss, and a loss carried forward against the later profits: taxLosses.ts.)
+    const lossCap = lossReliefCap(legalEntity.organisation.country);
+    const taxed = (extra: (index: number) => number) => {
+        const pool = lossPool(lossCap);
+        return (revenue: number, index: number) => {
+            const beforeTax = fixedIn(index + 1) + variableOut[index] + extra(index);
+            const profit = revenue - beforeTax;
+            const costs = beforeTax + pool.taxable(profit) * taxRate;
+            pool.close(profit);
+            return costs;
+        };
+    };
+    const planned = taxed(() => 0);
     const months = earned.slice(0, planLength(foundation)).map((revenue, index) => {
-        const beforeTax = fixedIn(index + 1) + variableOut[index];
-        // (The income tax on the month's profit, as the forecast charges it: none in a month at a loss.)
-        const costs = beforeTax + Math.max(0, revenue - beforeTax) * taxRate;
+        const costs = planned(revenue, index);
         const difference = revenue - costs;
         return {
             month: index + 1,
             label: planMonthLabel(start, index + 1),
             revenue,
             costs,
+            nonCash: inputs === staffed ? 0 : wearByMonth[index] ?? 0,
             position: (revenue <= 0
                 ? "below"
                 : Math.abs(difference) < 0.5
@@ -393,9 +459,9 @@ export function sustainability(
     const reached = months.findIndex(month => month.position !== "below");
     const breakEvenMonth = reached >= 0 ? reached + 1 : null;
     // (BREAK EVEN WITH A FAIR PAY: the same months with the founders' top-up to a fair pay added to the costs before the tax.)
-    const fairReached = fairPay ? earned.slice(0, planLength(foundation)).findIndex((revenue, index) => {
-        const beforeTax = fixedIn(index + 1) + variableOut[index] + (fairPay[index] ?? 0);
-        const costs = beforeTax + Math.max(0, revenue - beforeTax) * taxRate;
+    const fair = fairPay ? taxed(index => fairPay[index] ?? 0) : null;
+    const fairReached = fair ? earned.slice(0, planLength(foundation)).findIndex((revenue, index) => {
+        const costs = fair(revenue, index);
         return revenue > 0 && revenue - costs > -0.5;
     }) : reached;
     const fairBreakEvenMonth = fairReached >= 0 ? fairReached + 1 : null;

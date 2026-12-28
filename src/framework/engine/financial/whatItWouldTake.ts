@@ -8,6 +8,7 @@ import { type CostLine } from "./costs.ts";
 import { planCase, withFundingSought } from "./stressTest.ts";
 import { type WhatIf } from "./revenue.ts";
 import { planMonthLabel } from "./period.ts";
+import type { CalculatedResult } from "./CalculatedLines.ts";
 
 /* ==========================================================
    Page 5 -- what it would take
@@ -66,12 +67,14 @@ export function whatItWouldTake(
     foundation: FinancialFoundationValue,
     lines: CostLine[],
     legalEntity: LegalEntityValue,
-    format: (amount: number) => string
+    format: (amount: number) => string,
+    /** The calculated lines, as Break Even counts them (planCase). */
+    calculated?: CalculatedResult
 ): WhatItWouldTake {
 
     const { sought, foundation: withSought } = withFundingSought(foundation);
     const run = (change: Partial<WhatIf>, costs = 0) =>
-        planCase(page, withSought, lines, legalEntity, format, { price: 0, volume: 0, delay: 0, ...change }, costs);
+        planCase(page, withSought, lines, legalEntity, format, { price: 0, volume: 0, delay: 0, ...change }, costs, 0, calculated);
     const holdsWith = (change: Partial<WhatIf>, costs = 0) => run(change, costs).shortfall <= 0.5;
 
     const planned = run({});
