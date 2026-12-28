@@ -1303,7 +1303,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 3. Perth mobile bike repair (B2C) against a bike shop: a concession first, every shop kept
   - 4. Ottawa translation for small firms (B2B) against translation software: the reseller and a free trial first
   - 5. Limerick craft spirits for bars (B2B) against another distillery: wholesale and a free sample first, trade magazines as newspapers and magazines
-- **Lumen & Loom: Premium homeware brands, an indirect competitor** (3)
+- **Lumen & Loom: Mill-woven designer throws, an indirect competitor** (3)
   - as a physical product, puts the product marketplaces first and the class bookings last
   - as a digital product, is offered the download marketplaces your codes would not bring, first
   - keeps the Segment's own list for a direct competitor
@@ -1332,7 +1332,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 4. Hamilton NZ payroll app (B2B) against a bookkeeper (indirect, advice): kept by the needs it meets, though a service
   - 5. Calgary Spanish lessons (B2C) against a language app (substitute, software) and a language school (direct, a skill): per participant for the school
 - **Lumen & Loom** (2)
-  - matches the weaving studios with the Throws and the weaving classes with the Workshops
+  - matches the handweavers with the Throws and the weaving classes with the Workshops
   - puts the kinds your activity code names first for a direct competitor, every kind kept; another type keeps the list's order
 
 #### CompetitorPlan.test.ts (5)

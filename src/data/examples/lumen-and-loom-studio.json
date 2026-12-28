@@ -837,19 +837,19 @@
                 "competitors": [
                   {
                     "id": "competitor-bojhioje",
-                    "name": "Independent weaving studios",
+                    "name": "Independent handweavers",
                     "type": "direct",
                     "description": {
-                      "offerings": "Small UK studios sell handwoven wool throws at about £124 to £244 a square metre with VAT. Bella Nunn's 95 × 220 cm throw is £260, Rhian Wyman's 170 × 135 cm throw £350 and Hem Handwoven's 90 × 180 cm throw £395. A mill-woven Wallace Sewell throw costs about £189.",
+                      "offerings": "UK makers weave wool throws by hand at about £153 to £158 a square metre with VAT, checked on 28 December 2026. Hearth Handwoven's North Sea throw, 135 × 185 cm in lambswool, is £395, and Rhian Wymer's Cotswold throw, 170 × 135 cm in UK-milled lambswool, is £350.",
                       "market": "They sell to craft-market shoppers and Etsy buyers, customers whose values are much like ours.",
-                      "acquisition": "They sell through their own websites, Etsy, design shops such as Liberty, Margaret Howell and twentytwentyone, and makers' markets such as Broadway Market and Spitalfields.",
-                      "experience": "Buying from them feels personal. Several have their designs woven in mills, so few can show the maker at the loom."
+                      "acquisition": "They sell through Folksy, Etsy, craft guild galleries and their own websites.",
+                      "experience": "Buying from them feels personal, with the maker named on each piece. Some weave to order and take up to 8 weeks."
                     },
-                    "strengths": "Strengths: They are known names, with stockists in design shops and distinctive house styles.\nWeaknesses: Few offer repairs, workshops or a studio to visit, and small weavers can be slow to reply.",
+                    "strengths": "Strengths: Known names, larger throws for the price and steady reviews, such as Hearth Handwoven's 26 on Folksy.\nWeaknesses: Few offer repairs, workshops or a studio to visit.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Few of them run workshops or sell to trade.\nThreats: They can undercut our prices, and Etsy's search favours sellers with many sales.",
+                    "opportunities": "Opportunities: Few of them run workshops or sell to trade.\nThreats: Their larger throws cost less a square metre than ours, and marketplace search favours sellers with many sales.",
                     "threats": "",
-                    "insights": "We compete on consistent quality, traceable materials, lifetime repair and a studio people can visit.",
+                    "insights": "Our throws cost about 1.7 times theirs a square metre, so we show what earns it: the wool and the farm named on every throw, repair for life, a studio to visit and the class that leads to a throw.",
                     "questions": {
                       "k1": [
                         "Physical product"
@@ -909,8 +909,8 @@
                         "in-person:market"
                       ],
                       "k15": [
-                        "77",
-                        "196",
+                        "350",
+                        "395",
                         "Product"
                       ],
                       "k16": [
@@ -928,19 +928,19 @@
                   },
                   {
                     "id": "competitor-90fq81ag",
-                    "name": "Premium homeware brands",
+                    "name": "Mill-woven designer throws",
                     "type": "indirect",
                     "description": {
-                      "offerings": "The White Company and Toast Home sell wool and linen throws and cushions, mostly made in factories. Mill brands such as Melin Tregwynt sell lambswool cushions at £59 to £69 and throws at £199 to £215 at John Lewis.",
-                      "market": "They sell to well-off UK households and are strong in London.",
-                      "acquisition": "They reach customers with printed catalogues.",
-                      "experience": "Buying from them is polished, with easy returns."
+                      "offerings": "Design studios have their throws woven in UK mills, checked on 28 December 2026. Wallace Sowerby's merino lambswool throws cost £280 at 115 × 195 cm and £510 at 195 × 210 cm, about £125 a square metre. Salt Loom Studio's Aire throw, 120 × 160 cm, is £215, and Katrina Hamley's 140 × 180 cm throws are £135. Melin Trewent's Welsh blankets show no price online.",
+                      "market": "They sell to design-minded UK households and gift buyers, and are strong in London.",
+                      "acquisition": "They sell through their own websites, design shops, department stores and museum shops.",
+                      "experience": "Buying from them is polished, and their sales cut prices by up to half."
                     },
-                    "strengths": "Strengths: Wide distribution and large marketing budgets.\nWeaknesses: Their pieces are made in factories and their provenance is vague.",
+                    "strengths": "Strengths: Distinctive house styles, many stockists and mill prices.\nWeaknesses: Their throws come off a mill loom, so few can show the maker at work.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Customers are growing sceptical of greenwashing.\nThreats: Frequent sales anchor customers to lower prices.",
+                    "opportunities": "Opportunities: Customers ask more about who made a piece and where.\nThreats: Their sales anchor customers to lower prices, as when a £260 throw sells at £130.",
                     "threats": "",
-                    "insights": "We show the maker, the farm and the hours behind each piece, and weave in small batches they cannot match.",
+                    "insights": "We weave every throw by hand in our studio, in small batches a mill cannot match, and people can watch it being made.",
                     "questions": {
                       "k1": [
                         "Physical product"
@@ -995,8 +995,8 @@
                         "social-media:pinterest"
                       ],
                       "k15": [
-                        "59",
-                        "215",
+                        "135",
+                        "510",
                         "Product"
                       ],
                       "k16": [
@@ -1018,9 +1018,9 @@
                     "description": {
                       "market": "Everyone, of all ages and incomes.",
                       "experience": "Customers serve themselves, in shops and online.",
-                      "offerings": "People buy cheap mass-produced cushions and throws and replace them every year or two."
+                      "offerings": "Department stores and home chains sell factory-made throws, checked on 28 December 2026. Lewin & Co's Shetland lambswool throw, 140 × 185 cm, is £95, and Dunholme Home's acrylic throw, 130 × 180 cm, is £32. People replace them every year or two."
                     },
-                    "strengths": "Strengths: Low prices, and sold everywhere, in shops and online.\nWeaknesses: The pieces pill and fade quickly, at a cost to the environment.",
+                    "strengths": "Strengths: Low prices, sold everywhere in shops and online, and many reviews, such as 4.8 from 42 for the lambswool throw.\nWeaknesses: Acrylic throws pill and fade quickly, at a cost to the environment, and the acrylic one rates 2.3.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: Customers moving on from their first flat look for “grown-up” pieces.\nThreats: Fast-changing trends make handmade look expensive by comparison.",
                     "threats": "",
@@ -1065,8 +1065,8 @@
                         "better:quality-and-results"
                       ],
                       "k15": [
-                        "15",
-                        "45",
+                        "32",
+                        "95",
                         "Product"
                       ],
                       "k17": [
@@ -1082,10 +1082,10 @@
                     "name": "London weaving classes",
                     "type": "direct",
                     "description": {
-                      "offerings": "Beginner weaving classes run across London. Weavers Works in Walthamstow offers a 6.5-hour taster at £115 to £125 and a 10-week course at £250, Four Otter in Wood Green a 3-hour class at £60 with a loom to take home, and City Lit a 4-week frame loom course at £299.",
+                      "offerings": "Beginner weaving classes run across London, checked on 28 December 2026. Greater Love Studio teaches a 3-hour class at Five Otter in Wood Green for £60, with a loom to take home. Weft Works in Walthamstow runs a 6.5-hour taster at £115 to £125 and a term of 10 classes at £250. Kendal Clarkson teaches a 6-hour class for up to 3 people at £135, and City Lyte a 5-day frame loom course at £399.",
                       "market": "Adults looking for a hands-on hobby or an experience gift, many of whom book through ClassBento or Obby.",
                       "acquisition": "People find them on booking platforms such as ClassBento and Obby, on Instagram and through gift searches.",
-                      "experience": "The classes are friendly and well reviewed. Dates fill weeks ahead, and few lead on to anything after the class."
+                      "experience": "The classes are small and well rated, though each shows only a few reviews of its own. Make Towne and The Hackney Loom teach on floor looms nearby, in Hackney."
                     },
                     "strengths": "Strengths: Established dates and reviews, and listings on the booking platforms.\nWeaknesses: Most stop at the class, with little to buy or join afterwards.",
                     "weaknesses": "",
@@ -1144,7 +1144,7 @@
                       ],
                       "k15": [
                         "60",
-                        "299",
+                        "135",
                         "Participant"
                       ],
                       "k16": [
@@ -6472,7 +6472,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "The throws are priced by the square metre, at about £217 a m² before VAT and £260 with it. The price covers 8 hours of work a square metre, the yarn, the studio's running costs, the one-time costs spread over three years, the loan and Etsy's fees. With VAT a lap throw of 80 × 125 cm (1.00 m²) costs £260, a single of 80 × 180 cm (1.44 m²) £375 and a full throw of 130 × 180 cm (2.34 m²) £609. About 30% of the sales are lap throws, 50% singles and 20% full throws, so the average throw is 1.49 m². Handwoven UK throws sell at about £124 to £244 a m² (Bella Nunn, Rhian Wyman, Hem Handwoven)."
+                "description": "The throws are priced by the square metre, at about £217 a m² before VAT and £260 with it. The price covers 8 hours of work a square metre, the yarn, the studio's running costs, the one-time costs spread over three years, the loan and Etsy's fees. With VAT a lap throw of 80 × 125 cm (1.00 m²) costs £260, a single of 80 × 180 cm (1.44 m²) £375 and a full throw of 130 × 180 cm (2.34 m²) £609. About 30% of the sales are lap throws, 50% singles and 20% full throws, so the average throw is 1.49 m². Throws woven by hand in the UK sell at about £153 to £158 a m² (Hearth Handwoven, Rhian Wymer, checked 28 December 2026)."
               },
               {
                 "id": "stream-2bibg9vb",
