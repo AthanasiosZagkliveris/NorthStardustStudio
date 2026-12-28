@@ -1,4 +1,5 @@
 import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
+import { withSalesHeld } from "../../../framework/engine/financial/stockLine.ts";
 import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
 import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -6,7 +7,7 @@ import { costGroups } from "../../../framework/engine/financial/costShares.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import { priceFloorOf, priceRange, raisedStream } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
-import { offeringShareWeights, readyAfterOpening } from "../../../framework/engine/DemandCapacity.ts";
+import { giftsOf, offeringShareWeights, readyAfterOpening } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
@@ -24,7 +25,7 @@ import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettin
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
 import { mostSales, timeContext, timeThereIs } from "../../../framework/engine/capability/timeThereIs.ts";
 import { salesToSurvive, survivalSaving } from "../../../framework/engine/financial/salesLevels.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, openingStockInputOf, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, openingStockInputOf, planLength, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult, staffWithHours } from "../../../framework/engine/DemandCapacity.ts";
 import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
@@ -158,7 +159,8 @@ export default function FinancialSustainabilityEditor({
        every figure uses them (withDemand); the page shows them, and
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
-    const effective = withDemand(page, demand, foundation, openingDate, start, eventRuns(capability));
+    // (Each Physical product's sales held to what its stock serves (D3), as the documents read them.)
+    const effective = withSalesHeld({ capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) });
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings

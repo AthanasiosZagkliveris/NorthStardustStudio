@@ -3083,7 +3083,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (8)
+#### stockLine.test.ts (10)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
@@ -3095,6 +3095,9 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 - **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
   - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
   - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
+- **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
+  - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
+  - Lumen as it is: the stock serves every expected sale, so nothing is held back
 
 #### survivalBudget.test.ts (7)
 

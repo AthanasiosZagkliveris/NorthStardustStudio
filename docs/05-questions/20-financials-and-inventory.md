@@ -648,3 +648,11 @@ One plan, one cash: every card reads the same calculated lines (channel fees, ro
 - **Lumen's Handmade Chelsea on its own days each year** (Handmade in Britain, 2024): set-up and the preview on the second Wednesday of November from 13:00, the stand Thursday to Saturday 10:30 to 18:30, one founder a day, clearing from 17:30 on the Saturday. The Saturday workshop stays (owner, 2026-12-28 15:35 UTC+2: "Workshop every Saturday"): the founder whose turn it is teaches, then clears; the other runs the stand. The studio work those days moves or stops by dated changes. The fair's costs now include the stand lighting (£120 a year) and the taxi and Tube trips (£133 a year).
 - **Figures with section 33:** funding need £36,728 (£43,000 available), Starting inventory at cost £4,413 (the production costs it carries £940, at the settled card's normal capacity), loan cover £3,897 short in Nov 2025 to Oct 2026, the back-up plan's sales 6% lower or costs 6% higher. Break even stays Nov 2025. Quillfield unchanged.
 - Checks: `stockLine.test.ts` ("what is made each month follows the Taskbook"), `Taskbook.test.tsx` (Handmade Chelsea's days), `OpeningStockCost.test.ts`, `ChannelResources.test.ts`, the documents' tests, the golden figures, the Lumen page snapshots.
+
+## 35. The money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse"; go 15:30 UTC+2)
+
+- Each Physical product's expected sales are held, month by month, to what its stock line serves: a month that runs short sells only the stock it has (`withSalesHeld`, stockLine.ts; `held` on the stream, worked out, never stored; `streamVolumes` applies it). The forecast, the break even, the funding need and the documents read the held sales; the stock line itself reads the expected sales, so it says what is missed.
+- The Stock band's and the Review's warning names the sales missed in the first year (Questions 19 s4.34).
+- Lumen and Quillfield unchanged: Lumen's stock serves every expected sale, and Quillfield makes nothing.
+- Checks: `stockLine.test.ts` ("the money sells no more than the stock holds", Lumen at three times the Etsy visits).
+
