@@ -1565,7 +1565,7 @@ export const SOURCES = {
         title: "Microloans",
         publisher: "U.S. Small Business Administration",
         url: "https://www.sba.gov/funding-programs/loans/microloans",
-        checked: "2026-12-15"
+        checked: "2026-12-28"
     },
 
     secRegulationCrowdfunding: {
