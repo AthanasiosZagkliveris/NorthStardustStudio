@@ -514,7 +514,9 @@ export function fundingNeeds(
     if (calculated) {
         for (let index = 0; index < MODEL_MONTHS; index++) {
             const fees = calculated.percentageLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0);
-            variableOut[index] = Math.max(0, variableOut[index] - (calculated.inventory.covered[index] ?? 0)) + fees;
+            // (MONEY FOLLOWS STOCK (S2): the materials of what is made after the opening paid as ordered, not as each unit sells; the gifts' materials with them.)
+            const stock = (calculated.inventory.bought[index] ?? 0) - (calculated.inventory.used[index] ?? 0);
+            variableOut[index] = Math.max(0, variableOut[index] - (calculated.inventory.covered[index] ?? 0)) + fees + stock;
             outflow[index] += (calculated.onCosts.values[index] ?? 0) + (calculated.employeeInsurance.values[index] ?? 0);
         }
     }

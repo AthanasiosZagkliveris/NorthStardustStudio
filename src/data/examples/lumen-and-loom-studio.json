@@ -4648,43 +4648,43 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-3aux8uyh": "24",
-                    "founder-z2jgpf8v": "14.2"
+                    "founder-3aux8uyh": "14.4",
+                    "founder-z2jgpf8v": "8.52"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
                       "slots": [
                         {
                           "id": "slot-lm-weave-build-maya-mon",
-                          "hours": "5",
+                          "hours": "3",
                           "times": "1",
                           "start": "09:00",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-build-maya-tue",
-                          "hours": "5",
+                          "hours": "3",
                           "times": "1",
                           "start": "09:00",
                           "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-build-maya-wed",
-                          "hours": "5",
+                          "hours": "3",
                           "times": "1",
                           "start": "09:00",
                           "day": "wed"
                         },
                         {
                           "id": "slot-lm-weave-build-maya-thu",
-                          "hours": "5",
+                          "hours": "3",
                           "times": "1",
                           "start": "09:00",
                           "day": "thu"
                         },
                         {
                           "id": "slot-lm-weave-build-maya-fri",
-                          "hours": "4",
+                          "hours": "2.4",
                           "times": "1",
                           "start": "09:00",
                           "day": "fri"
@@ -4695,35 +4695,35 @@
                       "slots": [
                         {
                           "id": "slot-lm-weave-build-oliver-mon",
-                          "hours": "3",
+                          "hours": "1.8",
                           "times": "1",
                           "start": "10:20",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-build-oliver-tue",
-                          "hours": "3",
+                          "hours": "1.8",
                           "times": "1",
                           "start": "11:20",
                           "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-build-oliver-wed",
-                          "hours": "3",
+                          "hours": "1.8",
                           "times": "1",
                           "start": "10:50",
                           "day": "wed"
                         },
                         {
                           "id": "slot-lm-weave-build-oliver-thu",
-                          "hours": "3",
+                          "hours": "1.8",
                           "times": "1",
                           "start": "11:00",
                           "day": "thu"
                         },
                         {
                           "id": "slot-lm-weave-build-oliver-fri",
-                          "hours": "2.2",
+                          "hours": "1.32",
                           "times": "1",
                           "start": "10:30",
                           "day": "fri"
@@ -5650,7 +5650,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 3,
+                "basis": 1.8,
                 "on": "1-tue"
               },
               {
@@ -5678,9 +5678,9 @@
                 "section": "monthly",
                 "activityId": "activity-lm-weaving-build",
                 "personId": "founder-z2jgpf8v",
-                "hours": "1.5",
+                "hours": "0.9",
                 "start": "",
-                "basis": 3,
+                "basis": 1.8,
                 "on": "3-tue"
               },
               {
@@ -5710,9 +5710,9 @@
                 "section": "quarterly",
                 "activityId": "activity-lm-weaving-build",
                 "personId": "founder-3aux8uyh",
-                "hours": "1",
+                "hours": "0.6",
                 "start": "",
-                "basis": 5,
+                "basis": 3,
                 "on": "2-wed",
                 "month": "1"
               },
@@ -5743,9 +5743,9 @@
                 "section": "annually",
                 "activityId": "activity-lm-weaving-build",
                 "personId": "founder-3aux8uyh",
-                "hours": "4.5",
+                "hours": "2.7",
                 "start": "",
-                "basis": 5,
+                "basis": 3,
                 "on": "1-tue",
                 "month": "3"
               },
@@ -5776,9 +5776,9 @@
                 "section": "annually",
                 "activityId": "activity-lm-weaving-build",
                 "personId": "founder-z2jgpf8v",
-                "hours": "2.75",
+                "hours": "1.65",
                 "start": "",
-                "basis": 3,
+                "basis": 1.8,
                 "on": "3-wed",
                 "month": "2"
               },
@@ -5877,9 +5877,9 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving-build",
                 "personId": "founder-3aux8uyh",
-                "hours": "4",
+                "hours": "2.4",
                 "start": "",
-                "basis": 5,
+                "basis": 3,
                 "date": "2025-04-02"
               },
               {
@@ -5887,9 +5887,9 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving-build",
                 "personId": "founder-3aux8uyh",
-                "hours": "4",
+                "hours": "2.4",
                 "start": "",
-                "basis": 5,
+                "basis": 3,
                 "date": "2025-04-03"
               },
               {
