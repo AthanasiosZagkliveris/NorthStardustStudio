@@ -6458,6 +6458,8 @@ export function measureEachPressArea() {
             const reached = document.elementFromPoint(point[0], point[1]);
             // (The app's header and a layer's foot band stand over what scrolls: the rows about those bands say what they cover.)
             if (reached?.closest(".app-header, .workspace-footer, .carousel-rail") && !reached.closest(controls)) continue;
+            // (Past a layer's own edge, on the ground round it, is the screen round the layer: its edge is that layer's screen edge.)
+            if (reached?.matches(".section-tile-overlay, .floating-card-scroller, .floating-card-host") && control.closest(".section-tile-dialog, .floating-card-item")) continue;
             if (hits(reached)) {
                 reach[dx + "," + dy] = dx ? halfX : halfY;
                 continue;
