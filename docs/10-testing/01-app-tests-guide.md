@@ -1762,12 +1762,12 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **BusinessCapabilityEditor completed activities** (8)
   - files a completed activity under the grey Completed tile, out of its category's list
-  - returns an activity to its category's active list when it is un-ticked, and files one that is ticked under Completed
+  - returns an activity to its category's active list when its End date moves on, and files one Ended on a past date under Completed
   - has no Completed tile while no activity is completed, in Infrastructure and in Offering's Capability
   - lists every completed activity, whichever category it belongs to, as card boxes of the one Completed tile (categories first, in order)
   - gives Offering's Capability a grey Completed tile of its own, like Infrastructure's, and takes the nested Completed box out of its Activities
-  - files an Offering's Capability activity under its Completed tile when it is ticked, and back under Activities when it is un-ticked
-  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its Completed tick, which unfreezes it
+  - files an Offering's Capability activity under its Completed tile when its End date has passed, and back under Activities when it moves on
+  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its End date, which unfreezes it
   - draws the grey of the finished ones from the completed tokens: ground, edge and text
 - **an activity made with "Other…" under a card's Activity status** (2)
   - is the sole founder's, as Performer and Responsibility, and starts when the card does
@@ -1799,7 +1799,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (7)
   - asks each person of its Team for their hours beside their dropdown, for the card's period, and keeps them as typed
   - is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)
-  - a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on
+  - a Routine has no Completed tick: Ended On a date that has passed, it is Completed, its End date the one field it keeps (owner, 2026-12-28 12:01 UTC+2)
   - a Routine Starts with the Opening Date, the Plan Start or On a date (owner, 2026-12-18 10:27 UTC+2), and follows the Opening Date when it moves
   - a One-off has no Completed tick: it is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2)
   - reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves
@@ -1873,10 +1873,10 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the 'i' of a coloured card** (1)
   - is the ground of its surface with a 1.5px stroke and its letter in the darker tint; under the pointer they swap and the stroke goes
 - **the Activity card's rows** (2)
-  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left
+  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; no Completed tick (owner, 2026-12-28)
   - adds a performer's row with the +, repeating the dropdown and the x's column with an x; the + stays on the first row
 - **a finished activity is frozen** (1)
-  - puts every field in a disabled fieldset and leaves the Completed tick outside it
+  - puts every field in a disabled fieldset and leaves its End date outside it, the one thing that can still change
 - **the cards of a resource group** (1)
   - have no fold arrow: a resource, an activity, a partner or a provider card is only ever open
 - **the text and number cells are recessed** (1)
@@ -2173,6 +2173,12 @@ What the business needs to deliver: activities and their hours, people, founders
   - Instalments: a two-digit number beside the type makes that many numbered rows; a new number makes them again
   - Milestones: a stage row with the + (an x on the ones after), then the amount, percent and date; the total must be 100%
   - unticking keeps nothing hidden on screen, and the card is complete again
+
+#### productionInputs.test.tsx (2)
+
+- **a Production card's Inputs list** (2)
+  - lists each group under its heading with its + New card line, couriers out, a supplier with a material connected listed once as the material
+  - makes a new card from its line, with the Offering ticked, and puts it in the row
 
 #### RentAndBuy.test.tsx (7)
 
@@ -4454,7 +4460,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
 
 - **the one card order: fields, the Description, the tick-box link lists, then the card's state ticks last** (4)
   - puts each Offering's Capability card's Linked to after its Description, last
-  - puts an Activity's Completed tick at the very end, after its Description and its links
+  - puts a completed Activity's End date (its state, the one field it keeps) at the very end, after its Description and its links
   - puts a Legal Entity expense's Linked registration before its Description (the card structure's order)
   - keeps a funding source's Linked Funding Need last, under its optional texts
 

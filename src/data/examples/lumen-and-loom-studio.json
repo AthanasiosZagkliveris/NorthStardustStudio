@@ -2925,6 +2925,34 @@
                       "founder-3aux8uyh": "12"
                     },
                     "offeringActivity": "suppliers:offering-nvfuu2km"
+                  },
+                  {
+                    "id": "activity-lm-ws-suppliers",
+                    "category": "pre-operational",
+                    "name": "Find suppliers & agree terms: Needle Weaving Workshops",
+                    "description": "Compare the suppliers of your materials, agree prices and terms, and approve a first order.",
+                    "performerIds": [
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-z2jgpf8v",
+                    "completed": true,
+                    "offeringIds": [
+                      "offering-8e935f0e"
+                    ],
+                    "type": "startup",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startsOn": "before",
+                    "startDate": "2025-03-24",
+                    "endDate": "2025-03-31",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-z2jgpf8v": "4"
+                    },
+                    "offeringActivity": "suppliers:offering-8e935f0e"
                   }
                 ]
               },
@@ -6249,7 +6277,8 @@
               "make:offering-nvfuu2km",
               "prepare:offering-8e935f0e",
               "deliver:offering-8e935f0e",
-              "stock:offering-8e935f0e"
+              "stock:offering-8e935f0e",
+              "suppliers:offering-8e935f0e"
             ]
           }
         },

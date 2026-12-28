@@ -56,11 +56,6 @@
 }
 
 /* Completed, with the other ticks: at the card's left (the tick column), not the right. */
-.business-capability-activity .business-capability-done {
-
-    align-self: flex-start;
-
-}
 
 /* THE CHILD OF A STATUS: its name is a link on the line where the name cell was -- no cell, the same height (the one-line name cell's,
    --card-name-line) and the same left edge, so the number stays on the first line, and a long name wraps. */
@@ -535,8 +530,6 @@
 
 }
 
-.business-capability-activity-completed .business-capability-done,
-.business-capability-activity-completed .business-capability-done > span,
 .business-capability-activity-completed .business-capability-ended :is(.field-label, .business-foundation-label) {
 
     color: var(--text-default);
@@ -723,34 +716,6 @@ body :is(.floating-overlay, .section-tile-overlay) .page-arrow.carousel-arrow[da
 .card-box-open > .business-capability-slot > .business-capability-card-rule:has(+ .business-capability-done) {
 
     display: none;
-
-}
-
-.card-box-open > .business-capability-slot > .business-capability-done {
-
-    grid-column: 1 / -1;
-
-    justify-self: stretch;
-
-    display: flex;
-
-    width: auto;
-
-    max-width: none;
-
-    margin: calc(-1 * var(--space-field)) calc(-1 * var(--card-padding)) 0;
-
-    padding: var(--space-cell) var(--card-padding);
-
-    background: var(--tint-completed-band);
-
-}
-
-.card-box-open > .business-capability-slot > .business-capability-done:last-child {
-
-    margin-bottom: calc(-1 * var(--card-padding));
-
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 
 }
 

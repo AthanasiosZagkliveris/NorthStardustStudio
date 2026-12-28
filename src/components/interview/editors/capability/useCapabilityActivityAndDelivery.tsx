@@ -56,6 +56,17 @@ import { eventRuns } from "../../../../framework/engine/financial/eventSales.ts"
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
+/** The groups of an Activity's Inputs list, in its order, each with its heading, its place under Resources and its "+ New … card" line (owner, 2026-12-28). */
+const INPUT_GROUPS: readonly { heading: string; group: string; category: string; line: string }[] = [
+    { heading: "Materials & Stock", group: "materials-stock", category: "materials", line: "+ New materials card" },
+    { heading: "Platforms & APIs", group: "platforms-apis", category: "digital", line: "+ New platform card" },
+    { heading: "Licences", group: "licences", category: "documents", line: "+ New licence card" }
+];
+const NEW_INPUT_SUPPLIER = "+ New supplier card";
+const NEW_INPUT_LINES: readonly string[] = [...INPUT_GROUPS.map(entry => entry.line), NEW_INPUT_SUPPLIER];
+/** The supplier groups that do part of the making, priced per unit (a maker, a dye works); a new one not yet filed ("") is kept until its group is chosen. */
+const MAKING_SUPPLIER_GROUPS: readonly string[] = ["producers-wholesalers", "contractors-advisers", ""];
+
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
     const { stock, rampPlan, channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
@@ -541,19 +552,61 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const what = "Activity " + number;
         const production = activity.production ?? emptyProduction();
         const offeringId = activity.offeringIds.length === 1 ? activity.offeringIds[0] : "";
-        const nameOf = (slot: Pick<BusinessResourceSlotValue, "name">) => slot.name.trim() || "Unnamed Resource";
+        // (A Supplier with no name yet reads as it does on its own box, "Unnamed Provider".)
+        const nameOf = (slot: Pick<BusinessResourceSlotValue, "name"> & { heading?: string }) => slot.name.trim() || (slot.heading === "Suppliers" ? "Unnamed Provider" : "Unnamed Resource");
         const ofOffering = (slot: BusinessResourceSlotValue) => slot.offeringIds.includes(offeringId);
         const units = capability.offering.resources.filter(slot => PRODUCTION_UNIT_GROUPS.includes(slot.group) && ofOffering(slot));
-        // (The inputs: what each unit uses up, and work bought in for each unit -- a Supplier priced per unit, as a print shop's per print; the plan's task 12.)
-        const inputs: Pick<BusinessResourceSlotValue, "id" | "name" | "group" | "cost">[] = [
-            ...capability.offering.resources.filter(slot => PRODUCTION_INPUT_GROUPS.includes(slot.group) && ofOffering(slot)),
-            ...capability.offering.providers.filter(partner => partner.cost.frequency === "per-unit" && partner.offeringIds.includes(offeringId))
+        // (The inputs: what each unit uses up, and work bought in for each unit -- a Supplier priced per unit that does part of the making (a maker, a dye works),
+        // the plan's task 12. A courier or any other supplier charged per unit does no making and is not one (owner, 2026-12-28 12:12 UTC+2). A material
+        // connected to its supplier is listed once, as the material: "if materials are connected to a supplier do not repeat them".)
+        const materials = capability.offering.resources.filter(slot => PRODUCTION_INPUT_GROUPS.includes(slot.group) && ofOffering(slot));
+        const makers = capability.offering.providers.filter(partner => partner.cost.frequency === "per-unit" && partner.offeringIds.includes(offeringId)
+            && MAKING_SUPPLIER_GROUPS.includes(partner.group) && !capability.offering.resources.some(slot => slot.group === "materials-stock" && slot.providerId === partner.id));
+        const inputs: (Pick<BusinessResourceSlotValue, "id" | "name" | "group" | "cost"> & { heading: string })[] = [
+            ...INPUT_GROUPS.flatMap(entry => materials.filter(slot => slot.group === entry.group).map(slot => ({ ...slot, heading: entry.heading }))),
+            ...makers.map(partner => ({ ...partner, heading: "Suppliers" }))
         ];
         const unit = units.find(slot => slot.id === production.unitId);
         const set = (patch: Partial<typeof production>) => onActivity({ production: { ...production, ...patch } });
         const period = activityHoursPeriod(activity);
         const rows = production.inputs.length > 0 ? production.inputs : [""];
-        const canAdd = rows.every(id => id !== "") && rows.length < inputs.length;
+        // (A row more once every row names one: a new card can always be made from the list, as the Team's.)
+        const canAdd = rows.every(id => id !== "");
+        /** The list of an Inputs row, built as the Team's: a heading over each group, its cards, then its "+ New … card" (owner, 2026-12-28 12:12 UTC+2: "add the
+            option to add new card", "Like the team"). */
+        const inputOptions = (id: string) => {
+            const options: string[] = [];
+            const headings: Record<string, string> = {};
+            for (const entry of [...INPUT_GROUPS, { heading: "Suppliers", group: "", line: NEW_INPUT_SUPPLIER }]) {
+                const lines = [...inputs.filter(candidate => candidate.heading === entry.heading && (candidate.id === id || !rows.includes(candidate.id))).map(nameOf), entry.line];
+                headings[lines[0]] = entry.heading;
+                options.push(...lines);
+            }
+            return { options, headings };
+        };
+        /** A new card from an Inputs row: a blank Materials & Stock, Platforms & APIs or Licences card, or a Supplier priced per unit, with this Offering ticked,
+            put in the row at once (one write, the card and the row together) and opened beside the activity, as a new card from the Team is (newTeamCard). */
+        const newInput = (line: string, position: number) => {
+            const base = live.current;
+            const linked = { offeringIds: [offeringId], offeringShares: equalOfferingShares([offeringId]) };
+            const kind = INPUT_GROUPS.find(entry => entry.line === line);
+            let id = "";
+            let next: typeof base;
+            if (kind) {
+                const slot = { ...createBusinessResourceSlot(), category: kind.category, group: kind.group, ...linked };
+                id = slot.id;
+                next = { ...base, offering: { ...base.offering, resources: [...base.offering.resources, slot] } };
+            } else {
+                const partner = { ...createBusinessPartner("", "suppliers"), ...linked };
+                const priced = { ...partner, cost: { ...partner.cost, frequency: "per-unit" } };
+                id = partner.id;
+                next = { ...base, offering: { ...base.offering, providers: [...base.offering.providers, priced] } };
+            }
+            const inputsNext = rows.map((entry, at) => at === position ? id : entry);
+            const patch = (entry: BusinessActivityValue) => entry.id === activity.id ? { ...entry, production: { ...production, inputs: inputsNext } } : entry;
+            onChange({ ...next, offering: { ...next.offering, activities: next.offering.activities.map(patch) } });
+            window.setTimeout(() => openPair(activity.id, id), 0);
+        };
         const delivery = offeringId ? capability.delivery[offeringId] : undefined;
         const offeringName = offeringChoices.find(choice => choice.id === offeringId)?.label ?? "units";
         const makes = productionMakesText(activity, unit, offeringName, capability.openingHours);
@@ -622,6 +675,24 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                 const setRow = (patch: Partial<{ id: string; hours: string; linked: boolean }>) => setMore((production.more ?? []).map((entry, at) => at === position - 1 ? { ...entry, ...patch } : entry));
                                                 return (
                                                     <div className="business-capability-performer business-capability-resource-row" key={position}>
+                                                        {/* (The Qty first, the machine, then its working time (owner, 2026-12-28 12:07 UTC+2: "place Qty in front of the drop down machine cell, and its working time at the back").) */}
+                                                        {askQty && first && unit && (
+                                                            <NumberCell
+                                                                limits={NUMBER_LIMITS.rowCount}
+                                                                className="business-capability-people business-capability-production-qty"
+                                                                aria-label={what + " " + nameOf(unit) + " Qty, up to " + unitCount(unit)}
+                                                                title={"Qty, up to " + unitCount(unit)}
+                                                                placeholder="1"
+                                                                disabled={disabled}
+                                                                value={production.qty ?? ""}
+                                                                onChange={(event) => {
+                                                                    const next = limitedNumberText(event.target.value, production.qty ?? "", NUMBER_LIMITS.rowCount);
+                                                                    const most = unitCount(unit);
+                                                                    set({ qty: next !== "" && Number(next) > most ? String(most) : next });
+                                                                }}
+                                                            />
+                                                        )}
+                                                        {askQty && !first && <span className="business-capability-row-spacer business-capability-row-spacer-units business-capability-row-spacer-qty" aria-hidden="true" />}
                                                         <OptionPicker
                                                             label={what + " production unit" + (first ? "" : " " + (position + 1))}
                                                             keepChoice
@@ -641,23 +712,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                                 }
                                                             }}
                                                         />
-                                                        {askQty && first && unit && (
-                                                            <NumberCell
-                                                                limits={NUMBER_LIMITS.rowCount}
-                                                                className="business-capability-people business-capability-production-qty"
-                                                                aria-label={what + " " + nameOf(unit) + " Qty, up to " + unitCount(unit)}
-                                                                title={"Qty, up to " + unitCount(unit)}
-                                                                placeholder="1"
-                                                                disabled={disabled}
-                                                                value={production.qty ?? ""}
-                                                                onChange={(event) => {
-                                                                    const next = limitedNumberText(event.target.value, production.qty ?? "", NUMBER_LIMITS.rowCount);
-                                                                    const most = unitCount(unit);
-                                                                    set({ qty: next !== "" && Number(next) > most ? String(most) : next });
-                                                                }}
-                                                            />
-                                                        )}
-                                                        {askQty && !first && <span className="business-capability-row-spacer business-capability-row-spacer-units business-capability-row-spacer-qty" aria-hidden="true" />}
                                                         {anyHours && !hours && <span className="business-capability-row-spacer business-capability-row-spacer-hours" aria-hidden="true" />}
                                                         {hours && (
                                                             <HoursCell
@@ -719,9 +773,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         {rateLine && <p className="business-capability-total">{rateLine}</p>}
                         <div className="business-capability-stack business-capability-activity-fields">
                             <CardBody parts={[{ field: "Inputs", info: PRODUCTION_INPUTS_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
-                                {inputs.length === 0
-                                    ? <BusinessEmpty>Add Materials &amp; Stock, Platforms &amp; APIs or Licences under Resources, or a Supplier priced per unit, and link them to this Offering.</BusinessEmpty>
-                                    : (
+                                {(
                                         <div className="business-capability-performers business-capability-resource-rows">
                                             {rows.map((id, position) => {
                                                 const slot = inputs.find(candidate => candidate.id === id);
@@ -730,17 +782,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                 const setRows = (next: string[]) => set({ inputs: next });
                                                 return (
                                                     <div className="business-capability-performer business-capability-resource-row" key={position}>
-                                                        <OptionPicker
-                                                            label={what + " production input " + (position + 1)}
-                                                            keepChoice
-                                                            placeholder="Select"
-                                                            fill="fit"
-                                                            options={inputs.filter(candidate => candidate.id === id || !rows.includes(candidate.id)).map(nameOf)}
-                                                            disabled={disabled}
-                                                            value={slot ? nameOf(slot) : ""}
-                                                            onChange={(next) => setRows(rows.map((row, at) => at === position ? inputs.find(candidate => nameOf(candidate) === next)?.id ?? "" : row))}
-                                                        />
-                                                        {/* A material's amount a unit, in its card's unit (the Delivery card's DV17 figure); a utility takes none. */}
+                                                        {/* A material's amount a unit, in its card's unit (the Delivery card's DV17 figure), before its name as the Unit's Qty (owner, 2026-12-28); a utility takes none. */}
                                                         {anyAmount && !material && <span className="business-capability-row-spacer business-capability-row-spacer-units" aria-hidden="true" />}
                                                         {slot && material && (
                                                             <NumberCell
@@ -764,6 +806,23 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                                 }}
                                                             />
                                                         )}
+                                                        <OptionPicker
+                                                            label={what + " production input " + (position + 1)}
+                                                            keepChoice
+                                                            placeholder="Select"
+                                                            fill="fit"
+                                                            options={inputOptions(id).options}
+                                                            headings={inputOptions(id).headings}
+                                                            disabled={disabled}
+                                                            value={slot ? nameOf(slot) : ""}
+                                                            onChange={(next) => {
+                                                                if (NEW_INPUT_LINES.includes(next)) {
+                                                                    newInput(next, position);
+                                                                    return;
+                                                                }
+                                                                setRows(rows.map((row, at) => at === position ? inputs.find(candidate => nameOf(candidate) === next)?.id ?? "" : row));
+                                                            }}
+                                                        />
                                                         {slot
                                                             ? <LinkSymbol noun={capability.offering.providers.some(partner => partner.id === slot.id) ? "Supplier" : "Resource"} name={nameOf(slot)} onOpen={() => openPair(activity.id, slot.id)} />
                                                             : <span className="business-capability-row-spacer" aria-hidden="true" />}

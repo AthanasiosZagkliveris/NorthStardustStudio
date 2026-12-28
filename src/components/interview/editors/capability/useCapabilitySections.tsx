@@ -3,7 +3,6 @@
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
  */
 import { getResourceIcon } from "../../../../data/resourceIcons";
-import TickField from "../../../controls/TickField.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { ReactNode, useEffect } from "react";
@@ -12,7 +11,6 @@ import { costText } from "../../../../framework/engine/export/ExportRenderers.ts
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
-import { todayIsoDate } from "../../../../framework/engine/answers/AnswerProcess.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import SectionTiles, { ActiveCount, ItemMark, SectionTile, TileAdd, TileLink } from "../../tiles/SectionTiles.tsx";
@@ -641,7 +639,7 @@ export function useCapabilitySections(earlier: Earlier) {
                     return line ? <p className="business-capability-total">{line}</p> : null;
                 })()}
                 {!activity.startsOn && cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off" || activity.completed, "", false, activity.timing === "one-off")}
-                {activity.timing === "routine" && activity.endsOn === "date" && (
+                {activity.timing === "routine" && activity.endsOn === "date" && !activity.completed && (
                     <CardBody parts={[{ field: "End date", side: true, by: "business", control: <>
                         <DateCellInput
                             ariaLabel={"Activity " + number + " end date"}
@@ -750,42 +748,20 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 {/* Done, at the very end (the one card order: fields,
                     Description, links, then the card's state), on the left with the other ticks. */}
-                {/* A one-off has no Completed tick (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed field. After
-                    the end date, that card moves to the completed tile, and the only editable part would be the end date"): it is Completed once its End date
-                    has passed, and its End date, here outside the frozen fields, is the one thing that can still change. A routine keeps its tick. */}
-                {activity.timing === "one-off" ? (activity.completed && (
+                {/* NO COMPLETED TICK (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed field. After the end date, that
+                    card moves to the completed tile, and the only editable part would be the end date"; 2026-12-28 12:01 UTC+2, a routine's too: "there is Ends
+                    (date) and Completed. Better to merge them"): a card is Completed once its End date has passed, and its End date, here outside the frozen
+                    fields, is the one thing that can still change. A routine ends by its Ends (On a date, or the Opening Date). */}
+                {activity.completed && (
                     <CardBody className="business-capability-ended" parts={[{ field: "End date", side: true, by: "business", control: <>
                         <DateCellInput
                             ariaLabel={"Activity " + number + " end date"}
                             disabled={disabled}
                             min={activity.startDate || undefined}
                             value={activity.endDate}
-                            onChange={(endDate) => onActivity({ endDate })}
-                        />
-                    </> }]} />
-                )) : (
-                    <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => {
-                                const completed = event.target.checked;
-                                // (A routine Completed ends on a day: today, or its Start date where that is later; unticked, it runs on.)
-                                const today = todayIsoDate();
-                                onActivity(activity.timing === "routine"
-                                    ? { completed, endDate: completed ? (activity.startDate > today ? activity.startDate : today) : "" }
-                                    : { completed });
-                            }}>
-                        <span>Completed</span>
-                    </TickField>
-                )}
-
-                {/* ENDED ON (owner, 2026-12-18 09:59 UTC+2: "Next to the completed add a date input. So that way the user can set when it ends."): a routine
-                    Completed comes round up to this day. A one-off has its End date above. */}
-                {activity.completed && activity.timing === "routine" && (
-                    <CardBody className="business-capability-ended" parts={[{ field: "Ended on", side: true, by: "business", control: <>
-                        <DateCellInput
-                            ariaLabel={"Activity " + number + " ended on"}
-                            disabled={disabled}
-                            min={activity.startDate || undefined}
-                            value={activity.endDate}
-                            onChange={(endDate) => onActivity({ endDate })}
+                            // (A card saved Completed with the old tick may have no End date: the box stays empty, not today.)
+                            keepEmpty
+                            onChange={(endDate) => endDate !== activity.endDate && onActivity(activity.timing === "one-off" ? { endDate } : { endDate, endsOn: "date", completed: false })}
                         />
                     </> }]} />
                 )}
