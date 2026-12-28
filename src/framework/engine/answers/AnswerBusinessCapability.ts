@@ -328,7 +328,9 @@ export function supplierConnections(capability: BusinessCapabilityValue, partner
 /** The extras a PARTNER or SUPPLIER card COSTS: a producer's duties and minimum, a landlord's by what is connected to it. */
 export function partnerExtraKeys(group: string, connections: SupplierConnections): readonly BusinessExtraKey[] {
     if (group === "producers-wholesalers") {
-        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties"];
+        // (SENDING TO CUSTOMERS (M1, owner's go 2026-12-28 13:24 UTC+2): the maker's charge for each order it sends to your customers; the card shows it only where
+        // an Offering it serves is sent by the maker (sendingShown), and it counts as a cost of each order.)
+        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers"];
     }
     if (group === "property-vehicles-facilities" || group === "landlords-leasing-warehouses") {
         return [
@@ -338,6 +340,14 @@ export function partnerExtraKeys(group: string, connections: SupplierConnections
         ];
     }
     return [];
+}
+
+/**
+ * WHETHER A MAKER'S CARD SHOWS SENDING TO CUSTOMERS (M1): where an Offering it serves is sent by the maker (Who sends it to your customers? The maker), or
+ * where a figure is already typed there, so no counted cost is ever hidden. `makerSends` holds those Offerings' ids.
+ */
+export function sendingShown(partner: Pick<BusinessPartnerValue, "offeringIds" | "extras">, makerSends: ReadonlySet<string>): boolean {
+    return (partner.extras["sending-to-customers"] ?? "") !== "" || partner.offeringIds.some(id => makerSends.has(id));
 }
 
 /**

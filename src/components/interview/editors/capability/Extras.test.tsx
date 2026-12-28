@@ -47,7 +47,7 @@ describe("where an extra is offered", () => {
 
     it("a producer has its duties; a landlord or lessor those of what is connected to it", () => {
         const none = { space: false, workshop: false, vehicle: false };
-        expect(partnerExtraKeys("producers-wholesalers", none)).toEqual(["minimum-order", "customs-duty", "clearance-handling", "other-duties"]);
+        expect(partnerExtraKeys("producers-wholesalers", none)).toEqual(["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers"]);
         expect(partnerExtraKeys("property-vehicles-facilities", none)).toEqual([]);
         expect(partnerExtraKeys("property-vehicles-facilities", { ...none, space: true })).toEqual(["deposit", "service-charge", "property-tax"]);
         expect(partnerExtraKeys("landlords-leasing-warehouses", { space: true, workshop: true, vehicle: true })).toEqual(["deposit", "service-charge", "property-tax", "handling-pallet", "road-tax"]);

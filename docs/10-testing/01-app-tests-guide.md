@@ -2352,11 +2352,12 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the Capability descriptions** (1)
   - give every Capability its own text, and Foundation only its own
 
-#### CardExtras.test.ts (6)
+#### CardExtras.test.ts (7)
 
-- **customs duty and other duties (percent of cost)** (3)
+- **customs duty and other duties (percent of cost)** (4)
   - are lines of the goods' own kind: the card's price times the rate, per unit like the goods
   - clearance and handling stays one line per shipment
+  - Sending to customers is a cost of each order, shown where the maker sends an Offering it serves or a figure is typed
   - an extra not ticked (no figure) adds nothing
 - **a person's commission (percent of revenue)** (1)
   - is a calculated line of the revenue it follows, not a fixed cost
@@ -2854,7 +2855,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
 
-#### FinancialModel.test.ts (40)
+#### FinancialModel.test.ts (41)
 
 - **numbers written back as text** (1)
   - half a unit is never five hundred
@@ -2895,13 +2896,14 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - one icon and one logo, each an SVG or a PNG
 - **Strategic Themes are optional** (1)
   - 1.4 is complete with a Strategic Period and no Themes
-- **guards for figures saved before the limits** (7)
+- **guards for figures saved before the limits** (8)
   - a loan of 999999 payments is repaid in at most 600
   - a negative interest rate charges no interest, never a negative one
   - a saved Periodic source becomes at most 99 instalments
   - a negative milestone, cost or capital counts as nothing
   - an ownership share is read within 0 to 100%
   - items per order below 1 count as 1
+  - an average order at or above Free Over pays no Delivery Charge; below it, or with Free Over empty, it pays the charge
   - items per order and months to normal stop at their limits
 - **the financial plan's months in the Financial pages' titles** (2)
   - run from the Plan Start for the Plan Length
@@ -3226,9 +3228,9 @@ The documents built from the answers, the Review, and the export: every printed 
   - switched off, Automation Build is in no document
   - switched off, Automation Care Retainer is in no document
 
-#### ReviewItems.test.ts (23)
+#### ReviewItems.test.ts (24)
 
-- **the Review page's items** (19)
+- **the Review page's items** (20)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
@@ -3246,6 +3248,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - with several founders, an activity nobody is responsible for is open
   - an activity whose Responsible tick is off is not open: no responsible by choice
   - an Offering with no Type is open; with a Type and no answer to what one sale is (O25), that is open (the Offering cards plan, 2026-12-22)
+  - where the maker sends, a maker that takes longer to deliver than customers are told is one second look
   - a second named Segment with no Offering and no competitor of its own is open; one with either is not (phase 5f)
   - lists nothing the Foundation never asks for
 - **Review across the whole app** (2)

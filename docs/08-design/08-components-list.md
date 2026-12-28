@@ -530,7 +530,7 @@ A square box with a tick, 24px. Only the box is the component. The words beside 
 **Kind and place**
 - Kind: Tick box: yes or no
 - Placed in: Cards
-- Fields: Linked to, Responsible, Payment Plan, Resources, Completed, Warranty, Extra: Commission, Extra: Bonus, Extra: Service charge (when bought), Extra: Service charge, Extra: Road tax (when bought), Extra: Road tax and 8 more
+- Fields: Linked to, Responsible, Payment Plan, Resources, Completed, Warranty, Extra: Commission, Extra: Bonus, Extra: Service charge (when bought), Extra: Service charge, Extra: Road tax (when bought), Extra: Road tax and 9 more
 
 **Size**
 - Height: 24 px
