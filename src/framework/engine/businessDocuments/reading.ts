@@ -26,7 +26,7 @@ import { DIFFERENTIATION_PHRASES } from "../choices/AmbassadorChoices.ts";
 import { sameTask } from "../answers/sameTask.ts";
 import { workPlaceOf } from "../legal/PlaceOfWork.ts";
 import { eventRuns } from "../financial/eventSales.ts";
-import { stockLines } from "../financial/stockLine.ts";
+import { stockLines, withSalesHeld } from "../financial/stockLine.ts";
 import { giftsOf } from "../DemandCapacity.ts";
 
 /** The four Foundation Systems as saved -- any may be missing. */
@@ -276,14 +276,17 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const chosenFinancial = withPlanStart(asFinancialFoundationValue(business.responseOf?.(AnswerType.FinancialFoundation)));
     const financial = withPlanStart(chosenFinancial, undefined, derivedPlanStart(sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate, [...costStartDates(capability), ...legalExpenseDates(legalEntity)], chosenFinancial.planStart));
     const lines = costLines(financial, business);
-    const revenuePage = withDemand(
+    // (What is ready on the opening day serves the first sales: Plan C2.)
+    const openingStock = openingStockInputOf(foundationValue, settings?.openingDate, legalEntity.organisation);
+    // (The expected sales, each Physical product's held to what its stock serves (D3): every figure below reads them.)
+    const revenuePage = withSalesHeld({ capability, revenuePage: withDemand(
         asFinancialSustainabilityValue(business.responseOf?.(AnswerType.FinancialSustainability)),
         asBusinessEngagementValue(business.responseOf?.(AnswerType.BusinessEngagement)).demand,
         business.responseOf?.(AnswerType.BusinessFoundation),
         sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate,
         financial.planStart,
         eventRuns(capability)
-    );
+    ), planStart: financial.planStart, length: planLength(financial), opening: openingStock, gifts: giftsOf(engagement.demand) });
     // Where the owners take drawings rather than a salary, as the
     // forecast counts them (see FinancialForecast.ts).
     const drawings = ownersTakeDrawings(legalEntity.organisation.legalForm);
@@ -303,8 +306,6 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const position = financialPosition(financial, lines, legalEntity, currency, format, revenuePage, launched?.launch, calculated);
     // (With the break even where each founder is paid at least the adult minimum wage for their hours, the hours their work takes (Questions 19 s4.19):
     // the Revenue Streams dialog's "Break even with a fair pay".)
-    // (What is ready on the opening day serves the first sales: Plan C2.)
-    const openingStock = openingStockInputOf(foundationValue, settings?.openingDate, legalEntity.organisation);
     const founderHours = foundersMonthsOf(revenuePage, financial, capability, openingStock);
     // (Each Physical product's stock line at the expected sales (S1): the Business Plan and the Review read it.)
     const stock = stockLines({ capability, revenuePage, planStart: financial.planStart, length: planLength(financial), opening: openingStock, gifts: giftsOf(engagement.demand) });

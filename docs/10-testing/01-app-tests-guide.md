@@ -386,20 +386,24 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (15)
+#### LegalSuggestions.test.ts (19)
 
-- **the legal suggestions** (15)
+- **the legal suggestions** (19)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
+  - suggest each country's own music licence and page for the same stall, and none yet in the US and Canada (GB18)
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
-  - say the hallmark, the zero rate and product liability from the Offering's kind
+  - say the hallmark and the zero rate from the Offering's kind
+  - say product liability from the Offering's kind where no insurance card names it, and New Zealand's ACC
   - say Proposition 65 for physical products from a business working in California
-  - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the working with children check of the nation where a Workshop teaches minors, and nothing for Lumen as it is
+  - say the Children's code for a children's app of your own, not for a download a marketplace runs
+  - say the e-publication zero rate and the professional and public liability lines the answers leave uncovered
   - say the small business rate relief of the UK nation where the premises are
   - say Northern Ireland's rules for goods
   - say whom Australia's Privacy Act covers, its turnover line from the register
@@ -3083,7 +3087,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (8)
+#### stockLine.test.ts (10)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
@@ -3095,6 +3099,9 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 - **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
   - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
   - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
+- **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
+  - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
+  - Lumen as it is: the stock serves every expected sale, so nothing is held back
 
 #### survivalBudget.test.ts (7)
 
@@ -3604,9 +3611,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/components/workbook/
 
-#### Taskbook.test.tsx (26)
+#### Taskbook.test.tsx (27)
 
-- **the Taskbook** (26)
+- **the Taskbook** (27)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -3622,6 +3629,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
   - lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)
+  - lays nothing of Quillfield's past the 17:30 closing in its first two years: the monthly bookkeeping on the first Friday and the social media on the third, the lightest days (the sales plan's Taskbook check, 2026-12-28)
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
   - keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)

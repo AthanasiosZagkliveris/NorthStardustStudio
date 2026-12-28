@@ -152,9 +152,10 @@ export function stockLines(input: StockLineInput): Record<string, OfferingStockL
         const calendarWeeks = positive(capability.delivery[offeringId]?.duration) ?? 0;
         // (The opening stock: what the cards have ready by the opening, every ready day added up, as openingStock counts it.)
         const ready = cards.reduce((sum, card) => sum + madeByTheOpening(capability, card, opening.date, calendarWeeks, opening.place).reduce((all, entry) => all + entry.units, 0), 0);
+        // (The expected sales as forecast, never as held to the stock (D3), so the line says what is missed.)
         const volumes = new Array<number>(length).fill(0);
         revenuePage.streams.filter(stream => stream.offeringId === offeringId)
-            .forEach(stream => streamVolumes(stream, planStart).slice(0, length).forEach((volume, index) => { volumes[index] += volume; }));
+            .forEach(stream => streamVolumes({ ...stream, held: undefined }, planStart).slice(0, length).forEach((volume, index) => { volumes[index] += volume; }));
         const made = madeAfterOpening(input, cards, openingDay, calendarWeeks);
         const gifts = Math.max(0, input.gifts?.[offeringId] ?? 0);
         let held = 0;
@@ -173,6 +174,25 @@ export function stockLines(input: StockLineInput): Record<string, OfferingStockL
         lines[offeringId] = { offeringId, openingIndex, opening: ready, months };
     });
     return lines;
+}
+
+/**
+ * SALES HELD TO THE STOCK (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse"): the
+ * revenue page with each Physical product's streams held, month by month, to the share of the expected sales its stock line serves (`held`). The money, the
+ * break even and the documents read it; the stock line itself reads the expected sales, so it can say what is missed (`short`). A page no line runs short of
+ * comes back as it was.
+ */
+export function withSalesHeld(input: StockLineInput): FinancialSustainabilityValue {
+    const page = input.revenuePage;
+    const lines = stockLines(input);
+    const held: Record<string, number[]> = {};
+    Object.values(lines).forEach(line => {
+        if (line.months.some(month => month.short > 0)) {
+            held[line.offeringId] = line.months.map(month => month.short > 0 ? month.sold / (month.sold + month.short) : 1);
+        }
+    });
+    return Object.keys(held).length === 0 ? input.revenuePage
+        : { ...page, streams: page.streams.map(stream => held[stream.offeringId] ? { ...stream, held: held[stream.offeringId] } : stream) };
 }
 
 /** Whole units, as the app shows a count of things (19 throws, never 18.9). */
@@ -197,6 +217,8 @@ interface StockYear {
     endIndex: number;
     /** The first month the sales need more than the stock holds, or null. */
     firstShort: number | null;
+    /** The expected sales the stock cannot serve in the year: missed (D3). */
+    missed: number;
     /** The year's months in which the stock grows. */
     growing: number;
     months: number;
@@ -215,6 +237,7 @@ export function stockYear(line: OfferingStockLine): StockYear {
         end: months[months.length - 1]?.end ?? line.opening,
         endIndex: line.openingIndex + Math.max(0, months.length - 1),
         firstShort: short < 0 ? null : line.openingIndex + short,
+        missed: add(month => month.short),
         growing: months.filter(month => month.end > month.start + 1e-9).length,
         months: months.length
     };
@@ -226,7 +249,9 @@ export function stockYear(line: OfferingStockLine): StockYear {
  */
 export function stockWarning(year: StockYear, planStart: StrategyMonthValue): string | null {
     if (year.firstShort !== null) {
-        return "Runs out in " + stockMonthWords(planStart, year.firstShort) + ": make more, or expect fewer sales.";
+        // (The sales it misses are left out of the money (D3): the sentence says how many.)
+        const missed = Math.max(1, Math.round(year.missed));
+        return "Runs out in " + stockMonthWords(planStart, year.firstShort) + " and misses about " + missed + (missed === 1 ? " sale" : " sales") + " in the first year: make more, or expect fewer sales.";
     }
     if (year.months >= 6 && year.growing >= year.months - 1 && wholeUnits(year.end) > wholeUnits(year.opening)) {
         return "More are made than the expected sales take: make fewer, sell more or give some away.";

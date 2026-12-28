@@ -109,6 +109,12 @@ describe("the legal suggestions", () => {
         const engagement = saved.systems["3"].responses.find(response => response.sectionNumber === 2)!.value;
         engagement.segments[0].channels.push({ id: "market", category: "In Person", name: "Market / Pop-up", offerings: [], stages: ["purchase"], actionIds: {}, actions: {} });
         expect(music(Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])))).toBe(true);
+    });
+    // (Each test keeps under the 40 s budget on a busy runner: a Review read takes about 4 s, so the places run as a test of their own.)
+    test("suggest each country's own music licence and page for the same stall, and none yet in the US and Canada (GB18)", () => {
+        const saved = JSON.parse(lumenText) as { systems: Record<string, { responses: { sectionNumber: number; value: { segments: { channels: unknown[] }[] } }[] }> };
+        saved.systems["3"].responses.find(response => response.sectionNumber === 2)!.value.segments[0].channels
+            .push({ id: "market", category: "In Person", name: "Market / Pop-up", offerings: [], stages: ["purchase"], actionIds: {}, actions: {} });
         // (The same stall in Ireland, Australia and New Zealand: each country's own licence and page; none yet in the US and Canada. The law by place proposal P7.)
         const where = (country: string, addressLine1: string) => {
             const moved = JSON.parse(JSON.stringify(saved)) as typeof saved;
@@ -144,34 +150,37 @@ describe("the legal suggestions", () => {
         // (Its Liability insurance card names product liability already.)
         expect(rules.some(text => text.includes("Product liability"))).toBe(false);
     });
-    test("say the hallmark, the zero rate and product liability from the Offering's kind", () => {
-        const as = (answers: Record<string, string[]>, uninsured = false, today = new Date("2026-12-22T12:00:00")) => {
-            // (Lumen's soft furnishings code would keep Home & living › Soft furnishings & bedding: Other manufacturing names no kind, so each answer stands.)
-            const text = lumenText.replace("\"code\": \"13921\"", "\"code\": \"32990\"");
-            const saved = JSON.parse(uninsured ? text.replace("Product and public liability", "Public liability") : text) as Saved;
-            const walk = (value: unknown): void => {
-                if (Array.isArray(value)) {
-                    value.forEach(walk);
-                } else if (value && typeof value === "object") {
-                    const entry = value as Record<string, unknown>;
-                    const questions = entry.questions as Record<string, string[]> | undefined;
-                    if (entry.category === "Physical product" && questions) {
-                        Object.assign(questions, answers);
-                    }
-                    Object.values(entry).forEach(walk);
+    // (A Review read takes about 4 s: each test keeps under the 40 s budget on a busy runner, so the kinds run in two tests.)
+    const as = (answers: Record<string, string[]>, uninsured = false, today = new Date("2026-12-22T12:00:00")) => {
+        // (Lumen's soft furnishings code would keep Home & living › Soft furnishings & bedding: Other manufacturing names no kind, so each answer stands.)
+        const text = lumenText.replace("\"code\": \"13921\"", "\"code\": \"32990\"");
+        const saved = JSON.parse(uninsured ? text.replace("Product and public liability", "Public liability") : text) as Saved;
+        const walk = (value: unknown): void => {
+            if (Array.isArray(value)) {
+                value.forEach(walk);
+            } else if (value && typeof value === "object") {
+                const entry = value as Record<string, unknown>;
+                const questions = entry.questions as Record<string, string[]> | undefined;
+                if (entry.category === "Physical product" && questions) {
+                    Object.assign(questions, answers);
                 }
-            };
-            walk(saved);
-            const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
-                InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
-            return reviewItems({ sessions, titles, organisationName: "Lumen", today }).filter(item => item.group === "second-look").map(item => item.text);
+                Object.values(entry).forEach(walk);
+            }
         };
+        walk(saved);
+        const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+            InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+        return reviewItems({ sessions, titles, organisationName: "Lumen", today }).filter(item => item.group === "second-look").map(item => item.text);
+    };
+    test("say the hallmark and the zero rate from the Offering's kind", () => {
         expect(as({ o31: ["jewellery"], o32: ["precious"], o36: ["no"] }).some(text => text.includes("Hallmarks: an item sold as gold over 1 g"))).toBe(true);
         // (Lumen's Segment is of adults, buying for themselves: Is it made for children? is kept as No, so a saved Yes no longer says the zero rate; the proposal
         // "What is it? after Which?", 2026-12-22.)
         expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("The zero rate: young children's clothing and shoes"))).toBe(false);
         expect(as({ o31: ["art"], o32: ["books"] }).some(text => text.includes("printed books"))).toBe(true);
         expect(as({ o31: ["home"], o32: ["soft"], o36: ["no"] }).some(text => text.includes("The zero rate"))).toBe(false);
+    });
+    test("say product liability from the Offering's kind where no insurance card names it, and New Zealand's ACC", () => {
         // (Children's clothes carry a product liability risk; Lumen's Liability insurance card, on the Offerings' Capability, names product liability already.)
         expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("Product liability"))).toBe(false);
         expect(as({ o31: ["toys"], o32: ["toys"] }).some(text => text.includes("Product liability"))).toBe(false);
@@ -191,48 +200,53 @@ describe("the legal suggestions", () => {
     });
 
     // DIGITAL PRODUCTS AND SERVICES (Questions 10, section 10): children online, working with children, e-publications and insurance.
-    test("say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation", () => {
-        type Change = { age?: string; address?: string; throws?: Record<string, string[]>; workshops?: Record<string, string[]>; insurance?: string };
-        const rules = (change: Change) => {
-            let text = lumenText;
-            if (change.insurance !== undefined) {
-                text = text.replace("Product and public liability", change.insurance);
-            }
-            if (change.age) {
-                // (Positioning's audience takes in young people, so the Segment can hold minors.)
-                text = text.replace(/"audience": \[\s*"adult"/, "\"audience\": [\"young\", \"adult\"");
-            }
-            const saved = JSON.parse(text) as Saved;
-            const segment = (saved.systems["3"] as unknown as { responses: { value: { segments: { questions: Record<string, string[]>; offerings: { name: string; category: string; questions: Record<string, string[]> }[] }[] } }[] }).responses[0].value.segments[0];
-            if (change.age) {
-                segment.questions.age = [change.age];
-            }
-            const [throws, workshops] = segment.offerings;
-            if (change.throws) {
-                throws.category = "Digital product";
-                throws.questions = change.throws;
-            }
-            if (change.workshops) {
-                workshops.questions = { ...workshops.questions, ...change.workshops };
-            }
-            if (change.address) {
-                const identity = saved.systems["1"] as unknown as { responses: { value: { organisation?: { addressLine1: string } } }[] };
-                identity.responses.forEach(response => { if (response.value?.organisation) { response.value.organisation.addressLine1 = change.address as string; } });
-            }
-            const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
-                InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
-            return reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2026-12-22T12:00:00") }).filter(item => item.group === "second-look").map(item => item.text);
-        };
-        const has = (lines: string[], start: string) => lines.some(text => text.includes(start));
+    type Change = { age?: string; address?: string; throws?: Record<string, string[]>; workshops?: Record<string, string[]>; insurance?: string };
+    const rules = (change: Change) => {
+        let text = lumenText;
+        if (change.insurance !== undefined) {
+            text = text.replace("Product and public liability", change.insurance);
+        }
+        if (change.age) {
+            // (Positioning's audience takes in young people, so the Segment can hold minors.)
+            text = text.replace(/"audience": \[\s*"adult"/, "\"audience\": [\"young\", \"adult\"");
+        }
+        const saved = JSON.parse(text) as Saved;
+        const segment = (saved.systems["3"] as unknown as { responses: { value: { segments: { questions: Record<string, string[]>; offerings: { name: string; category: string; questions: Record<string, string[]> }[] }[] } }[] }).responses[0].value.segments[0];
+        if (change.age) {
+            segment.questions.age = [change.age];
+        }
+        const [throws, workshops] = segment.offerings;
+        if (change.throws) {
+            throws.category = "Digital product";
+            throws.questions = change.throws;
+        }
+        if (change.workshops) {
+            workshops.questions = { ...workshops.questions, ...change.workshops };
+        }
+        if (change.address) {
+            const identity = saved.systems["1"] as unknown as { responses: { value: { organisation?: { addressLine1: string } } }[] };
+            identity.responses.forEach(response => { if (response.value?.organisation) { response.value.organisation.addressLine1 = change.address as string; } });
+        }
+        const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+            InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+        return reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2026-12-22T12:00:00") }).filter(item => item.group === "second-look").map(item => item.text);
+    };
+    const has = (lines: string[], start: string) => lines.some(text => text.includes(start));
+    // (A Review read takes about 4 s: each test keeps under the 40 s budget on a busy runner, so the answers run in three tests.)
+    test("say the working with children check of the nation where a Workshop teaches minors, and nothing for Lumen as it is", () => {
         // (Lumen as it is: adults, its Liability insurance card names public liability: no line.)
         const lumen = rules({});
         expect(["Children online", "Working with children", "Public liability", "Professional indemnity"].some(start => has(lumen, start))).toBe(false);
         // (Minors: the Workshops teach children a skill: the DBS check in England, the PVG scheme in Scotland.)
         expect(has(rules({ age: "minor" }), "enhanced DBS check with the children's barred list")).toBe(true);
         expect(has(rules({ age: "minor", address: "1 High St\nEdinburgh\nEH1 1AA" }), "PVG scheme membership")).toBe(true);
+    });
+    test("say the Children's code for a children's app of your own, not for a download a marketplace runs", () => {
         // (A children's app of your own; a download from a marketplace runs on its service.)
         expect(has(rules({ age: "minor", throws: { o31: ["software"], o32: ["learning"], o29: ["download"], o29s: ["appstore"] } }), "ICO's Children's code")).toBe(true);
         expect(has(rules({ age: "minor", throws: { o31: ["files"], o32: ["printables"], o29: ["download"], o29s: ["marketplace"] } }), "ICO's Children's code")).toBe(false);
+    });
+    test("say the e-publication zero rate and the professional and public liability lines the answers leave uncovered", () => {
         // (An e-book; advice and work with no professional cover; a skill with only product liability cover.)
         expect(has(rules({ throws: { o31: ["read"], o32: ["book"] } }), "e-books, e-newspapers and e-magazines carry 0% VAT")).toBe(true);
         expect(has(rules({ workshops: { o34: ["advice"] } }), "Professional indemnity: a client can claim")).toBe(true);

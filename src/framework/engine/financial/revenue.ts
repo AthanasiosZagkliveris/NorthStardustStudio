@@ -137,12 +137,20 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
 
 }
 
-/** The volumes with an event's sales added in the months it runs, from the month the Offering is on sale (S7). */
+/**
+ * The volumes with an event's sales added in the months it runs, from the month the Offering is on sale (S7), then held to what the stock can serve (D3): a
+ * month the stock line runs short of sells only its share.
+ */
 function withDated(volumes: number[], stream: RevenueStreamValue, start: StrategyMonthValue, first: number): number[] {
     (stream.dated ?? []).forEach(entry => {
         const index = (planMonth(start, entry.month) ?? 0) - 1;
         if (index >= first && index < MODEL_MONTHS) {
             volumes[index] += entry.volume;
+        }
+    });
+    (stream.held ?? []).forEach((share, index) => {
+        if (index < MODEL_MONTHS) {
+            volumes[index] *= Math.min(1, Math.max(0, share));
         }
     });
     return volumes;
