@@ -5576,7 +5576,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. UK cards. Checked 15/11/2026 on Stripe's UK pricing page.",
+        "note": "In person. UK cards. Checked 15/11/2026 on stripe.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -5587,7 +5587,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. EEA cards. Checked 15/11/2026 on Stripe's Ireland pricing page.",
+        "note": "In person. EEA cards. Checked 15/11/2026 on stripe.com.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -5598,7 +5598,7 @@
         "commission": "2.7",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's US pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -5609,7 +5609,7 @@
         "commission": "2.7",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's Canada pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -5620,7 +5620,7 @@
         "commission": "1.65",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's Australia pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/au/payments/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -5631,7 +5631,7 @@
         "commission": "2.6",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's New Zealand pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/nz/payments/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -5642,7 +5642,7 @@
         "commission": "1.5",
         "fixedFee": "0.20",
         "chargeback": "0.5",
-        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EEA cards 2.5% + 20p. International cards 3.15% + 20p. Checked 15/11/2026 on Stripe's UK pricing page.",
+        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EEA cards 2.5% + 20p. International cards 3.15% + 20p. Checked 15/11/2026 on stripe.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -5653,7 +5653,7 @@
         "commission": "1.5",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Standard EEA cards online. Checked 15/11/2026 on Stripe's Ireland pricing page.",
+        "note": "Standard EEA cards online. Checked 15/11/2026 on stripe.com.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -5664,7 +5664,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's US pricing page.",
+        "note": "Domestic cards online. Checked 15/11/2026 on stripe.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -5675,7 +5675,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's Canada pricing page.",
+        "note": "Domestic cards online. Checked 15/11/2026 on stripe.com/ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -5686,7 +5686,7 @@
         "commission": "1.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Standard domestic cards online. Checked 15/11/2026 on Stripe's Australia pricing page.",
+        "note": "Standard domestic cards online. Checked 15/11/2026 on stripe.com/au/payments/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -5697,7 +5697,7 @@
         "commission": "2.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's New Zealand pricing page.",
+        "note": "Domestic cards online. Checked 15/11/2026 on stripe.com/nz/payments/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -5708,7 +5708,7 @@
         "commission": "1.69",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. The rate for AmEx, premium, credit and non-EU cards. Payment links and invoices 2.5%. Checked 15/11/2026 on SumUp's UK pricing page.",
+        "note": "In person. The rate for AmEx, premium, credit and non-EU cards. Payment links and invoices 2.5%. Checked 15/11/2026 on sumup.com/en-gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -5719,7 +5719,7 @@
         "commission": "1.69",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on SumUp's Ireland pricing page.",
+        "note": "In person. Checked 15/11/2026 on sumup.com/en-ie/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -5730,7 +5730,7 @@
         "commission": "2.6",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. Online 3.5% + $0.15. Checked 15/11/2026 on SumUp's US pricing page.",
+        "note": "In person. Online 3.5% + $0.15. Checked 15/11/2026 on sumup.com/en-us/credit-card-processing-fees.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -5741,7 +5741,7 @@
         "commission": "2.5",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, credit cards. Debit cards 0.9%. Checked 15/11/2026 on SumUp's Canada pricing page.",
+        "note": "In person, credit cards. Debit cards 0.9%. Checked 15/11/2026 on sumup.com.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -5752,7 +5752,7 @@
         "commission": "1.4",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Payment links 2.1%. Checked 15/11/2026 on SumUp's Australia pricing page.",
+        "note": "In person. Payment links 2.1%. Checked 15/11/2026 on sumup.com.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -5840,7 +5840,7 @@
         "commission": "1.75",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Zettle's UK pricing page.",
+        "note": "In person. Checked 15/11/2026 on zettle.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -5906,7 +5906,7 @@
         "commission": "2",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on Shopify's UK pricing page.",
+        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on shopify.com/uk/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -5917,7 +5917,7 @@
         "commission": "2",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on Shopify's Ireland pricing page.",
+        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on shopify.com/ie/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -5928,7 +5928,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 15/11/2026 on Shopify's US pricing page.",
+        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 15/11/2026 on shopify.com.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -5939,7 +5939,7 @@
         "commission": "2.8",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 2.6%. Checked 15/11/2026 on Shopify's Canada pricing page.",
+        "note": "Basic plan, online. In person 2.6%. Checked 15/11/2026 on shopify.ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -5950,7 +5950,7 @@
         "commission": "1.7",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.85%. Checked 15/11/2026 on Shopify's Australia pricing page.",
+        "note": "Basic plan, online. In person 1.85%. Checked 15/11/2026 on shopify.com/au/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -5961,7 +5961,7 @@
         "commission": "2.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.8%. Checked 15/11/2026 on Shopify's New Zealand pricing page.",
+        "note": "Basic plan, online. In person 1.8%. Checked 15/11/2026 on shopify.co.nz/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6049,7 +6049,7 @@
         "commission": "3.4",
         "fixedFee": "0.35",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Ireland fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com/ie/webapps/mpp/merchant-fees.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6060,7 +6060,7 @@
         "commission": "3.49",
         "fixedFee": "0.49",
         "chargeback": "1",
-        "note": "PayPal Checkout. Checked 15/11/2026 on PayPal's US fees page.",
+        "note": "PayPal Checkout. Checked 15/11/2026 on paypal.com/us/webapps/mpp/merchant-fees.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6071,7 +6071,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Canada fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com/ca/business/fees.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6082,7 +6082,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Australia fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com/au/webapps/mpp/merchant-fees.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6093,7 +6093,7 @@
         "commission": "3.4",
         "fixedFee": "0.45",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's New Zealand fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6170,7 +6170,7 @@
         "commission": "12",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee. Checked 15/11/2026 on Amazon's UK Handmade page.",
+        "note": "Referral fee. Checked 15/11/2026 on services.amazon.co.uk/handmade.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6236,7 +6236,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. 8% on an item up to £20, 15% above. Checked 15/11/2026 on Amazon's UK selling fees page.",
+        "note": "Home referral fee. 8% on an item up to £20, 15% above. Checked 15/11/2026 on sell.amazon.co.uk/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6258,7 +6258,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. Checked 15/11/2026 on Amazon's US selling fees page.",
+        "note": "Home referral fee. Checked 15/11/2026 on sell.amazon.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6269,7 +6269,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. Checked 15/11/2026 on Amazon's Canada selling fees page.",
+        "note": "Home referral fee. Checked 15/11/2026 on sell.amazon.ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6280,7 +6280,7 @@
         "commission": "13",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. Checked 15/11/2026 on Amazon's Australia selling fees page.",
+        "note": "Home referral fee. Checked 15/11/2026 on sell.amazon.com.au/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6302,7 +6302,7 @@
         "commission": "0",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "A private seller in the UK pays no selling fee. Checked 17/11/2026 on ebay.co.uk help, ids 4822 and 4809.",
+        "note": "A private seller in the UK pays no selling fee. Checked 17/11/2026 on ebay.co.uk help 4822 and 4809.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6390,7 +6390,7 @@
         "commission": "13.6",
         "fixedFee": "0.30",
         "chargeback": "0",
-        "note": "13.6% of the order. $0.30 an order ($0.40 over $10). Checked 17/11/2026 on ebay.com seller fees.",
+        "note": "13.6% of the order. $0.30 an order ($0.40 over $10). Checked 17/11/2026 on ebay.com help 4822.",
         "country": "US",
         "currency": "USD",
         "status": "checked"

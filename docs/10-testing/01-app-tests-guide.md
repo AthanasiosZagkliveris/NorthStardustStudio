@@ -464,6 +464,16 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
+#### sourcesCheck.test.ts (6)
+
+- **the sources checked again each night** (6)
+  - gives every checked channel fee its provider's own page
+  - reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages
+  - finds a Galway jeweller's Etsy rates as held, and lists a changed rate at once
+  - lists a page that has changed since it was last read, until a person reads it again
+  - leaves a page a machine cannot read to a person once it is due, 90 days after a fee's check
+  - keeps an entry for every reading in the evidence, a page address with each
+
 #### staffPayPeriods.test.ts (8)
 
 - **a Staff card's pay periods** (3)
@@ -2395,7 +2405,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (55)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2464,6 +2474,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **the online shop's rate filled in (owner, 2026-12-28 14:36 UTC+2, "Yes": 2%, explained in the "i", the founder changes it)** (3)
+  - gives a Norwich candle maker's own web shop 2%, so its 900 visitors a month sell about 18
+  - keeps a rate the founder typed, and leaves Etsy, a studio and a landing page empty
+  - fills the web shop's place of a source by place, and leaves the studio's
 
 #### demandReaders.test.ts (11)
 

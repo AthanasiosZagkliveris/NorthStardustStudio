@@ -5,6 +5,7 @@ Status: **reference**, written 2026-10-14. Every decision in the app and in thes
 ## Contents
 
 - [2.1 The source rule](#21-the-source-rule)
+- [2.1b The sources checked again each night](#21b-the-sources-checked-again-each-night)
 - [2.2 References the app shows today](#22-references-the-app-shows-today)
 - [2.3 Design bases named in the project](#23-design-bases-named-in-the-project)
 - [2.3b Sources named in the research notes of 2026-10-05 to 2026-10-07](#23b-sources-named-in-the-research-notes-of-2026-10-05-to-2026-10-07)
@@ -34,6 +35,16 @@ Two rules apply together.
 - **Still in use.** Recent research still relies on it, and nothing newer replaces it.
 - **Used by officials or universities.** Who uses it, a government body, a regulator or a university, and whether they use it for the figure itself or only for its method.
 
+**A journal's own article page (owner, 2026-12-28 14:36 UTC+2, "Yes").** A peer-reviewed article on its publisher's page counts case by case, when all of these hold:
+
+- It is peer reviewed, and its journal is run by a university or a professional body.
+- Its authors, funding and data years are stated.
+- Its figure is read in the study itself, never from a site that repeats it.
+- What the study was for is named.
+- At least one other study agrees.
+
+Each article accepted this way is listed by its address in `Sources.ts` (`ACCEPTED_ARTICLES`), with the reason. The first: Yuen, Townsend and Tsiros (2026), *Journal of Marketing*, the American Marketing Association's journal.
+
 A source that passes all six can carry a figure. A source that passes only some is shown as a guide, with the reason in its note. Old data can support a figure, but it is never a figure's only source.
 
 **The citation style (owner, 2026-11-04: "create a proper Harvard citation. This cite would be used in the i whenever it is necessary").** Every reference the app shows is written in the **Harvard style** as *Cite Them Right* sets it out (the guide most UK universities teach): in the text, the author and year, "(Gupta et al., 2006)", "(Companies House, 2025)"; in an "i" note and in the reference list, the full reference:
@@ -45,6 +56,24 @@ A source that passes all six can carry a figure. A source that passes only some 
 People are "Surname, I."; two or three authors are joined by "and"; four or more are the first and "et al."; an organisation that wrote the page is its author; the year is the year of publication or the last update the page shows, or "n.d." when it shows none; "Accessed" is the date in `checked`, the day the page was last opened and found to support the note. `Sources.ts` holds the fields (`authors`, `year`, `title`, `in`, `details`) and writes both forms (`harvardCitation`, `harvardReference`); the "i" notes show the full reference with the address as the link, the Glossary cites an app term by author and year, and the header's **Glossary › References** is the reference list, in alphabetical order. A new source is added with all the fields; the research references in 2.3 to 2.7 and Research 6 take the same style when they are added to `Sources.ts`.
 
 Grades used in this document: **Strong** (peer-reviewed, university press, official statistics), **Standard** (standard setter or platform owner's own documentation), **Moderate** (peer-reviewed but conceptual, or old data), **Practitioner** (book or professional guide, not peer-reviewed), **Not used** (does not meet the rule).
+
+## 2.1b The sources checked again each night
+
+Asked by the owner on 2026-12-28 (11:24 UTC+2, "C - Go on": "check fees and funding regularly"). The figures the app takes from a page outside the figures register are read again each night, the way the figures refresh reads the law (Research 25 s5.8). The reader is `tools/scripts/figures/sources.mjs`, run by the nightly job `sources-check`.
+
+| What | Read on | What the check looks for | Due after its check |
+|---|---|---|---|
+| Channel fees (`ChannelFeeData.ts`) | the provider's own page, from the row's source | each rate its points name ("Transaction fee 6.5%") | 90 days |
+| US state fees (`UsStates.ts`) | the state's own pages | each formation, report, publication and fixed annual amount | 1 year |
+| Funding schemes (`fundingSchemeList.ts`) | the scheme's official page | each amount and rate its line and rules give | 180 days |
+| Asset lives (`UsefulLifeReferences.ts`) | the IRS and ATO tables | the page, unchanged since it was last read | 1 year |
+| Typical figures (`DemandCapacity.ts`) | each study's page | the page, unchanged since it was last read | 1 year |
+
+- A figure a page no longer shows, or a page that has changed, goes to the issue **Sources due for review** at once.
+- A row due that a machine cannot read goes there once it is due. That covers a site that refuses a machine and a fee row whose source names no page address.
+- A row found as held moves its evidence on (`tools/scripts/figures/sources-evidence.json`): the page, the time, the lines that show each figure and the page's fingerprint.
+- When a row that was due is found as held, the night opens a pull request with the evidence alone. It merges by itself once its checks pass.
+- A changed figure always waits for a person. A person who reads a changed page sets the source's checked day, and the check takes the page as it is from then on.
 
 ## 2.2 References the app shows today
 
