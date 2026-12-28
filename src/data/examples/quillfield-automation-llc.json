@@ -2112,20 +2112,26 @@
                     "channelIds": [
                       "segment-qf3n8d2w-channel",
                       "channel-w8e2b5sq",
-                      "channel-agencyfc1"
+                      "channel-agencyfc1",
+                      "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
                     ]
                   },
                   {
                     "id": "source-m9t4k7jr",
-                    "type": "referrals",
+                    "type": "recommended",
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "referrals": "0.5",
+                      "recommend": "30",
                       "buy": "40"
                     },
-                    "basis": "Firms introduced by retainer clients who want ongoing support without a build first.",
-                    "channelId": "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
+                    "basis": "Retainer clients recommend Quillfield to firms that want ongoing support without a build first.",
+                    "channelId": "",
+                    "fromAnswers": true,
+                    "group": "Recommended by customers",
+                    "channelIds": [
+                      "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
+                    ]
                   }
                 ],
                 "recurring": true,
@@ -5194,7 +5200,7 @@
                 "paymentTiming": "upfront",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "The first retainer client comes in July 2027, as builds are handed over. About 0.5 new clients a month, with 10% cancelling, level off at about five active clients within about 22 months. The retainer is billed monthly."
+                "description": "The first retainer client comes in July 2027, as builds are handed over. About 0.34 new clients a month, with 10% cancelling, level off at about 3.4 active clients within about 22 months. The retainer is billed monthly."
               }
             ]
           }
@@ -5418,7 +5424,7 @@
                           "frequency": "Monthly",
                           "unit": "Number",
                           "currency": "",
-                          "description": "Clients on a Care Retainer at month end (the forecast levels off at about five)"
+                          "description": "Clients on a Care Retainer at month end (the forecast levels off at about 3.4)"
                         }
                       ],
                       "ownerId": "founder-q7m2x4ke"
