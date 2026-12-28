@@ -3096,7 +3096,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (12)
+#### stockLine.test.ts (15)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (7)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
@@ -3114,6 +3114,10 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 - **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
   - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
   - Lumen as it is: the stock serves every expected sale, so nothing is held back
+- **a supplier's delivery charge and when its orders are paid (supplier terms S1, S2)** (3)
+  - each month's orders pay the charge once, none where their value reaches Free over
+  - the orders are paid when delivered, their Weeks to deliver after they are placed, or as the supplier's terms say from then, and the balance sheet still balances
+  - the delivery charge is a cost of sales in the month delivered, paid on the supplier's terms
 
 #### survivalBudget.test.ts (7)
 

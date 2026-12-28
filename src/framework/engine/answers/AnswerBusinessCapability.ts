@@ -330,7 +330,7 @@ export function partnerExtraKeys(group: string, connections: SupplierConnections
     if (group === "producers-wholesalers") {
         // (SENDING TO CUSTOMERS (M1, owner's go 2026-12-28 13:24 UTC+2): the maker's charge for each order it sends to your customers; the card shows it only where
         // an Offering it serves is sent by the maker (sendingShown), and it counts as a cost of each order.)
-        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers"];
+        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers", "delivery-charge", "free-over"];
     }
     if (group === "property-vehicles-facilities" || group === "landlords-leasing-warehouses") {
         return [
