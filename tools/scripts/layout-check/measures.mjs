@@ -6355,3 +6355,45 @@ export function measureCornerLeak() {
     }
     return found;
 }
+
+/**
+ * A CUSTOMER SOURCE'S PLACES (owner, 2026-12-28: "Make sure the Sales forecast follow the app's design system", the Visitors card by place, its Visitors and Buy
+ * (%) cells touching and its places running together; Design 2 s11, "Sales Forecast"): in the topmost Customer Source card estimated by place, every row of the
+ * card and every row of a place -- its name, then its figures -- stands the field gap (12px) under the one above; two places are parted by ONE Line (the
+ * shared divider, `data-part="line"`), 12px either side, from side to side of its band.
+ */
+export function measureSourcePlaces() {
+    const rule = "a Customer Source's places: rows 12px apart, one line between two places, side to side";
+    const shown = node => node && node.getClientRects().length && !node.closest("[hidden]");
+    const side = [...document.querySelectorAll(".business-demand-side")].filter(node => shown(node) && node.querySelector(":scope > .business-demand-place")).pop();
+    if (!side) return [];
+    const out = [];
+    const apart = (rows, where) => {
+        for (let at = 1; at < rows.length; at++) {
+            const gap = rows[at].getBoundingClientRect().top - rows[at - 1].getBoundingClientRect().bottom;
+            if (Math.abs(gap - 12) > 1) {
+                out.push({ rule, detail: where + ": " + ((rows[at].textContent ?? "").trim().slice(0, 24) || rows[at].className) + " stands " + Math.round(gap) + "px under the row above, not 12" });
+            }
+        }
+    };
+    const kids = [...side.children].filter(shown);
+    apart(kids, "the card");
+    for (const place of side.querySelectorAll(":scope > .business-demand-place")) {
+        apart([...place.children].filter(shown), (place.firstElementChild?.textContent ?? "a place").trim().slice(0, 24));
+    }
+    const band = side.closest(".legal-entity-org-section") ?? side;
+    const b = band.getBoundingClientRect();
+    kids.forEach((node, at) => {
+        if (!node.matches(".business-demand-place") || !kids[at + 1]?.matches(".business-demand-place, [data-part=\"line\"]")) return;
+        const line = kids[at + 1];
+        if (!line.matches("[data-part=\"line\"]") || !kids[at + 2]?.matches(".business-demand-place")) {
+            out.push({ rule, detail: (node.firstElementChild?.textContent ?? "a place").trim().slice(0, 24) + ": no line before the next place" });
+            return;
+        }
+        const r = line.getBoundingClientRect();
+        if (Math.abs(r.left - b.left) > 1 || Math.abs(r.right - b.right) > 1) {
+            out.push({ rule, detail: "the line after " + (node.firstElementChild?.textContent ?? "a place").trim().slice(0, 24) + " runs " + Math.round(r.left - b.left) + "px to " + Math.round(b.right - r.right) + "px in from its band's sides" });
+        }
+    });
+    return out;
+}
