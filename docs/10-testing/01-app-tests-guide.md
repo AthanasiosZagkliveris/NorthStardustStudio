@@ -386,20 +386,24 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (15)
+#### LegalSuggestions.test.ts (19)
 
-- **the legal suggestions** (15)
+- **the legal suggestions** (19)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
+  - suggest each country's own music licence and page for the same stall, and none yet in the US and Canada (GB18)
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
-  - say the hallmark, the zero rate and product liability from the Offering's kind
+  - say the hallmark and the zero rate from the Offering's kind
+  - say product liability from the Offering's kind where no insurance card names it, and New Zealand's ACC
   - say Proposition 65 for physical products from a business working in California
-  - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the working with children check of the nation where a Workshop teaches minors, and nothing for Lumen as it is
+  - say the Children's code for a children's app of your own, not for a download a marketplace runs
+  - say the e-publication zero rate and the professional and public liability lines the answers leave uncovered
   - say the small business rate relief of the UK nation where the premises are
   - say Northern Ireland's rules for goods
   - say whom Australia's Privacy Act covers, its turnover line from the register
