@@ -102,3 +102,42 @@ describe("the minimum order (X6)", () => {
     });
 
 });
+
+// (S1, owner's go 2026-12-28 13:24 UTC+2: when a supplier is paid.)
+describe("when a supplier is paid (S1)", () => {
+
+    function run(fields: Record<string, unknown>) {
+        const { capability, foundation, lines } = consolidated(producer(fields));
+        const streams = [{ ...createRevenueStream(), id: "s", offeringId: "o1", price: "100", volume: "300", start: { month: "01", year: "2027" }, frequency: "monthly" as const, itemsPerOrder: "1" }];
+        const revenuePage = asFinancialSustainabilityValue({ streams });
+        const calculated = calculatedLines({ foundation, revenuePage, lines, capability, settings: createGlobalSettings(), openingDate: "2027-01-01", drawings: false });
+        return financialForecast(foundation, revenuePage, lines, asLegalEntityValue({}), String, calculated);
+    }
+    const row = (forecast: ReturnType<typeof run>, table: "profitAndLoss" | "balanceSheet" | "cashFlow", label: string) => forecast[table].rows.find(entry => entry.label === label);
+
+    it("30 days after delivery pays each month's materials a month later, owed meanwhile, and the balance sheet still balances", () => {
+        const on = run({});
+        const later = run({ paid: "after-30" });
+        expect(row(on, "cashFlow", "Variable costs of sales")!.values.slice(0, 3)).toEqual([-600, -600, -600]);
+        expect(row(later, "cashFlow", "Variable costs of sales")!.values.slice(0, 3).map(amount => amount + 0)).toEqual([0, -600, -600]);
+        // The cost stays where it falls.
+        expect(row(later, "profitAndLoss", "Cost of sales (variable costs)")!.values.slice(0, 3)).toEqual([600, 600, 600]);
+        expect(row(later, "balanceSheet", "Payments due to suppliers")!.values.slice(0, 2)).toEqual([600, 600]);
+        const assets = row(later, "balanceSheet", "Total assets")!.values;
+        const claims = row(later, "balanceSheet", "Total liabilities and equity")!.values;
+        assets.forEach((amount, index) => expect(amount).toBeCloseTo(claims[index], 2));
+    });
+
+    it("14 days after pays part in the next month; On order pays its Weeks to deliver ahead, a prepaid cost meanwhile", () => {
+        const fortnight = row(run({ paid: "after-14" }), "cashFlow", "Variable costs of sales")!.values.slice(0, 2);
+        expect(fortnight[0]).toBeCloseTo(-320, 2);
+        expect(fortnight[1]).toBeCloseTo(-600, 2);
+        const ahead = run({ paid: "order", leadWeeks: "4" });
+        expect(row(ahead, "balanceSheet", "Prepaid expenses")!.values[0]).toBeGreaterThan(0);
+        const assets = row(ahead, "balanceSheet", "Total assets")!.values;
+        const claims = row(ahead, "balanceSheet", "Total liabilities and equity")!.values;
+        assets.forEach((amount, index) => expect(amount).toBeCloseTo(claims[index], 2));
+    });
+
+});
+

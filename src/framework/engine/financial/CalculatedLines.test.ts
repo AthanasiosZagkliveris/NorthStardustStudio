@@ -193,10 +193,18 @@ describe("depreciation and amortisation (X1, X2)", () => {
     });
 
     it("an asset with no useful life of its own or its group's is not depreciated, and it says so", () => {
-        const chair = { resources: { workstation: [{ id: "furniture-fittings", name: "", slots: [slot("chair", "workstation", "furniture-fittings", { quantity: "1", startDate: "2027-06-01", offeringIds: [], cost: cost("900", "per-unit", "item") })] }] } };
+        // (Every group has its country's life since 2026-12-28, so only an asset whose own life is 0 years goes undepreciated.)
+        const chair = { resources: { workstation: [{ id: "furniture-fittings", name: "", slots: [slot("chair", "workstation", "furniture-fittings", { quantity: "1", startDate: "2027-06-01", usefulLife: "0", offeringIds: [], cost: cost("900", "per-unit", "item") })] }] } };
         const { result } = scenario(chair, { capitalisationLimit: "500", usefulLife: {} });
         expect(sum(result.depreciation.opex)).toBe(0);
         expect(result.notes.join(" ")).toMatch(/chair.*useful life/);
+    });
+
+    it("an asset whose group has no life typed takes its country's own (owner, 2026-12-28, \"C - Go on\")", () => {
+        const chair = { resources: { workstation: [{ id: "furniture-fittings", name: "", slots: [slot("chair", "workstation", "furniture-fittings", { quantity: "1", startDate: "2027-06-01", offeringIds: [], cost: cost("900", "per-unit", "item") })] }] } };
+        const { result } = scenario(chair, { capitalisationLimit: "500", usefulLife: {} });
+        expect(sum(result.depreciation.opex)).toBeGreaterThan(0);
+        expect(result.notes.join(" ")).not.toMatch(/chair.*useful life/);
     });
 
     it("an End date stops the line", () => {

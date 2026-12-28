@@ -1689,26 +1689,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 2,
-   "chars": 48,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Infrastructure / tile Capacity & Delivery / card 1"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "numbered-list-input",
-   "aria": "AI Workflow Audit what can hold up delivery, other 2",
-   "label": "What can hold up delivery?i",
-   "placeholder": "",
-   "w": 393,
-   "h": 43,
-   "size": 18,
-   "rowsAttr": 1,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 1,
-   "chars": 29,
+   "chars": 79,
    "where": "floating card",
    "scenes": [
     "Business System / Infrastructure / tile Capacity & Delivery / card 1"
@@ -1721,13 +1702,13 @@
    "label": "What can hold up delivery?i",
    "placeholder": "",
    "w": 393,
-   "h": 70,
+   "h": 97,
    "size": 18,
    "rowsAttr": 1,
    "minLines": null,
    "filled": true,
-   "filledLines": 2,
-   "chars": 66,
+   "filledLines": 3,
+   "chars": 82,
    "where": "floating card",
    "scenes": [
     "Business System / Infrastructure / tile Capacity & Delivery / card 2"
@@ -1737,25 +1718,6 @@
    "kind": "text area",
    "cls": "numbered-list-input",
    "aria": "Automation Build what can hold up delivery, other 2",
-   "label": "What can hold up delivery?i",
-   "placeholder": "",
-   "w": 393,
-   "h": 43,
-   "size": 18,
-   "rowsAttr": 1,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 1,
-   "chars": 14,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Infrastructure / tile Capacity & Delivery / card 2"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "numbered-list-input",
-   "aria": "Automation Build what can hold up delivery, other 3",
    "label": "What can hold up delivery?i",
    "placeholder": "",
    "w": 393,

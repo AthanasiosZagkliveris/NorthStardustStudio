@@ -352,7 +352,7 @@
    "colour": "rgb(98, 65, 55)",
    "weight": "400",
    "size": 18,
-   "underlined": false,
+   "underlined": true,
    "spacing": "0.9px",
    "where": "tile dialog",
    "scenes": [

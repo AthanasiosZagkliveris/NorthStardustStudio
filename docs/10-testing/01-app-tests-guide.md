@@ -2283,7 +2283,7 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **Production on an activity card (Questions 19 s4.24)** (5)
   - offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)
-  - makes whole runs only, times the Rate's units and the Unit's Qty
+  - makes whole runs only on a machine's Hrs, times the Rate's units and the Unit's Qty
   - gives a one-off its whole period and no month
   - makes nothing while the Unit, its Hrs or the Rate are missing
   - reads a saved section, keeping numbers only and each input once
@@ -2298,7 +2298,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - finds stock that its supplier's lead time has arrive after the work that uses it
 - **Machines on Production cards (the production plan, rules 5 to 11)** (9)
   - reads the rate from the machine's card and runs the Unit's Hrs on each of its Qty, never more than its card holds; helpers add nothing
-  - gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow
+  - gives a hand machine its people's hours over the run (part-made work carries over), a crew's over the crew, and a machine that needs no one a steady flow
   - adds up what every Unit row uses an hour, over its Hrs, with a linked helper's Hrs following the first row
   - gives each of the Unit's Qty a Taskbook lane: the second kiln is <id>#2, a linked helper none
   - gives a space no Hrs and a steady flow from its typed rate
@@ -2352,7 +2352,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the Capability descriptions** (1)
   - give every Capability its own text, and Foundation only its own
 
-#### CardExtras.test.ts (7)
+#### CardExtras.test.ts (9)
 
 - **customs duty and other duties (percent of cost)** (4)
   - are lines of the goods' own kind: the card's price times the rate, per unit like the goods
@@ -2364,6 +2364,9 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the minimum order (X6)** (2)
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
+- **when a supplier is paid (S1)** (2)
+  - 30 days after delivery pays each month's materials a month later, owed meanwhile, and the balance sheet still balances
+  - 14 days after pays part in the next month; On order pays its Weeks to deliver ahead, a prepaid cost meanwhile
 
 #### CostNature.test.ts (22)
 
@@ -2770,7 +2773,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (47)
+#### CalculatedLines.test.ts (48)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -2787,11 +2790,12 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
   - a partner commission follows the revenue of its Offerings and stops at its End date
   - finds the row of the table by the channel's name
-- **depreciation and amortisation (X1, X2)** (7)
+- **depreciation and amortisation (X1, X2)** (8)
   - an asset bought before the opening wears from the Opening Date: 12,000 over 10 years is 100 a month, into COGS (it helps to make the offering)
   - an Infrastructure asset goes to OpEx; the card's own useful life beats the group's default
   - the services bundled into the asset are depreciated with it: an oven of 4,000 and an installation of 800 over 4 years
   - an asset with no useful life of its own or its group's is not depreciated, and it says so
+  - an asset whose group has no life typed takes its country's own (owner, 2026-12-28, "C - Go on")
   - an End date stops the line
   - an upfront franchise fee is amortised over the period the user gives, from the Opening Date: 20,000 over 8 years is 208.33 a month
   - a franchise fee with no period of its own takes the Global Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
@@ -3007,7 +3011,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £895.68 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £783.72 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3293,7 +3297,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,368; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,256; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3692,7 +3696,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/
 
-#### GlobalSettings.test.ts (24)
+#### GlobalSettings.test.ts (26)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -3725,6 +3729,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - lists what a Cardiff potter's Etsy rate covers one point each, then the page and the day it was checked
   - shows a row the founder made, a Leeds bakery's own courier, as its typed note
   - gives a saved app row today's note on every load, so its Reset compares only the rates
+- **each country's own asset lives (owner, 2026-12-28 11:24 UTC+2, "C - Go on")** (2)
+  - gives a Brisbane bakery's oven the ATO's life, and a Dublin printer's van the IRS lives as a guide, said in the "i"
+  - takes a table saved with the old Texas lives as untyped, once, and keeps a life typed after that
 
 #### Search.test.ts (7)
 
@@ -5165,12 +5172,13 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - Interface 7 s4: each tooltip is said as the doc says, and its words are in the code
   - Interface 7 s5: the Ctrl keys of the table are the keys the code answers to
 
-#### logGather.test.ts (3)
+#### logGather.test.ts (4)
 
-- **the log's entries, one file each** (3)
+- **the log's entries, one file each** (4)
   - takes one row dated as its name, word for word
   - refuses a name without its date, a row of another day and two rows
   - gathers the rows under the table's head, newest day on top, and keeps every row there was
+  - keeps the log's folder when every entry is gathered, so the log's link to it holds (nightly issue 798, 2026-12-28)
 
 ### src/framework/parser/
 

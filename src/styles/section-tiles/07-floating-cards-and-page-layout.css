@@ -4300,3 +4300,20 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 }
 
 }
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+    /* (THE SAME ON A TABLET, FOR A FIELD THAT CAN BE SWITCHED OFF (an activity's Resources, with its tick and its "i"): its head fills the label column, so a link
+       symbol hanging into that column stood over the "i" (nightly issue 799, 2026-12-28, sepia at 768: the "i" 16px wide and the link 5px into it). The link
+       symbol stands after the head, before its list.) */
+
+        :is(.floating-card-host, .section-tile-overlay) .optional-field-inline:has(> .business-foundation-label-info > .business-foundation-tick-inline) .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units, .business-capability-row-spacer-hours)) {
+
+        margin-left: 0;
+
+    }
+
+    }
+}

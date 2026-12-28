@@ -14,7 +14,7 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, sendingShown, businessFoundationSegments, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, sendingShown, PAID_TERMS, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { WEEKS_PER_MONTH, founderMonthlySalary } from "../../../../framework/engine/DemandCapacity.ts";
 import { activityHoursOf, activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
@@ -919,6 +919,22 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             disabled={disabled}
                             value={partner.leadWeeks}
                             onChange={(event) => change({ leadWeeks: limitedNumberText(event.target.value, partner.leadWeeks, NUMBER_LIMITS.weeks) })}
+                        />
+                    </> }]} />
+                )}
+                {/* (WHEN THEY ARE PAID (S1, owner's go 2026-12-28 13:24 UTC+2): a producer's, wholesaler's, maker's or contractor's terms, read by the cash flow.) */}
+                {scope === "offering" && partner.category === "suppliers" && (PAID_TERMS_GROUPS.includes(partner.group) || (partner.paid ?? "") !== "") && (
+                    <CardBody parts={[{ field: "Paid", keyLabel: "Paid", info: ["When you pay them. The cash flow pays each cost then, and the balance sheet holds what is paid ahead or still owed.", "Payment usually falls 7, 14, 21 or 30 days after delivery."], side: true, by: "business", control: <>
+                        <OptionPicker
+                            label={(partner.name.trim() || "Entry " + number) + " paid"}
+                            fill="fit"
+                            options={PAID_TERMS.map(term => term.label)}
+                            disabled={disabled}
+                            value={PAID_TERMS.find(term => term.id === (partner.paid ?? ""))?.label ?? PAID_TERMS[0].label}
+                            onChange={(next) => {
+                                const id = PAID_TERMS.find(term => term.label === next)?.id ?? "";
+                                change({ paid: id === "" ? undefined : id });
+                            }}
                         />
                     </> }]} />
                 )}
