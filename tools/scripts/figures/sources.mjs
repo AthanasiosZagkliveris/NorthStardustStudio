@@ -36,8 +36,8 @@ const SOURCES = new Map(referenceList().map(entry => [entry.id, entry.source]));
 const isoOf = day => /^\d{2}\/\d{2}\/\d{4}$/.test(day) ? day.split("/").reverse().join("-") : day;
 
 /**
- * A fee row's page, from the words its source gives: a written address ("etsy.com/legal/fees"), or a help article by its number on a site whose articles
- * are numbered ("support.rover.com 205385304", "ebay.co.uk help 4822"). "" where the words name no page (a site's name alone): a person reads that row.
+ * A fee row's page, from the words its source gives: a written address ("etsy.com/legal/fees"), a help article by its number on a site whose articles
+ * are numbered ("support.rover.com 205385304", "ebay.co.uk help 4822"), or the site alone ("stripe.com"). "" where the words name no site.
  */
 export function feePageOf(source) {
     const parts = source.split(/,\s*/);
@@ -58,7 +58,9 @@ export function feePageOf(source) {
         if (host === "faire.com") return "https://www.faire.com/support/articles/" + id;
         if (/^(support|help)[.-]|zendesk\.com$/.test(host)) return "https://" + host + "/hc/en-us/articles/" + id;
     }
-    return "";
+    // (A site's name alone, "stripe.com": its front page is read, which shows no rate, so the first night lists the row for a person to find the page.)
+    const site = parts.find(part => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(part));
+    return site ? "https://" + site : "";
 }
 
 /** The rates a fee row's points name ("Transaction fee 6.5%"), each a number to find on its page; the row's commission where no point names one. */

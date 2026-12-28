@@ -172,24 +172,24 @@ export function feeRowStatuses(): ReadonlySet<string> {
 
 export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Stripe Terminal", "GB", "1.4", "0.10", "0.5", ["In person", "UK cards"], CHECKED, "stripe.com/gb/pricing"),
-    checked("Stripe Terminal", "IE", "1.4", "0.10", "0.5", ["In person", "EEA cards"], CHECKED, "stripe.com/ie/pricing"),
-    checked("Stripe Terminal", "US", "2.7", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/us/pricing"),
+    checked("Stripe Terminal", "IE", "1.4", "0.10", "0.5", ["In person", "EEA cards"], CHECKED, "stripe.com"),
+    checked("Stripe Terminal", "US", "2.7", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/pricing"),
     checked("Stripe Terminal", "CA", "2.7", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/ca/pricing"),
-    checked("Stripe Terminal", "AU", "1.65", "0.10", "0.5", ["In person"], CHECKED, "stripe.com/au/pricing"),
-    checked("Stripe Terminal", "NZ", "2.6", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/nz/pricing"),
+    checked("Stripe Terminal", "AU", "1.65", "0.10", "0.5", ["In person"], CHECKED, "stripe.com/au/payments/pricing"),
+    checked("Stripe Terminal", "NZ", "2.6", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/nz/payments/pricing"),
 
     checked("Stripe", "GB", "1.5", "0.20", "0.5", ["UK standard cards online", "Premium UK cards 2.8% + 20p", "EEA cards 2.5% + 20p", "International cards 3.15% + 20p"], CHECKED, "stripe.com/gb/pricing"),
-    checked("Stripe", "IE", "1.5", "0.25", "0.5", ["Standard EEA cards online"], CHECKED, "stripe.com/ie/pricing"),
-    checked("Stripe", "US", "2.9", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/us/pricing"),
+    checked("Stripe", "IE", "1.5", "0.25", "0.5", ["Standard EEA cards online"], CHECKED, "stripe.com"),
+    checked("Stripe", "US", "2.9", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/pricing"),
     checked("Stripe", "CA", "2.9", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/ca/pricing"),
-    checked("Stripe", "AU", "1.65", "0.30", "0.5", ["Standard domestic cards online"], CHECKED, "stripe.com/au/pricing"),
-    checked("Stripe", "NZ", "2.65", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/nz/pricing"),
+    checked("Stripe", "AU", "1.65", "0.30", "0.5", ["Standard domestic cards online"], CHECKED, "stripe.com/au/payments/pricing"),
+    checked("Stripe", "NZ", "2.65", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/nz/payments/pricing"),
 
     checked("SumUp", "GB", "1.69", "0", "0.5", ["In person", "The rate for AmEx, premium, credit and non-EU cards", "Payment links and invoices 2.5%"], CHECKED, "sumup.com/en-gb/pricing"),
     checked("SumUp", "IE", "1.69", "0", "0.5", ["In person"], CHECKED, "sumup.com/en-ie/pricing"),
-    checked("SumUp", "US", "2.6", "0.10", "0.5", ["In person", "Online 3.5% + $0.15"], CHECKED, "sumup.com/en-us/pricing"),
-    checked("SumUp", "CA", "2.5", "0", "0.5", ["In person, credit cards", "Debit cards 0.9%"], CHECKED, "sumup.com/en-ca/pricing"),
-    checked("SumUp", "AU", "1.4", "0", "0.5", ["In person", "Payment links 2.1%"], CHECKED, "sumup.com/en-au/pricing"),
+    checked("SumUp", "US", "2.6", "0.10", "0.5", ["In person", "Online 3.5% + $0.15"], CHECKED, "sumup.com/en-us/credit-card-processing-fees"),
+    checked("SumUp", "CA", "2.5", "0", "0.5", ["In person, credit cards", "Debit cards 0.9%"], CHECKED, "sumup.com"),
+    checked("SumUp", "AU", "1.4", "0", "0.5", ["In person", "Payment links 2.1%"], CHECKED, "sumup.com"),
     checked("SumUp", "NZ", "1.7", "0", "0.5", ["In person, domestic cards", "International cards 2.5%"], CHECKED_17, "sumup.com/en-nz/solo-card-reader"),
 
     // (Square: checked 2026-11-17 on its own pages; it does not sell in New Zealand.)
@@ -209,10 +209,10 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
 
     checked("Shopify Payments", "GB", "2", "0.25", "0.5", ["Basic plan, online", "In person 1.7%"], CHECKED, "shopify.com/uk/pricing"),
     checked("Shopify Payments", "IE", "2", "0.25", "0.5", ["Basic plan, online", "In person 1.7%"], CHECKED, "shopify.com/ie/pricing"),
-    checked("Shopify Payments", "US", "2.9", "0.30", "0.5", ["Basic plan, online", "In person 2.6% + $0.10"], CHECKED, "shopify.com/pricing"),
-    checked("Shopify Payments", "CA", "2.8", "0.30", "0.5", ["Basic plan, online", "In person 2.6%"], CHECKED, "shopify.com/ca/pricing"),
+    checked("Shopify Payments", "US", "2.9", "0.30", "0.5", ["Basic plan, online", "In person 2.6% + $0.10"], CHECKED, "shopify.com"),
+    checked("Shopify Payments", "CA", "2.8", "0.30", "0.5", ["Basic plan, online", "In person 2.6%"], CHECKED, "shopify.ca/pricing"),
     checked("Shopify Payments", "AU", "1.7", "0.30", "0.5", ["Basic plan, online", "In person 1.85%"], CHECKED, "shopify.com/au/pricing"),
-    checked("Shopify Payments", "NZ", "2.65", "0.30", "0.5", ["Basic plan, online", "In person 1.8%"], CHECKED, "shopify.com/nz/pricing"),
+    checked("Shopify Payments", "NZ", "2.65", "0.30", "0.5", ["Basic plan, online", "In person 1.8%"], CHECKED, "shopify.co.nz/pricing"),
 
     // (PayPal Point of Sale: Zettle's name in the US, before PayPal so a card named after it takes its own row; checked 2026-11-17.)
     notAvailable("PayPal Point of Sale", "GB", "In the UK it is Zettle, which has its own row"),
@@ -223,11 +223,11 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     notAvailable("PayPal Point of Sale", "NZ"),
 
     checked("PayPal", "GB", "2.9", "0.30", "1", ["UK commercial transactions"], CHECKED, "paypal.com/uk/business/paypal-business-fees"),
-    checked("PayPal", "IE", "3.4", "0.35", "1", ["Commercial transactions"], CHECKED, "paypal.com/ie/business/paypal-business-fees"),
-    checked("PayPal", "US", "3.49", "0.49", "1", ["PayPal Checkout"], CHECKED, "paypal.com/us/business/paypal-business-fees"),
-    checked("PayPal", "CA", "2.9", "0.30", "1", ["Commercial transactions"], CHECKED, "paypal.com/ca/business/paypal-business-fees"),
-    checked("PayPal", "AU", "2.9", "0.30", "1", ["Commercial transactions"], CHECKED, "paypal.com/au/business/paypal-business-fees"),
-    checked("PayPal", "NZ", "3.4", "0.45", "1", ["Commercial transactions"], CHECKED, "paypal.com/nz/business/paypal-business-fees"),
+    checked("PayPal", "IE", "3.4", "0.35", "1", ["Commercial transactions"], CHECKED, "paypal.com/ie/webapps/mpp/merchant-fees"),
+    checked("PayPal", "US", "3.49", "0.49", "1", ["PayPal Checkout"], CHECKED, "paypal.com/us/webapps/mpp/merchant-fees"),
+    checked("PayPal", "CA", "2.9", "0.30", "1", ["Commercial transactions"], CHECKED, "paypal.com/ca/business/fees"),
+    checked("PayPal", "AU", "2.9", "0.30", "1", ["Commercial transactions"], CHECKED, "paypal.com/au/webapps/mpp/merchant-fees"),
+    checked("PayPal", "NZ", "3.4", "0.45", "1", ["Commercial transactions"], CHECKED, "paypal.com"),
 
     checked("Etsy", "GB", "10.98", "0.35", "0", ["Transaction fee 6.5%", "Payment processing 4% + 20p", "Regulatory operating fee 0.48%", "Plus VAT", "Listing fee $0.20 (£0.15), renewed with each sale", AT_HMRC_RATE], CHECKED_14, "etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202"),
     checked("Etsy", "IE", "10.5", "0.48", "0", ["Transaction fee 6.5%", "Payment processing 4% + €0.30", "Plus VAT", "Listing fee $0.20 (€0.18), renewed with each sale", AT_HMRC_RATE], CHECKED_14, "etsy.com/legal/fees, Etsy Payments Policy"),
@@ -236,7 +236,7 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Etsy", "AU", "9.5", "0.55", "0", ["Transaction fee 6.5%", "Payment processing 3% + A$0.25 (4% on international orders)", "Listing fee $0.20 (A$0.30), renewed with each sale", AT_HMRC_RATE], CHECKED_14, "etsy.com/legal/fees, Etsy Payments Policy"),
     checked("Etsy", "NZ", "9.5", "0.66", "0", ["Transaction fee 6.5%", "Payment processing 3% + NZ$0.30 (4% on international orders)", "Listing fee $0.20 (NZ$0.36), renewed with each sale", AT_HMRC_RATE], CHECKED_14, "etsy.com/legal/fees, Etsy Payments Policy"),
 
-    checked("Amazon Handmade", "GB", "12", "0", "0", ["Referral fee"], CHECKED, "sell.amazon.co.uk/programs/handmade"),
+    checked("Amazon Handmade", "GB", "12", "0", "0", ["Referral fee"], CHECKED, "services.amazon.co.uk/handmade"),
     notAvailable("Amazon Handmade", "IE"),
     checked("Amazon Handmade", "US", "15", "0", "0", ["Referral fee", "At least $0.30 an item"], CHECKED_17, "sell.amazon.com/programs/handmade"),
     checked("Amazon Handmade", "CA", "15", "0", "0", ["Referral fee"], CHECKED_17, "sell.amazon.ca/programs/handmade"),

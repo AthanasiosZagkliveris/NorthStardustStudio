@@ -31,10 +31,11 @@ describe("the sources checked again each night", () => {
         expect(page(feePageOf("etsy.com/legal/fees, Etsy Payments Policy"))).toBe("etsy.com/legal/fees");
         expect(page(feePageOf("support.rover.com 205385304"))).toBe("support.rover.com/hc/en-us/articles/205385304");
         expect(page(feePageOf("ebay.co.uk help 4809"))).toBe("www.ebay.co.uk/help/selling/fees-credits-invoices/selling-fees?id=4809");
-        expect(feePageOf("fiverr.com, Fiverr's own guide")).toBe("");
+        expect(page(feePageOf("fiverr.com, Fiverr's own guide"))).toBe("fiverr.com");
+        expect(feePageOf("TikTok Shop seller notice, via ChannelX 12/2025")).toBe("");
         // (The busiest payment pages, Stripe's, Shopify's, PayPal's and SumUp's, by their address in each country.)
-        expect(rows.find(row => row.key === "fee|Stripe|NZ")?.urls.map(page)).toEqual(["stripe.com/nz/pricing"]);
-        expect(rows.find(row => row.key === "fee|PayPal|CA")?.urls.map(page)).toEqual(["paypal.com/ca/business/paypal-business-fees"]);
+        expect(rows.find(row => row.key === "fee|Stripe|NZ")?.urls.map(page)).toEqual(["stripe.com/nz/payments/pricing"]);
+        expect(rows.find(row => row.key === "fee|PayPal|CA")?.urls.map(page)).toEqual(["paypal.com/ca/business/fees"]);
     });
 
     it("reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages", () => {
