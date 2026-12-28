@@ -529,7 +529,7 @@ His words: "Even if there are unsold, they could gift them and that way promote 
 - **Review:** the same warning, in the second look, opens the Offering's Delivery.
 - **Make the products:** a routine card says what the expected sales take, where it differs from what the card makes by one or more: "The expected sales take about N a month in the first year: about H hours a week." (H from the card's own hours a unit).
 - **Business Plan:** a Stock table under Operations, a row for each year: Made, Sold, Given away (only where something is), In stock at the end.
-- **Lumen:** 16 throws at the opening, the cards make 5 a week; in the first year (to March 2026) 260 made, 149 sold, 126 left: the stock grows, so the warning shows. These are what the cards make beyond the founders' own estimate of sales, never a forecast of unsold throws.
+- **Lumen:** 16 throws at the opening, the cards make 5 a week; in the first year (to March 2026) 260 made, 150 sold, 126 left: the stock grows, so the warning shows. These are what the cards make beyond the founders' own estimate of sales, never a forecast of unsold throws.
 - Checks: `stockLine.test.ts`, `ReviewItems.test.ts`, the documents' tests, the golden figures.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
