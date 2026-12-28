@@ -1285,6 +1285,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
+
     .carousel-rail .carousel-rail-back {
 
         margin: 0 !important;
@@ -1765,4 +1766,24 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 }
 
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+    /* (A row that scrolls sideways cuts what stands outside it up and down, so it is --press-area tall round its bullets: each bullet's press area
+       (press-area.css, Design 2 s4 "A touch screen") whole inside it; the row's margins take the extra back, so the band and the bullets stand where
+       they stood.) */
+    .carousel-rail .bullet-rail-list,
+    .carousel-rail.carousel-rail-tab .bullet-rail-list {
+
+        --rail-row-room: max(0px, (var(--press-area) - 16px) / 2 - var(--rail-dot-overhang, 3px));
+
+        padding-block: calc(var(--rail-dot-overhang, 3px) + var(--rail-row-room));
+        margin-block: calc(-1 * var(--rail-row-room));
+
+    }
+
+    }
 }

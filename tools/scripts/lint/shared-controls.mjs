@@ -25,7 +25,7 @@ const CONTROLS = {
     "option-picker-option": ["option-picker.css", "menu-option.css"],
     "menu-option": ["menu-option.css"],
     "remove-button": ["remove-button.css"],
-    "radio-choice-option": ["radio-choice.css"],
+    "radio-choice-option": ["radio-choice.css", "press-area.css"],
     "tab-list-tab": ["tab-list.css"],
     "day-button": ["day-button.css"],
     "choice-card": ["choice-card.css"],

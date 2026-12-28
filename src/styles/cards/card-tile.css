@@ -96,13 +96,20 @@ button.card-tile-symbol {
 
 }
 
-/* Its click area: 24px square, centred on the 12px circle, drawn by nothing. */
+/* Its press area, drawn by nothing: the press size (24px with a mouse, 44px on a touch screen; Design 2 s6), centred on the 12px circle; circles 24px apart share
+   theirs, each keeping 12px either side (walk rows press-area-each). */
 button.card-tile-symbol::before {
 
     content: "";
 
     position: absolute;
-    inset: -6px;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, var(--press-area));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
 
 }
 

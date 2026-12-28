@@ -10,6 +10,7 @@ export default function CellRemoveButton({ className, ...rest }: ButtonHTMLAttri
     return (
         <button type="button" {...rest} className={"cell-remove" + (className ? " " + className : "")}>
             ×
+            <span className="press-area" aria-hidden="true" />
         </button>
     );
 }

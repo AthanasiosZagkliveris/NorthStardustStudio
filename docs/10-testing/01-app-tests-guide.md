@@ -4549,7 +4549,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - is an ordered list, one item a line, in order
   - puts a line's badge at the end of the same line, after its text
 
-#### NumberedListInput.test.tsx (5)
+#### NumberedListInput.test.tsx (7)
 
 - **NumberedListInput's origins: where each line came from** (5)
   - keeps every line where it was while one is typed into
@@ -4557,6 +4557,9 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - drops a line removed by Backspace, and moves the ones under it up
   - follows a line dragged to another place
   - draws each line's own end and placeholder where asked, and only the first placeholder where not
+- **NumberedListInput's press area (Design 2 s6; owner, 2026-12-28)** (2)
+  - gives a press on the box's ground to the nearest line's words
+  - leaves a press on a line's number to the number (it drags the line)
 
 #### numberInput.test.ts (16)
 
