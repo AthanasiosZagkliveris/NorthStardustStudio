@@ -4,7 +4,7 @@
  * Sales, the Capacity & Delivery card, the Business Plan and the Review read this one line.
  */
 import type { BusinessActivityValue, BusinessCapabilityValue, StrategyMonthValue } from "../answers/AnswerUtils.ts";
-import { madeByTheOpening, type OpeningPlace } from "../capability/openingStock.ts";
+import { madeByTheOpening, madeEachMonth, type OpeningPlace } from "../capability/openingStock.ts";
 import { productionAllowed, productionMakes } from "../capability/production.ts";
 import { monthIndexOf } from "./CalculatedLines.ts";
 import { streamVolumes } from "./revenue.ts";
@@ -78,21 +78,44 @@ function madeAfterOpening(input: StockLineInput, cards: readonly BusinessActivit
     const { capability, planStart, length } = input;
     const made = new Array<number>(length).fill(0);
     const unitOf = (card: BusinessActivityValue) => capability.offering.resources.find(slot => slot.id === card.production?.unitId);
-    const routine = cards.filter(card => !card.completed && card.timing === "routine").flatMap(card => {
+    // (A routine card counts in the months it runs, also one whose End date has passed: it made then (the sales plan's D2).)
+    const isoOfDay = (day: number) => new Date(day * 86_400_000).toISOString().slice(0, 10);
+    const planEnd = monthDays(planStart, length - 1)[1] - 1;
+    const routine = cards.filter(card => card.timing === "routine" && (!card.completed || dayOf(card.endDate) !== null)).flatMap(card => {
         const makes = productionMakes(card, unitOf(card), capability.openingHours);
-        return makes && makes.perMonth !== null ? [{ card, perMonth: makes.perMonth }] : [];
+        if (!makes || makes.perMonth === null) {
+            return [];
+        }
+        // (THE TASKBOOK'S OWN MONTHS (D2): what the hours it lays make each month, after leave, holidays and the changes; the card's month where it lays none.)
+        const from = Math.max(openingDay, dayOf(card.startDate) ?? openingDay);
+        const to = Math.min(planEnd, dayOf(card.endDate) ?? planEnd);
+        const laid = to >= from ? madeEachMonth(capability, card, isoOfDay(from), isoOfDay(to), date => monthIndexOf(date, planStart), input.opening?.place) : null;
+        return [{ card, perMonth: makes.perMonth, laid }];
     });
     for (let index = 0; index < length; index++) {
         const [first, next] = monthDays(planStart, index);
         if (next <= openingDay || routine.length === 0) {
             continue;
         }
-        const steps = routine.map(({ card, perMonth }) => {
+        // (CARDS IN TURN (D2): a card that runs before or after the month makes nothing in it and is no step of that month's making. Cards whose days in the
+        // month overlap are steps of one making, the slowest setting it; cards one after another add up, so making that changes over the year, one card a
+        // period, counts each period's own.)
+        const steps = routine.flatMap(({ card, perMonth, laid }) => {
             const from = Math.max(first, openingDay, dayOf(card.startDate) ?? first);
             const to = Math.min(next, (dayOf(card.endDate) ?? next - 1) + 1);
-            return to > from ? perMonth * (to - from) / (next - first) : 0;
+            return to > from ? [{ from, to, part: laid ? laid.get(index) ?? 0 : perMonth * (to - from) / (next - first) }] : [];
+        }).sort((a, b) => a.from - b.from);
+        const groups: { to: number; parts: number[] }[] = [];
+        steps.forEach(step => {
+            const last = groups[groups.length - 1];
+            if (last && step.from < last.to) {
+                last.parts.push(step.part);
+                last.to = Math.max(last.to, step.to);
+            } else {
+                groups.push({ to: step.to, parts: [step.part] });
+            }
         });
-        made[index] = Math.min(...steps);
+        made[index] = groups.reduce((sum, group) => sum + Math.min(...group.parts), 0);
     }
     // (One-off cards: each ready when it ends; several ending in one month are steps of one batch, the fewest.)
     const batches = new Map<number, number[]>();

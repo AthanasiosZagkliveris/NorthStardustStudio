@@ -28,7 +28,9 @@ import {
     usefulLifeOf,
     amortisationOfCostOption
 } from "../GlobalSettings.ts";
-import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
+import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingSplit } from "../DemandCapacity.ts";
+import { eventRuns } from "./eventSales.ts";
+import { planMonth } from "./period.ts";
 import { productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
 import { peopleASession } from "../capability/activityHours.ts";
 import { openingStock } from "../capability/openingStock.ts";
@@ -264,8 +266,22 @@ const OVERHEAD_GROUPS: readonly string[] = ["property-vehicles-facilities", "pre
  * A FEE FOLLOWS WHERE THEY PAY (owner, 2026-11-17 09:09, option (a)): given the subchannels a fee of their own covers (`paying`), the part is what the Offering's
  * customers pay at those subchannels (offeringPayingRevenue) -- a commission keeps the part its Customer Sources make there.
  */
-export function revenueFractions(lineId: string, offeringIds: readonly string[], engagement: BusinessEngagementValue | undefined, revenuePage: FinancialSustainabilityValue, paying?: ReadonlySet<string>): Record<string, number> {
-    const whole = Object.fromEntries(offeringIds.map(id => [id, 1]));
+export function revenueFractions(lineId: string, offeringIds: readonly string[], engagement: BusinessEngagementValue | undefined, revenuePage: FinancialSustainabilityValue, paying?: ReadonlySet<string>, eventsAYear = 1): Record<string, number> {
+    const parts = revenueParts(lineId, offeringIds, engagement, revenuePage, paying, eventsAYear);
+    return Object.fromEntries(Object.entries(parts).map(([id, part]) => [id, part.ordinary * (1 - part.eventShare) + part.event * part.eventShare]));
+}
+
+/** The part of each Offering's revenue a cost is charged on (revenueFractions), in an ordinary month's sales and in an event's (D9). */
+export function revenueParts(
+    lineId: string,
+    offeringIds: readonly string[],
+    engagement: BusinessEngagementValue | undefined,
+    revenuePage: FinancialSustainabilityValue,
+    paying?: ReadonlySet<string>,
+    /** The events' runs in a year (eventRuns' perYear). */
+    eventsAYear = 1
+): Record<string, MonthShare> {
+    const whole: Record<string, MonthShare> = Object.fromEntries(offeringIds.map(id => [id, { ordinary: 1, event: 1, eventShare: 0 }]));
     if (!engagement) {
         return whole;
     }
@@ -278,20 +294,57 @@ export function revenueFractions(lineId: string, offeringIds: readonly string[],
     if (keys.length === 0) {
         return whole;
     }
-    const byChannel = paying ? offeringPayingRevenue(engagement.demand, revenuePage.streams, engagement.segments, paying) : offeringChannelRevenue(engagement.demand, revenuePage.streams, channels);
+    if (paying) {
+        // (EACH SALE PAYS WHERE IT IS MADE (D9): the part paid at the fee's subchannels, in an ordinary month and in an event's.)
+        const split = offeringPayingSplit(engagement.demand, offeringIds, engagement.segments, paying, eventsAYear);
+        const part = (shares: Record<string, number> | undefined) => Math.min(1, keys.reduce((sum, key) => sum + (shares?.[key] ?? 0), 0));
+        if (!offeringIds.some(id => part(split[id]?.ordinary) > 0 || part(split[id]?.event) > 0)) {
+            return whole;
+        }
+        return Object.fromEntries(offeringIds.map(id => [id, { ordinary: part(split[id]?.ordinary), event: part(split[id]?.event), eventShare: split[id]?.eventShare ?? 0 }]));
+    }
+    const byChannel = offeringChannelRevenue(engagement.demand, revenuePage.streams, channels);
     const total = offeringMonthlyRevenue(engagement.demand, revenuePage.streams);
     const through = Object.fromEntries(offeringIds.map(id => [id, keys.reduce((sum, key) => sum + (byChannel[id]?.[key] ?? 0), 0)]));
     if (!offeringIds.some(id => through[id] > 0)) {
         return whole;
     }
-    return Object.fromEntries(offeringIds.map(id => [id, (total[id] ?? 0) > 0 ? Math.min(1, through[id] / total[id]) : 0]));
+    return Object.fromEntries(offeringIds.map(id => {
+        const share = (total[id] ?? 0) > 0 ? Math.min(1, through[id] / total[id]) : 0;
+        return [id, { ordinary: share, event: share, eventShare: 0 }];
+    }));
+}
+
+/** The part of an Offering's revenue a cost is charged on (revenueFractions): in an ordinary month's sales, and in an event's. */
+interface MonthShare {
+    ordinary: number;
+    event: number;
+    /** The events' part of an average month's sales. */
+    eventShare: number;
+}
+
+/** A month's part (MonthShare): the event's sales that month at the event's part, the rest at the ordinary part. */
+export function monthPart(share: MonthShare | undefined, flow: { units: number[]; eventUnits: number[] }, index: number): number {
+    if (!share) {
+        return 0;
+    }
+    const units = flow.units[index] ?? 0;
+    const atEvent = units > 0 ? Math.min(1, (flow.eventUnits[index] ?? 0) / units) : 0;
+    return share.ordinary * (1 - atEvent) + share.event * atEvent;
 }
 
 /** An offering's revenue, units and orders, month by month, from its revenue streams. */
 function offeringFlows(page: FinancialSustainabilityValue, start: StrategyMonthValue) {
-    const flows = new Map<string, { revenue: number[]; units: number[]; orders: number[] }>();
+    const flows = new Map<string, { revenue: number[]; units: number[]; orders: number[]; eventUnits: number[] }>();
     page.streams.forEach(stream => {
-        const flow = flows.get(stream.offeringId) ?? { revenue: zeros(), units: zeros(), orders: zeros() };
+        const flow = flows.get(stream.offeringId) ?? { revenue: zeros(), units: zeros(), orders: zeros(), eventUnits: zeros() };
+        // (An event's units in the months it runs (S7): the sales its place makes, which pay that place's fees (D9).)
+        (stream.dated ?? []).forEach(entry => {
+            const index = (planMonth(start, entry.month) ?? 0) - 1;
+            if (index >= 0 && index < MODEL_MONTHS) {
+                flow.eventUnits[index] += entry.volume;
+            }
+        });
         const earned = streamRevenue(stream, start).earned;
         const volumes = streamVolumes(stream, start);
         const perOrder = Math.max(1, parseDecimal(stream.itemsPerOrder) ?? 1);
@@ -311,6 +364,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     const start = foundation.planStart;
     const notes: string[] = [];
     const flows = offeringFlows(input.revenuePage, start);
+    const eventsAYear = eventRuns(capability).perYear;
     const context: NatureContext = {
         openingDate,
         capitalisationLimit: capitalisationLimitOf(settings, input.country ?? ""),
@@ -388,7 +442,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     percentCounted.forEach(line => {
         const ids = line.offeringIds.length > 0 && !line.offeringIds.includes("*") ? line.offeringIds : [...flows.keys()];
         // (A rate of each Offering's own revenue: never shared out between them, owner, 2026-11-15 15:32.)
-        const shares = revenueFractions(line.id, ids, input.engagement, input.revenuePage, feeIds.has(line.id) ? paying : undefined);
+        const shares = revenueParts(line.id, ids, input.engagement, input.revenuePage, feeIds.has(line.id) ? paying : undefined, eventsAYear);
         const active = activeMonths(line, start);
         const table = channelFeeRowFor(line.name, settings.channelFees, input.country ?? "");
         // (The tax a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
@@ -412,12 +466,11 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const byOffering: Record<string, number[]> = {};
         ids.forEach(id => {
             const flow = flows.get(id);
-            const share = shares[id] ?? 0;
             if (flow) {
                 const own = byOffering[id] ??= zeros();
                 for (let index = 0; index < MODEL_MONTHS; index++) {
                     if (active[index]) {
-                        const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                        const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * monthPart(shares[id], flow, index);
                         values[index] += amount;
                         own[index] += amount;
                     }
@@ -435,7 +488,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         .forEach(card => {
             const row = channelFeeRowFor(card.name, settings.channelFees, input.country ?? "")!;
             const ids = card.offeringIds.length > 0 && !card.offeringIds.includes("*") ? card.offeringIds : [...flows.keys()];
-            const shares = revenueFractions(card.id, ids, input.engagement, input.revenuePage, feeIds.has(card.id) ? paying : undefined);
+            const shares = revenueParts(card.id, ids, input.engagement, input.revenuePage, feeIds.has(card.id) ? paying : undefined, eventsAYear);
             const active = activeMonths({ startDate: card.startDate, endDate: card.endDate } as CostLine, start);
             const taxed = feeTaxFactor(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
             const percent = ((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed;
@@ -456,7 +509,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                     const own = byOffering[id] ??= zeros();
                     for (let index = 0; index < MODEL_MONTHS; index++) {
                         if (active[index]) {
-                            const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * (shares[id] ?? 0);
+                            const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * monthPart(shares[id], flow, index);
                             values[index] += amount;
                             own[index] += amount;
                         }
@@ -477,17 +530,17 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const marketplaces = engagement.segments.flatMap(segment => segment.channels)
             .filter(channel => channel.category.trim() === MARKETPLACE_CHANNEL_CATEGORY && channel.name.trim() !== "");
         const names = [...new Set(marketplaces.map(channel => channel.name.trim()))];
-        const byPlace = names.length > 0 ? offeringPayingRevenue(engagement.demand, input.revenuePage.streams, engagement.segments, paying) : {};
+        // (EACH SALE PAYS WHERE IT IS MADE (D9): the marketplace's part of an ordinary month's sales and of an event's, offeringPayingSplit.)
+        const split = names.length > 0 ? offeringPayingSplit(engagement.demand, [...flows.keys()], engagement.segments, paying, eventsAYear) : {};
         names.forEach(name => {
             const row = channelFeeRowFor(name, settings.channelFees, input.country ?? "");
             if (!row) {
                 return;
             }
             const key = MARKETPLACE_CHANNEL_CATEGORY + "\u0001" + name;
-            const shareOf = (offeringId: string) => {
-                const places = byPlace[offeringId] ?? {};
-                const whole = Object.entries(places).filter(([place]) => !place.startsWith("Direct Payment\u0001")).reduce((sum, [, amount]) => sum + amount, 0);
-                return whole > 0 ? (places[key] ?? 0) / whole : 0;
+            const shareOf = (offeringId: string): MonthShare | undefined => {
+                const entry = split[offeringId];
+                return entry ? { ordinary: entry.ordinary[key] ?? 0, event: entry.event[key] ?? 0, eventShare: entry.eventShare } : undefined;
             };
             const taxed = feeTaxFactor(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
             const taxNote = feeTaxNote(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
@@ -506,10 +559,10 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 const byOffering: Record<string, number[]> = {};
                 flows.forEach((flow, offeringId) => {
                     const share = shareOf(offeringId);
-                    if (share > 0) {
+                    if (share && (share.ordinary > 0 || share.event > 0)) {
                         const own = byOffering[offeringId] ??= zeros();
                         for (let index = 0; index < MODEL_MONTHS; index++) {
-                            const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                            const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * monthPart(share, flow, index);
                             values[index] += amount;
                             own[index] += amount;
                         }
@@ -529,8 +582,8 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 const share = shareOf(offeringId);
                 const own = itemsBy[offeringId] = zeros();
                 for (let index = 0; index < MODEL_MONTHS; index++) {
-                    items[index] += flow.units[index] * share;
-                    own[index] += flow.units[index] * share;
+                    items[index] += flow.units[index] * monthPart(share, flow, index);
+                    own[index] += flow.units[index] * monthPart(share, flow, index);
                 }
             });
             const first = items.findIndex(count => count > 0.0001);
