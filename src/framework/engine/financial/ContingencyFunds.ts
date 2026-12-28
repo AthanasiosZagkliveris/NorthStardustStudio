@@ -19,7 +19,7 @@ import { settingNumber, targetReserveMonthsOf, type GlobalSettingsValue } from "
       It is the base of the contingency.
     - F2 The Startup Contingency Fund: usually 10 to 20% of that budget, already held when operations start.
     - F6 Cash to raise before the opening: the budget + the Startup Contingency + the cash for opening inventory, which is added after the contingency
-      calculation as a flat line outside its base.
+      calculation as a flat line outside its base; and the deposits and the prepaid expenses (paid before the opening for the time after it), outside it too.
     - F3 The Operational Contingency Fund: after the launch, each month 3 to 5% of OpEx is added on top of the startup fund until the total equals the target
       reserve months of OpEx (3 by default, a setting). The contribution is a cash set-aside, not an expense.
     - F4 Months to reach the target = (target months x monthly OpEx - startup fund) / (rate x monthly OpEx); zero if the startup fund already equals it.
@@ -76,7 +76,7 @@ export function contingencyFunds(
     const schedule = preOperationalSchedule(lines, context, chosen);
     const startupRate = settingNumber(settings.startupContingencyRate) ?? 0;
     const startupFund = round(schedule.total * startupRate / 100);
-    const cashToRaise = round(schedule.total + startupFund + schedule.openingInventory + schedule.deposits);
+    const cashToRaise = round(schedule.total + startupFund + schedule.openingInventory + schedule.deposits + schedule.paidAhead);
 
     const monthlyOpEx = monthlyOpExOf(lines, context, chosen, calculated);
     const targetMonths = targetReserveMonthsOf(settings);
@@ -160,7 +160,8 @@ export function launchNeedOf(
                 { name: "Pre-Operating Expenses", amount: funds.schedule.preOperating },
                 { name: "Startup Contingency Fund (" + funds.startupRate + "%)", amount: funds.startupFund },
                 { name: "Opening inventory", amount: funds.schedule.openingInventory },
-                { name: "Deposits", amount: funds.schedule.deposits }
+                { name: "Deposits", amount: funds.schedule.deposits },
+                { name: "Prepaid expenses", amount: funds.schedule.paidAhead }
             ]
         }
     };

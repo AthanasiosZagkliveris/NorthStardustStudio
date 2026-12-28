@@ -2,8 +2,8 @@
  * PRODUCTION ON AN ACTIVITY CARD (owner, 2026-12-20 03:58 UTC+2, "Resources that run by themselves" s7; rebuilt on his go 2026-12-22 03:29 UTC+2,
  * "Production activity cards: improvement plan"): a Production activity names the Unit its runs take (a machine, a device, a booked room or a space), the
  * Unit's hours for the card's period beside it, more of the same Unit or helper machines in further rows, and the Inputs each unit uses up. The machine's own
- * card holds how it works (`machine`): what it uses an hour, who works it and its Production rate for each Offering. What a card makes is whole runs only,
- * except a run longer than the hours it has, which gives a steady flow.
+ * card holds how it works (`machine`): what it uses an hour, who works it and its Production rate for each Offering. A machine's Hrs make whole runs only,
+ * except a run longer than the hours it has, which gives a steady flow; work by hand carries over, so its people's hours make a steady share.
  */
 import { activityHoursPeriod, routineMonthFactor } from "./activityHours.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
@@ -244,7 +244,7 @@ const runsIn = (hours: number, runHours: number): number => runHours > hours + 1
  * A one-off's period is the whole card ("in all"), so it has no month figure. (The plan's rule 10.)
  * - A Unit with Hrs: the whole runs of each row of the Unit (another of the same Unit is a row of its own), added up; helpers add nothing. An older card
  *   with one row and no machine facts counts its Qty, as before.
- * - A hand machine: each person's whole runs in their Hrs, added up; a crew's runs are the Team's hours over the crew.
+ * - A hand machine: its people's Hrs over the run, a steady share (work by hand carries over to the next period); a crew's are the Team's hours over the crew.
  * - A machine that needs no one and nothing (fermenting crocks): busy the whole period, a steady flow, times its Qty.
  */
 export function productionMakes(
@@ -282,9 +282,10 @@ export function productionMakes(
             return null;
         }
         const crew = unit.machine?.works === "crew" ? positive(unit.machine.crew) ?? 1 : 1;
-        runs = crew > 1
-            ? runsIn(people.reduce((sum, value) => sum + value, 0) / crew, rate.hours)
-            : people.reduce((sum, value) => sum + runsIn(value, rate.hours), 0);
+        // (Work by hand carries on where it stopped: a throw half woven on Friday is finished on Monday, so the people's hours make a steady share, never only
+        // whole runs a week. Lumen's 38:30 and 29:30 a week make 5.67 throws, about 24 a month, not 5 and 21 (owner, 2026-12-28: "Check Sales Forecast and
+        // Capacity & Delivery"; Questions 19 s4.26, rule 10).)
+        runs = people.reduce((sum, value) => sum + value, 0) / crew / rate.hours;
     }
     const perPeriod = Math.round(runs * rate.units * count * 100) / 100;
     const perMonth = activity.timing === "one-off" ? null : Math.round(perPeriod * routineMonthFactor(activity, openingHours) * 100) / 100;

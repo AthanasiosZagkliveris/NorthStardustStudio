@@ -104,7 +104,9 @@ function cutWords(words: HTMLElement | null) {
     if (!words || words.children.length > 0 || words.clientHeight === 0) {
         return;
     }
-    const fits = () => words.scrollHeight <= words.clientHeight + 1;
+    // (Its rows and its width both: a whole word with the "…" after it can run past the row while the rows still fit, and the line then leans off its
+    // centre; nightly issue 799, sepia at 1366, "4. Confirmation…".)
+    const fits = () => words.scrollHeight <= words.clientHeight + 1 && words.scrollWidth <= words.clientWidth + 1;
     if (fits()) {
         return;
     }

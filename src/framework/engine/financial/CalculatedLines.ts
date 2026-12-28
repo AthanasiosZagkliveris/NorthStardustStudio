@@ -80,8 +80,11 @@ export interface CalculatedResult {
     employerLines: EmployerLine[];
     /** Key-person or health insurance for each employee (OpEx). */
     employeeInsurance: CalculatedLine;
-    /** Channel fees, royalties and partner commissions: Percentage costs, each a calculated COGS line. */
-    percentageLines: (CalculatedLine & { kind: "channel-fee" | "royalty" | "commission" })[];
+    /**
+     * Channel fees, royalties and partner commissions: Percentage costs, each a calculated COGS line; `byOffering`, the same values by the Offering whose
+     * sales pay them, so each Offering's direct cost holds its own fees (Questions 20 s15.2).
+     */
+    percentageLines: (CalculatedLine & { kind: "channel-fee" | "royalty" | "commission"; byOffering: Record<string, number[]> })[];
     /** The assets capitalised, each paid once. */
     assets: CapitalisedAsset[];
     /** Depreciation of the physical assets (non-cash), to OpEx and to COGS. */
@@ -406,18 +409,22 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             return;
         }
         const values = zeros();
+        const byOffering: Record<string, number[]> = {};
         ids.forEach(id => {
             const flow = flows.get(id);
             const share = shares[id] ?? 0;
             if (flow) {
+                const own = byOffering[id] ??= zeros();
                 for (let index = 0; index < MODEL_MONTHS; index++) {
                     if (active[index]) {
-                        values[index] += (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                        const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                        values[index] += amount;
+                        own[index] += amount;
                     }
                 }
             }
         });
-        percentageLines.push({ id: line.id, label: line.name, kind: kindOf(line), values: values.map(round) });
+        percentageLines.push({ id: line.id, label: line.name, kind: kindOf(line), values: values.map(round), byOffering });
     });
 
     /* A PAYMENT SERVICE'S OR A MARKETPLACE'S CARD WITH NO PRICE (owner, 2026-11-15 16:37: "a payment service's fee should reach the forecast through its fee row"): a
@@ -442,17 +449,21 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 notes.push(card.name + ": " + tax);
             }
             const values = zeros();
+            const byOffering: Record<string, number[]> = {};
             ids.forEach(id => {
                 const flow = flows.get(id);
                 if (flow) {
+                    const own = byOffering[id] ??= zeros();
                     for (let index = 0; index < MODEL_MONTHS; index++) {
                         if (active[index]) {
-                            values[index] += (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * (shares[id] ?? 0);
+                            const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * (shares[id] ?? 0);
+                            values[index] += amount;
+                            own[index] += amount;
                         }
                     }
                 }
             });
-            percentageLines.push({ id: card.id, label: card.name, kind: "channel-fee", values: values.map(round) });
+            percentageLines.push({ id: card.id, label: card.name, kind: "channel-fee", values: values.map(round), byOffering });
         });
 
     /* A MARKETPLACE WITH NO FEE CARD (owner, 2026-12-14 10:27 UTC+2: "we need to find a way to calculate the fees per marketplace"): a Marketplace subchannel
@@ -492,16 +503,20 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 note(foreignFeeNote(row, organisationCurrency));
                 note(taxNote);
                 const values = zeros();
+                const byOffering: Record<string, number[]> = {};
                 flows.forEach((flow, offeringId) => {
                     const share = shareOf(offeringId);
                     if (share > 0) {
+                        const own = byOffering[offeringId] ??= zeros();
                         for (let index = 0; index < MODEL_MONTHS; index++) {
-                            values[index] += (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                            const amount = (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                            values[index] += amount;
+                            own[index] += amount;
                         }
                     }
                 });
                 if (values.some(value => value > 0)) {
-                    percentageLines.push({ id: "marketplace-fee:" + name.toLowerCase(), label: name + " fees", kind: "channel-fee", values: values.map(round) });
+                    percentageLines.push({ id: "marketplace-fee:" + name.toLowerCase(), label: name + " fees", kind: "channel-fee", values: values.map(round), byOffering });
                 }
             }
             const plan = marketplacePlan(row.channel, row.country || "GB");
@@ -509,10 +524,13 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 return;
             }
             const items = zeros();
+            const itemsBy: Record<string, number[]> = {};
             flows.forEach((flow, offeringId) => {
                 const share = shareOf(offeringId);
+                const own = itemsBy[offeringId] = zeros();
                 for (let index = 0; index < MODEL_MONTHS; index++) {
                     items[index] += flow.units[index] * share;
+                    own[index] += flow.units[index] * share;
                 }
             });
             const first = items.findIndex(count => count > 0.0001);
@@ -524,7 +542,10 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 return ((Number.isFinite(monthly) ? monthly : 0) + (index === first ? plan.joining ?? 0 : 0)) * taxed;
             });
             note(plan.note);
-            percentageLines.push({ id: "marketplace-plan:" + name.toLowerCase(), label: name + (plan.joining !== undefined && plan.perItem === undefined && plan.monthly === undefined ? " joining fee" : " selling plan"), kind: "channel-fee", values: values.map(round) });
+            // (The plan's cost by the Offerings' items sold there that month; the joining fee by the items of its first month.)
+            const byOffering = Object.fromEntries(Object.entries(itemsBy).map(([id, own]) =>
+                [id, values.map((amount, index) => items[index] > 0.0001 ? amount * own[index] / items[index] : index === first ? amount * own[first] / items[first] : 0)]));
+            percentageLines.push({ id: "marketplace-plan:" + name.toLowerCase(), label: name + (plan.joining !== undefined && plan.perItem === undefined && plan.monthly === undefined ? " joining fee" : " selling plan"), kind: "channel-fee", values: values.map(round), byOffering });
         });
     }
 

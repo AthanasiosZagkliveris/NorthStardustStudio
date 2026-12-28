@@ -347,7 +347,7 @@ export function consolidateCosts(
             const before = lines.length;
             fromCost(
                 id + ":" + key, name + ": " + definition.label.toLowerCase(), origin, sourceLabel,
-                { price: amount, frequency: definition.frequency, frequencyOther: "", unit: key === "handling-pallet" ? "pallet" : "", currency },
+                { price: amount, frequency: definition.frequency, frequencyOther: "", unit: key === "handling-pallet" ? "pallet" : key === "sending-to-customers" ? "order" : "", currency },
                 defaultGroup, offeringIds, "", sourcePath, false, shares
             );
             if (key === "deposit" && lines.length > before) {

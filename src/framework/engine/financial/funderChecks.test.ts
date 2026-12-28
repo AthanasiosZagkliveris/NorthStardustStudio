@@ -42,6 +42,13 @@ describe("the loan's repayments, from the business's own cash", () => {
         expect(loanCover(plan(), months(500, 18), 18)).toEqual({ year: 1, span: "Jun 2026 \u2013 May 2027", short: 1000, noBreakEven: false });
     });
 
+    test("the equipment's wear is no cash: its depreciation is added back to the business's own cash (IAS 7 para 20(b))", () => {
+        // (At 400 a month the first year is 1,200 short; the same costs, 100 a month of them depreciation, leave 500 a month of cash: 6,000, covered.)
+        const worn = months(400, 7).map((month, index) => index + 1 >= 7 ? { ...month, nonCash: 100 } : month);
+        expect(loanCover(plan(), months(400, 7), 7)?.short).toBe(1200);
+        expect(loanCover(plan(), worn, 7)).toEqual({ year: null, span: "", short: 0, noBreakEven: false });
+    });
+
     test("no break even in the plan: not covered", () => {
         expect(loanCover(plan(), months(0, 99), null)?.noBreakEven).toBe(true);
     });
