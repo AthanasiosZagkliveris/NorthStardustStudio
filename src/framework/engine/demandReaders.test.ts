@@ -16,11 +16,11 @@ describe("the typical ranges in a rate's i", () => {
     const buy = { key: "buy", help: "The share of visitors who buy.", placeholder: "e.g. 2" };
     it("gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder", () => {
         const shown = demandFieldShown("marketplace", buy, [{ category: "Website", name: "Online Store" }]);
-        // (Two peer-reviewed studies of shops' own data, a guide with its data years: owner, 2026-12-28, "C - Go on"; Research 1 s2.1.)
-        expect(shown.placeholder).toBe("e.g. 2.5");
+        // (The Zurich survey leads, three studies of shops' own data support it: owner, 2026-12-28 14:36 UTC+2, "Yes"; Research 1 s2.1, the journal rule.)
+        expect(shown.placeholder).toBe("e.g. 2");
         expect(shown.help).toHaveLength(3);
-        expect(shown.help[1]).toBe("Online shops in two studies turned about 2 to 3% of visits into a sale. A guide, from data of 2015 and 2018.");
-        expect(shown.help[2]).toBe("Based on: {shopperIntentPrediction}, {inStoreMarketingConversion}. Retail website design and conversion {websiteDesignConversion}.");
+        expect(shown.help[1]).toBe("About 2 in 100 visits end in a sale. A careful start, from studies of online shops between 2015 and 2022. Change it when you know your own.");
+        expect(shown.help[2]).toBe("Based on: a survey of 369 online shops {onlineRetailerSurvey2022}, {mobileConversionGap}, {shopperIntentPrediction}, {inStoreMarketingConversion}.");
     });
     it("gives a shop's visitors none", () => {
         expect(demandFieldShown("marketplace", buy, [{ category: "In Person", name: "Studio / Shop" }])).toEqual({ help: [buy.help], placeholder: "e.g. 2" });

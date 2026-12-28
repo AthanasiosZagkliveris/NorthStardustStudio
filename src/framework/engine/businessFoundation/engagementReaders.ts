@@ -2,7 +2,7 @@
  * Split out of engagementPage.ts (2026-11-11, the folder report's item 6); that file re-exports what is exported here.
  */
 import { asObject, asText, randomId } from "../answers/Readers.ts";
-import { type DemandValue, asDemandMap } from "../DemandCapacity.ts";
+import { type DemandValue, asDemandMap, withTypicalRates } from "../DemandCapacity.ts";
 import { businessNeedList } from "./foundationPage.ts";
 import { businessChannelCategoryLabel } from "./channelCategories.ts";
 
@@ -852,7 +852,8 @@ export function asBusinessEngagementValue(value: unknown): BusinessEngagementVal
         channelResources.push({ id: asText(link.id) || "channel-resource-" + channelId + "-" + costId, segmentId, channelId, resourceId: costId, actionIds: [], existing: true });
     }
 
-    return { segments, demand: asDemandMap(source.demand), channelResources };
+    // (The online shop's rate filled in where none is typed: withTypicalRates, owner 2026-12-28.)
+    return { segments, demand: withTypicalRates(asDemandMap(source.demand), segments.flatMap(segment => segment.channels)), channelResources };
 
 }
 

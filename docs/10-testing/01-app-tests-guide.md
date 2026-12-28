@@ -2401,7 +2401,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (55)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2470,6 +2470,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **the online shop's rate filled in (owner, 2026-12-28 14:36 UTC+2, "Yes": 2%, explained in the "i", the founder changes it)** (3)
+  - gives a Norwich candle maker's own web shop 2%, so its 900 visitors a month sell about 18
+  - keeps a rate the founder typed, and leaves Etsy, a studio and a landing page empty
+  - fills the web shop's place of a source by place, and leaves the studio's
 
 #### demandReaders.test.ts (11)
 

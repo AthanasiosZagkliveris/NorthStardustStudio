@@ -35,6 +35,16 @@ Two rules apply together.
 - **Still in use.** Recent research still relies on it, and nothing newer replaces it.
 - **Used by officials or universities.** Who uses it, a government body, a regulator or a university, and whether they use it for the figure itself or only for its method.
 
+**A journal's own article page (owner, 2026-12-28 14:36 UTC+2, "Yes").** A peer-reviewed article on its publisher's page counts case by case, when all of these hold:
+
+- It is peer reviewed, and its journal is run by a university or a professional body.
+- Its authors, funding and data years are stated.
+- Its figure is read in the study itself, never from a site that repeats it.
+- What the study was for is named.
+- At least one other study agrees.
+
+Each article accepted this way is listed by its address in `Sources.ts` (`ACCEPTED_ARTICLES`), with the reason. The first: Yuen, Townsend and Tsiros (2026), *Journal of Marketing*, the American Marketing Association's journal.
+
 A source that passes all six can carry a figure. A source that passes only some is shown as a guide, with the reason in its note. Old data can support a figure, but it is never a figure's only source.
 
 **The citation style (owner, 2026-11-04: "create a proper Harvard citation. This cite would be used in the i whenever it is necessary").** Every reference the app shows is written in the **Harvard style** as *Cite Them Right* sets it out (the guide most UK universities teach): in the text, the author and year, "(Gupta et al., 2006)", "(Companies House, 2025)"; in an "i" note and in the reference list, the full reference:
