@@ -4,7 +4,7 @@ import { PRODUCTION_UNIT_GROUPS, bookedHours, utilityUseAMonth } from "../capabi
 import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
-import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
+import { BUSINESS_EXTRAS, PAID_TERMS_GROUPS, paidDays, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
 import { overtimeOf, payAMonth } from "../legal/LegalFigures.ts";
 import { workPlaceOf } from "../legal/PlaceOfWork.ts";
@@ -98,6 +98,8 @@ export interface CostLine {
     cardQuantity?: string;
     /** A Producers & Wholesalers card's Minimum order (X6): the smallest purchase, in units; the forecast buys at least this when a purchase is needed. */
     minimumOrder?: number;
+    /** When the supplier is paid (S1, paidDays): the days its payment moves from the month the cost falls, negative earlier; absent is the same month. */
+    paidDays?: number;
     /** The payment plan of a Per project price: when the money leaves, not what the cost is. */
     paymentPlan?: BusinessPaymentPlan;
     /**
@@ -622,6 +624,12 @@ export function consolidateCosts(
                 const path = [partner.id, "partners-offering-" + partnerKindOf(partner, kind), "section-offering-partners", "capability-offering-capability"];
                 const label = "Offering's Capability → " + (partnerKindOf(partner, kind) === "providers" ? "Suppliers" : "Partners");
                 fromCost(partner.id, partner.name, "offering-capability", label, partner.cost, "offering", partner.offeringIds, partnerHasQuantity(connections, partner.cost) ? partner.quantity : "", path, false, partner.offeringShares, true);
+                // (S1: when this supplier is paid, its own price only; its extras are paid as they fall.)
+                const days = PAID_TERMS_GROUPS.includes(partner.group) ? paidDays(partner) : 0;
+                const own = lines.find(line => line.id === partner.id);
+                if (own && days !== 0) {
+                    own.paidDays = days;
+                }
                 extraLines(partner.id, partner.name, "offering-capability", label, partner.extras, partnerExtraKeys(partner.group, connections), partner.cost.currency, "offering", partner.offeringIds, path, partner.offeringShares, partner.cost);
             });
         });

@@ -64,3 +64,25 @@ describe("NumberedListInput's origins: where each line came from", () => {
     });
 
 });
+
+describe("NumberedListInput's press area (Design 2 s6; owner, 2026-12-28)", () => {
+
+    it("gives a press on the box's ground to the nearest line's words", () => {
+        render(<NumberedListInput label="Items" items={["a", "b"]} onChange={() => undefined} />);
+        const list = document.querySelector(".numbered-list") as HTMLElement;
+        const at = (field: HTMLElement, top: number) => { field.getBoundingClientRect = () => ({ left: 20, right: 200, top, bottom: top + 40, width: 180, height: 40, x: 20, y: top, toJSON: () => ({}) }); };
+        at(line(1), 0);
+        at(line(2), 44);
+        fireEvent.mouseDown(list, { clientX: 100, clientY: 86 });
+        expect(document.activeElement).toBe(line(2));
+        fireEvent.mouseDown(list, { clientX: 100, clientY: 1 });
+        expect(document.activeElement).toBe(line(1));
+    });
+
+    it("leaves a press on a line's number to the number (it drags the line)", () => {
+        render(<NumberedListInput label="Items" items={["a", "b"]} onChange={() => undefined} />);
+        fireEvent.mouseDown(document.querySelector(".numbered-list-number")!);
+        expect(document.activeElement).toBe(document.body);
+    });
+
+});

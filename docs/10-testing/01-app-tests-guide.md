@@ -464,6 +464,16 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
+#### sourcesCheck.test.ts (6)
+
+- **the sources checked again each night** (6)
+  - gives every checked channel fee its provider's own page
+  - reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages
+  - finds a Galway jeweller's Etsy rates as held, and lists a changed rate at once
+  - lists a page that has changed since it was last read, until a person reads it again
+  - leaves a page a machine cannot read to a person once it is due, 90 days after a fee's check
+  - keeps an entry for every reading in the evidence, a page address with each
+
 #### staffPayPeriods.test.ts (8)
 
 - **a Staff card's pay periods** (3)
@@ -1752,12 +1762,12 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **BusinessCapabilityEditor completed activities** (8)
   - files a completed activity under the grey Completed tile, out of its category's list
-  - returns an activity to its category's active list when it is un-ticked, and files one that is ticked under Completed
+  - returns an activity to its category's active list when its End date moves on, and files one Ended on a past date under Completed
   - has no Completed tile while no activity is completed, in Infrastructure and in Offering's Capability
   - lists every completed activity, whichever category it belongs to, as card boxes of the one Completed tile (categories first, in order)
   - gives Offering's Capability a grey Completed tile of its own, like Infrastructure's, and takes the nested Completed box out of its Activities
-  - files an Offering's Capability activity under its Completed tile when it is ticked, and back under Activities when it is un-ticked
-  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its Completed tick, which unfreezes it
+  - files an Offering's Capability activity under its Completed tile when its End date has passed, and back under Activities when it moves on
+  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its End date, which unfreezes it
   - draws the grey of the finished ones from the completed tokens: ground, edge and text
 - **an activity made with "Other…" under a card's Activity status** (2)
   - is the sole founder's, as Performer and Responsibility, and starts when the card does
@@ -1789,7 +1799,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (7)
   - asks each person of its Team for their hours beside their dropdown, for the card's period, and keeps them as typed
   - is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)
-  - a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on
+  - a Routine has no Completed tick: Ended On a date that has passed, it is Completed, its End date the one field it keeps (owner, 2026-12-28 12:01 UTC+2)
   - a Routine Starts with the Opening Date, the Plan Start or On a date (owner, 2026-12-18 10:27 UTC+2), and follows the Opening Date when it moves
   - a One-off has no Completed tick: it is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2)
   - reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves
@@ -1863,10 +1873,10 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the 'i' of a coloured card** (1)
   - is the ground of its surface with a 1.5px stroke and its letter in the darker tint; under the pointer they swap and the stroke goes
 - **the Activity card's rows** (2)
-  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left
+  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; no Completed tick (owner, 2026-12-28)
   - adds a performer's row with the +, repeating the dropdown and the x's column with an x; the + stays on the first row
 - **a finished activity is frozen** (1)
-  - puts every field in a disabled fieldset and leaves the Completed tick outside it
+  - puts every field in a disabled fieldset and leaves its End date outside it, the one thing that can still change
 - **the cards of a resource group** (1)
   - have no fold arrow: a resource, an activity, a partner or a provider card is only ever open
 - **the text and number cells are recessed** (1)
@@ -2164,6 +2174,12 @@ What the business needs to deliver: activities and their hours, people, founders
   - Milestones: a stage row with the + (an x on the ones after), then the amount, percent and date; the total must be 100%
   - unticking keeps nothing hidden on screen, and the card is complete again
 
+#### productionInputs.test.tsx (2)
+
+- **a Production card's Inputs list** (2)
+  - lists each group under its heading with its + New card line, couriers out, a supplier with a material connected listed once as the material
+  - makes a new card from its line, with the Offering ticked, and puts it in the row
+
 #### RentAndBuy.test.tsx (7)
 
 - **a space or a vehicle** (7)
@@ -2346,7 +2362,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the Capability descriptions** (1)
   - give every Capability its own text, and Foundation only its own
 
-#### CardExtras.test.ts (7)
+#### CardExtras.test.ts (9)
 
 - **customs duty and other duties (percent of cost)** (4)
   - are lines of the goods' own kind: the card's price times the rate, per unit like the goods
@@ -2358,6 +2374,9 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the minimum order (X6)** (2)
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
+- **when a supplier is paid (S1)** (2)
+  - 30 days after delivery pays each month's materials a month later, owed meanwhile, and the balance sheet still balances
+  - 14 days after pays part in the next month; On order pays its Weeks to deliver ahead, a prepaid cost meanwhile
 
 #### CostNature.test.ts (22)
 
@@ -2392,7 +2411,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (53)
+#### DemandCapacity.test.ts (55)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2461,8 +2480,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
-- **the limit line** (1)
-  - has no verb to agree with a plural name (owner, 2026-12-28)
+- **the online shop's rate filled in (owner, 2026-12-28 14:36 UTC+2, "Yes": 2%, explained in the "i", the founder changes it)** (3)
+  - gives a Norwich candle maker's own web shop 2%, so its 900 visitors a month sell about 18
+  - keeps a rate the founder typed, and leaves Etsy, a studio and a landing page empty
+  - fills the web shop's place of a source by place, and leaves the studio's
 
 #### demandReaders.test.ts (11)
 
@@ -2642,7 +2663,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,678
+  - the gap is found: $10,700 in hand against $26,494
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -2766,7 +2787,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (47)
+#### CalculatedLines.test.ts (51)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -2783,11 +2804,12 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
   - a partner commission follows the revenue of its Offerings and stops at its End date
   - finds the row of the table by the channel's name
-- **depreciation and amortisation (X1, X2)** (7)
+- **depreciation and amortisation (X1, X2)** (8)
   - an asset bought before the opening wears from the Opening Date: 12,000 over 10 years is 100 a month, into COGS (it helps to make the offering)
   - an Infrastructure asset goes to OpEx; the card's own useful life beats the group's default
   - the services bundled into the asset are depreciated with it: an oven of 4,000 and an installation of 800 over 4 years
   - an asset with no useful life of its own or its group's is not depreciated, and it says so
+  - an asset whose group has no life typed takes its country's own (owner, 2026-12-28, "C - Go on")
   - an End date stops the line
   - an upfront franchise fee is amortised over the period the user gives, from the Opening Date: 20,000 over 8 years is 208.33 a month
   - a franchise fee with no period of its own takes the Global Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
@@ -2825,6 +2847,10 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - charges Etsy's row on the half of the revenue paid on Etsy
   - adds the VAT when the business is not registered, and says so
   - never twice: a subchannel holding a fee card is charged through the card
+- **each sale pays where it is made (the sales plan's D9, owner's go 2026-12-28 15:30 UTC+2)** (3)
+  - gives each place its own sales, an event's place its sales at each run, and sales made nowhere named follow the placed ones
+  - charges a marketplace only on the sales made there: none at the fair, the studio's part through the card
+  - takes no Etsy fee on the units the fair sells in its month
 - **a marketplace's selling plan and joining fee (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)** (3)
   - Amazon: £0.75 an item while that is less, the £25 Professional plan once it is not
   - Not On The High Street: the £199 joining fee once, in the first month it sells, plus VAT when not registered
@@ -3003,7 +3029,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £783.72 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £940.46 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3043,13 +3069,6 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - Lumen & Loom Studio
   - Quillfield Automation
 
-#### revenueBuildUp.test.ts (2)
-
-- **an ongoing Offering's build-up** (1)
-  - clients add up as joining less the share cancelling: 0.5 a month, 10% leaving, 2.34 in month 6, never the straight line's 1.57
-- **repeat purchases** (1)
-  - none in the first month, a twelfth more each month, the full level from month 13: 18 a month with a quarter repeat start at 13.5
-
 #### revenueUnits.test.ts (2)
 
 - **a stream's Per, by how it is charged** (2)
@@ -3063,6 +3082,19 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - brings a Min above the Max down to it, unless the costs need more, when the Max rises
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
+
+#### stockLine.test.ts (8)
+
+- **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
+  - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
+  - Lumen: 16 throws ready at the opening; in the first year more are made than the expected sales take, so the stock grows
+  - Quillfield makes nothing, so it has no stock line
+  - the sales need more than the stock holds: it runs out, and says in which month
+  - making as much as the sales take gives no warning
+  - gifts are read from the Free Sample place's Given Away / Month, by Offering
+- **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
+  - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
+  - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
 
 #### survivalBudget.test.ts (7)
 
@@ -3251,9 +3283,10 @@ The documents built from the answers, the Review, and the export: every printed 
   - switched off, Automation Build is in no document
   - switched off, Automation Care Retainer is in no document
 
-#### ReviewItems.test.ts (24)
+#### ReviewItems.test.ts (25)
 
-- **the Review page's items** (20)
+- **the Review page's items** (21)
+  - Lumen's throws: the stock grows, so the second look says so and opens the Offering's Delivery (Questions 19 s4.34)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
@@ -3296,7 +3329,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,256; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,413; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3571,9 +3604,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/components/workbook/
 
-#### Taskbook.test.tsx (25)
+#### Taskbook.test.tsx (26)
 
-- **the Taskbook** (25)
+- **the Taskbook** (26)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -3588,6 +3621,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
+  - lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
   - keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)
@@ -3695,7 +3729,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/
 
-#### GlobalSettings.test.ts (24)
+#### GlobalSettings.test.ts (26)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -3728,6 +3762,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - lists what a Cardiff potter's Etsy rate covers one point each, then the page and the day it was checked
   - shows a row the founder made, a Leeds bakery's own courier, as its typed note
   - gives a saved app row today's note on every load, so its Reset compares only the rates
+- **each country's own asset lives (owner, 2026-12-28 11:24 UTC+2, "C - Go on")** (2)
+  - gives a Brisbane bakery's oven the ATO's life, and a Dublin printer's van the IRS lives as a guide, said in the "i"
+  - takes a table saved with the old Texas lives as untyped, once, and keeps a life typed after that
 
 #### Search.test.ts (7)
 
@@ -4423,7 +4460,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
 
 - **the one card order: fields, the Description, the tick-box link lists, then the card's state ticks last** (4)
   - puts each Offering's Capability card's Linked to after its Description, last
-  - puts an Activity's Completed tick at the very end, after its Description and its links
+  - puts a completed Activity's End date (its state, the one field it keeps) at the very end, after its Description and its links
   - puts a Legal Entity expense's Linked registration before its Description (the card structure's order)
   - keeps a funding source's Linked Funding Need last, under its optional texts
 
@@ -4526,7 +4563,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - is an ordered list, one item a line, in order
   - puts a line's badge at the end of the same line, after its text
 
-#### NumberedListInput.test.tsx (5)
+#### NumberedListInput.test.tsx (7)
 
 - **NumberedListInput's origins: where each line came from** (5)
   - keeps every line where it was while one is typed into
@@ -4534,6 +4571,9 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - drops a line removed by Backspace, and moves the ones under it up
   - follows a line dragged to another place
   - draws each line's own end and placeholder where asked, and only the first placeholder where not
+- **NumberedListInput's press area (Design 2 s6; owner, 2026-12-28)** (2)
+  - gives a press on the box's ground to the nearest line's words
+  - leaves a press on a line's number to the number (it drags the line)
 
 #### numberInput.test.ts (16)
 

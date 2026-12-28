@@ -166,6 +166,11 @@ export interface RevenueStreamValue {
      * so every figure reads one price. Absent: one price, as before.
      */
     options?: PriceOption[];
+    /**
+     * EVENT SALES IN THEIR MONTHS (S7): the units each run of an event sells, put in the months the event runs (eventRuns), on top of the month's volume. Set by
+     * withDemand from the Sales Forecast, never stored.
+     */
+    dated?: { month: StrategyMonthValue; volume: number }[];
 }
 
 export interface PriceOption {

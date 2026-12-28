@@ -39,7 +39,7 @@ function nearOf(country) {
 }
 
 /** A page's bytes and type, live or from a saved copy; null with the reason where it cannot be had. */
-async function pageOf(url, pages) {
+export async function pageOf(url, pages) {
     const name = createHash("sha256").update(url).digest("hex").slice(0, 12);
     if (pages) {
         const file = join(pages, name + ".bin");

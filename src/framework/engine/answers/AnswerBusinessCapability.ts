@@ -17,7 +17,7 @@ import { todayIsoDate } from "./AnswerProcess.ts";
 import { businessNeedList } from "./AnswerBusinessFoundation.ts";
 import { LegalEntityFounderValue } from "./AnswerLegal.ts";
 import { founderProfileOf } from "./AnswerFounders.ts";
-import { type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+import { type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 import { asPaymentPlan, isoDateText, businessDecimalText, emptyPaymentPlan } from "../capability/paymentPlans.ts";
 import { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, validCostOption } from "../capability/costOptions.ts";
 import { BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
@@ -29,7 +29,7 @@ export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LE
 export { activityCategoryLabel, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, BUSINESS_DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
 export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, TIME_FREQUENCIES, costFrequencyLabel, COST_FREQUENCY_COLUMN, validCostOption, costOptionOf, costOptionsOf, allCostOptionLabels, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
 export { cappedUnits, cappedMeasure, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
-export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_ENDS, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_ENDS, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, PAID_TERMS_GROUPS, paidDays, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 
 /* ==================================================================
    Business System -- Infrastructure & Capability (Page 3)
@@ -1039,6 +1039,14 @@ function oneOffEnded(endDate: string): boolean {
     return endDate !== "" && endDate < todayIsoDate();
 }
 
+/** A routine's Ends as saved: the Opening Date or On a date, with its End date; a routine saved with the old Completed tick, On a date (its Ended on). */
+function routineEndsOn(activity: Record<string, unknown>): "opening" | "date" | undefined {
+    if (activityTimingOf(activity).timing !== "routine" || !isoDateText(activity.endDate)) {
+        return undefined;
+    }
+    return activity.endsOn === "opening" || activity.endsOn === "date" ? activity.endsOn : activity.completed === true ? "date" : undefined;
+}
+
 function activityTimingOf(activity: Record<string, unknown>): Pick<BusinessActivityValue, "timing" | "frequency" | "startDate" | "endDate"> {
     const startDate = isoDateText(activity.startDate);
     const endDate = isoDateText(activity.endDate);
@@ -1071,9 +1079,13 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
             : [asText(activity.performerId)].filter(id => id.length > 0),
         responsibleId: asText(activity.responsibleId),
         ...(activity.responsibleOff === true ? { responsibleOff: true } : {}),
-        // (A one-off is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed
-        // field. After the end date, that card moves to the completed tile"); a routine by its Completed tick, with the day it Ended on.)
-        completed: activityTimingOf(activity).timing === "one-off" ? oneOffEnded(activityTimingOf(activity).endDate) : activity.completed === true,
+        // (An activity is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed
+        // field. After the end date, that card moves to the completed tile"): a one-off's, and a routine's that Ends on the Opening Date or On a date (owner,
+        // 2026-12-28 12:01 UTC+2: "At the activity cards there is Ends (date) and Completed. Better to merge them"). A routine saved with the old Completed tick
+        // stays Completed, and Ends On a date (its Ended on) once its End date is changed.)
+        completed: activityTimingOf(activity).timing === "one-off" ? oneOffEnded(activityTimingOf(activity).endDate)
+            : activity.completed === true && activity.endsOn === undefined ? true
+            : routineEndsOn(activity) !== undefined && oneOffEnded(activityTimingOf(activity).endDate),
         offeringIds: offeringIdsOf(activity),
         type: BUSINESS_PREOPERATIONAL_TYPES.some(entry => entry.id === asText(activity.type)) ? asText(activity.type) : "",
         madeBy: asText(activity.madeBy),
@@ -1083,7 +1095,7 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
         ...(activityTimingOf(activity).timing === "routine" && (activity.startsOn === "before" || activity.startsOn === "opening") ? { startsOn: activity.startsOn }
             : activityTimingOf(activity).timing === "one-off" && activity.startsOn === "before" ? { startsOn: "before" as const } : {}),
         // (A routine's Ends: the Opening Date or On a date, with its End date; absent is Ongoing.)
-        ...(activityTimingOf(activity).timing === "routine" && (activity.endsOn === "opening" || activity.endsOn === "date") && isoDateText(activity.endDate) ? { endsOn: activity.endsOn } : {}),
+        ...(routineEndsOn(activity) ? { endsOn: routineEndsOn(activity) } : {}),
         offeringShares: asOfferingShares(activity.offeringShares, offeringIdsOf(activity)),
         resources: (Array.isArray(activity.resources) ? activity.resources : [])
             // (Units are whole numbers. A row still waiting for its resource is kept: its id is "".)
@@ -1190,6 +1202,7 @@ function asBusinessPartner(
         quantity: businessDecimalText(asText(partner.quantity)),
         hoursAvailable: businessDecimalText(asText(partner.hoursAvailable)),
         leadWeeks: businessDecimalText(asText(partner.leadWeeks)),
+        ...(PAID_TERMS.some(term => term.id !== "" && term.id === asText(partner.paid)) ? { paid: asText(partner.paid) } : {}),
         extras: asBusinessExtras(partner.extras),
         paymentPlan: asPaymentPlan(partner.paymentPlan),
         offeringShares: asOfferingShares(partner.offeringShares, offeringIdsOf(partner)),

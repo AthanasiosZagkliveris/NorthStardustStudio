@@ -120,7 +120,7 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
             volumes[index] = current;
         }
 
-        return volumes;
+        return withDated(volumes, stream, start, 0);
 
     }
 
@@ -148,9 +148,19 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
             : normal);
         volumes[index] = repeat > 0 ? level * (1 - repeat) + normal * repeat * Math.min(since, 12) / 12 : level;
     }
+    return withDated(volumes, stream, start, first);
 
+}
+
+/** The volumes with an event's sales added in the months it runs, from the month the Offering is on sale (S7). */
+function withDated(volumes: number[], stream: RevenueStreamValue, start: StrategyMonthValue, first: number): number[] {
+    (stream.dated ?? []).forEach(entry => {
+        const index = (planMonth(start, entry.month) ?? 0) - 1;
+        if (index >= first && index < MODEL_MONTHS) {
+            volumes[index] += entry.volume;
+        }
+    });
     return volumes;
-
 }
 
 /**

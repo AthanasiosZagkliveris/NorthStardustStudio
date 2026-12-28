@@ -1923,7 +1923,9 @@ export async function stageOfferingsBeside(page, ctx) {
             const name = row.querySelector(".capability-overview-name");
             const offerings = row.querySelector("td[data-col=\"offerings\"]");
             if (!name || !offerings) continue;
-            const n = name.getBoundingClientRect(), o = offerings.getBoundingClientRect();
+            // (The name's words, not its press area: a link's box reaches past its words, evenly, by its padding.)
+            const box = name.getBoundingClientRect(), pad = parseFloat(getComputedStyle(name).paddingTop) || 0;
+            const n = { top: box.top + pad, left: box.left }, o = offerings.getBoundingClientRect();
             if (Math.abs(o.top - n.top) > 4 || o.left < n.left + 1) out.push({ rule, detail: (name.textContent ?? "").trim().slice(0, 24) + ": its Offerings stand at " + Math.round(o.left) + ", " + Math.round(o.top) + ", not beside its name" });
         }
         return out;

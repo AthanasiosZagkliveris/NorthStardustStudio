@@ -8,6 +8,7 @@ export default function RemoveButton({ className, ...rest }: ButtonHTMLAttribute
     return (
         <button type="button" {...rest} className={"strategy-box-remove" + (className ? " " + className : "")}>
             ×
+            <span className="press-area" aria-hidden="true" />
         </button>
     );
 }

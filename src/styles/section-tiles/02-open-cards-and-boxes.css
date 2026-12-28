@@ -352,8 +352,11 @@
 
     flex: 0 0 auto;
 
-    margin: 0;
-    padding: 0 6px;
+    /* (Its press area (Design 2 s6, "A button takes the click"; owner, 2026-12-28): its box grows up and down to --press-area round its 24px symbol, and the
+       margins take it back, so it stands where it stood.) */
+    --symbol-press-room: max(0px, (var(--press-area) - var(--size-mark)) / 2);
+    margin: calc(-1 * var(--symbol-press-room)) 0;
+    padding: var(--symbol-press-room) 6px;
 
     border: 0;
     background: transparent;
@@ -365,6 +368,32 @@
     color: var(--plus-fill);
 
     cursor: pointer;
+
+}
+
+/* (On a touch screen its press area reaches across to --press-area too, by a box drawn by nothing; with a mouse its 36px box is already wide enough.) */
+@media (pointer: coarse) {
+
+    .business-link-symbol {
+
+        position: relative;
+
+    }
+
+    .business-link-symbol::after {
+
+        content: "";
+
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+
+        width: max(100%, var(--press-area));
+
+        translate: -50% 0;
+
+    }
 
 }
 

@@ -163,7 +163,8 @@ const ACCEPTED_DOMAINS = [
     "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
     "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
     "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
-    "epub.uni-regensburg.de"     // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
+    "epub.uni-regensburg.de",    // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
+    "digitalcollection.zhaw.ch"  // the Zurich University of Applied Sciences' own repository (Zumstein, Oswald and Brauer, 2022)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -203,9 +204,17 @@ export function isAcceptedHost(host: string): boolean {
 
 }
 
+/**
+ * Journal articles accepted one by one under the journal rule (Research 1 s2.1, owner 2026-12-28 14:36 UTC+2): peer reviewed, run by a university or a
+ * professional body, its authors, funding and data years stated, its figure read in the study itself, its purpose named, and another study agreeing.
+ */
+const ACCEPTED_ARTICLES = [
+    "https://journals.sagepub.com/doi/10.1177/00222429261488054" // Yuen, Townsend and Tsiros (2026), Journal of Marketing (American Marketing Association)
+];
+
 /** Whether a URL points at an accepted source. */
 export function isAcceptedUrl(url: string): boolean {
-    return url.startsWith("https://") && isAcceptedHost(hostOf(url));
+    return url.startsWith("https://") && (isAcceptedHost(hostOf(url)) || ACCEPTED_ARTICLES.includes(url));
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -1253,6 +1262,26 @@ export const SOURCES = {
         checked: "2026-12-26"
     },
 
+    irsClassLives: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Publication 946, How to depreciate property",
+        details: "Appendix B, Table B-1, Table of class lives and recovery periods",
+        publisher: "IRS",
+        url: "https://www.irs.gov/publications/p946",
+        checked: "2026-12-28"
+    },
+
+    atoEffectiveLives: {
+        authors: ["Australian Taxation Office"],
+        year: "2025",
+        title: "Income Tax (Effective Life of Depreciating Assets) Determination 2025",
+        details: "Schedule 2, Effective life Tables A and B",
+        publisher: "Federal Register of Legislation",
+        url: "https://www.legislation.gov.au/F2025L01097/asmade/text",
+        checked: "2026-12-28"
+    },
+
     texasAssetClasses: {
         authors: ["Texas Department of Family and Protective Services"],
         year: "2011",
@@ -1714,6 +1743,27 @@ export const SOURCES = {
         checked: "2026-12-28"
     },
 
+    onlineRetailerSurvey2022: {
+        authors: ["Zumstein, D.", "Oswald, C.", "Brauer, C."],
+        year: "2022",
+        title: "Online Retailer Survey 2022: Success factors and omnichannel services in digital commerce",
+        details: "Section 3.4, Conversion rate, Figure 18 and Table 12",
+        publisher: "ZHAW School of Management and Law",
+        url: "https://digitalcollection.zhaw.ch/handle/11475/25919",
+        checked: "2026-12-28"
+    },
+
+    mobileConversionGap: {
+        authors: ["Yuen, V.", "Townsend, C.", "Tsiros, M."],
+        year: "2026",
+        title: "When and why consumers avoid purchase on smartphones",
+        in: "Journal of Marketing",
+        details: "OnlineFirst",
+        publisher: "American Marketing Association",
+        url: "https://journals.sagepub.com/doi/10.1177/00222429261488054",
+        checked: "2026-12-28"
+    },
+
     shopperIntentPrediction: {
         authors: ["Requena, B.", "Cassani, G.", "Tagliabue, J.", "Greco, C.", "Lacasa, L."],
         year: "2020",
@@ -1723,17 +1773,6 @@ export const SOURCES = {
         publisher: "National Library of Medicine, PubMed Central",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7550603/",
         checked: "2026-12-28"
-    },
-
-    websiteDesignConversion: {
-        authors: ["McDowell, W.C.", "Wilson, R.C.", "Kile, C.O."],
-        year: "2016",
-        title: "An examination of retail website design and conversion rate",
-        in: "Journal of Business Research",
-        details: "69(11), pp. 4837-4842",
-        publisher: "Florida Gulf Coast University",
-        url: "https://scholarscommons.fgcu.edu/esploro/outputs/journalArticle/An-examination-of-retail-website-design/99384088495606570",
-        checked: "2026-12-15"
     },
 
     jobsToBeDone: {

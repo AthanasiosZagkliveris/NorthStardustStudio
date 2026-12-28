@@ -1,0 +1,204 @@
+/* ==========================================================
+   EVERY SMALL CONTROL'S PRESS AREA (Design 2 s4, "A touch screen", and s6, "A button takes the click across at least 24 by 24px";
+   owner, 2026-12-28: "Enlarge these tap areas, with a check that measures every control on every page. The look stays the same." and
+   "Set minimum as part of the app's design system"): a control drawn smaller than --press-area (44px on a touch screen, 24px with a
+   mouse) takes the press over an invisible box of --press-area centred on it. Nothing is drawn, so the look and the layout stay as they
+   are. A shared control carries the box itself, so every place that uses it has it: a <button> holds an empty <span class="press-area">
+   (AddButton, RemoveButton, CellRemoveButton, FunnelButton, EyeButton); a tick box, which can hold no child, draws it as its ::after.
+   Where two controls stand closer than --press-area, the box reaches only as far as the room between them, so two boxes never overlap.
+   Checked on every control of every page and layer: walk rows press-area-each and press-area-each-layer (measureEachPressArea).
+========================================================== */
+
+.press-area {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, var(--press-area));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
+
+}
+
+/* THE IN-CELL x (CellRemoveButton) stands at its cell's right end, beside the words typed in the cell: its box reaches the full --press-area
+   outwards and 12px towards the words, so a press on the words never removes. */
+.cell-remove > .press-area {
+
+    left: calc(50% + var(--press-area) / 2 - max(100%, min(var(--press-area), 100% + var(--gap-12))));
+
+    width: max(100%, min(var(--press-area), 100% + var(--gap-12)));
+
+    translate: 0 -50%;
+
+}
+
+/* THE TICK BOX (TickBox): its box --press-area each way. Ticks in a list stand 12px apart (Design 2 s4: "the gap between two tick boxes is
+   12px box to box"), 36px from middle to middle: there the next tick's box lies over the last 8px of this one's, and each keeps 14px of its
+   own towards the other, more than the 12px the law asks (WCAG 2.2, 2.5.8, its spacing rule). */
+:where(.brand-tick-box) {
+
+    position: relative;
+
+}
+
+.brand-tick-box::after {
+
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, var(--press-area));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
+
+}
+
+/* A RADIO CHOICE (RadioChoice): the option's words take the press already; its box reaches --press-area down and as far left of the round
+   as --press-area asks, the words' right end staying its right end. */
+:where(.radio-choice-option) {
+
+    position: relative;
+
+    /* (Its box stands under its own words, so a link in its name keeps its pointer and its press.) */
+    isolation: isolate;
+
+}
+
+.radio-choice-option::after {
+
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: min(0px, (var(--size-radio) - var(--press-area)) / 2);
+
+    width: calc(100% - min(0px, (var(--size-radio) - var(--press-area)) / 2));
+    height: max(100%, var(--press-area));
+
+    translate: 0 -50%;
+
+    z-index: -1;
+
+}
+
+/* A RATING'S ROUNDS (RatingScale): each round's box as wide as the room between its round and the next (the five spread across the row) and
+   --press-area down (in a group of ratings the next row's lies over the last of it; each keeps more than 24px of its own). */
+.rating-scale-points {
+
+    container-type: inline-size;
+
+}
+
+:where(.rating-scale-points > .radio-choice-option) {
+
+    position: relative;
+
+}
+
+.rating-scale-points > .radio-choice-option::after {
+
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, min(var(--press-area), (100cqw - var(--size-radio)) / 4));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
+
+}
+
+/* (The last round reaches out by the card's 12px side room at most, not past it, so its box never makes the card scroll sideways; the rest of its press
+   reaches inward.) */
+.rating-scale-points > .radio-choice-option:last-child::after {
+
+    left: auto;
+    right: calc(-1 * min(var(--gap-12), max(0px, (var(--press-area) - 100%) / 2)));
+
+    translate: 0 -50%;
+
+}
+
+.rating-scale-ends {
+
+    /* (The numbers over the rounds are words, not controls: a press on them is the round's under them.) */
+    pointer-events: none;
+
+}
+
+/* A ROADMAP'S BAR (StrategicRoadmapEditor) stands 6px in from its row's sides: its box is the press size both ways, centred on it. */
+.roadmap-bar::after {
+
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, var(--press-area));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
+
+}
+
+/* A TICK'S BOX stands over the words beside it (a Brand role's name, a card's label and "i"), which take no press of their own. */
+.brand-tick-box {
+
+    z-index: 1;
+
+}
+
+/* THE TOTAL OWNERSHIP'S TICK (useLegalFieldsAndSections) is drawn only: the "i" before it takes the press over it. */
+.legal-entity-total-tick {
+
+    pointer-events: none;
+
+}
+
+/* A NUMBERED LIST (NumberedListInput) passes a press on its ground to the nearest line's words (data-press-passes). Where it stands without its box's edge (a
+   channel's actions, in a cell), its ground reaches 4px past it, over the cell's room, so a line of one row still takes the press over 44px. */
+.business-subchannel-card .business-channel-td-action .numbered-list {
+
+    position: relative;
+
+}
+
+.business-subchannel-card .business-channel-td-action .numbered-list::before {
+
+    content: "";
+
+    position: absolute;
+    inset: calc(-1 * var(--gap-4)) 0;
+
+}
+
+/* A RADIO CHOICE'S ROUND holds its own box at the press size too, centred on it, where its name runs over more than one line. */
+:where(.radio-choice-option:not(.rating-scale-points > *) > input[type="radio"]) {
+
+    position: relative;
+
+}
+
+.radio-choice-option:not(.rating-scale-points > *) > input[type="radio"]::after {
+
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, var(--press-area));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
+
+}
+

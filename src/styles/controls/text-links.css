@@ -12,9 +12,13 @@
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    /* (3px under the letters, taken back by the margin: the underline, 1px under the descenders, is drawn inside the box and is never cut by its overflow.) */
-    padding: 0 0 3px;
-    margin-bottom: -3px;
+    /* (3px under the letters, taken back by the margin: the underline, 1px under the descenders, is drawn inside the box and is never cut by its overflow.
+       Its press area (press-area.css; Design 2 s4, "A touch screen"; owner, 2026-12-28): the box grows up and down, evenly, to --press-area -- 44px on a
+       touch screen, 24px with a mouse --, and the margins take it back, so the words and the lines stand where they stood.) */
+    --link-press-room: max(0px, (var(--press-area) - 1lh - 3px) / 2);
+    padding: var(--link-press-room) 0 calc(3px + var(--link-press-room));
+    margin-top: calc(-1 * var(--link-press-room));
+    margin-bottom: calc(-3px - var(--link-press-room));
     border: 0;
     background: none;
     vertical-align: bottom;
@@ -143,8 +147,10 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 :is(.text-link):is(button).dialog-heading-crumb {
     --link-ink: var(--title-ink);
     --link-size: 1em;
-    padding-bottom: 0;
-    margin-bottom: 0;
+    /* (No underline room; its press area even, above and below.) */
+    --link-press-room: max(0px, (var(--press-area) - 1lh) / 2);
+    padding-bottom: var(--link-press-room);
+    margin-bottom: calc(-1 * var(--link-press-room));
     vertical-align: baseline;
 }
 

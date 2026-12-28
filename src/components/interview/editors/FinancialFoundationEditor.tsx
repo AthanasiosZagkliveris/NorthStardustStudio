@@ -49,6 +49,7 @@ import { CATEGORY_INFO, FUNDING_STATUS_NOTE, LOAN_PAYMENT_HELP, LOAN_PRE_INTERES
 import { SOURCES } from "../../../framework/engine/Sources.ts";
 import { OfferingInfo } from "./OfferingInfo.tsx";
 import { workPlaceOf } from "../../../framework/engine/legal/PlaceOfWork.ts";
+import { eventRuns } from "../../../framework/engine/financial/eventSales.ts";
 
 /** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 const FUNDING_LABELS = ".business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child";
@@ -156,7 +157,8 @@ export default function FinancialFoundationEditor({
         asBusinessEngagementValue(engagementValue).demand,
         foundation,
         openingDate,
-        start
+        start,
+        eventRuns(capability)
     );
 
     // (Kept in the answer too, so that the documents and the Sustainability page read the same month.)
