@@ -41,7 +41,10 @@
       the year-to-date profit and paid in the first month of the next plan
       year; the Financial pages' own results stay before tax;
     - VAT or sales tax is not calculated, and every cost is paid when
-      due (no trade payables): the answers hold no supplier terms.
+      due, except an Offering Producers & Wholesalers or Contractors &
+      Advisers card's "Paid" terms (S1, 2026-12-28): N days after
+      delivery moves its cash later (Payments due to suppliers), On
+      order pays its Weeks to deliver ahead (Prepaid expenses).
 
     The balance sheet balances by construction: every flow above lands
     on exactly one line of it.
@@ -543,6 +546,49 @@ export function financialForecast(
         }
     });
 
+    /* WHEN SUPPLIERS ARE PAID (S1, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): a producer's, wholesaler's, maker's or
+       contractor's card paid On order or some days after delivery moves its cash from the month the cost falls, part into the next month where the days are
+       not a whole month (a month counted as 30 days). The cost stays where it falls: paid ahead is a prepaid cost, paid after a payment due. */
+    const variablePaid = [...variable];
+    const moved = (values: number[], days: number) => {
+        const out = zeros();
+        const months = days / 30;
+        const whole = Math.floor(months);
+        const part = months - whole;
+        values.forEach((amount, index) => {
+            [[index + whole, amount * (1 - part)], [index + whole + 1, amount * part]].forEach(([at, share]) => {
+                if (share !== 0 && at < out.length) {
+                    out[Math.max(0, at)] += share;
+                }
+            });
+        });
+        return out;
+    };
+    lines.filter(line => line.counted && line.paidDays !== undefined && line.paidDays !== 0 && line.amount !== null && !skipped.has(line.id) && !isProjectPayment(line)).forEach(line => {
+        let falls: number[];
+        let into: number[];
+        if (isPerUnitFrequency(line.frequency)) {
+            // (A cost per unit falls with the units sold of its Offerings, as the forecast's own per-unit cost.)
+            const only = line.offeringIds.length > 0 && !line.offeringIds.includes("*") ? line.offeringIds : null;
+            falls = zeros();
+            outlook.streams.forEach(entry => {
+                if (!only || only.includes(entry.stream.offeringId)) {
+                    streamVolumes(entry.stream, start).forEach((units, index) => { falls[index] += units * (line.amount ?? 0); });
+                }
+            });
+            into = variablePaid;
+        } else {
+            falls = costSchedule(line, start);
+            into = paidByNature[expenseNature(line)];
+        }
+        const paidThen = moved(falls, line.paidDays ?? 0);
+        paidThen.forEach((amount, index) => {
+            const change = amount - falls[index];
+            into[index] += change;
+            prepaidChange[index] += change;
+        });
+    });
+
     const depreciation = zeros();
     if (calc) {
         calc.depreciation.opex.forEach((amount, index) => { depreciation[index] += amount; });
@@ -727,7 +773,7 @@ export function financialForecast(
         flow("Crowdfunding pre-sales received", cut(presalesIn)),
         ...EXPENSE_NATURES.map(nature => flow(nature, negative(paidByNature[nature]))),
         ...calculatedCosts.map(entry => flow(entry.label, negative(entry.values))),
-        flow("Variable costs of sales", negative(variable)),
+        flow("Variable costs of sales", negative(variablePaid)),
         ...percentageRows.map(entry => flow(entry.label, negative(entry.values))),
         flow("Opening inventory bought", negative(inventoryPurchased)),
         flow("Interest paid", negative(loanInterest)),
@@ -852,7 +898,7 @@ export function financialForecast(
         { label: "Cash shortfall (unfunded)", values: shortfall, opening: openingShortfall },
         { label: "Loans: due within 12 months", values: loansCurrent, opening: openingLoansCurrent },
         { label: taxName + " payable", values: taxOwed, opening: 0 },
-        { label: "Payments due under payment plans", values: paymentsDue, opening: 0 }
+        { label: "Payments due to suppliers", values: paymentsDue, opening: 0 }
     ], "Total current liabilities");
     const nonCurrentLiabilities = group("Non-current liabilities", [
         { label: "Loans: due after 12 months", values: loansLater, opening: openingLoans - openingLoansCurrent }

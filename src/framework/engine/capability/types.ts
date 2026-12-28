@@ -59,6 +59,36 @@ export const BUSINESS_EXTRAS = {
 
 export type BusinessExtraKey = keyof typeof BUSINESS_EXTRAS;
 
+/**
+ * WHEN A SUPPLIER IS PAID (S1, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): the terms a producer, wholesaler, maker or contractor
+ * sets. Payment usually falls 7, 14, 21 or 30 days after delivery (Business Victoria, "Manage payments to suppliers"); On order is paid when ordered, its Weeks
+ * to deliver ahead. `days` moves the payment from the month the cost falls: negative is earlier.
+ */
+export const PAID_TERMS: readonly { id: string; label: string; days: number | "order" }[] = [
+    { id: "", label: "On delivery", days: 0 },
+    { id: "order", label: "On order", days: "order" },
+    { id: "after-7", label: "7 days after delivery", days: 7 },
+    { id: "after-14", label: "14 days after delivery", days: 14 },
+    { id: "after-21", label: "21 days after delivery", days: 21 },
+    { id: "after-30", label: "30 days after delivery", days: 30 }
+];
+
+/** The groups whose cards ask when they are paid (S1): the Offering's producers, wholesalers and makers, and its contractors. */
+export const PAID_TERMS_GROUPS: readonly string[] = ["producers-wholesalers", "contractors-advisers"];
+
+/** The days a card's payment moves (negative: earlier): On order its Weeks to deliver ahead, else the term's days. */
+export function paidDays(card: { paid?: string; leadWeeks: string }): number {
+    const term = PAID_TERMS.find(entry => entry.id === (card.paid ?? ""));
+    if (!term) {
+        return 0;
+    }
+    if (term.days === "order") {
+        const weeks = Number.parseFloat(card.leadWeeks);
+        return Number.isFinite(weeks) && weeks > 0 ? -Math.round(weeks * 7) : 0;
+    }
+    return term.days;
+}
+
 /** The extras kept on a card: a figure for each one ticked (an extra with nothing typed is not ticked). */
 export type BusinessExtrasValue = Partial<Record<BusinessExtraKey, string>>;
 
@@ -468,6 +498,8 @@ export interface BusinessPartnerValue {
     hoursAvailable: string;
     /** A Supplier's lead time in weeks (DV13): added to the Calendar Time of an Offering it can hold up; "" where not said. */
     leadWeeks: string;
+    /** When the supplier is paid (S1, PAID_TERMS' id): absent is On delivery, the month the cost falls; kept only once chosen. */
+    paid?: string;
     /** The optional extras of the card (partnerExtraKeys). */
     extras: BusinessExtrasValue;
     /** The payment plan of a Per project price. */

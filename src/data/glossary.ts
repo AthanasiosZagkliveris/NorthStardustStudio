@@ -241,7 +241,7 @@ export const APP_TERMS: readonly AppTerm[] = [
         places: [{ system: 3, page: 3, part: "Useful life", card: "usefulLife" }],
         meaning: "The years an asset serves the business before it is worn out, outdated or replaced. Its cost is spread over those years, a share in each year.",
         also: ["depreciation"],
-        sources: ["texasAssetClasses"]
+        sources: ["irsClassLives", "atoEffectiveLives"]
     },
     {
         id: "amortisation",

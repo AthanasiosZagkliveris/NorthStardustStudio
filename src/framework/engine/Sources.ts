@@ -1253,6 +1253,26 @@ export const SOURCES = {
         checked: "2026-12-26"
     },
 
+    irsClassLives: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Publication 946, How to depreciate property",
+        details: "Appendix B, Table B-1, Table of class lives and recovery periods",
+        publisher: "IRS",
+        url: "https://www.irs.gov/publications/p946",
+        checked: "2026-12-28"
+    },
+
+    atoEffectiveLives: {
+        authors: ["Australian Taxation Office"],
+        year: "2025",
+        title: "Income Tax (Effective Life of Depreciating Assets) Determination 2025",
+        details: "Schedule 2, Effective life Tables A and B",
+        publisher: "Federal Register of Legislation",
+        url: "https://www.legislation.gov.au/F2025L01097/asmade/text",
+        checked: "2026-12-28"
+    },
+
     texasAssetClasses: {
         authors: ["Texas Department of Family and Protective Services"],
         year: "2011",
