@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { InterviewSession } from "../../interview";
-import { readFoundation } from "../BusinessDocuments.ts";
+import { businessForecast, readFoundation } from "../BusinessDocuments.ts";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { giftsOf } from "../DemandCapacity.ts";
 import { eventRuns } from "./eventSales.ts";
@@ -65,5 +65,26 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
     test("gifts are read from the Free Sample place's Given Away / Month, by Offering", () => {
         const demand = { o: { recurring: false, sources: [{ type: "marketplace", byPlace: true, inputs: { "given:channel-free": "3", "buy:channel-free": "10" } }] } };
         expect(giftsOf(demand as unknown as Parameters<typeof giftsOf>[0])).toEqual({ o: 3 });
+    });
+});
+
+describe("money follows stock (the doc Stock in Tiles, S2)", () => {
+    test("Lumen: the yarn is bought for the throws made, and what is not yet sold is Inventory", () => {
+        const example = JSON.parse(lumenText) as { name: string; globalSettings?: unknown; systems: Record<string, Parameters<typeof InterviewSession.fromJSON>[0]> };
+        const load = (number: number, id: string) => InterviewSession.fromJSON(example.systems[String(number)], frameworkRegistry.getFramework(id));
+        const sessions = { identity: load(1, "identity"), brand: load(2, "brand"), business: load(3, "business"), strategy: load(4, "strategy"), organisationName: example.name, globalSettings: example.globalSettings };
+        const f = foundationOf(lumenText);
+        const inventory = f.calculated!.inventory;
+        const total = (values: readonly number[]) => values.reduce((sum, amount) => sum + amount, 0);
+        expect(total(inventory.bought)).toBeGreaterThan(0);
+        expect(Math.round(total(inventory.orders.map(order => order.amount)))).toBe(Math.round(total(inventory.bought)));
+        const { forecast } = businessForecast(sessions);
+        const row = (label: string) => forecast.cashFlow.rows.find(entry => entry.label === label)?.values ?? [];
+        expect(total(row("Stock bought"))).toBeCloseTo(-total(inventory.bought.slice(0, forecast.months.length)), 0);
+        const held = forecast.balanceSheet.rows.find(entry => entry.label === "Inventory")!.values;
+        const months = forecast.months.length;
+        const expected = total([inventory.purchased, inventory.absorbed, inventory.bought].map(values => total(values.slice(0, months))))
+            - total([inventory.released, inventory.used, inventory.given].map(values => total(values.slice(0, months))));
+        expect(held[months - 1]).toBeCloseTo(expected, 0);
     });
 });

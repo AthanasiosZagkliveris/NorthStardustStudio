@@ -423,6 +423,8 @@ export function sustainability(
         volumes.forEach((units, index) => { variableOut[index] += units * (entry.variable - (entry.price ?? 0) * (entry.feeShare ?? 0)); });
     });
     fees.forEach((amount, index) => { variableOut[index] += amount; });
+    // (The units given away (S8) cost their materials when given, as the forecast counts them.)
+    calculated?.inventory.given.forEach((amount, index) => { if (index < MODEL_MONTHS) { variableOut[index] += amount; } });
 
     // (A fixed cost counts from the month its own Start date falls in, not from the plan's first month: the plan may start earlier, with a registration.)
     const fixedIn = (month: number) => inputs.timeline.reduce((sum, entry) => sum + (month >= entry.from && (entry.to === null || month <= entry.to) ? entry.amount : 0), 0);
@@ -474,7 +476,9 @@ export function sustainability(
         // (With the calculated lines: the on-costs and insurance too, which the cash timeline of Page 4's own lines does not hold.)
         // (And the opening stock as the forecast pays it: bought in its month, its materials not paid again as each unit sells from it.)
         outflow: variableOut.map((amount, index) => amount + extraFixed[index]
-            + (calculated ? (calculated.inventory.purchased[index] ?? 0) - (calculated.inventory.covered[index] ?? 0) : 0))
+            + (calculated ? (calculated.inventory.purchased[index] ?? 0) - (calculated.inventory.covered[index] ?? 0) : 0)
+            // (And the materials of what is made after the opening as they are ordered (S2), not as each unit sells.)
+            + (calculated ? (calculated.inventory.bought[index] ?? 0) - (calculated.inventory.used[index] ?? 0) - (calculated.inventory.given[index] ?? 0) : 0))
     };
     const adjusted = cashTimeline(foundation, lines, funding, operating);
     // (BEFORE AND AFTER (the funding doc, section 4, "the cash line without the funding, and with it"; owner's go 2026-12-15 08:33 UTC+2): no source at all.)

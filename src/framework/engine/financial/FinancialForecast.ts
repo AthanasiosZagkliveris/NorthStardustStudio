@@ -366,7 +366,9 @@ export function financialForecast(
     }
     // THE MINIMUM ORDER (X6): each month the demand is first met from the stock carried over; if a purchase is still needed and it is below the minimum, the
     // month buys the minimum (its cost of sales and cash use it), and the excess is carried over as stock that reduces the next month's demand.
-    lines.filter(line => line.counted && line.amount !== null && line.minimumOrder !== undefined && isPerUnitFrequency(line.frequency)).forEach(line => {
+    // (A stock card ordered for what is made (S2, materialOrders) keeps its Min order there: its orders follow the making, not the sales.)
+    const ordered = new Set<string>(calc?.inventory.orderedLineIds ?? []);
+    lines.filter(line => line.counted && line.amount !== null && line.minimumOrder !== undefined && isPerUnitFrequency(line.frequency) && !ordered.has(line.id)).forEach(line => {
         // (A cost paid per unit is each linked Offering's in full, on all it sells: owner, 2026-11-16, as the forecast's own per-unit cost.)
         const only = line.offeringIds.length > 0 && !line.offeringIds.includes("*") ? line.offeringIds : null;
         const demand = zeros();
@@ -385,6 +387,14 @@ export function financialForecast(
             stock = stock + bought - needed;
         });
     });
+
+    // MONEY FOLLOWS STOCK (S2): the units given away cost their materials when given; the materials of the units made after the opening are paid when
+    // ordered ("Stock bought"), so the cash no longer pays them as each unit sells, and what is not yet sold is inventory.
+    const stockBought = calc ? calc.inventory.bought : zeros();
+    const stockOut = calc ? calc.inventory.used.map((amount, index) => amount + calc.inventory.given[index]) : zeros();
+    if (calc) {
+        calc.inventory.given.forEach((amount, index) => { variable[index] += amount; });
+    }
 
     /* Funding: what is in hand at the start, what arrives, what is repaid.
        Kept apart by what it is, for the balance sheet: a loan is owed,
@@ -549,7 +559,9 @@ export function financialForecast(
     /* WHEN SUPPLIERS ARE PAID (S1, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): a producer's, wholesaler's, maker's or
        contractor's card paid On order or some days after delivery moves its cash from the month the cost falls, part into the next month where the days are
        not a whole month (a month counted as 30 days). The cost stays where it falls: paid ahead is a prepaid cost, paid after a payment due. */
-    const variablePaid = [...variable];
+    const variablePaid = variable.map((amount, index) => amount - stockOut[index]);
+    // (A stock card ordered for the making (S2) is paid on its terms from the month each order is placed.)
+    const stockPaid = [...stockBought];
     const moved = (values: number[], days: number) => {
         const out = zeros();
         const months = days / 30;
@@ -567,7 +579,11 @@ export function financialForecast(
     lines.filter(line => line.counted && line.paidDays !== undefined && line.paidDays !== 0 && line.amount !== null && !skipped.has(line.id) && !isProjectPayment(line)).forEach(line => {
         let falls: number[];
         let into: number[];
-        if (isPerUnitFrequency(line.frequency)) {
+        if (ordered.has(line.id)) {
+            falls = zeros();
+            (calc?.inventory.orders ?? []).filter(order => order.lineId === line.id).forEach(order => { falls[order.month] += order.amount; });
+            into = stockPaid;
+        } else if (isPerUnitFrequency(line.frequency)) {
             // (A cost per unit falls with the units sold of its Offerings, as the forecast's own per-unit cost.)
             const only = line.offeringIds.length > 0 && !line.offeringIds.includes("*") ? line.offeringIds : null;
             falls = zeros();
@@ -774,6 +790,7 @@ export function financialForecast(
         ...EXPENSE_NATURES.map(nature => flow(nature, negative(paidByNature[nature]))),
         ...calculatedCosts.map(entry => flow(entry.label, negative(entry.values))),
         flow("Variable costs of sales", negative(variablePaid)),
+        flow("Stock bought", negative(stockPaid)),
         ...percentageRows.map(entry => flow(entry.label, negative(entry.values))),
         flow("Opening inventory bought", negative(inventoryPurchased)),
         flow("Interest paid", negative(loanInterest)),
@@ -840,7 +857,7 @@ export function financialForecast(
     const receivables = running(cut(earned).map((amount, index) => amount - received[index]));
     const equipment = running(cut(assetsBought).map((amount, index) => amount - (calc ? calc.depreciation.opex[index] + calc.depreciation.cogs[index] : depreciation[index])));
     const intangibles = running(cut(intangiblesBought).map((amount, index) => amount - amortisation[index]));
-    const inventory = running(cut(inventoryPurchased).map((amount, index) => amount + inventoryAbsorbed[index] - inventoryReleased[index]));
+    const inventory = running(cut(inventoryPurchased).map((amount, index) => amount + inventoryAbsorbed[index] - inventoryReleased[index] + stockBought[index] - stockOut[index]));
     const prelaunch = running(cut(prelaunchHeld).map((amount, index) => amount - accumulatedWrittenOff[index] - prelaunchMoved[index]));
     const deposits = running(cut(depositsPaid));
     // Held cost: positive is paid ahead (an asset), negative is owed under a payment plan (a liability).
