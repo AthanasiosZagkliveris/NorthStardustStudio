@@ -154,7 +154,6 @@ export function useRegistrationCards(earlier: Earlier) {
         const fee = card.fee;
         return (
             <BusinessCard
-                legal
                 key={card.id}
                 anchor={"legal-requirement-" + card.id}
                 kind="Card"
@@ -169,106 +168,100 @@ export function useRegistrationCards(earlier: Earlier) {
                     <RemoveButton className="card-remove" aria-label={"Remove " + what} disabled={disabled} onClick={() => removeCards([card.id])} />
                 )}
             >
-                {/* The Start date: the registry's is the Organisation's Registration Date, a plain record. */}
-                <CardBody parts={[{ field: "Start date", side: true, by: "business", control: card.startFixed
-                    ? <span className="business-capability-static-value">{card.start ? shownDay(card.start) : ""}</span>
-                    : <DateCellInput ariaLabel={what + " start date"} max={yearsAhead(10)} disabled={disabled} value={card.start} onChange={(next) => setStart(card, next)} /> }]} />
-                {/* The End date, only where a fee comes round again: it stops the fee from that day. */}
-                {fee && repeatingFrequency(fee.frequency) && (
-                    <CardBody parts={[{ field: "End date", side: true, by: "business", info: ["Tick when this stops. Its fee stops from that day."], tick: {
-                        on: (fee.endDate ?? "") !== "",
-                        onChange: (on) => setFee(card, { endDate: on ? (card.start > today ? card.start : today) : undefined }),
-                        disabled,
-                        ariaLabel: what + " has an end date"
-                    }, control: (fee.endDate ?? "") !== "" ? (
-                        <DateCellInput ariaLabel={what + " end date"} min={card.start || undefined} disabled={disabled} value={fee.endDate ?? ""} onChange={(next) => setFee(card, { endDate: next || undefined })} />
-                    ) : <></> }]} />
-                )}
-                <CardBody parts={[{ field: "Type", side: true, by: "business", info: typeInfo(card), control: card.typeFixed
-                    ? <span className="business-capability-static-value">{LEGAL_REQUIREMENT_TYPES.find(type => type.id === card.type)?.label ?? ""}</span>
-                    : (
-                        <OptionPicker
-                            label={what + " type"}
-                            placeholder="Select"
-                            options={LEGAL_REQUIREMENT_TYPES.map(type => type.label)}
-                            disabled={disabled}
-                            value={LEGAL_REQUIREMENT_TYPES.find(type => type.id === card.type)?.label ?? ""}
-                            onChange={(next) => update({ requirements: entity.requirements.map(requirement => requirement.id === card.id ? { ...requirement, type: LEGAL_REQUIREMENT_TYPES.find(type => type.label === next)?.id ?? "" } : requirement) })}
-                        />
-                    ) }]} />
-                {/* The VAT card's tick, above its Number: unticked, it asks for no number. */}
-                {card.vat && (
-                    <CardBody parts={[{ field: "Registered for " + card.name, side: true, by: "business", info: consumptionTaxNote, fullList: true, tick: {
-                        on: card.vat.registered,
-                        onChange: (on) => updateTax({ consumptionTaxStatus: on ? "yes" : "no" }),
-                        disabled,
-                        ariaLabel: "Registered for " + card.name
-                    }, control: <></> }]} />
-                )}
-                {/* The Number, asked with no tick where the card is proved by it (a Registration or Tax registration card). */}
-                {card.numberRequired && (
-                    <CardBody parts={[{ field: "Number", side: true, by: "business", control: (
-                        <CardNameInput oneLine ariaLabel={what + " number"} placeholder={card.kind === "registry" ? profile.registrationNumberHint ?? "" : ""} disabled={disabled} value={card.number} onChange={(next) => setNumber(card, next)} />
-                    ) }]} />
-                )}
-                {/* (Keyed by the Type: a Type chosen ticks the parts it usually needs.) */}
-                <CardBody key={card.type} className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-card legal-entity-grid-requirement" parts={[
-                    !card.numberRequired && !card.vat && {
-                        shared: (
+                {/* (EVERY CARD IN BANDS, a cost card's sections in its order (Business System 4 s52; Design 2 s11): its dates, its type, its number, its fee, who is
+                    responsible, its notes -- each a band drawn by the shared parts, the tints alternating.) */}
+                <CardBody key={card.type} parts={[{ bands: [
+                    { section: "dates", parts: [
+                        // (The Start date: the registry's is the Organisation's Registration Date, a plain record.)
+                        // (A value the app places is the cell it stands in: a picker of one option, read as a record; Design 2 s4, "One option is a record".)
+                        { field: "Start date", side: true, by: "business", control: card.startFixed
+                            ? <OptionPicker label={what + " start date"} options={card.start ? [shownDay(card.start)] : []} placeholder="" disabled={disabled} value={card.start ? shownDay(card.start) : ""} onChange={() => undefined} />
+                            : <DateCellInput ariaLabel={what + " start date"} max={yearsAhead(10)} disabled={disabled} value={card.start} onChange={(next) => setStart(card, next)} /> },
+                        // (The End date, only where a fee comes round again: it stops the fee from that day.)
+                        !!fee && repeatingFrequency(fee.frequency) && { field: "End date", side: true, by: "business", info: ["Tick when this stops. Its fee stops from that day."], tick: {
+                            on: (fee.endDate ?? "") !== "",
+                            onChange: (on: boolean) => setFee(card, { endDate: on ? (card.start > today ? card.start : today) : undefined }),
+                            disabled,
+                            ariaLabel: what + " has an end date"
+                        }, control: (fee.endDate ?? "") !== "" ? (
+                            <DateCellInput ariaLabel={what + " end date"} min={card.start || undefined} disabled={disabled} value={fee.endDate ?? ""} onChange={(next) => setFee(card, { endDate: next || undefined })} />
+                        ) : <></> }
+                    ] },
+                    { section: "type", parts: [{ field: "Type", side: true, by: "business", info: typeInfo(card), control: card.typeFixed
+                        ? <OptionPicker label={what + " type"} options={[LEGAL_REQUIREMENT_TYPES.find(type => type.id === card.type)?.label ?? ""]} placeholder="" disabled={disabled} value={LEGAL_REQUIREMENT_TYPES.find(type => type.id === card.type)?.label ?? ""} onChange={() => undefined} />
+                        : (
+                            <OptionPicker
+                                label={what + " type"}
+                                placeholder="Select"
+                                options={LEGAL_REQUIREMENT_TYPES.map(type => type.label)}
+                                disabled={disabled}
+                                value={LEGAL_REQUIREMENT_TYPES.find(type => type.id === card.type)?.label ?? ""}
+                                onChange={(next) => update({ requirements: entity.requirements.map(requirement => requirement.id === card.id ? { ...requirement, type: LEGAL_REQUIREMENT_TYPES.find(type => type.label === next)?.id ?? "" } : requirement) })}
+                            />
+                        ) }] },
+                    { section: "status", parts: [
+                        // (The VAT card's tick, above its Number: unticked, it asks for no number.)
+                        !!card.vat && { field: "Registered for " + card.name, side: true, by: "business", info: consumptionTaxNote, fullList: true, tick: {
+                            on: card.vat.registered,
+                            onChange: (on: boolean) => updateTax({ consumptionTaxStatus: on ? "yes" : "no" }),
+                            disabled,
+                            ariaLabel: "Registered for " + card.name
+                        }, control: <></> },
+                        // (The Number, asked with no tick where the card is proved by it: a Registration or Tax registration card.)
+                        card.numberRequired && { field: "Number", side: true, by: "business", control: (
+                            <CardNameInput oneLine ariaLabel={what + " number"} placeholder={card.kind === "registry" ? profile.registrationNumberHint ?? "" : ""} disabled={disabled} value={card.number} onChange={(next) => setNumber(card, next)} />
+                        ) },
+                        !card.numberRequired && !card.vat && { shared: (
                             <OptionalField label="Reference or Number" filled={card.number.trim() !== ""} ticked={ticks.includes("reference")} disabled={disabled} onClear={() => setNumber(card, "")}>
                                 <CardNameInput ariaLabel={what + " reference or number"} placeholder="" disabled={disabled} value={card.number} onChange={(next) => setNumber(card, next)} />
                             </OptionalField>
-                        )
-                    },
+                        ) }
+                    ] },
                     // (Fees: one cost row, Price | Frequency, as a cost card's (Design 2 s11); paid on the Start date, and again by its Frequency.)
-                    {
-                        shared: (
-                            <OptionalField label="Fees" filled={fee !== undefined} ticked={ticks.includes("fees")} disabled={disabled} onClear={() => removeFee(card)}>
-                                <div className="business-capability-costs">
-                                    <div className="business-capability-cost-grid">
-                                        <div className="business-capability-cost-row">
-                                            <CardBody parts={[{ field: amountLabel("Price"), by: "business", info: priceInfo(card), control: (
-                                                <NumberCell limits={NUMBER_LIMITS.money} aria-label={what + " price"} disabled={disabled} value={fee?.cost ?? ""}
-                                                    onChange={(event) => setFee(card, { cost: limitedNumberText(event.target.value, fee?.cost ?? "", NUMBER_LIMITS.money) })} />
-                                            ) }]} />
-                                            <CardBody parts={[{ field: "Frequency", className: "business-capability-cost-frequency", by: "business", control: (
-                                                <OptionPicker label={what + " fee frequency"} placeholder="Select" options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]} disabled={disabled} value={fee?.frequency ?? ""}
-                                                    onChange={(next) => setFee(card, { frequency: next, ...(repeatingFrequency(next) ? {} : { endDate: undefined }) })} />
-                                            ) }]} />
-                                        </div>
+                    { section: "costs", parts: [{ shared: (
+                        <OptionalField label="Fees" filled={fee !== undefined} ticked={ticks.includes("fees")} disabled={disabled} onClear={() => removeFee(card)}>
+                            <div className="business-capability-costs">
+                                <div className="business-capability-cost-grid">
+                                    <div className="business-capability-cost-row">
+                                        <CardBody parts={[{ field: amountLabel("Price"), by: "business", info: priceInfo(card), control: (
+                                            <NumberCell limits={NUMBER_LIMITS.money} aria-label={what + " price"} disabled={disabled} value={fee?.cost ?? ""}
+                                                onChange={(event) => setFee(card, { cost: limitedNumberText(event.target.value, fee?.cost ?? "", NUMBER_LIMITS.money) })} />
+                                        ) }]} />
+                                        <CardBody parts={[{ field: "Frequency", className: "business-capability-cost-frequency", by: "business", control: (
+                                            <OptionPicker label={what + " fee frequency"} placeholder="Select" options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]} disabled={disabled} value={fee?.frequency ?? ""}
+                                                onChange={(next) => setFee(card, { frequency: next, ...(repeatingFrequency(next) ? {} : { endDate: undefined }) })} />
+                                        ) }]} />
                                     </div>
                                 </div>
-                            </OptionalField>
-                        )
-                    },
+                            </div>
+                        </OptionalField>
+                    ) }] },
                     // (The founders named in Founders & Ownership, by id; asked only where there is a choice: one founder answers it by being the only one.)
-                    namedFounders.length > 1 && {
-                        shared: (
-                            <ResponsibleField
-                                what={what}
-                                layout="inline"
-                                className="legal-entity-field-wide"
-                                founders={namedFounders.map(founder => ({ id: founder.id, label: founder.name }))}
-                                value={card.responsibility}
-                                off={!card.responsibleOn}
-                                disabled={disabled}
-                                onChange={(id) => setDetails(card, { responsibility: id, responsibleOff: false }, { responsibility: id, responsibleOff: undefined })}
-                                onOff={(off) => setDetails(card, off ? { responsibility: "", responsibleOff: true } : { responsibleOff: false }, off ? { responsibility: "", responsibleOff: true } : { responsibleOff: undefined })}
-                            />
-                        )
-                    },
-                    {
+                    namedFounders.length > 1 && { section: "team", parts: [{ shared: (
+                        <ResponsibleField
+                            what={what}
+                            layout="inline"
+                            founders={namedFounders.map(founder => ({ id: founder.id, label: founder.name }))}
+                            value={card.responsibility}
+                            off={!card.responsibleOn}
+                            disabled={disabled}
+                            onChange={(id) => setDetails(card, { responsibility: id, responsibleOff: false }, { responsibility: id, responsibleOff: undefined })}
+                            onOff={(off) => setDetails(card, off ? { responsibility: "", responsibleOff: true } : { responsibleOff: false }, off ? { responsibility: "", responsibleOff: true } : { responsibleOff: undefined })}
+                        />
+                    ) }] },
+                    { section: "notes", parts: [{
                         note: "Notes",
                         ariaLabel: what + " notes",
                         value: card.notes,
                         disabled,
                         ticked: ticks.includes("notes"),
                         fieldId: "Relevant Information",
+                        bare: true,
                         onChange: (next: string) => isRequirement(card)
                             ? update({ requirements: entity.requirements.map(requirement => requirement.id === card.id ? { ...requirement, notes: next } : requirement) })
                             : setDetails(card, { notes: next })
-                    }
-                ]} />
+                    }] }
+                ] }]} />
             </BusinessCard>
         );
     }

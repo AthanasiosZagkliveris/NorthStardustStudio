@@ -1787,10 +1787,10 @@ export async function tickRowFirstLine(_page, ctx) {
 
 export const CODE_CELL_ONE_LINE = "a code cell keeps one line";
 
-/** The Legal Entity's numbers (registration, tax, VAT, additional numbers) keep one line: Identity System › Registrations & Expenses › Registrations, opened
- *  on a fresh page (the walk's own layer step opens a dialog's first tile only where it stacks a new layer; owner, 2026-12-12: "keep it in a single line"). */
+/** The Legal Entity's numbers (registration, tax, VAT, additional numbers) keep one line: Identity System › Registrations & Compliance, its first card
+ *  opened on a fresh page (a registry's or tax number's card: its Number box; owner, 2026-12-12: "keep it in a single line"; one run of cards since 2026-12-28). */
 export async function codeCellOneLine(_page, ctx) {
-    const where = "Identity System › Registrations & Expenses › Registrations";
+    const where = "Identity System › Registrations & Compliance › Card 1";
     const page = await ctx.freshPage();
     try {
         await seedExample(page, ctx.base, ctx.example);
@@ -1798,15 +1798,19 @@ export async function codeCellOneLine(_page, ctx) {
             return [{ page: where, rule: CODE_CELL_ONE_LINE, detail: "the page did not open" }];
         }
         await page.waitForTimeout(600);
-        for (const name of ["Registrations & Expenses", "Registrations"]) {
-            await page.evaluate(wanted => {
-                const layer = [...document.querySelectorAll(".section-tile-overlay")].pop() ?? document;
-                const tile = [...layer.querySelectorAll(".section-tile")].find(node => node.getClientRects().length && (node.getAttribute("aria-label") ?? "").split(",")[0].trim() === wanted);
-                tile?.scrollIntoView({ block: "center" });
-                tile?.click();
-            }, name);
-            await page.waitForTimeout(1100);
-        }
+        await page.evaluate(() => {
+            const tile = [...document.querySelectorAll(".section-tile")].find(node => node.getClientRects().length && (node.getAttribute("aria-label") ?? "").split(",")[0].trim() === "Registrations & Compliance");
+            tile?.scrollIntoView({ block: "center" });
+            tile?.click();
+        });
+        await page.waitForTimeout(1100);
+        await page.evaluate(() => {
+            const layer = [...document.querySelectorAll(".section-tile-overlay")].pop() ?? document;
+            const box = [...layer.querySelectorAll("button")].find(node => node.getClientRects().length && /^Card 1:/.test(node.getAttribute("aria-label") ?? ""));
+            box?.scrollIntoView({ block: "center" });
+            box?.click();
+        });
+        await page.waitForTimeout(1100);
         const found = await page.evaluate(measureCodeCellOneLine);
         const seen = await page.locator(".card-name-one-line").count();
         return seen ? found.map(finding => ({ page: where, ...finding })) : [{ page: where, rule: CODE_CELL_ONE_LINE, detail: "no number box found" }];
