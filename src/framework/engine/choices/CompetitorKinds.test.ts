@@ -159,11 +159,11 @@ describe("Lumen & Loom", () => {
     const identity = segmentIdentityOf((json.systems["1"].responses[2].value as { organisation: Parameters<typeof segmentIdentityOf>[0] }).organisation);
     const byName = (name: string) => segment.competitors.find(entry => entry.name === name)!;
 
-    it("matches the weaving studios with the Throws and the weaving classes with the Workshops", () => {
+    it("matches the handweavers with the Throws and the weaving classes with the Workshops", () => {
         const throws = segment.offerings.find(entry => entry.name === "Handwoven Throws")!;
         const workshops = segment.offerings.find(entry => entry.name === "Needle Weaving Workshops")!;
         const names = (id: string) => offeringCompetitors(segment.competitors, segment.offerings, id).competitors.map(entry => entry.name);
-        expect(names(throws.id)).toContain("Independent weaving studios");
+        expect(names(throws.id)).toContain("Independent handweavers");
         expect(names(workshops.id)).toContain("London weaving classes");
         expect(names(throws.id)).not.toContain("London weaving classes");
         expect(competitorOfferText(byName("London weaving classes").questions ?? {})).toBe("Service, a skill they learn");

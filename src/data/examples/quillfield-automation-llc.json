@@ -761,14 +761,14 @@
                     "name": "Automation agencies",
                     "type": "direct",
                     "description": {
-                      "offerings": "Small Zapier and Make partner agencies. AutomateNexus in Seattle offers a free audit, a $500 pilot and builds from $7,500. Christina Savage LLC in Denver serves legal and professional-services firms from $2,500, with most projects at $5,000 to $10,000. XRAY.Tech sells $250-an-hour blocks, a $2,500 design sprint and maintenance from $2,500 a month.",
-                      "market": "They serve small and mid-size firms across the United States, remotely.",
+                      "offerings": "Small Zapier and Make partner agencies, checked on 28 December 2026. AutomateNorth in Seattle sells a $2,500 audit and fixed-price builds from $2,500. Christina Savell LLC in Denver, a team of 2 to 4, serves legal and professional-services firms from $2,500, with projects at $5,000 to $10,000 and above. Xenon Tech in New York sells $250-an-hour blocks, a $2,500 design sprint and maintenance from $2,500 a month.",
+                      "market": "They serve small and mid-size firms across the United States, mostly remotely.",
                       "acquisition": "Clients find them through the Zapier and Make partner directories, their websites and referrals.",
-                      "experience": "Their work is capable and well documented. They work remotely as a project team, and few focus on New York or on one profession."
+                      "experience": "Their work is capable and well documented, and their clients rate them 5.0, with 111 reviews for Xenon Tech. They work as a project team, and few focus on one profession."
                     },
                     "strengths": "Strengths: Partner badges and directory listings, and teams that can run several builds at once.\nWeaknesses: Remote and general, and few know the confidentiality rules of a law or accounting firm.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: XRAY's $2,500 design sprint shows that firms will pay for planning before a build.\nThreats: Free audits, such as AutomateNexus's, and partner agencies packaging lower-cost offers for small firms.",
+                    "opportunities": "Opportunities: Xenon Tech's $2,500 design sprint and AutomateNorth's $2,500 audit show that firms pay for planning before a build.\nThreats: Xenon Tech works from New York with many reviews, and partner agencies package lower-cost offers for small firms.",
                     "threats": "",
                     "insights": "We compete on being local and specialised: in person in New York, focused on law and accounting firms, with one accountable person from audit to care.",
                     "questions": {
@@ -997,7 +997,7 @@
                       "acquisition": "It needs no acquisition, as it is the default.",
                       "experience": "It is familiar, yet error-prone and costly as the firm grows."
                     },
-                    "strengths": "Strengths: Nothing has to change, and a new hire can also do other tasks.\nWeaknesses: An administrator in New York costs $50,000 to $60,000 a year before benefits, and manual work does not scale.",
+                    "strengths": "Strengths: Nothing has to change, and a new hire can also do other tasks.\nWeaknesses: Office and administrative staff in New York earn about $59,700 a year on average before benefits (US Bureau of Labor Statistics, 2026), and manual work does not scale.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: A tight hiring market makes the manual route harder.\nThreats: Inertia, as the pain is spread thinly and never feels urgent.",
                     "threats": "",
