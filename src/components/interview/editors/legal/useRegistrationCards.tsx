@@ -324,7 +324,8 @@ export function useRegistrationCards(earlier: Earlier) {
         const index = cards.findIndex(card => card.id === owner);
         return index >= 0 ? registrationCard(cards[index], index) : null;
     }
-    const holds = [...cards.map(card => card.id), ...entity.expenses.map(expense => expense.id)];
+    // (Its cards alone, the run the floating card's rail steps through (Design 2 s10); a fee asked for by its id still opens its card: cardFor.)
+    const holds = cards.map(card => card.id);
 
     return { registrationCardList: cards, registrationBoxes: boxes, registrationAdd: add, registrationMissing: missingById, registrationCardFor: cardFor, registrationHolds: holds };
 
