@@ -229,9 +229,17 @@ describe("the Taskbook", () => {
         expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
         const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant"));
-        // (Oliver weaves from late morning to 13:30 (from 11:00 on Thursday) and 14:00 to 17:30 around the examples' break; the First Tuesday's change keeps only his morning, so Monday to Thursday afternoons show, every one to the 17:30 closing (owner, 2026-12-27: "This is a typical week. no gaps.").)
+        // (Oliver weaves from late morning to 13:30 (from 11:00 on Thursday) and from 14:00 around the examples' break, his card's hours a day, the weaving the
+        // sales take once they settle (the sales plan's D2, his 5.5, 4.5, 5, 5 and 3.5 Hrs); the First Tuesday's change keeps only his morning, so Monday to
+        // Friday afternoons show, each one whole (owner, 2026-12-27: "This is a typical week. no gaps.").)
         expect(weaving).toContain("Make the products: Handwoven Throws, Oliver Grant, 11:00 to 13:30, 02:30 Hrs");
-        expect(weaving.filter(label => label === "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs")).toHaveLength(4);
+        expect(weaving.filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant, 14:00 to "))).toEqual([
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:20, 02:20 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:20, 02:20 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:20, 02:20 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:30, 02:30 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 14:30, 00:30 Hrs"
+        ]);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
         expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday", "Third Tuesday"]);
@@ -252,6 +260,25 @@ describe("the Taskbook", () => {
         expect(rows.length).toBe(shown);
         expect(maya.querySelectorAll(".taskbook-leave-waiting").length).toBeGreaterThan(0);
         expect(within(maya.closest<HTMLElement>(".taskbook-leave-person") ?? maya).queryByRole("button", { name: /Request Leave/ })).toBeTruthy();
+    });
+
+    it("lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)", () => {
+        const fair = (from: string, to: string) => taskbookPlanBlocks(id, from, to).filter(block => !block.removed && block.name === "Run the Handmade Chelsea stand")
+            .map(block => [block.date, block.personId, block.start + "-" + block.end].join(" "));
+        const oliver = "founder-z2jgpf8v";
+        const maya = "founder-3aux8uyh";
+        // (2026: the fair runs from Thursday 12 to Saturday 14 November, its preview on the Wednesday evening; Saturday 14 November is Maya's turn to teach.)
+        expect(fair("2026-11-09", "2026-11-15")).toEqual([
+            `2026-11-11 ${oliver} 13:00-13:30`, `2026-11-11 ${oliver} 14:00-21:00`,
+            `2026-11-12 ${maya} 10:30-13:30`, `2026-11-12 ${maya} 14:00-18:30`,
+            `2026-11-13 ${oliver} 10:30-13:30`, `2026-11-13 ${oliver} 14:00-18:30`,
+            `2026-11-14 ${oliver} 10:30-13:30`, `2026-11-14 ${oliver} 14:00-18:30`,
+            `2026-11-14 ${maya} 17:30-21:30`
+        ]);
+        const saturday = taskbookPlanBlocks(id, "2026-11-14", "2026-11-14").filter(block => !block.removed && block.kind === "session");
+        expect(saturday.map(block => block.personId)).toEqual([maya]);
+        // (2025: Wednesday 5 to Saturday 8 November, the Saturday Oliver's turn.)
+        expect(fair("2025-11-08", "2025-11-08")).toEqual([`2025-11-08 ${maya} 10:30-13:30`, `2025-11-08 ${maya} 14:00-18:30`, `2025-11-08 ${oliver} 17:30-21:30`]);
     });
 
     it("orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)", () => {
