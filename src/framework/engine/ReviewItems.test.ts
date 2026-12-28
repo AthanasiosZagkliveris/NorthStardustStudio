@@ -23,11 +23,20 @@ function load(which: "Lumen" | "Quillfield" = "Lumen") {
 const pageOf = (session: InterviewSession, type: AnswerType) => session.getSections().find(section => section.answer?.type === type)!;
 
 describe("the Review page's items", () => {
-    test("Lumen's throws: the stock grows, so the second look says so and opens the Offering's Delivery (Questions 19 s4.34)", () => {
-        const stock = reviewItems({ sessions: load(), titles, organisationName: "Lumen", globalSettings: (examples.Lumen as { globalSettings?: never }).globalSettings }).filter(item => /More are made than the expected sales take/.test(item.text));
+    test("the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed and Quillfield have none (Questions 19 s4.34)", () => {
+        const stockItem = /expected sales take|Runs out in/;
+        const globalSettings = (examples.Lumen as { globalSettings?: never }).globalSettings;
+        expect(reviewItems({ sessions: load(), titles, organisationName: "Lumen", globalSettings }).some(item => stockItem.test(item.text))).toBe(false);
+        const late: Saved = JSON.parse(lumenText);
+        const activities = (late.systems["3"] as unknown as { responses: { value?: { offering?: { activities?: { id: string; startDate?: string }[] } } }[] }).responses
+            .flatMap(response => response.value?.offering?.activities ?? []);
+        activities.find(activity => activity.id === "activity-lm-weaving-build")!.startDate = "2025-09-01";
+        const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+            InterviewSession.fromJSON(late.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+        const stock = reviewItems({ sessions, titles, organisationName: "Lumen", globalSettings }).filter(item => /Runs out in/.test(item.text));
         expect(stock).toHaveLength(1);
         expect(stock[0].group).toBe("second-look");
-        expect(reviewItems({ sessions: load("Quillfield"), titles, organisationName: "Quillfield" }).some(item => /expected sales take|Runs out in/.test(item.text))).toBe(false);
+        expect(reviewItems({ sessions: load("Quillfield"), titles, organisationName: "Quillfield" }).some(item => stockItem.test(item.text))).toBe(false);
     });
 
 

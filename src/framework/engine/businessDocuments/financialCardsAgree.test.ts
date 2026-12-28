@@ -44,7 +44,7 @@ describe("the financial cards count what the forecast counts", () => {
         expect(planned[1]).toBe("Nov 2025 (Month 10)");
         expect(plan).toContain("- Expected break even: Nov 2025 (Month 10)");
         const { lowest } = forecastCash(sessions);
-        expect(planned[2]).toBe("£" + Math.round(lowest.amount).toLocaleString("en-GB") + ", " + lowest.label);
+        expect(planned[2]).toBe((lowest.amount < 0 ? "-£" : "£") + Math.abs(Math.round(lowest.amount)).toLocaleString("en-GB") + ", " + lowest.label);
     });
 
     test("Lumen: the Funding Need's months before any funding arrives are the forecast's net change in cash", () => {
