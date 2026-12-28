@@ -128,7 +128,7 @@ import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts
 import { calculatedLines } from "../financial/CalculatedLines.ts";
 import { launchNeedOf } from "../financial/ContingencyFunds.ts";
 import { capitalisationLimitOf } from "../GlobalSettings.ts";
-import { ownersTakeDrawings } from "../financial/FinancialForecast.ts";
+import { ownersTakeDrawings, profitTaxName } from "../financial/FinancialForecast.ts";
 import { offeringShareWeights } from "../DemandCapacity.ts";
 import { costIsShared, offeringFractions } from "../capability/offeringShares.ts";
 import { isPurchaseGroup } from "../answers/AnswerBusinessCapability.ts";
@@ -902,11 +902,11 @@ interface FinancialDocumentOptions {
     omitCosts?: boolean;
 }
 
-/** " Income tax is estimated at 21% …": the forecast's tax basis, where one is chosen. */
-function incomeTaxText(page: FinancialFoundationValue): string {
+/** " Corporation tax is estimated at 21% …": the forecast's tax basis, where one is chosen, in the tax's own name (profitTaxName). */
+function incomeTaxText(page: FinancialFoundationValue, legalEntity: LegalEntityValue): string {
     const rate = incomeTaxRate(page);
     return rate !== null
-        ? " Income tax is estimated at " + Math.round(rate * 10000) / 100 + "% of each plan year's profit."
+        ? " " + profitTaxName(legalEntity) + " is estimated at " + Math.round(rate * 10000) / 100 + "% of each plan year's profit, after the earlier years' losses."
         : page.incomeTax === "pass-through" ? " No income tax at business level (pass-through)." : "";
 }
 
@@ -962,7 +962,8 @@ export function financialFoundationBlocks(value: unknown, context: ExportContext
     const foundation = context.responseOf?.(AnswerType.BusinessFoundation);
     const lines = costLines(page, context);
     const revenuePage = withDemand(asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, page.planStart);
-    const position = financialPosition(page, lines, legalEntity, currency, format, revenuePage, exportCalculated(context, page, lines, revenuePage).launched?.launch);
+    const exported = exportCalculated(context, page, lines, revenuePage);
+    const position = financialPosition(page, lines, legalEntity, currency, format, revenuePage, exported.launched?.launch, exported.calculated);
     const funding = allFunding(page, legalEntity);
 
     const frequencyOf = (line: CostLine) => line.frequency === "other"
@@ -977,7 +978,7 @@ export function financialFoundationBlocks(value: unknown, context: ExportContext
         ...paragraph("The plan starts in " + planMonthLabel(start, 1) + " and runs for " + planLength(page) + " months, to " +
             planMonthLabel(start, planLength(page)) + "." + (currency ? " Amounts are in " + currency + ", " : " Amounts are ") +
             lowerWords(labelOf(vatBases(jurisdictionProfile(legalEntity.organisation.country).consumptionTax), effectiveVatBasis(page, legalEntity))) + "." +
-            incomeTaxText(page)),
+            incomeTaxText(page, legalEntity)),
 
         ...(document?.omitCosts ? [] : [
         numbered("Costs"),
@@ -1118,7 +1119,7 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
         // (THE STRESS TEST, the Financials' record moved here (Questions 20, section 14; owner, 2026-11-20 18:35 UTC+2: "Any doc that are just records ... should be placed in the
         // Business Documents"): each hard case, when it breaks even and the shortfall at its lowest point.)
         ...(() => {
-            const test = stressTest(revenuePage, foundationPage, lines, legalEntity, format);
+            const test = stressTest(revenuePage, foundationPage, lines, legalEntity, format, exportCalculated(context, foundationPage, lines, revenuePage).calculated);
             return test.scenarios.length === 0 ? [] : [
                 heading("Stress Test", 2),
                 // (Which money each figure counts, said where it is printed (owner, 2026-12-13: a reader saw "exhausted in Jul 2025" beside "no shortfall").)
