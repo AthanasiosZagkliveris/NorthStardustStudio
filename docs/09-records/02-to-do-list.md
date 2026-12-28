@@ -318,9 +318,9 @@ The confirmed problems that a diagnostic found and no turn has fixed (it was `do
 
 **Open today:**
 
-### Seven "Based on:" works with no accepted page
+### Four "Based on:" works with no accepted page
 
-Found by: the references check of Interface 9 s8 (`src/framework/engine/Sources.test.ts`, `UNCITED`) · Confirmed: 2026-12-15, by a search for each work on an accepted domain (Sources.ts, the accepted-sources rule): none found for Nielsen Norman Group (tone of voice, BA6), Unbounce 2024 (landing-page enquiries), HubSpot 2024 (sales win rate), LinkedIn (seniority levels), Totaljobs (hiring time), Littledata 2026 (online shop conversion) and Choo 2016 (the 85% ceiling); each line keeps its words and draws no citation link, the last three beside a cited reference · Fix: replace each with an accepted source that states the same figure or list, or drop the figure; then remove it from `UNCITED`.
+Found by: the references check of Interface 9 s8 (`src/framework/engine/Sources.test.ts`, `UNCITED`) · Confirmed: 2026-12-15, by a search for each work on an accepted domain (Sources.ts, the accepted-sources rule): none found for Nielsen Norman Group (tone of voice, BA6), LinkedIn (seniority levels), Totaljobs (hiring time) and Choo 2016 (the 85% ceiling); each line keeps its words and draws no citation link, the last two beside a cited reference (Unbounce, HubSpot and Littledata went on 2026-12-28: Questions 18 s2.6) · Fix: replace each with an accepted source that states the same figure or list, or drop the figure; then remove it from `UNCITED`.
 
 ## 5.10 What stayed in the project, and why
 

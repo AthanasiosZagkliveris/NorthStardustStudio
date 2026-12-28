@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { asBusinessCapabilityValue } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { DEFAULT_FLOOR_FILTER, FLOOR_PLACES, FloorFilter, FloorRow, filterFloor, floorColumnHasData, floorCategories, floorRows, floorSubgroups, kindClass, placeOf, subgroupKey, sortFloor, tileLines, typeClass, amountText } from "./capabilityFloor.ts";
+import { DEFAULT_FLOOR_FILTER, FLOOR_PLACES, FloorFilter, FloorRow, filterFloor, floorColumnHasData, floorCategories, floorRows, floorSubgroups, kindClass, placeOf, subgroupKey, sortFloor, tileLines, tileMarks, typeClass, amountText } from "./capabilityFloor.ts";
 
 const slot = (fields: Record<string, unknown>) => ({
     id: "s", name: "", quantity: "", description: "", status: "", providerId: "", offeringIds: [],
@@ -131,6 +131,15 @@ describe("the floor", () => {
         expect(lines).toEqual(["**£80** Monthly"]);
         expect(tileLines({ ...rows.find(row => row.id === "r1")!, dates: "01/04/2025", statusLabel: "Buy" }, amount => "£" + amount)).toEqual(["01/04/2025", "**£80** Monthly"]);
         expect(lines.join("")).not.toMatch(/[>›→:]/);
+    });
+
+    test("a card paid through a partner or supplier, with no cost of its own, says who in the cost's place; every other tile keeps its date and cost (owner, 2026-12-28)", () => {
+        const loom = rows.find(row => row.id === "r2")!;
+        expect(loom.through).toBe("Loom Co");
+        expect(tileLines({ ...loom, dates: "01/03/2025" }, amount => "£" + amount)).toEqual(["01/03/2025", "Through Loom Co"]);
+        expect(tileMarks({ ...loom, dates: "01/03/2025" }, ["01/03/2025", "Through Loom Co"])).toEqual([{ plain: true }, { bullet: true }]);
+        // (A costed card, an activity's and a partner's own tile: no "Through" line.)
+        expect(rows.filter(row => row.id !== "r2").every(row => !tileLines(row, amount => "£" + amount).some(line => line.startsWith("Through")))).toBe(true);
     });
 
     test("a circle's links: an activity is seen from the card that chose it too, a Workspace card links its chosen activity and its supplier", () => {
