@@ -2767,7 +2767,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (48)
+#### CalculatedLines.test.ts (51)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -2827,6 +2827,10 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - charges Etsy's row on the half of the revenue paid on Etsy
   - adds the VAT when the business is not registered, and says so
   - never twice: a subchannel holding a fee card is charged through the card
+- **each sale pays where it is made (the sales plan's D9, owner's go 2026-12-28 15:30 UTC+2)** (3)
+  - gives each place its own sales, an event's place its sales at each run, and sales made nowhere named follow the placed ones
+  - charges a marketplace only on the sales made there: none at the fair, the studio's part through the card
+  - takes no Etsy fee on the units the fair sells in its month
 - **a marketplace's selling plan and joining fee (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)** (3)
   - Amazon: £0.75 an item while that is less, the £25 Professional plan once it is not
   - Not On The High Street: the £199 joining fee once, in the first month it sells, plus VAT when not registered
@@ -3005,7 +3009,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £783.72 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £940.46 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3059,7 +3063,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (6)
+#### stockLine.test.ts (8)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
@@ -3068,6 +3072,9 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - the sales need more than the stock holds: it runs out, and says in which month
   - making as much as the sales take gives no warning
   - gifts are read from the Free Sample place's Given Away / Month, by Offering
+- **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
+  - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
+  - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
 
 #### survivalBudget.test.ts (7)
 
@@ -3302,7 +3309,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,256; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,413; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3577,9 +3584,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/components/workbook/
 
-#### Taskbook.test.tsx (25)
+#### Taskbook.test.tsx (26)
 
-- **the Taskbook** (25)
+- **the Taskbook** (26)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -3594,6 +3601,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
+  - lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
   - keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)
