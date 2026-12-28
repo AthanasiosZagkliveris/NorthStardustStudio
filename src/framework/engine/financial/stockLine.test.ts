@@ -130,3 +130,63 @@ describe("the money sells no more than the stock holds (the sales plan's D3; own
         expect(f.revenuePage.streams.some(stream => stream.held)).toBe(false);
     });
 });
+
+// (The delivery and supplier terms' S2, owner's pick 2026-12-29 00:26 UTC+2, with S1: a supplier's Delivery charge and Free over on the stock line's orders,
+// paid on its terms from the delivery.)
+describe("a supplier's delivery charge and when its orders are paid (supplier terms S1, S2)", () => {
+    function lumenWith(extras: Record<string, string>, paid?: string) {
+        const example = JSON.parse(lumenText) as { name: string; globalSettings?: unknown; systems: Record<string, { responses: Record<string, { value: { offering: { providers: unknown[]; resources: { id: string; extraStatuses: unknown[] }[] } } }> }> };
+        const capability = example.systems["3"].responses["2"].value;
+        const courier = capability.offering.providers[0] as Record<string, unknown>;
+        capability.offering.providers.push({ ...courier, id: "mill", name: "Yarn: a mill", group: "producers-wholesalers", costOption: "", leadWeeks: "4", extras, ...(paid ? { paid } : {}),
+            offeringIds: ["offering-nvfuu2km"], cost: { price: "0", frequency: "per-unit", frequencyOther: "", unit: "kg", currency: "" } });
+        capability.offering.resources.find(slot => slot.id === "resource-c1ehnp3b")!.extraStatuses = [{ id: "s", status: "partners-suppliers", providerId: "mill", activityId: "" }];
+        const text = JSON.stringify(example);
+        const load = (number: number, id: string) => InterviewSession.fromJSON((JSON.parse(text) as { systems: Record<string, Parameters<typeof InterviewSession.fromJSON>[0]> }).systems[String(number)], frameworkRegistry.getFramework(id));
+        const sessions = { identity: load(1, "identity"), brand: load(2, "brand"), business: load(3, "business"), strategy: load(4, "strategy"), organisationName: example.name, globalSettings: example.globalSettings };
+        const f = foundationOf(text) as unknown as { capability: { offering: { providers: { id: string }[]; resources: { id: string; extraStatuses: unknown }[] } }; calculated: NonNullable<ReturnType<typeof foundationOf>["calculated"]> };
+        return { inventory: f.calculated.inventory, forecast: businessForecast(sessions).forecast };
+    }
+
+    test("each month's orders pay the charge once, none where their value reaches Free over", () => {
+        const { inventory } = lumenWith({ "delivery-charge": "9" });
+        const months = new Set(inventory.orders.filter(order => order.supplierId === "mill").map(order => order.month));
+        expect(months.size).toBeGreaterThan(0);
+        expect(inventory.deliveries).toHaveLength(months.size);
+        expect(inventory.deliveries.every(delivery => delivery.amount === 9)).toBe(true);
+        const free = lumenWith({ "delivery-charge": "9", "free-over": "1" }).inventory;
+        expect(free.deliveries).toHaveLength(0);
+    });
+
+    test("the orders are paid when delivered, their Weeks to deliver after they are placed, or as the supplier's terms say from then, and the balance sheet still balances", () => {
+        const bought = (forecast: ReturnType<typeof lumenWith>["forecast"]) => forecast.cashFlow.rows.find(entry => entry.label === "Stock bought")!.values;
+        const onDelivery = lumenWith({});
+        const later = lumenWith({}, "after-30");
+        const first = onDelivery.inventory.orders.find(order => order.supplierId === "mill")!;
+        // (Placed in one month, delivered the next: 4 Weeks to deliver.)
+        expect(first.arrives).toBe(first.month + 1);
+        // (The mill's orders paid when delivered, or a month after, the other stock cards' when placed, as before.)
+        const due = (inventory: ReturnType<typeof lumenWith>["inventory"], month: number, after: number) => inventory.orders
+            .filter(order => (order.supplierId === "mill" ? order.arrives + after : order.month) === month).reduce((sum, order) => sum + order.amount, 0);
+        [first.month, first.month + 1, first.month + 2].forEach(month => {
+            expect(bought(onDelivery.forecast)[month]).toBeCloseTo(-due(onDelivery.inventory, month, 0), 2);
+            expect(bought(later.forecast)[month]).toBeCloseTo(-due(later.inventory, month, 1), 2);
+        });
+        [onDelivery, later].forEach(({ forecast }) => {
+            const assets = forecast.balanceSheet.rows.find(entry => entry.label === "Total assets")!.values;
+            const claims = forecast.balanceSheet.rows.find(entry => entry.label === "Total liabilities and equity")!.values;
+            assets.forEach((amount, index) => expect(amount).toBeCloseTo(claims[index], 2));
+        });
+    });
+
+    test("the delivery charge is a cost of sales in the month delivered, paid on the supplier's terms", () => {
+        const sales = (forecast: ReturnType<typeof lumenWith>["forecast"]) => forecast.profitAndLoss.rows.find(entry => entry.label === "Cost of sales (variable costs)")!.values;
+        const without = lumenWith({});
+        const charged = lumenWith({ "delivery-charge": "9" }, "after-30");
+        const delivery = charged.inventory.deliveries[0];
+        expect(sales(charged.forecast)[delivery.arrives] - sales(without.forecast)[delivery.arrives]).toBeCloseTo(9 * charged.inventory.deliveries.filter(entry => entry.arrives === delivery.arrives).length, 2);
+        const assets = charged.forecast.balanceSheet.rows.find(entry => entry.label === "Total assets")!.values;
+        const claims = charged.forecast.balanceSheet.rows.find(entry => entry.label === "Total liabilities and equity")!.values;
+        assets.forEach((amount, index) => expect(amount).toBeCloseTo(claims[index], 2));
+    });
+});

@@ -755,7 +755,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
             const definition = BUSINESS_EXTRAS[key];
             const value = extras[key] ?? "";
             const suffix = definition.kind === "money"
-                ? (key === "handling-pallet" ? "a pallet" : counted[definition.frequency])
+                ? (key === "handling-pallet" ? "a pallet" : key === "delivery-charge" ? "an order" : counted[definition.frequency])
                 : definition.kind === "percent" ? counted[definition.frequency] : "units";
             return (
                 // (A FIELD ON ONE ROW, ITS CELL AT ITS STEP: the tick and its words, the cell, the unit; layout rules section 8; owner, 2026-11-19 13:34 UTC+2.)

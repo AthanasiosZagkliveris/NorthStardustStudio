@@ -308,7 +308,8 @@ export function consolidateCosts(
         for (const key of keys) {
             const definition = BUSINESS_EXTRAS[key];
             const amount = extras[key];
-            if (!amount) {
+            // (S2: a supplier's delivery charge and its Free over are read on each order the stock line places, not costed here.)
+            if (!amount || key === "delivery-charge" || key === "free-over") {
                 continue;
             }
             if (definition.kind === "quantity") {

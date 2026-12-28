@@ -44,7 +44,10 @@
       due, except an Offering Producers & Wholesalers or Contractors &
       Advisers card's "Paid" terms (S1, 2026-12-28): N days after
       delivery moves its cash later (Payments due to suppliers), On
-      order pays its Weeks to deliver ahead (Prepaid expenses).
+      order pays its Weeks to deliver ahead (Prepaid expenses). The stock
+      line's orders are paid when delivered, or on their supplier's terms
+      from then, and a supplier's Delivery charge (S2, 2026-12-29) is a cost
+      of sales when its orders are delivered.
 
     The balance sheet balances by construction: every flow above lands
     on exactly one line of it.
@@ -394,6 +397,12 @@ export function financialForecast(
     const stockOut = calc ? calc.inventory.used.map((amount, index) => amount + calc.inventory.given[index]) : zeros();
     if (calc) {
         calc.inventory.given.forEach((amount, index) => { variable[index] += amount; });
+        // (A supplier's delivery charge (S2 of the supplier terms): a cost of sales in the month its orders are delivered.)
+        calc.inventory.deliveries.forEach(delivery => {
+            if (delivery.arrives < variable.length) {
+                variable[delivery.arrives] += delivery.amount;
+            }
+        });
     }
 
     /* Funding: what is in hand at the start, what arrives, what is repaid.
@@ -576,14 +585,40 @@ export function financialForecast(
         });
         return out;
     };
-    lines.filter(line => line.counted && line.paidDays !== undefined && line.paidDays !== 0 && line.amount !== null && !skipped.has(line.id) && !isProjectPayment(line)).forEach(line => {
+    // (THE STOCK LINE'S ORDERS (S1 with the stock line's S2): booked when placed, paid when delivered, or as their supplier's Paid terms say from the delivery;
+    // On order pays the Weeks to deliver ahead, so when placed. The supplier's delivery charge falls when delivered and is paid on the same terms.)
+    const supplierDays = new Map<string, number>(lines.filter(line => line.paidDays !== undefined).map(line => [line.id, line.paidDays ?? 0]));
+    const shift = (into: number[], booked: number, from: number, amount: number, days: number) => {
+        const falls = zeros();
+        const at = zeros();
+        if (booked < falls.length) {
+            falls[booked] = amount;
+        }
+        if (from < at.length) {
+            at[from] = amount;
+        }
+        moved(at, days).forEach((paid, index) => {
+            const change = paid - falls[index];
+            into[index] += change;
+            prepaidChange[index] += change;
+        });
+    };
+    (calc?.inventory.orders ?? []).forEach(order => {
+        const days = order.supplierId !== null ? supplierDays.get(order.supplierId) ?? 0 : 0;
+        if (days !== 0 || order.arrives !== order.month) {
+            shift(stockPaid, order.month, order.arrives, order.amount, days);
+        }
+    });
+    (calc?.inventory.deliveries ?? []).forEach(delivery => {
+        const days = supplierDays.get(delivery.supplierId) ?? 0;
+        if (days !== 0) {
+            shift(variablePaid, delivery.arrives, delivery.arrives, delivery.amount, days);
+        }
+    });
+    lines.filter(line => line.counted && line.paidDays !== undefined && line.paidDays !== 0 && line.amount !== null && !skipped.has(line.id) && !isProjectPayment(line) && !ordered.has(line.id)).forEach(line => {
         let falls: number[];
         let into: number[];
-        if (ordered.has(line.id)) {
-            falls = zeros();
-            (calc?.inventory.orders ?? []).filter(order => order.lineId === line.id).forEach(order => { falls[order.month] += order.amount; });
-            into = stockPaid;
-        } else if (isPerUnitFrequency(line.frequency)) {
+        if (isPerUnitFrequency(line.frequency)) {
             // (A cost per unit falls with the units sold of its Offerings, as the forecast's own per-unit cost.)
             const only = line.offeringIds.length > 0 && !line.offeringIds.includes("*") ? line.offeringIds : null;
             falls = zeros();

@@ -845,15 +845,15 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F071",
-    "name": "Cost options",
-    "component": "dropdown",
-    "component_id": "CO02",
-    "functions": "FN05",
-    "used_in": 2
+    "name": "Extra: Delivery charge",
+    "component": "extra (tick + number)",
+    "component_id": "-",
+    "functions": "FN11",
+    "used_in": 1
    },
    {
     "id": "F072",
-    "name": "Extra: Handling per pallet",
+    "name": "Extra: Free over",
     "component": "extra (tick + number)",
     "component_id": "-",
     "functions": "FN11",
@@ -861,6 +861,22 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F073",
+    "name": "Cost options",
+    "component": "dropdown",
+    "component_id": "CO02",
+    "functions": "FN05",
+    "used_in": 2
+   },
+   {
+    "id": "F074",
+    "name": "Extra: Handling per pallet",
+    "component": "extra (tick + number)",
+    "component_id": "-",
+    "functions": "FN11",
+    "used_in": 1
+   },
+   {
+    "id": "F075",
     "name": "Date",
     "component": "date cell",
     "component_id": "CO01",
@@ -868,7 +884,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F074",
+    "id": "F076",
     "name": "Cost",
     "component": "number box",
     "component_id": "CO07",
@@ -876,7 +892,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F075",
+    "id": "F077",
     "name": "Responsibility",
     "component": "dropdown",
     "component_id": "CO02",
@@ -884,7 +900,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F076",
+    "id": "F078",
     "name": "Linked registration",
     "component": "dropdown",
     "component_id": "CO02",
@@ -892,7 +908,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F077",
+    "id": "F079",
     "name": "Colour 4 name",
     "component": "text area",
     "component_id": "CO09",
@@ -900,7 +916,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F078",
+    "id": "F080",
     "name": "Remove Colour 4",
     "component": "x",
     "component_id": "CO12",
@@ -908,7 +924,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F079",
+    "id": "F081",
     "name": "Role: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -916,7 +932,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 2
    },
    {
-    "id": "F080",
+    "id": "F082",
     "name": "Rolei",
     "component": "dropdown",
     "component_id": "CO02",
@@ -924,7 +940,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 2
    },
    {
-    "id": "F081",
+    "id": "F083",
     "name": "Colour: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -932,7 +948,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F082",
+    "id": "F084",
     "name": "Secondary B HEX",
     "component": "text box",
     "component_id": "CO10",
@@ -940,7 +956,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F083",
+    "id": "F085",
     "name": "Colouri",
     "component": "x",
     "component_id": "CO12",
@@ -948,7 +964,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F084",
+    "id": "F086",
     "name": "Notes",
     "component": "tick box",
     "component_id": "CO11",
@@ -956,7 +972,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 3
    },
    {
-    "id": "F085",
+    "id": "F087",
     "name": "Typeface 3 name",
     "component": "text area",
     "component_id": "CO09",
@@ -964,7 +980,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F086",
+    "id": "F088",
     "name": "Remove Typeface 3",
     "component": "x",
     "component_id": "CO12",
@@ -972,7 +988,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F087",
+    "id": "F089",
     "name": "Image 4 name",
     "component": "text area",
     "component_id": "CO09",
@@ -980,7 +996,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F088",
+    "id": "F090",
     "name": "Remove Image 4",
     "component": "x",
     "component_id": "CO12",
@@ -988,7 +1004,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F089",
+    "id": "F091",
     "name": "text box",
     "component": "text box",
     "component_id": "CO10",
@@ -996,7 +1012,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F090",
+    "id": "F092",
     "name": "Segment 1, Profile 3 name",
     "component": "text area",
     "component_id": "CO09",
@@ -1004,7 +1020,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F091",
+    "id": "F093",
     "name": "Remove Profile 3",
     "component": "x",
     "component_id": "CO12",
@@ -1012,7 +1028,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F092",
+    "id": "F094",
     "name": "Personal Details: what this",
     "component": "info",
     "component_id": "CO04",
@@ -1020,7 +1036,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F093",
+    "id": "F095",
     "name": "Personal Detailsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1028,7 +1044,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F094",
+    "id": "F096",
     "name": "Psychographics: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1036,7 +1052,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F095",
+    "id": "F097",
     "name": "Psychographicsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1044,7 +1060,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F096",
+    "id": "F098",
     "name": "Social & Interest Hubs: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1052,7 +1068,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F097",
+    "id": "F099",
     "name": "Social & Interest Hubsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1060,7 +1076,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F098",
+    "id": "F100",
     "name": "Information & Shopping Habits: what this",
     "component": "info",
     "component_id": "CO04",
@@ -1068,7 +1084,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F099",
+    "id": "F101",
     "name": "Information & Shopping Habitsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1076,7 +1092,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F100",
+    "id": "F102",
     "name": "Goals: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1084,7 +1100,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F101",
+    "id": "F103",
     "name": "Goalsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1092,7 +1108,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F102",
+    "id": "F104",
     "name": "Challenges: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1100,7 +1116,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F103",
+    "id": "F105",
     "name": "Challengesi",
     "component": "text area",
     "component_id": "CO09",
@@ -1108,7 +1124,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F104",
+    "id": "F106",
     "name": "Objections: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1116,7 +1132,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F105",
+    "id": "F107",
     "name": "Objectionsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1124,7 +1140,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F106",
+    "id": "F108",
     "name": "Functional: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1132,7 +1148,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F107",
+    "id": "F109",
     "name": "Functionali",
     "component": "text area",
     "component_id": "CO09",
@@ -1140,7 +1156,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F108",
+    "id": "F110",
     "name": "Emotional: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1148,7 +1164,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F109",
+    "id": "F111",
     "name": "Emotionali",
     "component": "text area",
     "component_id": "CO09",
@@ -1156,7 +1172,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F110",
+    "id": "F112",
     "name": "Social: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1164,7 +1180,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F111",
+    "id": "F113",
     "name": "Sociali",
     "component": "text area",
     "component_id": "CO09",
@@ -1172,7 +1188,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F112",
+    "id": "F114",
     "name": "Typei",
     "component": "text area",
     "component_id": "CO09",
@@ -1180,7 +1196,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 2
    },
    {
-    "id": "F113",
+    "id": "F115",
     "name": "Typei",
     "component": "x",
     "component_id": "CO12",
@@ -1188,7 +1204,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F114",
+    "id": "F116",
     "name": "Type: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1196,7 +1212,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F115",
+    "id": "F117",
     "name": "Typei",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1204,7 +1220,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F116",
+    "id": "F118",
     "name": "Offerings: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1212,7 +1228,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F117",
+    "id": "F119",
     "name": "Offeringsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1220,7 +1236,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F118",
+    "id": "F120",
     "name": "Market: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1228,7 +1244,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F119",
+    "id": "F121",
     "name": "Marketi",
     "component": "text area",
     "component_id": "CO09",
@@ -1236,7 +1252,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F120",
+    "id": "F122",
     "name": "Customer Acquisition: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1244,7 +1260,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F121",
+    "id": "F123",
     "name": "Customer Acquisitioni",
     "component": "text area",
     "component_id": "CO09",
@@ -1252,7 +1268,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F122",
+    "id": "F124",
     "name": "Customer Experience: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1260,7 +1276,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F123",
+    "id": "F125",
     "name": "Customer Experiencei",
     "component": "text area",
     "component_id": "CO09",
@@ -1268,7 +1284,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F124",
+    "id": "F126",
     "name": "Strengths: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1276,7 +1292,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F125",
+    "id": "F127",
     "name": "Strengthsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1284,7 +1300,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F126",
+    "id": "F128",
     "name": "Weaknesses: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1292,7 +1308,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F127",
+    "id": "F129",
     "name": "Weaknessesi",
     "component": "text area",
     "component_id": "CO09",
@@ -1300,7 +1316,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F128",
+    "id": "F130",
     "name": "Opportunities: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1308,7 +1324,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F129",
+    "id": "F131",
     "name": "Opportunitiesi",
     "component": "text area",
     "component_id": "CO09",
@@ -1316,7 +1332,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F130",
+    "id": "F132",
     "name": "Threats: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1324,7 +1340,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F131",
+    "id": "F133",
     "name": "Threatsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1332,7 +1348,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F132",
+    "id": "F134",
     "name": "Insights: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1340,7 +1356,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F133",
+    "id": "F135",
     "name": "Type",
     "component": "text area",
     "component_id": "CO09",
@@ -1348,7 +1364,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F134",
+    "id": "F136",
     "name": "Type",
     "component": "x",
     "component_id": "CO12",
@@ -1356,7 +1372,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F135",
+    "id": "F137",
     "name": "tick box",
     "component": "tick box",
     "component_id": "CO11",
@@ -1364,7 +1380,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 5
    },
    {
-    "id": "F136",
+    "id": "F138",
     "name": "Function: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1372,7 +1388,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F137",
+    "id": "F139",
     "name": "Functioni",
     "component": "text area",
     "component_id": "CO09",
@@ -1380,7 +1396,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F138",
+    "id": "F140",
     "name": "Customer Benefit: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1388,7 +1404,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F139",
+    "id": "F141",
     "name": "Customer Benefiti",
     "component": "text area",
     "component_id": "CO09",
@@ -1396,7 +1412,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F140",
+    "id": "F142",
     "name": "Content & Scope: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1404,7 +1420,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F141",
+    "id": "F143",
     "name": "Content & Scopei",
     "component": "text area",
     "component_id": "CO09",
@@ -1412,7 +1428,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F142",
+    "id": "F144",
     "name": "Purchase & Delivery: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1420,7 +1436,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F143",
+    "id": "F145",
     "name": "Purchase & Deliveryi",
     "component": "text area",
     "component_id": "CO09",
@@ -1428,7 +1444,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F144",
+    "id": "F146",
     "name": "Support & Communication: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1436,7 +1452,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F145",
+    "id": "F147",
     "name": "Support & Communicationi",
     "component": "text area",
     "component_id": "CO09",
@@ -1444,7 +1460,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F146",
+    "id": "F148",
     "name": "Requirements & Conditions: what this mea",
     "component": "info",
     "component_id": "CO04",
@@ -1452,7 +1468,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F147",
+    "id": "F149",
     "name": "Requirements & Conditionsi",
     "component": "text area",
     "component_id": "CO09",
@@ -1460,7 +1476,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F148",
+    "id": "F150",
     "name": "Subchannel name: Select a subchannel",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1468,7 +1484,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 12
    },
    {
-    "id": "F149",
+    "id": "F151",
     "name": "Remove Subchannel",
     "component": "x",
     "component_id": "CO12",
@@ -1476,7 +1492,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 13
    },
    {
-    "id": "F150",
+    "id": "F152",
     "name": "Action: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1484,7 +1500,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 13
    },
    {
-    "id": "F151",
+    "id": "F153",
     "name": "Journey Stage: what this means",
     "component": "info",
     "component_id": "CO04",
@@ -1492,7 +1508,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 13
    },
    {
-    "id": "F152",
+    "id": "F154",
     "name": "Links",
     "component": "tick box",
     "component_id": "CO11",
@@ -1500,7 +1516,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 13
    },
    {
-    "id": "F153",
+    "id": "F155",
     "name": "Expenses",
     "component": "plus",
     "component_id": "CO08",
@@ -1508,7 +1524,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 13
    },
    {
-    "id": "F154",
+    "id": "F156",
     "name": "Offerings of Subchannel 2: All Offerings",
     "component": "tick box",
     "component_id": "CO11",
@@ -1516,7 +1532,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F155",
+    "id": "F157",
     "name": "Offerings of Subchannel 2: AI Workflow A",
     "component": "tick box",
     "component_id": "CO11",
@@ -1524,7 +1540,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F156",
+    "id": "F158",
     "name": "Offerings of Subchannel 2: Automation Bu",
     "component": "tick box",
     "component_id": "CO11",
@@ -1532,7 +1548,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F157",
+    "id": "F159",
     "name": "Offerings of Subchannel 2: Automation Ca",
     "component": "tick box",
     "component_id": "CO11",
@@ -1540,7 +1556,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F158",
+    "id": "F160",
     "name": "Journey Stage 1 for Subchannel 2: Select",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1548,7 +1564,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F159",
+    "id": "F161",
     "name": "Offerings of Subchannel 4: All Offerings",
     "component": "tick box",
     "component_id": "CO11",
@@ -1556,7 +1572,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F160",
+    "id": "F162",
     "name": "Offerings of Subchannel 4: AI Workflow A",
     "component": "tick box",
     "component_id": "CO11",
@@ -1564,7 +1580,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F161",
+    "id": "F163",
     "name": "Offerings of Subchannel 4: Automation Bu",
     "component": "tick box",
     "component_id": "CO11",
@@ -1572,7 +1588,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F162",
+    "id": "F164",
     "name": "Offerings of Subchannel 4: Automation Ca",
     "component": "tick box",
     "component_id": "CO11",
@@ -1580,7 +1596,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F163",
+    "id": "F165",
     "name": "Journey Stage 1 for Subchannel 4: Select",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1588,7 +1604,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F164",
+    "id": "F166",
     "name": "Offerings of Subchannel 6: All Offerings",
     "component": "tick box",
     "component_id": "CO11",
@@ -1596,7 +1612,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F165",
+    "id": "F167",
     "name": "Offerings of Subchannel 6: AI Workflow A",
     "component": "tick box",
     "component_id": "CO11",
@@ -1604,7 +1620,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F166",
+    "id": "F168",
     "name": "Offerings of Subchannel 6: Automation Bu",
     "component": "tick box",
     "component_id": "CO11",
@@ -1612,7 +1628,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F167",
+    "id": "F169",
     "name": "Offerings of Subchannel 6: Automation Ca",
     "component": "tick box",
     "component_id": "CO11",
@@ -1620,7 +1636,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F168",
+    "id": "F170",
     "name": "Journey Stage 1 for Subchannel 6: Select",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1628,7 +1644,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F169",
+    "id": "F171",
     "name": "Subchannel name",
     "component": "text area",
     "component_id": "CO09",
@@ -1636,7 +1652,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F170",
+    "id": "F172",
     "name": "Offerings of Subchannel 7: All Offerings",
     "component": "tick box",
     "component_id": "CO11",
@@ -1644,7 +1660,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F171",
+    "id": "F173",
     "name": "Offerings of Subchannel 7: AI Workflow A",
     "component": "tick box",
     "component_id": "CO11",
@@ -1652,7 +1668,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F172",
+    "id": "F174",
     "name": "Offerings of Subchannel 7: Automation Bu",
     "component": "tick box",
     "component_id": "CO11",
@@ -1660,7 +1676,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F173",
+    "id": "F175",
     "name": "Offerings of Subchannel 7: Automation Ca",
     "component": "tick box",
     "component_id": "CO11",
@@ -1668,7 +1684,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F174",
+    "id": "F176",
     "name": "Journey Stage 1 for Subchannel 7: Select",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1676,7 +1692,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F175",
+    "id": "F177",
     "name": "Offerings of Subchannel 8: All Offerings",
     "component": "tick box",
     "component_id": "CO11",
@@ -1684,7 +1700,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F176",
+    "id": "F178",
     "name": "Offerings of Subchannel 8: AI Workflow A",
     "component": "tick box",
     "component_id": "CO11",
@@ -1692,7 +1708,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F177",
+    "id": "F179",
     "name": "Offerings of Subchannel 8: Automation Bu",
     "component": "tick box",
     "component_id": "CO11",
@@ -1700,7 +1716,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F178",
+    "id": "F180",
     "name": "Offerings of Subchannel 8: Automation Ca",
     "component": "tick box",
     "component_id": "CO11",
@@ -1708,7 +1724,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F179",
+    "id": "F181",
     "name": "Journey Stage 1 for Subchannel 8: Select",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1716,7 +1732,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F180",
+    "id": "F182",
     "name": "Offerings of Subchannel 9: All Offerings",
     "component": "tick box",
     "component_id": "CO11",
@@ -1724,7 +1740,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F181",
+    "id": "F183",
     "name": "Offerings of Subchannel 9: AI Workflow A",
     "component": "tick box",
     "component_id": "CO11",
@@ -1732,7 +1748,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F182",
+    "id": "F184",
     "name": "Offerings of Subchannel 9: Automation Bu",
     "component": "tick box",
     "component_id": "CO11",
@@ -1740,7 +1756,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F183",
+    "id": "F185",
     "name": "Offerings of Subchannel 9: Automation Ca",
     "component": "tick box",
     "component_id": "CO11",
@@ -1748,7 +1764,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F184",
+    "id": "F186",
     "name": "Journey Stage 1 for Subchannel 9: Select",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1756,7 +1772,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F185",
+    "id": "F187",
     "name": "Offerings of Subchannel 10: All Offering",
     "component": "tick box",
     "component_id": "CO11",
@@ -1764,7 +1780,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F186",
+    "id": "F188",
     "name": "Offerings of Subchannel 10: AI Workflow ",
     "component": "tick box",
     "component_id": "CO11",
@@ -1772,7 +1788,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F187",
+    "id": "F189",
     "name": "Offerings of Subchannel 10: Automation B",
     "component": "tick box",
     "component_id": "CO11",
@@ -1780,7 +1796,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F188",
+    "id": "F190",
     "name": "Offerings of Subchannel 10: Automation C",
     "component": "tick box",
     "component_id": "CO11",
@@ -1788,7 +1804,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F189",
+    "id": "F191",
     "name": "Journey Stage 1 for Subchannel 10: Selec",
     "component": "dropdown",
     "component_id": "CO02",
@@ -1796,7 +1812,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 1
    },
    {
-    "id": "F190",
+    "id": "F192",
     "name": "Offerings of Subchannel 11: All Offering",
     "component": "tick box",
     "component_id": "CO11",
@@ -1804,7 +1820,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 6
    },
    {
-    "id": "F191",
+    "id": "F193",
     "name": "Offerings of Subchannel 11: AI Workflow ",
     "component": "tick box",
     "component_id": "CO11",
@@ -1812,7 +1828,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 6
    },
    {
-    "id": "F192",
+    "id": "F194",
     "name": "Offerings of Subchannel 11: Automation B",
     "component": "tick box",
     "component_id": "CO11",
@@ -1820,7 +1836,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 6
    },
    {
-    "id": "F193",
+    "id": "F195",
     "name": "Offerings of Subchannel 11: Automation C",
     "component": "tick box",
     "component_id": "CO11",
@@ -1828,7 +1844,7 @@ export const referenceTables: readonly TableData[] = [
     "used_in": 6
    },
    {
-    "id": "F194",
+    "id": "F196",
     "name": "Journey Stage 1 for Subchannel 11: Selec",
     "component": "dropdown",
     "component_id": "CO02",
