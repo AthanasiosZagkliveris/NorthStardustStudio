@@ -13,7 +13,9 @@ import { parsePercent, planLength, planMonthLabel } from "./period.ts";
 
     - Counted a year at a time from the break even month: the months before it repay from the money raised, which Cash to break even counts.
     - A year's own cash: its revenue less its costs (the break even's months, tax included), with the loans' interest the costs already hold added back,
-      against every loan's repayments, principal and interest, that year. Every loan counts, whatever its status: the check is asked before it is agreed.
+      and the equipment's wear (depreciation and amortisation), which is a cost but no cash paid (owner's go 2026-12-28, error 5: a lender weighs "the
+      earnings or cashflow", 13 CFR 120.150, and cash flow adds back "non-cash items such as depreciation", IAS 7 para 20(b)), against every loan's repayments, principal and interest, that year.
+      Every loan counts, whatever its status: the check is asked before it is agreed.
     - No minimum cover ratio: no official source gives one number (the funding doc, "Your call", 2026-12-13).
 */
 
@@ -28,7 +30,7 @@ interface LoanCover {
     noBreakEven: boolean;
 }
 
-interface BreakEvenMonth { revenue: number; costs: number }
+interface BreakEvenMonth { revenue: number; costs: number; /** Of the costs, the equipment's wear: no cash. */ nonCash?: number }
 
 /** The plan's loan repayments, each month, every loan whatever its status; and the interest the break even's costs already hold (confirmed loans, spread). */
 function loanMonths(foundation: FinancialFoundationValue, months: number): { repaid: number[]; interestHeld: number[] } {
@@ -75,7 +77,7 @@ export function loanCover(foundation: FinancialFoundationValue, months: readonly
         let own = 0;
         let due = 0;
         for (let index = from; index < to; index++) {
-            own += months[index].revenue - months[index].costs + interestHeld[index];
+            own += months[index].revenue - months[index].costs + interestHeld[index] + (months[index].nonCash ?? 0);
             due += repaid[index];
         }
         if (due > 0.005 && own < due - 0.5) {

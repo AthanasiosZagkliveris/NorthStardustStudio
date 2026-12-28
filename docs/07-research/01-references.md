@@ -25,6 +25,17 @@ Two rules apply together.
 
 **The research rule (user rule, 2026-10-14).** For research and analysis: strong sources are peer-reviewed journal articles found in academic databases, books published by university presses, and official statistical data from government portals. Each source is judged with the **CRAAP test**: Currency, Relevance, Authority, Accuracy, Purpose. Vendor and blog pages are support only and never the sole basis of a rule. A claim without a qualifying source is written as an **assumption** and needs the owner's decision.
 
+**When strong data is hard to find (owner, 2026-12-28 10:45 UTC+2: "At the document for sources criteria, add the last mentioned (reliability, time, author, etc) when strong data are not easily detectable", and 10:48: "Also, if officials or universities use these study").** The CRAAP test above stays. Where no strong source gives a figure, each candidate is weighed on six more points, and the result is written beside the source in its research document:
+
+- **Time.** The year the data was collected, not only the year it was published. The most recent data is used, and the app shows that year with the figure.
+- **Author.** Their role, where they work, and the other research they have done on the topic.
+- **Reliability.** Peer review, the size of the sample, and who paid for the work.
+- **Support.** At least one other independent study finds a similar figure.
+- **Still in use.** Recent research still relies on it, and nothing newer replaces it.
+- **Used by officials or universities.** Who uses it, a government body, a regulator or a university, and whether they use it for the figure itself or only for its method.
+
+A source that passes all six can carry a figure. A source that passes only some is shown as a guide, with the reason in its note. Old data can support a figure, but it is never a figure's only source.
+
 **The citation style (owner, 2026-11-04: "create a proper Harvard citation. This cite would be used in the i whenever it is necessary").** Every reference the app shows is written in the **Harvard style** as *Cite Them Right* sets it out (the guide most UK universities teach): in the text, the author and year, "(Gupta et al., 2006)", "(Companies House, 2025)"; in an "i" note and in the reference list, the full reference:
 
 - a web page: Author (Year) *Title*. Available at: URL (Accessed: day month year).

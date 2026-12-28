@@ -6155,7 +6155,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person, UK cards, checked 15/11/2026 on Stripe's UK pricing page",
+        "note": "In person. UK cards. Checked 15/11/2026 on Stripe's UK pricing page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6166,7 +6166,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person, EEA cards, checked 15/11/2026 on Stripe's Ireland pricing page",
+        "note": "In person. EEA cards. Checked 15/11/2026 on Stripe's Ireland pricing page.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6177,7 +6177,7 @@
         "commission": "2.7",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person, checked 15/11/2026 on Stripe's US pricing page",
+        "note": "In person. Checked 15/11/2026 on Stripe's US pricing page.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6188,7 +6188,7 @@
         "commission": "2.7",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person, checked 15/11/2026 on Stripe's Canada pricing page",
+        "note": "In person. Checked 15/11/2026 on Stripe's Canada pricing page.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6199,7 +6199,7 @@
         "commission": "1.65",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person, checked 15/11/2026 on Stripe's Australia pricing page",
+        "note": "In person. Checked 15/11/2026 on Stripe's Australia pricing page.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6210,7 +6210,7 @@
         "commission": "2.6",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person, checked 15/11/2026 on Stripe's New Zealand pricing page",
+        "note": "In person. Checked 15/11/2026 on Stripe's New Zealand pricing page.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6221,7 +6221,7 @@
         "commission": "1.5",
         "fixedFee": "0.20",
         "chargeback": "0.5",
-        "note": "UK standard cards online (premium UK cards 2.8% + 20p, EEA cards 2.5% + 20p, international cards 3.15% + 20p), checked 15/11/2026 on Stripe's UK pricing page",
+        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EEA cards 2.5% + 20p. International cards 3.15% + 20p. Checked 15/11/2026 on Stripe's UK pricing page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6232,7 +6232,7 @@
         "commission": "1.5",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Standard EEA cards online, checked 15/11/2026 on Stripe's Ireland pricing page",
+        "note": "Standard EEA cards online. Checked 15/11/2026 on Stripe's Ireland pricing page.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6243,7 +6243,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online, checked 15/11/2026 on Stripe's US pricing page",
+        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's US pricing page.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6254,7 +6254,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online, checked 15/11/2026 on Stripe's Canada pricing page",
+        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's Canada pricing page.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6265,7 +6265,7 @@
         "commission": "1.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Standard domestic cards online, checked 15/11/2026 on Stripe's Australia pricing page",
+        "note": "Standard domestic cards online. Checked 15/11/2026 on Stripe's Australia pricing page.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6276,7 +6276,7 @@
         "commission": "2.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online, checked 15/11/2026 on Stripe's New Zealand pricing page",
+        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's New Zealand pricing page.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6287,7 +6287,7 @@
         "commission": "1.69",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, the rate for AmEx, premium, credit and non-EU cards (payment links and invoices 2.5%), checked 15/11/2026 on SumUp's UK pricing page",
+        "note": "In person. The rate for AmEx, premium, credit and non-EU cards. Payment links and invoices 2.5%. Checked 15/11/2026 on SumUp's UK pricing page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6298,7 +6298,7 @@
         "commission": "1.69",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, checked 15/11/2026 on SumUp's Ireland pricing page",
+        "note": "In person. Checked 15/11/2026 on SumUp's Ireland pricing page.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6309,7 +6309,7 @@
         "commission": "2.6",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person (online 3.5% + $0.15), checked 15/11/2026 on SumUp's US pricing page",
+        "note": "In person. Online 3.5% + $0.15. Checked 15/11/2026 on SumUp's US pricing page.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6320,7 +6320,7 @@
         "commission": "2.5",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, credit cards (debit 0.9%), checked 15/11/2026 on SumUp's Canada pricing page",
+        "note": "In person, credit cards. Debit cards 0.9%. Checked 15/11/2026 on SumUp's Canada pricing page.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6331,7 +6331,7 @@
         "commission": "1.4",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person (payment links 2.1%), checked 15/11/2026 on SumUp's Australia pricing page",
+        "note": "In person. Payment links 2.1%. Checked 15/11/2026 on SumUp's Australia pricing page.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6342,7 +6342,7 @@
         "commission": "1.7",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, domestic cards (international cards 2.5%), checked 17/11/2026 (sumup.com/en-nz/solo-card-reader)",
+        "note": "In person, domestic cards. International cards 2.5%. Checked 17/11/2026 on sumup.com/en-nz/solo-card-reader.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6353,7 +6353,7 @@
         "commission": "1.75",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, no fixed fee, checked 17/11/2026 (squareup.com/gb/en/pricing)",
+        "note": "In person. No fixed fee. Checked 17/11/2026 on squareup.com/gb/en/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6364,7 +6364,7 @@
         "commission": "1.75",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, EU and EEA cards, plus VAT (UK and non-EEA cards add 1.5%), checked 17/11/2026 (squareup.com/ie/en/payments/pricing)",
+        "note": "In person, EU and EEA cards. Plus VAT. UK and non-EEA cards add 1.5%. Checked 17/11/2026 on squareup.com/ie/en/payments/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6375,7 +6375,7 @@
         "commission": "2.6",
         "fixedFee": "0.15",
         "chargeback": "0.5",
-        "note": "In person, checked 17/11/2026 (squareup.com/us/en/pricing)",
+        "note": "In person. Checked 17/11/2026 on squareup.com/us/en/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6386,7 +6386,7 @@
         "commission": "2.5",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, credit cards (Interac debit 0.75% + C$0.07), checked 17/11/2026 (squareup.com/ca/en/payments/our-fees)",
+        "note": "In person, credit cards. Interac debit 0.75% + C$0.07. Checked 17/11/2026 on squareup.com/ca/en/payments/our-fees.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6397,7 +6397,7 @@
         "commission": "1.6",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, checked 17/11/2026 (squareup.com/au/en/pricing)",
+        "note": "In person. Checked 17/11/2026 on squareup.com/au/en/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6408,7 +6408,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Square does not sell in New Zealand",
+        "note": "Square sells in other countries, not in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -6419,7 +6419,7 @@
         "commission": "1.75",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, checked 15/11/2026 on Zettle's UK pricing page",
+        "note": "In person. Checked 15/11/2026 on Zettle's UK pricing page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6430,7 +6430,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "No official page found for this country",
+        "note": "No official page found for this country.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-checked"
@@ -6441,7 +6441,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "In the US Zettle is PayPal Point of Sale: its own row",
+        "note": "In the US Zettle is PayPal Point of Sale, which has its own row.",
         "country": "US",
         "currency": "USD",
         "status": "not-available"
@@ -6452,7 +6452,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "No official page found for this country",
+        "note": "No official page found for this country.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-checked"
@@ -6463,7 +6463,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "No official page found for this country",
+        "note": "No official page found for this country.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-checked"
@@ -6474,7 +6474,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "No official page found for this country",
+        "note": "No official page found for this country.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-checked"
@@ -6485,7 +6485,7 @@
         "commission": "2",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Basic plan, online (in person 1.7%), checked 15/11/2026 on Shopify's UK pricing page",
+        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on Shopify's UK pricing page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6496,7 +6496,7 @@
         "commission": "2",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Basic plan, online (in person 1.7%), checked 15/11/2026 on Shopify's Ireland pricing page",
+        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on Shopify's Ireland pricing page.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6507,7 +6507,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online (in person 2.6% + $0.10), checked 15/11/2026 on Shopify's US pricing page",
+        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 15/11/2026 on Shopify's US pricing page.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6518,7 +6518,7 @@
         "commission": "2.8",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online (in person 2.6%), checked 15/11/2026 on Shopify's Canada pricing page",
+        "note": "Basic plan, online. In person 2.6%. Checked 15/11/2026 on Shopify's Canada pricing page.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6529,7 +6529,7 @@
         "commission": "1.7",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online (in person 1.85%), checked 15/11/2026 on Shopify's Australia pricing page",
+        "note": "Basic plan, online. In person 1.85%. Checked 15/11/2026 on Shopify's Australia pricing page.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6540,7 +6540,7 @@
         "commission": "2.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online (in person 1.8%), checked 15/11/2026 on Shopify's New Zealand pricing page",
+        "note": "Basic plan, online. In person 1.8%. Checked 15/11/2026 on Shopify's New Zealand pricing page.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6551,7 +6551,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "In the UK it is Zettle: its own row",
+        "note": "In the UK it is Zettle, which has its own row.",
         "country": "GB",
         "currency": "GBP",
         "status": "not-available"
@@ -6562,7 +6562,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Ireland",
+        "note": "Not available in Ireland.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -6573,7 +6573,7 @@
         "commission": "2.29",
         "fixedFee": "0.09",
         "chargeback": "0.5",
-        "note": "In person, checked 17/11/2026 (paypal.com/us/business/pos-system/pricing)",
+        "note": "In person. Checked 17/11/2026 on paypal.com/us/business/pos-system/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6584,7 +6584,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Canada",
+        "note": "Not available in Canada.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -6595,7 +6595,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Australia",
+        "note": "Not available in Australia.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -6606,7 +6606,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in New Zealand",
+        "note": "Not available in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -6617,7 +6617,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "UK commercial transactions, checked 15/11/2026 (paypal.com/uk/business/paypal-business-fees)",
+        "note": "UK commercial transactions. Checked 15/11/2026 on paypal.com/uk/business/paypal-business-fees.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6628,7 +6628,7 @@
         "commission": "3.4",
         "fixedFee": "0.35",
         "chargeback": "1",
-        "note": "Commercial transactions, checked 15/11/2026 on PayPal's Ireland fees page",
+        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Ireland fees page.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6639,7 +6639,7 @@
         "commission": "3.49",
         "fixedFee": "0.49",
         "chargeback": "1",
-        "note": "PayPal Checkout, checked 15/11/2026 on PayPal's US fees page",
+        "note": "PayPal Checkout. Checked 15/11/2026 on PayPal's US fees page.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6650,7 +6650,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "Commercial transactions, checked 15/11/2026 on PayPal's Canada fees page",
+        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Canada fees page.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6661,7 +6661,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "Commercial transactions, checked 15/11/2026 on PayPal's Australia fees page",
+        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Australia fees page.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6672,7 +6672,7 @@
         "commission": "3.4",
         "fixedFee": "0.45",
         "chargeback": "1",
-        "note": "Commercial transactions, checked 15/11/2026 on PayPal's New Zealand fees page",
+        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's New Zealand fees page.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6683,7 +6683,7 @@
         "commission": "10.5",
         "fixedFee": "0.20",
         "chargeback": "0",
-        "note": "6.5% transaction fee + 4% + 20p payment processing, and $0.20 a listing, checked 15/11/2026 on Etsy's fee pages",
+        "note": "Transaction fee 6.5%. Payment processing 4% + 20p. Regulatory operating fee 0.48%. Plus VAT. Listing fee $0.20 (£0.15), renewed with each sale. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6694,7 +6694,7 @@
         "commission": "10.5",
         "fixedFee": "0.30",
         "chargeback": "0",
-        "note": "6.5% transaction fee + 4% + €0.30 payment processing, and $0.20 a listing, checked 15/11/2026 on Etsy's fee pages",
+        "note": "Transaction fee 6.5%. Payment processing 4% + €0.30. Plus VAT. Listing fee $0.20 (€0.18), renewed with each sale. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on etsy.com/legal/fees, Etsy Payments Policy.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6705,7 +6705,7 @@
         "commission": "9.5",
         "fixedFee": "0.25",
         "chargeback": "0",
-        "note": "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing, checked 15/11/2026 on Etsy's fee pages",
+        "note": "Transaction fee 6.5%. Payment processing 3% + $0.25. Listing fee $0.20, renewed with each sale. Checked 14/12/2026 on etsy.com/legal/fees, Etsy Payments Policy.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6716,7 +6716,7 @@
         "commission": "9.5",
         "fixedFee": "0.25",
         "chargeback": "0",
-        "note": "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing, checked 15/11/2026 on Etsy's fee pages",
+        "note": "Transaction fee 6.5%. Payment processing 3% + C$0.25 (4% on international orders). Regulatory operating fee 0.5%. Listing fee $0.20 (C$0.29), renewed with each sale. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6727,7 +6727,7 @@
         "commission": "9.5",
         "fixedFee": "0.25",
         "chargeback": "0",
-        "note": "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing, checked 15/11/2026 on Etsy's fee pages",
+        "note": "Transaction fee 6.5%. Payment processing 3% + A$0.25 (4% on international orders). Listing fee $0.20 (A$0.30), renewed with each sale. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on etsy.com/legal/fees, Etsy Payments Policy.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6738,7 +6738,7 @@
         "commission": "9.5",
         "fixedFee": "0.30",
         "chargeback": "0",
-        "note": "6.5% transaction fee + 3% + $0.30 payment processing, and $0.20 a listing, checked 15/11/2026 on Etsy's fee pages",
+        "note": "Transaction fee 6.5%. Payment processing 3% + NZ$0.30 (4% on international orders). Listing fee $0.20 (NZ$0.36), renewed with each sale. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on etsy.com/legal/fees, Etsy Payments Policy.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6749,7 +6749,7 @@
         "commission": "12",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee, checked 15/11/2026 on Amazon's UK Handmade page",
+        "note": "Referral fee. Checked 15/11/2026 on Amazon's UK Handmade page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6760,7 +6760,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Ireland",
+        "note": "Not available in Ireland.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -6771,7 +6771,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee, at least $0.30 an item, checked 17/11/2026 (sell.amazon.com/programs/handmade)",
+        "note": "Referral fee. At least $0.30 an item. Checked 17/11/2026 on sell.amazon.com/programs/handmade.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6782,7 +6782,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee, checked 17/11/2026 (sell.amazon.ca/programs/handmade)",
+        "note": "Referral fee. Checked 17/11/2026 on sell.amazon.ca/programs/handmade.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6793,7 +6793,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Australia",
+        "note": "Not available in Australia.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -6804,7 +6804,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in New Zealand",
+        "note": "Not available in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -6815,7 +6815,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee: 8% on an item up to £20, 15% above, checked 15/11/2026 on Amazon's UK selling fees page",
+        "note": "Home referral fee. 8% on an item up to £20, 15% above. Checked 15/11/2026 on Amazon's UK selling fees page.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6826,7 +6826,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee: home 8% on an item up to €20, then 15%. Most categories 15%, and €0.99 an item, or €39 a month on the Professional plan, checked 17/11/2026 (sellercentral.amazon.ie/welcome/pricing)",
+        "note": "Home referral fee 8% on an item up to €20, then 15%. Most categories 15%. Individual plan €0.99 an item, or Professional plan €39 a month. Checked 17/11/2026 on sellercentral.amazon.ie/welcome/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6837,7 +6837,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee, checked 15/11/2026 on Amazon's US selling fees page",
+        "note": "Home referral fee. Checked 15/11/2026 on Amazon's US selling fees page.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6848,7 +6848,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee, checked 15/11/2026 on Amazon's Canada selling fees page",
+        "note": "Home referral fee. Checked 15/11/2026 on Amazon's Canada selling fees page.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6859,7 +6859,7 @@
         "commission": "13",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee, checked 15/11/2026 on Amazon's Australia selling fees page",
+        "note": "Home referral fee. Checked 15/11/2026 on Amazon's Australia selling fees page.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6870,7 +6870,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "No Amazon marketplace in New Zealand",
+        "note": "No Amazon marketplace in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -6881,7 +6881,7 @@
         "commission": "0",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "A private seller in the UK, checked 17/11/2026 (ebay.co.uk help, ids 4822 and 4809)",
+        "note": "A private seller in the UK pays no selling fee. Checked 17/11/2026 on ebay.co.uk help, ids 4822 and 4809.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6892,7 +6892,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "One rate for every seller here: the eBay row",
+        "note": "One rate for every seller here, in the eBay row.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -6903,7 +6903,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "One rate for every seller here: the eBay row",
+        "note": "One rate for every seller here, in the eBay row.",
         "country": "US",
         "currency": "USD",
         "status": "not-available"
@@ -6914,7 +6914,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "One rate for every seller here: the eBay row",
+        "note": "One rate for every seller here, in the eBay row.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -6925,7 +6925,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "One rate for every seller here: the eBay row",
+        "note": "One rate for every seller here, in the eBay row.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -6936,7 +6936,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "One rate for every seller here: the eBay row",
+        "note": "One rate for every seller here, in the eBay row.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -6947,7 +6947,7 @@
         "commission": "12.9",
         "fixedFee": "0.30",
         "chargeback": "0.35",
-        "note": "A business seller: 12.9% + £0.30 an order (£0.40 over £10), and the 0.35% regulatory fee. Home 11.9%, checked 17/11/2026 (ebay.co.uk help, ids 4822 and 4809)",
+        "note": "A business seller. 12.9% + £0.40 an order over £10 (£0.30 up to £10). Regulatory operating fee 0.35%. Home, Furniture & DIY 11.9%. Fees plus VAT. Rates from 12/02/2026. Checked 14/12/2026 on ebay.co.uk help 4809.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6958,7 +6958,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not checked yet in Ireland. The 0.35% regulatory fee is known",
+        "note": "11% up to €1,990 and 2% above. €0.35 an order (€0.05 under €10). Regulatory operating fee 0.43%. Checked 14/12/2026 on ebay.ie help 4822.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-checked"
@@ -6969,7 +6969,7 @@
         "commission": "13.6",
         "fixedFee": "0.30",
         "chargeback": "0",
-        "note": "13.6% + $0.30 an order ($0.40 over $10), checked 17/11/2026 (ebay.com seller fees)",
+        "note": "13.6% of the order. $0.30 an order ($0.40 over $10). Checked 17/11/2026 on ebay.com seller fees.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6980,7 +6980,7 @@
         "commission": "13.6",
         "fixedFee": "0.30",
         "chargeback": "0",
-        "note": "13.6% + C$0.30 an order ($0.40 over $10), checked 17/11/2026 (ebay.ca help 4822)",
+        "note": "13.6% of the order. C$0.30 an order ($0.40 over $10). Checked 17/11/2026 on ebay.ca help 4822.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6991,7 +6991,7 @@
         "commission": "0",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% up to A$25,000 of sales a year, checked 17/11/2026 (ebay.com.au help 4822)",
+        "note": "0% up to A$25,000 of sales a year. Checked 17/11/2026 on ebay.com.au help 4822.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -7002,7 +7002,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "No eBay site in New Zealand",
+        "note": "No eBay site in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -7013,7 +7013,7 @@
         "commission": "25",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "25% plus VAT, and a £199 plus VAT joining fee, checked 17/11/2026",
+        "note": "25% plus VAT. A one-off £199 plus VAT joining fee. Checked 17/11/2026 on notonthehighstreet.com/join/why.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -7024,7 +7024,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -7035,7 +7035,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "US",
         "currency": "USD",
         "status": "not-available"
@@ -7046,7 +7046,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -7057,7 +7057,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -7068,7 +7068,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -7079,7 +7079,7 @@
         "commission": "6",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "6% plus VAT (7.2%), and 15p plus VAT a listing, checked 17/11/2026",
+        "note": "6% plus VAT (7.2%). 15p plus VAT a listing. Checked 17/11/2026.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -7090,7 +7090,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -7101,7 +7101,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "US",
         "currency": "USD",
         "status": "not-available"
@@ -7112,7 +7112,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -7123,7 +7123,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -7134,7 +7134,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "UK sellers only",
+        "note": "UK sellers only.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -7145,7 +7145,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a sale, in every country, checked 15/11/2026 on Gumroad's pricing page",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
         "country": "GB",
         "currency": "USD",
         "status": "checked"
@@ -7156,7 +7156,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a sale, in every country, checked 15/11/2026 on Gumroad's pricing page",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
         "country": "IE",
         "currency": "USD",
         "status": "checked"
@@ -7167,7 +7167,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a sale, in every country, checked 15/11/2026 on Gumroad's pricing page",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. Checked 14/12/2026 on gumroad.com help 66.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -7178,7 +7178,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a sale, in every country, checked 15/11/2026 on Gumroad's pricing page",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
         "country": "CA",
         "currency": "USD",
         "status": "checked"
@@ -7189,7 +7189,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a sale, in every country, checked 15/11/2026 on Gumroad's pricing page",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
         "country": "AU",
         "currency": "USD",
         "status": "checked"
@@ -7200,7 +7200,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a sale, in every country, checked 15/11/2026 on Gumroad's pricing page",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
         "country": "NZ",
         "currency": "USD",
         "status": "checked"
@@ -7211,7 +7211,7 @@
         "commission": "20",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "20% of the order, in every country, checked 17/11/2026 (fiverr.com, Fiverr's own guide)",
+        "note": "20% of the order, in every country. Checked 17/11/2026 on fiverr.com, Fiverr's own guide.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -7222,7 +7222,7 @@
         "commission": "20",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "20% of the order, in every country, checked 17/11/2026 (fiverr.com, Fiverr's own guide)",
+        "note": "20% of the order, in every country. Checked 17/11/2026 on fiverr.com, Fiverr's own guide.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -7233,7 +7233,7 @@
         "commission": "20",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "20% of the order, in every country, checked 17/11/2026 (fiverr.com, Fiverr's own guide)",
+        "note": "20% of the order, in every country. Checked 17/11/2026 on fiverr.com, Fiverr's own guide.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -7244,7 +7244,7 @@
         "commission": "20",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "20% of the order, in every country, checked 17/11/2026 (fiverr.com, Fiverr's own guide)",
+        "note": "20% of the order, in every country. Checked 17/11/2026 on fiverr.com, Fiverr's own guide.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -7255,7 +7255,7 @@
         "commission": "20",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "20% of the order, in every country, checked 17/11/2026 (fiverr.com, Fiverr's own guide)",
+        "note": "20% of the order, in every country. Checked 17/11/2026 on fiverr.com, Fiverr's own guide.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -7266,7 +7266,7 @@
         "commission": "20",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "20% of the order, in every country, checked 17/11/2026 (fiverr.com, Fiverr's own guide)",
+        "note": "20% of the order, in every country. Checked 17/11/2026 on fiverr.com, Fiverr's own guide.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -7277,7 +7277,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% to 15% by plan, 15% the rate to use, checked 17/11/2026 (upwork.com/i/pricing)",
+        "note": "0% to 15% by plan. 15% the rate to use. Checked 17/11/2026 on upwork.com/i/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -7288,7 +7288,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% to 15% by plan, 15% the rate to use, checked 17/11/2026 (upwork.com/i/pricing)",
+        "note": "0% to 15% by plan. 15% the rate to use. Checked 17/11/2026 on upwork.com/i/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -7299,7 +7299,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% to 15% by plan, 15% the rate to use, checked 17/11/2026 (upwork.com/i/pricing)",
+        "note": "0% to 15% by plan. 15% the rate to use. Checked 17/11/2026 on upwork.com/i/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -7310,7 +7310,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% to 15% by plan, 15% the rate to use, checked 17/11/2026 (upwork.com/i/pricing)",
+        "note": "0% to 15% by plan. 15% the rate to use. Checked 17/11/2026 on upwork.com/i/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -7321,7 +7321,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% to 15% by plan, 15% the rate to use, checked 17/11/2026 (upwork.com/i/pricing)",
+        "note": "0% to 15% by plan. 15% the rate to use. Checked 17/11/2026 on upwork.com/i/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -7332,7 +7332,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "0% to 15% by plan, 15% the rate to use, checked 17/11/2026 (upwork.com/i/pricing)",
+        "note": "0% to 15% by plan. 15% the rate to use. Checked 17/11/2026 on upwork.com/i/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -7343,7 +7343,7 @@
         "commission": "9",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "9% including VAT, varying by category, checked 17/11/2026",
+        "note": "9% including VAT. Varies by category. Checked 17/11/2026.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -7354,7 +7354,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not checked yet in Ireland: the rate varies by category",
+        "note": "9% from 08/01/2026. 7% in some categories. Checked 14/12/2026 on TikTok Shop seller notice, via ChannelX 12/2025.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-checked"
@@ -7365,7 +7365,7 @@
         "commission": "6",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "6% for home categories, checked 17/11/2026",
+        "note": "6% for home categories. Checked 17/11/2026.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -7376,7 +7376,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Canada",
+        "note": "Not available in Canada.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -7387,7 +7387,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Australia",
+        "note": "Not available in Australia.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -7398,7 +7398,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in New Zealand",
+        "note": "Not available in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -7409,7 +7409,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Instagram and Facebook Shops send buyers to the seller's own store: Meta charges no selling fee",
+        "note": "Instagram and Facebook Shops send buyers to the seller's own store. Meta charges no selling fee.",
         "country": "GB",
         "currency": "GBP",
         "status": "not-available"
@@ -7420,7 +7420,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Ireland",
+        "note": "Not available in Ireland.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -7431,7 +7431,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Checkout moved to the seller's website in 2025",
+        "note": "Checkout moved to the seller's website in 2025.",
         "country": "US",
         "currency": "USD",
         "status": "not-checked"
@@ -7442,7 +7442,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Instagram and Facebook Shops send buyers to the seller's own store: Meta charges no selling fee",
+        "note": "Instagram and Facebook Shops send buyers to the seller's own store. Meta charges no selling fee.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -7453,7 +7453,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Instagram and Facebook Shops send buyers to the seller's own store: Meta charges no selling fee",
+        "note": "Instagram and Facebook Shops send buyers to the seller's own store. Meta charges no selling fee.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -7464,7 +7464,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in New Zealand",
+        "note": "Not available in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"
@@ -7475,7 +7475,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in UK",
+        "note": "Not available in UK.",
         "country": "GB",
         "currency": "GBP",
         "status": "not-available"
@@ -7486,7 +7486,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Ireland",
+        "note": "Not available in Ireland.",
         "country": "IE",
         "currency": "EUR",
         "status": "not-available"
@@ -7497,7 +7497,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in the US",
+        "note": "Not available in the US.",
         "country": "US",
         "currency": "USD",
         "status": "not-available"
@@ -7508,7 +7508,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Canada",
+        "note": "Not available in Canada.",
         "country": "CA",
         "currency": "CAD",
         "status": "not-available"
@@ -7519,7 +7519,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in Australia",
+        "note": "Not available in Australia.",
         "country": "AU",
         "currency": "AUD",
         "status": "not-available"
@@ -7530,7 +7530,7 @@
         "commission": "",
         "fixedFee": "",
         "chargeback": "",
-        "note": "Not available in New Zealand",
+        "note": "Not available in New Zealand.",
         "country": "NZ",
         "currency": "NZD",
         "status": "not-available"

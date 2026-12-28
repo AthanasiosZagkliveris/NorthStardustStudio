@@ -323,7 +323,8 @@
 
 /* The Channel Fee Table: fixed columns, the figures' headings right-aligned over their cells, the cells at the same right edge. */
 /* (Round 16, owner, 2026-11-30 22:18 UTC+2: "There is space to make the notes cell larger. Align to the top edge instead of the middle. Find some better, simpler and
-   smaller wording for the labels"): the table the page's width, the Note taking what the other columns leave; every cell from its row's top edge.) */
+   smaller wording for the labels"): the table the page's width (an app fee's note stands in an "i" beside the
+   name since 2026-12-28, owner 10:58 UTC+2: "Place the notes in i next to the related part"); every cell from its row's top edge.) */
 .settings-page .settings-fee-table{
 
     width:100%;
@@ -332,8 +333,7 @@
 
 }
 
-.settings-page .settings-fee-table col.settings-col-channel{ width:200px; }
-.settings-page .settings-fee-table col.settings-col-note{ width:auto; }
+.settings-page .settings-fee-table col.settings-col-channel{ width:auto; }
 
 .settings-page .settings-fee-table :is(th, td){
 
@@ -351,6 +351,14 @@
 .settings-page .settings-fee-table td .interview-input:not(.settings-number){
 
     width:100%;
+
+}
+
+/* (A row the founder made: its note box under its name box, 12px apart, as two fields of a card (Design 2, the 12px gap); the app's rows hold their note in
+   the "i" beside the name: owner, 2026-12-28 10:58 UTC+2.) */
+.settings-page .settings-fee-table td:first-child .settings-fee-note{
+
+    margin-top:var(--gap-12);
 
 }
 
@@ -482,7 +490,6 @@
    room: the channel at least 120px, the note 200px (owner, 2026-12-01 10:32 UTC+2: "the layout is not broken").) */
 .settings-page .settings-fee-table :is(th, td):first-child { min-width: 120px; }
 
-.settings-page .settings-fee-table :is(th, td):last-child { min-width: 200px; }
 
 /* (SETTINGS AS THE APP'S DIALOGS ARE, ON A WIDER SCREEN (owner, 2026-12-01 03:41 UTC+2: "Fix the layout of the Settings to match the apps: Place the title at the
    proper level; Divide the sections with coloured bands"): the title at the page's top, on its title band from side to side, its words at the left, with no
@@ -1365,17 +1372,6 @@
 
     }
 
-        .settings-page .settings-fee-table td[data-label="Note"]:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
-
-        display:flex;
-
-    }
-
-        .settings-page .settings-fee-table td[data-label="Note"] {
-        flex-direction:column;
-        gap:var(--gap-6);
-
-    }
 
 
     }
@@ -1590,25 +1586,6 @@
 
 }
 
-/* AN APP FEE'S NAME AND NOTE ARE A REPORT (owner, 2026-12-09; GlobalSettings.tsx, FeeNote): text, no cell; the note what the rate covers, then where and when it
-   was checked on its own line in the caption size and the muted ink, `--space-label` under it. */
-.settings-page .settings-fee-report {
-
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-label);
-
-    padding-block: var(--gap-12);
-
-}
-
-.settings-page .settings-fee-report-checked {
-
-    font-size: var(--font-small);
-
-    color: var(--text-muted);
-
-}
 
 }
 
@@ -1706,12 +1683,6 @@
     .settings-page .settings-section > .settings-field > .settings-label {
 
         margin-block: calc((1.25em - var(--label-line)) / 2);
-
-    }
-
-    .settings-page .settings-fee-report {
-
-        padding-bottom: 0;
 
     }
 

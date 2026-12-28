@@ -160,6 +160,28 @@ function untouchedVersion2(row: ChannelFeeRow): boolean {
 const dataRowId = (provider: string, country: string): string => "fee-" + provider.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + country.toLowerCase();
 
 /**
+ * AN APP FEE'S "i" (owner, 2026-12-28 10:58 UTC+2: "Place the notes in i next to the related part"; Specifications 7, "The Channel Fee Table"): what the rate
+ * covers, one point each, then the page it was read on and the day, as the references of an "i" stand last (Interface 9, section 8). The page is named as
+ * text: a provider's own page is not an accepted source to link to (Research 1, s2.1). A row the data does not hold shows its note as one point.
+ */
+export function channelFeePoints(rowId: string, note: string): readonly (string | { title: string; text: string; group: "references" })[] {
+    const datum = CHANNEL_FEE_DATA.find(entry => dataRowId(entry.provider, entry.country) === rowId);
+    if (datum === undefined) {
+        return note.trim() === "" ? [] : [note.trim()];
+    }
+    const checked = datum.checkedOn === "" ? [] : [{ title: "Source", text: (datum.source === "" ? "The provider's own page" : datum.source) + ", checked " + datum.checkedOn, group: "references" as const }];
+    return [...datum.points.map(point => point.endsWith(".") ? point : point + "."), ...checked];
+}
+
+let feeNotes: Map<string, string> | undefined;
+
+/** Each app row's note by its id, read once. */
+function appFeeNotes(): ReadonlyMap<string, string> {
+    feeNotes ??= new Map(CHANNEL_FEE_DATA.map(datum => [dataRowId(datum.provider, datum.country), datum.note]));
+    return feeNotes;
+}
+
+/**
  * THE CHANNEL FEE TABLE TO START FROM: every row of the app's fee data (ChannelFeeData.ts), each provider in each of the six countries -- checked, not checked
  * (no rate) or not available (owner, 2026-11-15 15:11). A card or subchannel named after one takes its country's row (channelFeeRowFor: the more particular
  * name first, Stripe Terminal before Stripe).
@@ -238,6 +260,14 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
                 : CHANNEL_FEE_DATA.find(datum => datum.country === country && datum.provider.toLowerCase() === asText(row.channel).trim().toLowerCase())?.status ?? ""
         };
     });
+    // (AN APP ROW'S NOTE IS THE APP'S (owner, 2026-12-09: its note "cannot be editable"): read from the fee data on every load, so a note the app rewrites,
+    // as its points were on 2026-12-28, reaches every saved table, and a Reset never offers to put back a note.)
+    for (const row of rows) {
+        const datum = appFeeNotes().get(row.id);
+        if (datum !== undefined) {
+            row.note = datum;
+        }
+    }
     if (typeof version === "number" && version >= CHANNEL_FEE_DATA_VERSION) {
         return rows;
     }

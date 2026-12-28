@@ -4,6 +4,18 @@ Status: **research**, written 2026-12-14. Every figure, list and edition in TILE
 
 Related: Research 26 (which level of each country sets each rule, and the rows compared), Questions 10 (the legal starts and suggestions), Questions 20 s13 (the Personal Survival Budget), Questions 18 (the channel fees), Research 3 (the lists and classifications), Research 4 (age limits by activity), Specifications 06-workbook ("The section: Review"), Specifications 07-settings.
 
+## Contents
+
+1. [How the research was done](#1-how-the-research-was-done)
+2. [What the app holds today](#2-what-the-app-holds-today)
+3. [How it is usually done](#3-how-it-is-usually-done)
+4. [What TILES needs](#4-what-tiles-needs)
+5. [The proposal: the figures register](#5-the-proposal-the-figures-register)
+6. [The Review section](#6-the-review-section)
+7. [The plan](#7-the-plan)
+8. [Open for the owner](#8-open-for-the-owner)
+9. [Sources](#9-sources)
+
 ## 1. How the research was done
 
 **In the app.** Every engine module under `src/framework/engine/` and every data file under `src/data/` was searched for amounts, rates, thresholds, dates, editions and official links (`gov.uk`, `irs.gov`, `revenue.ie`, `canada.ca`, `business.gov.au`, `ird.govt.nz`, the state sites), and every Settings field that holds a rate. Each hit was read to see whether the figure is set by a law or standard (in the register) or is the app's own design value or the founder's answer (not in it).
@@ -51,8 +63,9 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 | F29 | The law's working week | GB, IE, AU, NZ national; CA-NT, CA-NU | rows `weekly-hours`, read by `legal/workingWeek.ts` | IE 48 average over 4 months (hard); NT and NU 60 a week, 10 a day (hard); GB 48 average over 17 weeks, opt-out; AU 38 plus reasonable additional hours; NZ 40 unless agreed | 2026-12-27 | none announced |
 | F30 | Paid sick leave | GB, IE, AU, NZ national; 19 US states and CA-BC, CA-QC by place | rows `sick-pay`, read by `legal/workingWeek.ts` ("i" only) | GB SSP up to £123.25 a week, 28 weeks; IE 5 certified days at 70%, at most €110 a day, after 13 weeks; AU 10 days (full-time, casuals none); NZ 10 days after 6 months, up to 20 carried; by state the most hours a year and the hours that earn one (AK 56 per 30, AZ 40/30, CA 40/30, CO 48/30, CT 40/30, IL 40/40, MA 40/30, MD 40/30, ME 40/40, MI 72/30, MN 48/30, NE 56/30, NJ 40/30, NM 64/30, NV 40/52, NY 56/30, OR 40/30, RI 40/35, VT 40/52, WA 1 per 40 with no yearly limit); BC 5 paid days; QC 2 paid days | 2026-12-27 | GB April 2027; IE each January; by place: each state's own labour department page or statute for Alaska, Arizona, California, Colorado, Connecticut, Illinois, Maine, Maryland, Massachusetts, Michigan, Minnesota, Nebraska, Nevada, New Jersey, New Mexico (11.1.6 NMAC), New York, Oregon, Rhode Island, Vermont and Washington; British Columbia's *Paid sick leave*; CNESST's *Non-work-related accident or illness* (all read 2026-12-27) |
 | F31 | Installing and first use of a machine, by connection (extraction examination every 14 months and records 5 years; pressure over 0.5 bar, air receivers every 26 months, under 250 bar litres excluded, California tanks over 1.5 cubic feet, Ontario vessels of 42.5 litres or less exempt; water fittings notice for pumps over 12 litres a minute, 10 working days; lifting examined every 6 or 12 months; IE first-use inspection records 5 years) | GB, IE national; US federal (OSHA) with California, New York City and Pierce County as examples; CA Ontario and Toronto; AU Queensland and Sydney; NZ national with Auckland | `legal/MachineInstallation.ts` (the Unit's "i" of a Production activity, by the Organisation's activity codes; "i" only) | as listed | 2026-12-27 | none published |
+| F32 | Tax losses carried forward | GB, IE, US, CA, AU, NZ national | `financial/taxLosses.ts` (`lossReliefCap`, `lossPool`), read by `FinancialForecast.ts` (Questions 20 s31.6) | a loss reduces later profits until used in all six; US at most 80% of a year's taxable income (losses from 2018 on); CA 20 years forward (longer than any plan); AU and NZ while the same-owners or same-business test is met (taken as met) | 2026-12-28 | none announced |
 
-**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), loan interest (Funding card), the Personal Survival Budget's own amounts (Questions 20 s13). The personal allowance, SEIS/EIS limits and the Start Up Loans rate are **not in the app**. They enter the register only when a card or check uses them (section 5.6).
+**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), loan interest (Funding card), the Personal Survival Budget's own amounts (Questions 20 s13). The personal allowance and the SEIS/EIS limits are **not in the app**; the Start Up Loans rate (7.5% from 6 April 2026) is held as text in the funding filter (`fundingSchemes.ts`, Questions 20 s27). They enter the register only when a card or check uses them (section 5.6).
 
 ### 2.2 Lists, editions and rules held as text
 
@@ -135,6 +148,7 @@ Every row rests on the government's or regulator's own page. The pages of the fi
 | L15, L16 | The acts and regulations in Research 27 s6 |
 | L17 | One national page each (`LawSources.ts`, dated in `Sources.ts`) |
 | L18 | HMRC, VAT Notices 714 and 701/10, *Zero rate for e-publications*, *Digital services to private consumers*; Revenue, *Clothing* and *VAT One Stop Shop* |
+| F32 | HMRC, *Carry forward Corporation Tax losses* and BIM85060; Revenue, *Trading losses*; IRS, *Update to 2021 Pub. 536*; CRA, *Line 25200*; ATO, *How to claim a tax loss*; IRD, *Carrying company losses forward* |
 
 ### 2.5 Every part of the app that rests on an outside source
 
@@ -305,6 +319,13 @@ Nothing open: the owner decided expected values (5.7) and the Figures in force l
 
 ## 9. Sources
 
+- HMRC (2026) *Carry forward Corporation Tax losses*. Available at: https://www.gov.uk/guidance/carry-forward-corporation-tax-losses (Accessed: 28 December 2026).
+- HMRC (n.d.) *BIM85060: Trade losses, types of relief: carry forward of losses*, Business Income Manual. Available at: https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim85060 (Accessed: 28 December 2026).
+- Internal Revenue Service (2022) *Update to 2021 Pub. 536 for certain post-2020 NOL deductions*. Available at: https://www.irs.gov/node/117776 (Accessed: 28 December 2026).
+- Canada Revenue Agency (2026) *Line 25200: Non-capital losses of other years*. Available at: https://www.canada.ca/line-25200 (Accessed: 28 December 2026).
+- Australian Taxation Office (2026) *How to claim a tax loss*. Available at: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/losses/losses/how-to-claim-a-tax-loss (Accessed: 28 December 2026).
+- Inland Revenue (2026) *Shareholder continuity test* and *Business continuity test*, Carrying company losses forward. Available at: https://ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/income-tax-for-companies/losses-for-companies/carrying-company-losses-forward/shareholder-continuity-test (Accessed: 28 December 2026).
+- Revenue (2026) *Corporation Tax: Trading losses*. Available at: https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/trading-losses.aspx (Accessed: 28 December 2026).
 - Companies House (2026) *Keeping your standard industrial classification (SIC) code accurate*. Available at: https://companieshouse.blog.gov.uk/2026/05/28/keeping-your-standard-industrial-classification-sic-code-accurate/ (Accessed: 14 December 2026).
 - CSO (n.d.) *NACE: Classification of economic activities*. Available at: https://www.cso.ie/en/methods/classifications/csodatastandardsandclassifications/csostatisticalclassifications/nace-classificationofeconomicactivities (Accessed: 14 December 2026).
 - Eurostat (n.d.) *NACE: transition*. Available at: https://ec.europa.eu/eurostat/web/nace/transition (Accessed: 14 December 2026).

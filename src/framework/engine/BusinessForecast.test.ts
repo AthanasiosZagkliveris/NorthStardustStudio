@@ -764,9 +764,10 @@ describe("the forecast statements' structure", () => {
             expect(row("Profit before tax")!.values[index]).toBeCloseTo(row("Operating profit")!.values[index] +
                 (row("Other income (grants)")?.values[index] ?? 0) - (row("Finance costs (loan interest)")?.values[index] ?? 0), 6);
         });
-        // Lumen (a UK Ltd) at a 19% rate on profit; Quillfield (a sole proprietorship) pass-through.
-        expect(rows.slice(-2).map(entry => entry.label)).toEqual(["Income tax", "Net profit"]);
-        expect(row("Income tax")!.text).toBe(name === "Lumen" ? undefined : "None at business level");
+        // Lumen (a UK Ltd) at a 19% rate on profit, named Corporation tax (HMRC); Quillfield (a sole proprietorship) pass-through, Income tax.
+        const taxName = name === "Lumen" ? "Corporation tax" : "Income tax";
+        expect(rows.slice(-2).map(entry => entry.label)).toEqual([taxName, "Net profit"]);
+        expect(row(taxName)!.text).toBe(name === "Lumen" ? undefined : "None at business level");
     });
 
     test("Quillfield: profit, less the owner's drawings, is the profit kept in the business", () => {
@@ -857,7 +858,7 @@ describe("income tax in the forecast", () => {
 
     test("not chosen yet: the statements stay before tax, and say so", () => {
         const { forecast } = businessForecast(taxed("Lumen", ""));
-        expect(rowOf(forecast.profitAndLoss.rows, "Income tax")).toMatchObject({ text: "Not chosen yet" });
+        expect(rowOf(forecast.profitAndLoss.rows, "Corporation tax")).toMatchObject({ text: "Not chosen yet" });
         expect(forecast.notes.join(" ")).toContain("Income tax is not included: no income tax basis has been chosen in Settings.");
         expect(forecast.notes.join(" ")).not.toMatch(/income tax[^.]*not estimated/i);
     });
@@ -889,31 +890,51 @@ describe("income tax in the forecast", () => {
         const { forecast } = businessForecast(taxed(which, "rate", "25"));
         const pl = forecast.profitAndLoss.rows;
         const before = rowOf(pl, "Profit before tax")!.values;
-        const tax = rowOf(pl, "Income tax")!.values;
+        // Named by the legal form: a UK Ltd pays Corporation tax (HMRC); a US sole proprietor's is income tax (IRS).
+        const taxName = which === "Lumen" ? "Corporation tax" : "Income tax";
+        const tax = rowOf(pl, taxName)!.values;
         const net = rowOf(pl, "Net profit")!.values;
-        expect(rowOf(pl, "Income tax")!.text).toBeUndefined();
+        expect(rowOf(pl, taxName)!.text).toBeUndefined();
 
-        // Per plan year: max(0, profit before tax) x 25%, no loss carried forward.
-        const expected = yearTotals(before).map(amount => Math.max(0, amount) * 0.25);
+        // Per plan year: 25% of the profit before tax less the earlier years' losses carried forward (Questions 20 s31): all of a year's profit in
+        // the UK (HMRC), at most 80% of it in the United States (IRS, Publication 536).
+        const cap = which === "Quillfield" ? 0.8 : 1;
+        let pool = 0;
+        const taxableYears = yearTotals(before).map(amount => {
+            if (amount <= 0) {
+                pool += -amount;
+                return 0;
+            }
+            const relief = Math.min(pool, amount * cap);
+            pool -= relief;
+            return amount - relief;
+        });
+        const expected = taxableYears.map(amount => amount * 0.25);
         yearTotals(tax).forEach((amount, year) => expect(amount).toBeCloseTo(expected[year], 6));
         expect(expected.some(amount => amount > 0), "a year with profit to tax").toBe(true);
-        // Accrued on the year-to-date profit: none while the year is still at a loss.
+        // Accrued on the year-to-date profit after the losses held at the year's start: none while the year is still at a loss.
         let toDate = 0;
         let taxToDate = 0;
+        let held = 0;
         tax.forEach((amount, month) => {
             if (month % 12 === 0) {
+                const year = month / 12;
+                const totals = yearTotals(before).slice(0, year);
+                held = 0;
+                totals.forEach((total, earlier) => { held += total <= 0 ? -total : -(total - taxableYears[earlier]); });
                 toDate = 0;
                 taxToDate = 0;
             }
             toDate += before[month];
             taxToDate += amount;
-            expect(taxToDate).toBeCloseTo(Math.max(0, toDate) * 0.25, 6);
+            const relief = toDate <= 0 ? 0 : Math.min(held, toDate * cap);
+            expect(taxToDate).toBeCloseTo(Math.max(0, toDate - relief) * 0.25, 6);
             expect(net[month]).toBeCloseTo(before[month] - amount, 6);
         });
 
         // Paid in cash in the first month of the next plan year; the last year's is still owed.
-        const paid = rowOf(forecast.cashFlow.rows, "Income tax paid")?.values ?? forecast.months.map(() => 0);
-        const payable = rowOf(forecast.balanceSheet.rows, "Income tax payable")!.values;
+        const paid = rowOf(forecast.cashFlow.rows, taxName + " paid")?.values ?? forecast.months.map(() => 0);
+        const payable = rowOf(forecast.balanceSheet.rows, taxName + " payable")!.values;
         paid.forEach((amount, month) => {
             const due = month % 12 === 0 && month > 0 ? expected[month / 12 - 1] : 0;
             expect(amount).toBeCloseTo(-due, 6);
@@ -946,15 +967,18 @@ describe("income tax in the forecast", () => {
 
         const notes = forecast.notes.join(" ");
         expect(notes).toContain("25%");
-        expect(notes).toContain("no loss carried forward");
+        expect(notes).toContain("a loss is carried forward against the later years' profits");
+        if (which === "Quillfield") {
+            expect(notes).toContain("up to 80% of a year's profit (IRS)");
+        }
         expect(notes).toContain("paid in the first month of the following plan year");
-        expect(notes).toContain("before income tax");
+        expect(notes).toContain("before " + taxName.toLowerCase());
     });
 
     test("the Business System export says which basis is used", () => {
         const all = taxed("Quillfield", "rate", "21");
         const md = new MarkdownExporter().toMarkdown(all.business, "Foundation", buildExportContent(all.business, "Foundation"));
-        expect(md).toContain("Income tax is estimated at 21% of each plan year's profit.");
+        expect(md).toContain("Income tax is estimated at 21% of each plan year's profit, after the earlier years' losses.");
         const through = taxed("Quillfield", "pass-through");
         expect(new MarkdownExporter().toMarkdown(through.business, "Foundation", buildExportContent(through.business, "Foundation")))
             .toContain("No income tax at business level (pass-through).");
