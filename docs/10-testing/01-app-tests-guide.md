@@ -4653,9 +4653,9 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
 - **the Inventory's smart options (owner, 2026-11-14 20:08)** (1)
   - offers a journey stage only where, with the Offering chosen, a card is used at it; a ticked one stays
 
-#### capabilityFloor.test.ts (23)
+#### capabilityFloor.test.ts (24)
 
-- **the floor** (13)
+- **the floor** (14)
   - a row says where it belongs and what it is connected to
   - a Per unit price says its card's unit ("Per order", "Per piece"); one multiplied by a Qty stays a sale's "Per unit"
   - the Founders can be left out; a Workspace is a resource card, so it goes with the Resources
@@ -4664,6 +4664,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - the counts of the types add up to the tiles of a place
   - filters by place, status, payment frequency and cost range
   - a tile lists only its dates and its cost (no place, status or warranty; no labels, no arrows)
+  - a card paid through a partner or supplier, with no cost of its own, says who in the cost's place; every other tile keeps its date and cost (owner, 2026-12-28)
   - a circle's links: an activity is seen from the card that chose it too, a Workspace card links its chosen activity and its supplier
   - an activity a partner performs is seen from the partner's side, and from the card that chose it
   - the Costs option isolates the tiles that have an expense; the cost order and range then apply to them
