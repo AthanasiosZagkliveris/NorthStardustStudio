@@ -2346,7 +2346,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the Capability descriptions** (1)
   - give every Capability its own text, and Foundation only its own
 
-#### CardExtras.test.ts (7)
+#### CardExtras.test.ts (9)
 
 - **customs duty and other duties (percent of cost)** (4)
   - are lines of the goods' own kind: the card's price times the rate, per unit like the goods
@@ -2358,6 +2358,9 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the minimum order (X6)** (2)
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
+- **when a supplier is paid (S1)** (2)
+  - 30 days after delivery pays each month's materials a month later, owed meanwhile, and the balance sheet still balances
+  - 14 days after pays part in the next month; On order pays its Weeks to deliver ahead, a prepaid cost meanwhile
 
 #### CostNature.test.ts (22)
 
