@@ -64,6 +64,9 @@
 
     position: relative;
 
+    /* (Its box stands under its own words, so a link in its name keeps its pointer and its press.) */
+    isolation: isolate;
+
 }
 
 .radio-choice-option::after {
@@ -78,6 +81,8 @@
     height: max(100%, var(--press-area));
 
     translate: 0 -50%;
+
+    z-index: -1;
 
 }
 
@@ -110,17 +115,21 @@
 
 }
 
+/* (The last round reaches out by the card's 12px side room at most, not past it, so its box never makes the card scroll sideways; the rest of its press
+   reaches inward.) */
+.rating-scale-points > .radio-choice-option:last-child::after {
+
+    left: auto;
+    right: calc(-1 * min(var(--gap-12), max(0px, (var(--press-area) - 100%) / 2)));
+
+    translate: 0 -50%;
+
+}
+
 .rating-scale-ends {
 
     /* (The numbers over the rounds are words, not controls: a press on them is the round's under them.) */
     pointer-events: none;
-
-}
-
-/* THE LINK SYMBOL (LinkSymbol) holds the shared box; it is placed for it. */
-:where(.business-link-symbol) {
-
-    position: relative;
 
 }
 
@@ -168,6 +177,28 @@
 
     position: absolute;
     inset: calc(-1 * var(--gap-4)) 0;
+
+}
+
+/* A RADIO CHOICE'S ROUND holds its own box at the press size too, centred on it, where its name runs over more than one line. */
+:where(.radio-choice-option:not(.rating-scale-points > *) > input[type="radio"]) {
+
+    position: relative;
+
+}
+
+.radio-choice-option:not(.rating-scale-points > *) > input[type="radio"]::after {
+
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: max(100%, var(--press-area));
+    height: max(100%, var(--press-area));
+
+    translate: -50% -50%;
 
 }
 

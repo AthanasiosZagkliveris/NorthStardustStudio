@@ -241,7 +241,7 @@
     }
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: portrait) and (pointer: coarse) {
     .bullet-rail-item::after { width: max(100%, var(--press-area)); }
 }
 
