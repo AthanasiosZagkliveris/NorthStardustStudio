@@ -2764,7 +2764,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (47)
+#### CalculatedLines.test.ts (48)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -2781,11 +2781,12 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
   - a partner commission follows the revenue of its Offerings and stops at its End date
   - finds the row of the table by the channel's name
-- **depreciation and amortisation (X1, X2)** (7)
+- **depreciation and amortisation (X1, X2)** (8)
   - an asset bought before the opening wears from the Opening Date: 12,000 over 10 years is 100 a month, into COGS (it helps to make the offering)
   - an Infrastructure asset goes to OpEx; the card's own useful life beats the group's default
   - the services bundled into the asset are depreciated with it: an oven of 4,000 and an installation of 800 over 4 years
   - an asset with no useful life of its own or its group's is not depreciated, and it says so
+  - an asset whose group has no life typed takes its country's own (owner, 2026-12-28, "C - Go on")
   - an End date stops the line
   - an upfront franchise fee is amortised over the period the user gives, from the Opening Date: 20,000 over 8 years is 208.33 a month
   - a franchise fee with no period of its own takes the Global Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
@@ -3686,7 +3687,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/
 
-#### GlobalSettings.test.ts (24)
+#### GlobalSettings.test.ts (26)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -3719,6 +3720,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - lists what a Cardiff potter's Etsy rate covers one point each, then the page and the day it was checked
   - shows a row the founder made, a Leeds bakery's own courier, as its typed note
   - gives a saved app row today's note on every load, so its Reset compares only the rates
+- **each country's own asset lives (owner, 2026-12-28 11:24 UTC+2, "C - Go on")** (2)
+  - gives a Brisbane bakery's oven the ATO's life, and a Dublin printer's van the IRS lives as a guide, said in the "i"
+  - takes a table saved with the old Texas lives as untyped, once, and keeps a life typed after that
 
 #### Search.test.ts (7)
 
