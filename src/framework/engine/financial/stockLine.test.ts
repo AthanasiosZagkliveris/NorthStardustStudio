@@ -4,6 +4,7 @@ import { businessForecast, readFoundation } from "../BusinessDocuments.ts";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { giftsOf } from "../DemandCapacity.ts";
 import { eventRuns } from "./eventSales.ts";
+import { streamVolumes } from "./revenue.ts";
 import { stockWarning, stockYear, wholeUnits, type OfferingStockLine } from "./stockLine.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
 import quillfieldText from "../../../data/examples/quillfield-automation-llc.json?raw";
@@ -55,7 +56,7 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
 
     test("the sales need more than the stock holds: it runs out, and says in which month", () => {
         const year = stockYear(line(4, 2, [3, 3, 3, 3, 3, 3]));
-        expect(stockWarning(year, planStart)).toBe("Runs out in August 2025: make more, or expect fewer sales.");
+        expect(stockWarning(year, planStart)).toBe("Runs out in August 2025 and misses about 2 sales in the first year: make more, or expect fewer sales.");
     });
 
     test("making as much as the sales take gives no warning", () => {
@@ -104,5 +105,22 @@ describe("what is made each month follows the Taskbook (the sales plan's D2, own
         expect(months.slice(2, 9)).toEqual([12, 12, 13, 14, 9, 14, 14]);
         expect(months[9]).toBe(17);
         expect(Math.min(...months.slice(12, 21))).toBeGreaterThan(Math.max(...months.slice(2, 9)) + 2);
+    });
+});
+
+describe("the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: \"sales cannot be more that the number that the organisation can produse\")", () => {
+    test("Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves", () => {
+        const f = foundationOf(lumenText.replace('"visitors:channel-lnetsy01": "1100"', '"visitors:channel-lnetsy01": "3300"'));
+        const line = Object.values(f.stock)[0];
+        const missed = line.months.reduce((sum, month) => sum + month.short, 0);
+        expect(missed).toBeGreaterThan(50);
+        const sold = line.months.reduce((sum, month) => sum + month.sold, 0);
+        const counted = f.revenuePage.streams.filter(stream => stream.offeringId === line.offeringId)
+            .reduce((sum, stream) => sum + streamVolumes(stream, f.financial!.planStart).slice(0, line.months.length).reduce((all, volume) => all + volume, 0), 0);
+        expect(Math.round(counted * 100) / 100).toBe(Math.round(sold * 100) / 100);
+    });
+    test("Lumen as it is: the stock serves every expected sale, so nothing is held back", () => {
+        const f = foundationOf(lumenText);
+        expect(f.revenuePage.streams.some(stream => stream.held)).toBe(false);
     });
 });

@@ -403,23 +403,6 @@
 }
 
 /* Completed, at the bottom right of the row. */
-.business-capability-done{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:var(--gap-8);
-
-    align-self:flex-end;
-
-    /* Otherwise the "Completed" text sits at the browser's own
-       16px default -- nothing else here sets it. */
-    font-size:var(--font-body);
-
-    cursor:pointer;
-
-}
 
 /* The number is the grip: dragging starts here, so a drag begun in
    a text field selects text as it normally would. */

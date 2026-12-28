@@ -13,6 +13,7 @@ import { asBusinessCapabilityValue } from "../../framework/engine/answers/Answer
 import { steadyActivityHours } from "../../framework/engine/capability/activityHours";
 import { getCalendarTasks } from "../../services/CalendarTaskService";
 import lumen from "../../data/examples/lumen-and-loom-studio.json";
+import quillfield from "../../data/examples/quillfield-automation-llc.json";
 
 /* THE TASKBOOK (the Workbook's section after the Review; owner, 2026-12-17; Workbook spec, "The section: Taskbook"): each person's tasks and leave, kept on
    their card value, on the Calendar. */
@@ -279,6 +280,14 @@ describe("the Taskbook", () => {
         expect(saturday.map(block => block.personId)).toEqual([maya]);
         // (2025: Wednesday 5 to Saturday 8 November, the Saturday Oliver's turn.)
         expect(fair("2025-11-08", "2025-11-08")).toEqual([`2025-11-08 ${maya} 10:30-13:30`, `2025-11-08 ${maya} 14:00-18:30`, `2025-11-08 ${oliver} 17:30-21:30`]);
+    });
+
+    it("lays nothing of Quillfield's past the 17:30 closing in its first two years: the monthly bookkeeping on the first Friday and the social media on the third, the lightest days (the sales plan's Taskbook check, 2026-12-28)", () => {
+        const document = JSON.parse(JSON.stringify(quillfield)) as OrganizationDocument;
+        OrganizationService.saveDocument(document);
+        OrganizationService.flushPendingWrites();
+        const late = taskbookPlanBlocks(document.id, "2027-02-01", "2029-01-31").filter(block => !block.removed && block.pastClosing).map(block => block.date + " " + block.name);
+        expect(late).toEqual([]);
     });
 
     it("orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)", () => {

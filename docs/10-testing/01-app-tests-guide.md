@@ -386,20 +386,24 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (15)
+#### LegalSuggestions.test.ts (19)
 
-- **the legal suggestions** (15)
+- **the legal suggestions** (19)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
+  - suggest each country's own music licence and page for the same stall, and none yet in the US and Canada (GB18)
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
-  - say the hallmark, the zero rate and product liability from the Offering's kind
+  - say the hallmark and the zero rate from the Offering's kind
+  - say product liability from the Offering's kind where no insurance card names it, and New Zealand's ACC
   - say Proposition 65 for physical products from a business working in California
-  - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the working with children check of the nation where a Workshop teaches minors, and nothing for Lumen as it is
+  - say the Children's code for a children's app of your own, not for a download a marketplace runs
+  - say the e-publication zero rate and the professional and public liability lines the answers leave uncovered
   - say the small business rate relief of the UK nation where the premises are
   - say Northern Ireland's rules for goods
   - say whom Australia's Privacy Act covers, its turnover line from the register
@@ -1762,12 +1766,12 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **BusinessCapabilityEditor completed activities** (8)
   - files a completed activity under the grey Completed tile, out of its category's list
-  - returns an activity to its category's active list when it is un-ticked, and files one that is ticked under Completed
+  - returns an activity to its category's active list when its End date moves on, and files one Ended on a past date under Completed
   - has no Completed tile while no activity is completed, in Infrastructure and in Offering's Capability
   - lists every completed activity, whichever category it belongs to, as card boxes of the one Completed tile (categories first, in order)
   - gives Offering's Capability a grey Completed tile of its own, like Infrastructure's, and takes the nested Completed box out of its Activities
-  - files an Offering's Capability activity under its Completed tile when it is ticked, and back under Activities when it is un-ticked
-  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its Completed tick, which unfreezes it
+  - files an Offering's Capability activity under its Completed tile when its End date has passed, and back under Activities when it moves on
+  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its End date, which unfreezes it
   - draws the grey of the finished ones from the completed tokens: ground, edge and text
 - **an activity made with "Other…" under a card's Activity status** (2)
   - is the sole founder's, as Performer and Responsibility, and starts when the card does
@@ -1799,7 +1803,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (7)
   - asks each person of its Team for their hours beside their dropdown, for the card's period, and keeps them as typed
   - is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)
-  - a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on
+  - a Routine has no Completed tick: Ended On a date that has passed, it is Completed, its End date the one field it keeps (owner, 2026-12-28 12:01 UTC+2)
   - a Routine Starts with the Opening Date, the Plan Start or On a date (owner, 2026-12-18 10:27 UTC+2), and follows the Opening Date when it moves
   - a One-off has no Completed tick: it is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2)
   - reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves
@@ -1873,10 +1877,10 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the 'i' of a coloured card** (1)
   - is the ground of its surface with a 1.5px stroke and its letter in the darker tint; under the pointer they swap and the stroke goes
 - **the Activity card's rows** (2)
-  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left
+  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; no Completed tick (owner, 2026-12-28)
   - adds a performer's row with the +, repeating the dropdown and the x's column with an x; the + stays on the first row
 - **a finished activity is frozen** (1)
-  - puts every field in a disabled fieldset and leaves the Completed tick outside it
+  - puts every field in a disabled fieldset and leaves its End date outside it, the one thing that can still change
 - **the cards of a resource group** (1)
   - have no fold arrow: a resource, an activity, a partner or a provider card is only ever open
 - **the text and number cells are recessed** (1)
@@ -2174,6 +2178,12 @@ What the business needs to deliver: activities and their hours, people, founders
   - Milestones: a stage row with the + (an x on the ones after), then the amount, percent and date; the total must be 100%
   - unticking keeps nothing hidden on screen, and the card is complete again
 
+#### productionInputs.test.tsx (2)
+
+- **a Production card's Inputs list** (2)
+  - lists each group under its heading with its + New card line, couriers out, a supplier with a material connected listed once as the material
+  - makes a new card from its line, with the Offering ticked, and puts it in the row
+
 #### RentAndBuy.test.tsx (7)
 
 - **a space or a vehicle** (7)
@@ -2405,7 +2415,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (55)
+#### DemandCapacity.test.ts (56)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2474,6 +2484,8 @@ What the business needs to deliver: activities and their hours, people, founders
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **the limit line** (1)
+  - has no verb to agree with a plural name (owner, 2026-12-28)
 - **the online shop's rate filled in (owner, 2026-12-28 14:36 UTC+2, "Yes": 2%, explained in the "i", the founder changes it)** (3)
   - gives a Norwich candle maker's own web shop 2%, so its 900 visitors a month sell about 18
   - keeps a rate the founder typed, and leaves Etsy, a studio and a landing page empty
@@ -2657,7 +2669,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,494
+  - the gap is found: $10,700 in hand against $26,678
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -3063,6 +3075,13 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - Lumen & Loom Studio
   - Quillfield Automation
 
+#### revenueBuildUp.test.ts (2)
+
+- **an ongoing Offering's build-up** (1)
+  - clients add up as joining less the share cancelling: 0.5 a month, 10% leaving, 2.34 in month 6, never the straight line's 1.57
+- **repeat purchases** (1)
+  - none in the first month, a twelfth more each month, the full level from month 13: 18 a month with a quarter repeat start at 13.5
+
 #### revenueUnits.test.ts (2)
 
 - **a stream's Per, by how it is charged** (2)
@@ -3077,7 +3096,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (9)
+#### stockLine.test.ts (11)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
@@ -3091,6 +3110,9 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 - **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
   - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
   - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
+- **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
+  - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
+  - Lumen as it is: the stock serves every expected sale, so nothing is held back
 
 #### survivalBudget.test.ts (7)
 
@@ -3600,9 +3622,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/components/workbook/
 
-#### Taskbook.test.tsx (26)
+#### Taskbook.test.tsx (27)
 
-- **the Taskbook** (26)
+- **the Taskbook** (27)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -3618,6 +3640,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
   - lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)
+  - lays nothing of Quillfield's past the 17:30 closing in its first two years: the monthly bookkeeping on the first Friday and the social media on the third, the lightest days (the sales plan's Taskbook check, 2026-12-28)
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
   - keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)
@@ -4456,7 +4479,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
 
 - **the one card order: fields, the Description, the tick-box link lists, then the card's state ticks last** (4)
   - puts each Offering's Capability card's Linked to after its Description, last
-  - puts an Activity's Completed tick at the very end, after its Description and its links
+  - puts a completed Activity's End date (its state, the one field it keeps) at the very end, after its Description and its links
   - puts a Legal Entity expense's Linked registration before its Description (the card structure's order)
   - keeps a funding source's Linked Funding Need last, under its optional texts
 

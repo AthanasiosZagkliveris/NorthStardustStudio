@@ -4278,61 +4278,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
         margin-inline-start: auto;
     }
 
-/* (A PRODUCTION CARD'S UNIT QTY ON A FLOATED CARD (owner, 2026-12-22, Questions 19 s4.26; 2026-12-27 09:48 and 09:59 UTC+2: "Place the number cell in front of the
-   drop-down cell", "Be consistant with the layout"): the Qty beside the Unit's list on its row, in the XS cell after it, as an Input's amount and a Team's
-   hours stand, its + in the x column. A Unit with Hrs puts them on the row under it, in the Hrs column of the rows below: the 494px card leaves no room for
-   three cells in one row. Its helper rows keep no room for a Qty.) */
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) {
-
-    flex-wrap: wrap;
-    row-gap: var(--gap-12);
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) > .option-picker {
-
-    order: 1;
-    flex: 1 1 0;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row > .business-capability-production-qty {
-
-    order: 2;
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) > .business-capability-performer-slot {
-
-    order: 3;
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty):has(> .hours-cell)::after {
-
-    content: "";
-    order: 5;
-    flex: 0 0 100%;
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row:has(> .business-capability-production-qty) > .hours-cell {
-
-    order: 11;
-    margin-left: auto;
-    margin-right: var(--card-x-column, 44px);
-
-}
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row > .business-capability-row-spacer-qty {
-
-    display: none;
-
-}
+/* (A PRODUCTION CARD'S UNIT ROW (owner, 2026-12-28 12:07 UTC+2: "Let's make more clear the purpose of each cell. Let's place Qty in front of the drop down
+   machine cell, and its working time at the back"): its Qty in the XS cell before the Unit's list and its Hrs in the XS cell after it, on one row, as an
+   Input's amount stands before its name and a Team's hours after it; the list takes what the row leaves. Its helper rows keep the Qty's place empty, so every
+   list starts at one x. Questions 19 s4.26.) */
 
 /* THE MISSION'S PARAGRAPH (MissionChoices, owner, 2026-12-24: "autogenerate a paragraph at the mission, from the organisation and positioning as information"):
    read-only words in the body size and ink of a cell's text, wrapping in the field's width (docs/08-design/02-layout-rules.md section 6, "A read-only paragraph under its label"). */

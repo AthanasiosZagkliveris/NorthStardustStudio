@@ -117,6 +117,16 @@ export interface RevenueStreamValue {
      * payment timing: set only by the stress test, never stored.
      */
     receiptLag?: number;
+    /**
+     * A recurring Offering's share of clients cancelling a month (0.10 for 10%), set by the Sales Forecast (withDemand), never stored: the build-up
+     * then follows the clients who stay, active = last month's x (1 - cancelling) + joining, not a straight line (Questions 20, 15.1).
+     */
+    leaving?: number;
+    /**
+     * The share of the normal sales that are repeat purchases (0.20 for a fifth), set by the Sales Forecast (withDemand), never stored: none in the first
+     * month, as no customer has bought yet, then a twelfth more each month to the full share in month 13 (Questions 20, 15.1).
+     */
+    repeatShare?: number;
     id: string;
     /** A Page 1 Offering. */
     offeringId: string;
@@ -161,6 +171,11 @@ export interface RevenueStreamValue {
      * withDemand from the Sales Forecast, never stored.
      */
     dated?: { month: StrategyMonthValue; volume: number }[];
+    /**
+     * SALES HELD TO THE STOCK (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse"):
+     * the share of each plan month's sales the stock line can serve, from 0 to 1, by plan month from 0. Set by `withSalesHeld` from the stock line, never stored.
+     */
+    held?: number[];
 }
 
 export interface PriceOption {

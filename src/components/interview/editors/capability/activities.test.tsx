@@ -7,6 +7,19 @@ import { cardBoxes, closeAllTiles, closeTile, infrastructureCard, offeringCard, 
 import { BUSINESS_ACTIVITY_CATEGORIES, asBusinessCapabilityValue, createBusinessActivity, businessAutoResponsibleId } from "../../../../framework/engine/answers/AnswerUtils";
 import { stylesheet } from "../../../../test/stylesheet";
 
+/** Moves a completed card's End date (the one box it keeps) to a day not yet come: it comes back (owner, 2026-12-28 12:01 UTC+2, no Completed tick). */
+function endLater() {
+    const end = screen.getByRole("textbox", { name: "Activity 1 end date" });
+    fireEvent.change(end, { target: { value: "01/01/2099" } });
+    fireEvent.blur(end);
+}
+/** Ends a routine On a date: its End date starts as its Start date, long past, so it is Completed. */
+function endLongAgo() {
+    fireEvent.click(screen.getByRole("button", { name: /^Activity 1 ends/ }));
+    fireEvent.click(screen.getByRole("option", { name: "On a date" }));
+}
+const ROUTINE = { timing: "routine", frequency: "weekly", startDate: "2020-01-01" } as const;
+
 const OPERATIONAL = BUSINESS_ACTIVITY_CATEGORIES.find(category => category.id === "operational")!;
 
 afterEach(cleanup);
@@ -19,7 +32,7 @@ describe("BusinessCapabilityEditor completed activities", () => {
             id: OPERATIONAL.id,
             name: "",
             activities: [
-                { ...createBusinessActivity(), name: "Alpha" },
+                { ...createBusinessActivity(), ...ROUTINE, name: "Alpha" },
                 { ...createBusinessActivity(), name: "Beta" },
                 { ...createBusinessActivity(), name: "Done", completed: true }
             ]
@@ -55,11 +68,11 @@ describe("BusinessCapabilityEditor completed activities", () => {
         expect(within(topDialog()).queryByRole("button", { name: /^Add / })).toBeNull();
     });
 
-    it("returns an activity to its category's active list when it is un-ticked, and files one that is ticked under Completed", () => {
+    it("returns an activity to its category's active list when its End date moves on, and files one Ended on a past date under Completed", () => {
         render(<ValueHarness />);
         openTile("Completed");
         openCard("Done");
-        fireEvent.click(screen.getByRole("checkbox", { name: "Activity 1 completed" }));
+        endLater();
         // It leaves the Completed view: it was the last one, so the dialog closes by itself and the tile is gone (it exists only while an activity is completed)...
         expect(screen.queryByRole("dialog")).toBeNull();
         expect(() => tileButton("Completed")).toThrow();
@@ -67,7 +80,7 @@ describe("BusinessCapabilityEditor completed activities", () => {
         openTile("Operational");
         expect(cardBoxes()).toEqual(["Activity 1: Alpha", "Activity 2: Beta", "Activity 3: Done"]);
         openCard("Alpha");
-        fireEvent.click(screen.getByRole("checkbox", { name: "Activity 1 completed" }));
+        endLongAgo();
         closeTile();
         expect(tileButton("Completed").getAttribute("aria-label")).toBe("Completed, Alpha");
     });
@@ -118,20 +131,20 @@ describe("BusinessCapabilityEditor completed activities", () => {
         expect((screen.getByRole("textbox", { name: "Activity 1 name" }) as HTMLTextAreaElement).value).toBe("Live");
     });
 
-    it("files an Offering's Capability activity under its Completed tile when it is ticked, and back under Activities when it is un-ticked", () => {
+    it("files an Offering's Capability activity under its Completed tile when its End date has passed, and back under Activities when it moves on", () => {
         const base = asBusinessCapabilityValue(undefined);
         render(<ValueHarness value={{
             ...base,
-            offering: { ...base.offering, activities: [{ ...createBusinessActivity("production"), name: "Weave" }] }
+            offering: { ...base.offering, activities: [{ ...createBusinessActivity("production"), ...ROUTINE, name: "Weave" }] }
         }} />);
         openTile("Activities", "Production", "Weave", offeringCard());
-        fireEvent.click(screen.getByRole("checkbox", { name: "Activity 1 completed" }));
+        endLongAgo();
         closeAllTiles();
         expect(tileButton("Completed").getAttribute("aria-label")).toBe("Completed, Weave");
         expect(tileButton("Activities", offeringCard()).getAttribute("aria-label")).toBe(OFFERING_ACTIVITY_CATEGORIES);
         openTile("Completed");
         openCard("Weave");
-        fireEvent.click(screen.getByRole("checkbox", { name: "Activity 1 completed" }));
+        endLater();
         // (The last completed one: the floating card closes by itself and the tile goes.)
         expect(document.querySelector(".floating-card-host")).toBeNull();
         closeAllTiles();
@@ -139,7 +152,7 @@ describe("BusinessCapabilityEditor completed activities", () => {
         expect(tileButton("Activities", offeringCard()).getAttribute("aria-label")).toBe(OFFERING_ACTIVITY_CATEGORIES);
     });
 
-    it("FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its Completed tick, which unfreezes it", () => {
+    it("FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its End date, which unfreezes it", () => {
         const base = asBusinessCapabilityValue(undefined);
         render(<ValueHarness value={{
             ...base,
@@ -154,12 +167,12 @@ describe("BusinessCapabilityEditor completed activities", () => {
             expect(activity.hasAttribute("data-frozen")).toBe(true);
             const controls = [...activity.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>("input, textarea, button")];
             const open = controls.filter(control => !control.matches(":disabled"));
-            // Only the Completed tick stays live...
-            expect(open.map(control => control.getAttribute("aria-label")), name).toEqual(["Activity 1 completed"]);
+            // Only the End date stays live (its box and its calendar)...
+            expect(open.map(control => control.getAttribute("aria-label") ?? ""), name).toEqual(["Activity 1 end date", "Open calendar"]);
             // ...and it was enough to put every field into the frozen part: name, performer, description, linked Offerings...
             expect(controls.length).toBeGreaterThan(3);
-            // Un-ticked, the activity leaves the Completed view and is whole again in its own list.
-            fireEvent.click(screen.getByRole("checkbox", { name: "Activity 1 completed" }));
+            // A later End date: the activity leaves the Completed view and is whole again in its own list.
+            endLater();
             expect(document.querySelector(".floating-card-host")).toBeNull();
             closeAllTiles();
             openTile("Activities", scope === offeringCard ? "Production" : "Operational", card, scope());

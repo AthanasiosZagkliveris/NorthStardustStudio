@@ -252,17 +252,24 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         expect(latest!.activities[0].activities[0]).toMatchObject({ startDate: "2027-03-03", endDate: "2027-03-05" });
     });
 
-    it("a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on", () => {
+    it("a Routine has no Completed tick: Ended On a date that has passed, it is Completed, its End date the one field it keeps (owner, 2026-12-28 12:01 UTC+2)", () => {
         let latest: Value | undefined;
-        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "routine", frequency: "weekly", hours: { f1: "6" } })] }] }} onValue={(next) => { latest = next; }} />);
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "routine", frequency: "weekly", startDate: "2020-01-01", hours: { f1: "6" } })] }] }} onValue={(next) => { latest = next; }} />);
         openTile("Operational", undefined, "Weave");
-        expect(screen.queryByRole("textbox", { name: "Activity 1 ended on" })).toBeNull();
-        fireEvent.click(screen.getByLabelText("Activity 1 completed"));
-        expect(latest!.activities[0].activities[0].completed).toBe(true);
-        expect(latest!.activities[0].activities[0].endDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(screen.getByRole("textbox", { name: "Activity 1 ended on" })).toBeTruthy();
-        fireEvent.click(screen.getByLabelText("Activity 1 completed"));
-        expect(latest!.activities[0].activities[0]).toMatchObject({ completed: false, endDate: "" });
+        expect(screen.queryByLabelText("Activity 1 completed")).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 ends/ }));
+        fireEvent.click(screen.getByRole("option", { name: "On a date" }));
+        // (Its End date starts as its Start date, long past: Completed, frozen, the End date the one box left.)
+        expect(latest!.activities[0].activities[0]).toMatchObject({ endsOn: "date", endDate: "2020-01-01", completed: true });
+        expect(screen.queryByRole("button", { name: /^Activity 1 ends/ })).toBeNull();
+        const end = screen.getByRole("textbox", { name: "Activity 1 end date" });
+        fireEvent.change(end, { target: { value: "01/01/2099" } });
+        fireEvent.blur(end);
+        expect(latest!.activities[0].activities[0]).toMatchObject({ endsOn: "date", endDate: "2099-01-01", completed: false });
+        expect(screen.getByRole("button", { name: /^Activity 1 ends/ })).toBeTruthy();
+        // (A routine saved with the old tick stays Completed; a later End date brings it back.)
+        expect(asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [{ id: "x", timing: "routine", frequency: "weekly", startDate: "2020-01-01", completed: true }] }] }).activities[0].activities[0].completed).toBe(true);
+        expect(asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [{ id: "x", timing: "routine", frequency: "weekly", startDate: "2020-01-01", endsOn: "date", endDate: "2099-01-01", completed: true }] }] }).activities[0].activities[0].completed).toBe(false);
     });
 
     it("a Routine Starts with the Opening Date, the Plan Start or On a date (owner, 2026-12-18 10:27 UTC+2), and follows the Opening Date when it moves", () => {
