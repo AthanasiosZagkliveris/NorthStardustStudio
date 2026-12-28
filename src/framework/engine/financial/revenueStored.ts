@@ -142,6 +142,8 @@ export interface RevenueStreamValue {
     itemsPerOrder: string;
     /** What the customer pays towards delivery, per order. */
     deliveryCharge: string;
+    /** The order value from which delivery is free (D3, owner's go 2026-12-28 13:24 UTC+2): absent or "" = always charged; kept only once typed. */
+    freeOver?: string;
     paymentTiming: PaymentTiming;
     /** Completion / split: months after the sale the (rest) is paid. */
     paymentDelay: string;
@@ -260,6 +262,7 @@ export function asFinancialSustainabilityValue(value: unknown): FinancialSustain
                 variableCost: "",
                 itemsPerOrder: asText(row.itemsPerOrder),
                 deliveryCharge: asText(row.deliveryCharge),
+                ...(asText(row.freeOver) !== "" ? { freeOver: asText(row.freeOver) } : {}),
                 paymentTiming: oneOf(row.paymentTiming, TIMING_IDS, ""),
                 paymentDelay: asText(row.paymentDelay),
                 firstPercent: asText(row.firstPercent),

@@ -489,6 +489,7 @@ Asked by the owner (2026-11-22 20:35 UTC+2: "check the revenue streams and its i
 | Paid After / Rest After | O3t "On invoice terms (for example 30 days)" | **Start**: one month, where the stream leaves it empty (`OfferingStarts.paymentDelay`). |
 | Items per Order | Nothing asks how many go in one order | Asked (only where the Offering has a cost per order). |
 | Delivery Charge | How they receive it (O6), how it is sent (O20) say a delivery is made, not what the customer pays for it | Asked (only where the Offering has a cost per order). |
+| Free Over | Nothing asks the order value from which delivery is free | Asked, beside the Delivery Charge (D3, owner’s go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal; `deliveryChargeOf`): an average order, the Price times Items per Order, at or above it pays no Delivery Charge. Empty is always charged. Example: a £60 throw, 2 an order, Free Over £100: the £120 order pays nothing for delivery. |
 | Assumptions | Free text | Asked. |
 
 Not yet read and worth a decision: the Offering's Packages / tiers and Add-ons / extras (O14) could open a price per tier or an extra on the stream (Questions 20, section 11, waiting); a minimum order (O18) could start Items per Order where its amount is written.
