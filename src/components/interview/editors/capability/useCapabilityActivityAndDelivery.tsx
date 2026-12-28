@@ -6,7 +6,7 @@ import { givesWorkingHours } from "../../../../framework/engine/capability/partn
 import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
-import { HOURS_LIMITS, TEAM_HOURS_MOST, hoursLimitOfPeriod } from "../../../controls/hoursInput.ts";
+import { HOURS_LIMITS, TEAM_HOURS_MOST, hoursLimitOfPeriod, hoursMinutesText } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useEffect } from "react";
 import TickField from "../../../controls/TickField.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -1193,12 +1193,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
        gives their salary a week, with the month beside it. */
     const weeklyView = founders.some(founder => founder.period === "week");
     function inFounderUnit(monthly: number): string {
-        // (Whole hours, or a decimal with exactly two digits (Design 2, decimals app-wide: 12.8 reads 12.80); the unit a word, "hours", never "h" (Design 2 s16,
-        // "Reading for everyone", item 4).)
-        const exact = (hours: number) => {
-            const rounded = Math.round(hours * 100) / 100;
-            return Number.isInteger(rounded) ? rounded.toLocaleString("en-GB") : rounded.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        };
+        // (Hours and minutes, as the Delivery card and the Taskbook write them, 303:30 not 303.50 (owner, 2026-12-28, "Check Sales Forecast and Capacity &
+        // Delivery": one way to write a length of time); the unit a word, "hours", never "h" (Design 2 s16, "Reading for everyone", item 4).)
+        const exact = (hours: number) => hoursMinutesText(hours * 60);
         return weeklyView
             ? exact(monthly / WEEKS_PER_MONTH) + " hours a week, " + exact(monthly) + " a month"
             : exact(monthly) + " hours a month";
@@ -1872,7 +1869,7 @@ batches && (
         return (
             <div className="delivery-budget">
                 <SumSteps
-                    caption="Hours the work takes, a month at the expected sales"
+                    caption="Hours the work takes a month"
                     start={parts[0]}
                     steps={parts.slice(1)}
                     result={{ words: "Hours a month", value: inFounderUnit(total) }}

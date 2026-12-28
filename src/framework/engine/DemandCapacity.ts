@@ -97,7 +97,7 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
     {
         id: "referrals",
         label: "Referrals",
-        explanation: "Customers introduced by clients, partners or a network.",
+        explanation: "Customers introduced by partners or a network.",
         fields: [
             { key: "referrals", label: "Introductions / Month", kind: "number", placeholder: "e.g. 3", help: "Introductions expected each month." },
             { key: "buy", label: "Buy (%)", kind: "percent", placeholder: "e.g. 40", help: "The share of introductions that become a sale." }
@@ -132,7 +132,7 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         explanation: "New customers your customers recommend you to. They are worked out from the customers the other sources win, so they grow with them. Introductions by partners or your network stay in Referrals.",
         alwaysCalculated: true,
         fields: [
-            { key: "recommend", label: "Recommend (%)", kind: "percent", placeholder: "e.g. 10", help: "The share of your customers who recommend you to someone." },
+            { key: "recommend", label: "Recommend (%)", kind: "percent", placeholder: "e.g. 10", help: "The share of your customers who recommend you, each to one person." },
             { key: "buy", label: "Buy (%)", kind: "percent", placeholder: "e.g. 30", help: "The share of the people recommended who buy." }
         ]
     },
@@ -596,15 +596,16 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
             const times = often ? often.perYear : atLeastOne("times");
             if (again === null || base === null || base <= 0) return done(null, "");
             const expected = round(base * again * times);
-            return done(expected, "of the " + round(base) + " a month won through the other sources, " + round(again * 100) + "% buy again" +
-                (often ? ", " + often.label.toLowerCase() + " through their first year" : times === 1 ? "" : ", " + times + " times each") + ": about " + expected + " a month");
+            // (Concise, and the base named once with what it holds (owner, 2026-12-28: "be concise ... Avoid unecessary, repeated information").)
+            const comes = often ? (often.perYear === 1 ? " once more" : " again " + often.label.toLowerCase()) + " within their first year" : " again" + (times === 1 ? "" : ", " + times + " times each");
+            return done(expected, "of the " + round(base) + " a month won, " + round(again * 100) + "% buy" + comes + ": about " + expected + " a month");
         }
         case "recommended": {
             const [recommend, buy] = [pct("recommend"), pct("buy")];
             if (recommend === null || buy === null || base === null || base <= 0) return done(null, "");
             const expected = round(base * recommend * buy);
-            return done(expected, "of the " + round(base) + per + " won through the other sources, " + round(recommend * 100) + "% recommend you and " +
-                round(buy * 100) + "% of those recommended buy: about " + expected + per);
+            return done(expected, "of the " + round(base) + per + " won, " + round(recommend * 100) + "% recommend you and " +
+                round(buy * 100) + "% of those buy: about " + expected + per);
         }
         case "contracts": {
             const [bids, win] = [n("bids"), pct("win")];
@@ -644,18 +645,19 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
                         return [{ event: false, sales: given * Math.min(100, buy) / 100, words: given + " given away, " + round(Math.min(100, buy)) + "% of them buy" }];
                     }
                     if (atEvent !== null && buy !== null) {
-                        return [{ event: true, sales: atEvent * Math.min(100, buy) / 100, words: atEvent + " visitors at each event, " + round(Math.min(100, buy)) + "% buy" }];
+                        return [{ event: true, sales: atEvent * Math.min(100, buy) / 100, words: atEvent.toLocaleString("en-GB") + " visitors at each event, " + round(Math.min(100, buy)) + "% buy" }];
                     }
-                    return visitors !== null && buy !== null ? [{ event: false, sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
+                    return visitors !== null && buy !== null ? [{ event: false, sales: visitors * Math.min(100, buy) / 100, words: visitors.toLocaleString("en-GB") + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
                 });
                 if (lines.length === 0) return done(null, "");
+                // (Places apart by semicolons, so each place's figures read as one: "1,100 visitors, 0.8% buy; 40 visitors, 10% buy" (2026-12-28).)
                 const monthly = lines.filter(line => !line.event);
                 const events = lines.filter(line => line.event);
                 const expected = round(monthly.reduce((sum, line) => sum + line.sales, 0));
                 const perEvent = round(events.reduce((sum, line) => sum + line.sales, 0));
                 const words = [
-                    ...(monthly.length > 0 ? [monthly.map(line => line.words).join(", ") + ": about " + expected + per] : []),
-                    ...(events.length > 0 ? [events.map(line => line.words).join(", ") + ": about " + perEvent + " at each event"] : [])
+                    ...(monthly.length > 0 ? [monthly.map(line => line.words).join("; ") + ": about " + expected + per] : []),
+                    ...(events.length > 0 ? [events.map(line => line.words).join("; ") + ": about " + perEvent + " at each event"] : [])
                 ].join(". ");
                 return { ...done(expected, words), ...(events.length > 0 ? { perEvent } : {}) };
             }
@@ -1064,7 +1066,8 @@ interface OfferingLimit {
 
 /** A limit in words, before "about N a month": "Studio weaver's hours allow", "the looms allow". */
 export function limitWords(limit: OfferingLimit): string {
-    return limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
+    // (No verb to agree with the name: "Second-hand floor looms allows" read wrong (owner, 2026-12-28, "Check Sales Forecast and Capacity & Delivery").)
+    return (limit.kind === "person" ? limit.name + "'s hours" : limit.name) + ": at most about " + limit.sales + " a month of this Offering alone";
 }
 
 /**

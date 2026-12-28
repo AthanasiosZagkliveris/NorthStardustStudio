@@ -127,11 +127,26 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
     const initial = Math.max(0, parseDecimal(stream.initialVolume) ?? 0);
     const ramp = Math.min(MAX_MONTHS, Math.max(1, Math.floor(parseDecimal(stream.rampMonths) ?? 1)));
 
+    // (CLIENTS WHO STAY (owner, 2026-12-28, go on "Check Sales Forecast and Capacity & Delivery"; Questions 20, 15.1): a recurring Offering's clients add up
+    // as each month's joining less the share cancelling, so the level comes fast at first and slowly at the end: normal x (1 - (1 - cancelling)^months).
+    // Quillfield's retainers: 2.34 clients in month 6, not the straight line's 1.57.)
+    const leaving = stream.leaving;
+    if (stream.development === "gradual" && leaving !== undefined && leaving > 0 && leaving < 1) {
+        for (let index = first; index < MODEL_MONTHS; index++) {
+            volumes[index] = normal * (1 - Math.pow(1 - leaving, index - first + 1));
+        }
+        return volumes;
+    }
+
+    // (REPEAT PURCHASES BUILD UP OVER A YEAR (owner, 2026-12-28, go on "Check Sales Forecast and Capacity & Delivery"; Questions 20, 15.1): each month's new
+    // regulars buy through their first year, so month 1 has none and the full level comes in month 13. Lumen's throws: 25% of buyers come back within a year.)
+    const repeat = Math.min(1, Math.max(0, stream.repeatShare ?? 0));
     for (let index = first; index < MODEL_MONTHS; index++) {
         const since = index - first;
-        volumes[index] = (stream.development === "gradual" && since < ramp - 1
+        const level = (stream.development === "gradual" && since < ramp - 1
             ? initial + (normal - initial) * since / (ramp - 1)
             : normal);
+        volumes[index] = repeat > 0 ? level * (1 - repeat) + normal * repeat * Math.min(since, 12) / 12 : level;
     }
     return withDated(volumes, stream, start, first);
 
