@@ -18,7 +18,7 @@ import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { activityHoursByOffering, activityHoursPeriod, datedSessions, monthByWork, peopleASession, plannedOfferings, plannedShares, plansDelivery, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, productionRateText, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
+import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakes, productionMakesText, productionRate, rateTimeWords, productionRateText, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, monthFirstDay, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -51,12 +51,14 @@ import { OfferingInfo } from "../OfferingInfo.tsx";
 import { workPlaceOf } from "../../../../framework/engine/legal/PlaceOfWork.ts";
 import { installationHelp } from "../../../../framework/engine/legal/MachineInstallation.ts";
 import { inGroup } from "../../fields/infoGroups.ts";
+import { stockMonthWords, stockWarning, stockYear, wholeUnits } from "../../../../framework/engine/financial/stockLine.ts";
+import { eventRuns } from "../../../../framework/engine/financial/eventSales.ts";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { rampPlan, channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { stock, rampPlan, channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
     /** The path that opens an Offering's card on Foundation & Engagement: the Offering, then its Segment. */
     function offeringPath(offeringId: string): string[] {
         const segment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === offeringId));
@@ -793,6 +795,26 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 {makes}
                             </p>
                         )}
+                        {/* (MAKING FOLLOWS SALES (the stock line's S5): what the expected sales take a month in the first year, and the hours a week that makes, where
+                            the card makes a different number; the founder keeps or changes the hours.) */}
+                        {(() => {
+                            const line = activity.timing === "routine" && offeringId ? stock[offeringId] : undefined;
+                            const perUnit = rate && rate.units > 0 ? rate.hours / rate.units : null;
+                            const madeAMonth = productionMakes(activity, unit, capability.openingHours)?.perMonth ?? null;
+                            if (!line || perUnit === null || madeAMonth === null) {
+                                return null;
+                            }
+                            const year = stockYear(line);
+                            const sells = wholeUnits(year.sold / Math.max(1, year.months));
+                            if (Math.abs(wholeUnits(madeAMonth) - sells) < 1) {
+                                return null;
+                            }
+                            return (
+                                <p className="business-capability-total">
+                                    {"The expected sales take about " + countWords(sells) + " a month in the first year: about " + countWords(Math.round(sells * perUnit / WEEKS_PER_MONTH)) + " hours a week."}
+                                </p>
+                            );
+                        })()}
                         </div>
                     )}
             </OptionalField>
@@ -1103,7 +1125,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     }
     const demandByOffering = engagementValue.demand;
     function expectedFor(offeringId: string): { volume: number; source: string } | null {
-        const fromDemand = demandResult(demandByOffering[offeringId], demandByOffering).expected;
+        const fromDemand = demandResult(demandByOffering[offeringId], demandByOffering, [], eventRuns(capability).perYear).expected;
         return fromDemand !== null && fromDemand > 0
             ? { volume: fromDemand, source: "Sales Forecast" }
             : null;
@@ -1799,6 +1821,44 @@ batches && (
             </div>
         );
     }
+    /**
+     * EACH PHYSICAL PRODUCT'S STOCK, THE FIRST YEAR (the stock line's S3; owner's go 2026-12-28 13:47 UTC+2, "start the stock line", and "be concise ... think
+     * what is important to present, why (i) and how to best present it"): a sum in words (Interface 9 s5) -- ready at the opening, made, sold and given away
+     * in the twelve months from it, the stock at their end --, whole units, and one plain sentence where the stock runs out or keeps growing (S4).
+     */
+    function stockSums(): ReactNode[] {
+        return offeringChoices.flatMap(choice => {
+            const line = stock[choice.id];
+            if (!line) {
+                return [];
+            }
+            const year = stockYear(line);
+            const end = wholeUnits(year.end);
+            const made = wholeUnits(year.made);
+            const given = wholeUnits(year.given);
+            // (The sold figure closes the sum, so the whole units add up.)
+            const sold = Math.max(0, year.opening + made - given - end);
+            const maker = capability.offering.activities.find(activity => activity.production?.unitId && activity.offeringIds.length === 1 && activity.offeringIds[0] === choice.id);
+            const steps = [
+                { words: "Made", value: countWords(made), info: ["What " + (maker?.name.trim() || "the Production cards") + " makes in the twelve months from the opening."] },
+                { words: "Sold", value: countWords(sold), info: ["The expected sales, never more than the stock holds. An event's sales come in its month."] },
+                ...(given > 0 ? [{ words: "Given away", value: countWords(given), info: ["The free samples, out of the stock with no sale."] }] : [])
+            ];
+            const warning = stockWarning(year, rampPlan.planStart);
+            return [(
+                <div className="delivery-budget" key={"stock-" + choice.id}>
+                    <SumSteps
+                        caption={choice.label + ", the first year at the expected sales"}
+                        start={{ words: "Ready at the opening", value: countWords(year.opening), info: ["What the Production cards have ready by the Opening Date."] }}
+                        steps={steps}
+                        result={{ words: "In stock at the end of " + stockMonthWords(rampPlan.planStart, year.endIndex), value: countWords(end) }}
+                        short={year.firstShort !== null}
+                        {...(warning ? { note: warning } : {})}
+                    />
+                </div>
+            )];
+        });
+    }
     function deliverySection() {
 
         // (THE DIALOG IN THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered -- a tile for each Offering, its card floating from it --, then
@@ -1912,6 +1972,12 @@ batches && (
                     })()}
 
                 </DialogSectionBand>
+
+                {/* THE STOCK (S3): each Physical product its Production cards make, the first year from the opening. */}
+                {(() => {
+                    const sums = stockSums();
+                    return sums.length > 0 && <DialogSectionBand title="Stock" fields>{sums}</DialogSectionBand>;
+                })()}
 
                 <DialogSectionBand title="Skills" fields>{skillsBand()}</DialogSectionBand>
 

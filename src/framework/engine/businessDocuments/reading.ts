@@ -25,6 +25,9 @@ import { changeEffectLines, type StrategyChoiceContext } from "../choices/Strate
 import { DIFFERENTIATION_PHRASES } from "../choices/AmbassadorChoices.ts";
 import { sameTask } from "../answers/sameTask.ts";
 import { workPlaceOf } from "../legal/PlaceOfWork.ts";
+import { eventRuns } from "../financial/eventSales.ts";
+import { stockLines } from "../financial/stockLine.ts";
+import { giftsOf } from "../DemandCapacity.ts";
 
 /** The four Foundation Systems as saved -- any may be missing. */
 export interface FoundationSessions {
@@ -278,7 +281,8 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         asBusinessEngagementValue(business.responseOf?.(AnswerType.BusinessEngagement)).demand,
         business.responseOf?.(AnswerType.BusinessFoundation),
         sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate,
-        financial.planStart
+        financial.planStart,
+        eventRuns(capability)
     );
     // Where the owners take drawings rather than a salary, as the
     // forecast counts them (see FinancialForecast.ts).
@@ -302,6 +306,8 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     // (What is ready on the opening day serves the first sales: Plan C2.)
     const openingStock = openingStockInputOf(foundationValue, settings?.openingDate, legalEntity.organisation);
     const founderHours = foundersMonthsOf(revenuePage, financial, capability, openingStock);
+    // (Each Physical product's stock line at the expected sales (S1): the Business Plan and the Review read it.)
+    const stock = stockLines({ capability, revenuePage, planStart: financial.planStart, length: planLength(financial), opening: openingStock, gifts: giftsOf(engagement.demand) });
     const outlook = sustainability(revenuePage, financial, lines, legalEntity, format, calculated,
         fairPayTopUp(capability.founders, founderHours, lines, legalEntity.organisation.country, financial.planStart, subdivisionOption(legalEntity.organisation.country, legalEntity.organisation.subdivision)?.code));
 
@@ -317,6 +323,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         // (Each founder's hours month by month, from their work: Questions 19 s4.19.)
         founderHours,
         openingStock,
+        stock,
         // (The Opening Date (Global Settings): an Offering whose Ready From is later is not on sale yet, readyAfterOpening.)
         openingDate: settings?.openingDate ?? "",
         // The contingency funds worked out from the Global Settings (the rates and the target are inputs there), for the Funding Request.

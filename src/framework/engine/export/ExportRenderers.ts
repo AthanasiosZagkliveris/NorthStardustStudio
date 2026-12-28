@@ -134,6 +134,7 @@ import { costIsShared, offeringFractions } from "../capability/offeringShares.ts
 import { isPurchaseGroup } from "../answers/AnswerBusinessCapability.ts";
 import { holdUpsText } from "../DemandCapacity.ts";
 import { workPlaceOf } from "../legal/PlaceOfWork.ts";
+import { eventRuns } from "../financial/eventSales.ts";
 
 /* ==========================================================
    Building blocks
@@ -961,7 +962,7 @@ export function financialFoundationBlocks(value: unknown, context: ExportContext
     const legalEntity = context.legalEntity ?? asLegalEntityValue(undefined);
     const foundation = context.responseOf?.(AnswerType.BusinessFoundation);
     const lines = costLines(page, context);
-    const revenuePage = withDemand(asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, page.planStart);
+    const revenuePage = withDemand(asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, page.planStart, eventRuns(capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context)));
     const position = financialPosition(page, lines, legalEntity, currency, format, revenuePage, exportCalculated(context, page, lines, revenuePage).launched?.launch);
     const funding = allFunding(page, legalEntity);
 
@@ -1071,7 +1072,7 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
     const legalEntity = context.legalEntity ?? asLegalEntityValue(undefined);
     const foundation = context.responseOf?.(AnswerType.BusinessFoundation);
     const lines = costLines(foundationPage, context);
-    const revenuePage = withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart);
+    const revenuePage = withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart, eventRuns(capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context)));
     const result = sustainability(revenuePage, foundationPage, lines, legalEntity, format, exportCalculated(context, foundationPage, lines, revenuePage).calculated);
     const start = foundationPage.planStart;
 
@@ -1136,7 +1137,7 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
         // The plan gathers the signals under its Risks, and the capacity under its Operations.
         ...(document ? [] : list(result.signals.map(signal => signal.title + ": " + signal.text))),
         ...(document ? [] : capacityBlocks(
-            salesCapacity(withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart), foundationPage,
+            salesCapacity(withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart, eventRuns(capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context))), foundationPage,
                 capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context),
                 openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, (context.legalEntity ?? asLegalEntityValue(undefined)).organisation)),
             foundationPage.planStart

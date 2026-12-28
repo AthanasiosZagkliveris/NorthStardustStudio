@@ -20,9 +20,9 @@ describe("the opening stock at cost (the opening stock plan, C3)", () => {
         const inventory = f.calculated!.inventory;
         expect(sum(inventory.purchased)).toBe(3472.58);
         expect(sum(inventory.absorbed)).toBe(895.68);
-        expect(sum(inventory.released)).toBe(4368.25);
-        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, the 65 cones of yarn bought on 1 and 18 March, and the workshop yarn, frames and tea bought on 26 March; each month rounded to the penny, a penny under in all.)
-        expect(sum(inventory.covered)).toBe(3472.57);
+        expect(sum(inventory.released)).toBe(4368.26);
+        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, the 65 cones of yarn bought on 1 and 18 March, and the workshop yarn, frames and tea bought on 26 March; each month rounded to the penny.)
+        expect(sum(inventory.covered)).toBe(3472.58);
         // (Moved on the opening month, April 2025.)
         expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(895.68);
     });

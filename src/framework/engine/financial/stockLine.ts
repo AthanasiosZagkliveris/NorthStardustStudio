@@ -1,0 +1,212 @@
+/*
+ * THE STOCK LINE (the stock line's S1; owner's go 2026-12-28 13:47 UTC+2, "start the stock line"; the doc "Stock in Tiles", section 3): for each Physical
+ * product its Production cards make, month by month, the stock at the start, plus what is made, less what is sold and given away, is the stock at the end.
+ * Sales, the Capacity & Delivery card, the Business Plan and the Review read this one line.
+ */
+import type { BusinessActivityValue, BusinessCapabilityValue, StrategyMonthValue } from "../answers/AnswerUtils.ts";
+import { madeByTheOpening, type OpeningPlace } from "../capability/openingStock.ts";
+import { productionAllowed, productionMakes } from "../capability/production.ts";
+import { monthIndexOf } from "./CalculatedLines.ts";
+import { streamVolumes } from "./revenue.ts";
+import type { FinancialSustainabilityValue } from "./revenueStored.ts";
+
+/** One month of an Offering's stock, in units. */
+export interface StockMonth {
+    start: number;
+    made: number;
+    /** What the month sells: the expected sales, never more than the stock it has. */
+    sold: number;
+    /** What is given away to promote the work (S8), after the sales. */
+    given: number;
+    end: number;
+    /** The expected sales the stock cannot serve. */
+    short: number;
+}
+
+export interface OfferingStockLine {
+    offeringId: string;
+    /** The plan month (from 0) the Offering opens with its stock. */
+    openingIndex: number;
+    /** The units ready by the opening. */
+    opening: number;
+    /** The plan's months, from its first; those before the opening hold nothing. */
+    months: StockMonth[];
+}
+
+export interface StockLineInput {
+    capability: BusinessCapabilityValue;
+    /** The revenue page as withDemand gives it: each Offering's expected sales. */
+    revenuePage: FinancialSustainabilityValue;
+    planStart: StrategyMonthValue;
+    /** The plan's months. */
+    length: number;
+    opening: { date: string; physical: ReadonlySet<string>; place?: OpeningPlace } | undefined;
+    /** Units given away a month, by Offering (the Free Sample place's Given Away / Month, S8). */
+    gifts?: Readonly<Record<string, number>>;
+}
+
+/** An ISO date's day number (days since 1970), or null where it is not a date. */
+function dayOf(iso: string): number | null {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((iso ?? "").trim());
+    return match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) / 86_400_000 : null;
+}
+
+/** The first day of the plan month `index` (from 0), and of the month after it. */
+function monthDays(planStart: StrategyMonthValue, index: number): [number, number] {
+    const year = Number(planStart.year);
+    const month = Number(planStart.month) - 1 + index;
+    return [Date.UTC(year, month, 1) / 86_400_000, Date.UTC(year, month + 1, 1) / 86_400_000];
+}
+
+const positive = (text: string | undefined): number | null => {
+    const value = Number((text ?? "").trim());
+    return (text ?? "").trim() !== "" && Number.isFinite(value) && value > 0 ? value : null;
+};
+
+/** The Production cards that make one Offering: linked to it alone, with a Unit. */
+const makingCards = (capability: BusinessCapabilityValue, offeringId: string): BusinessActivityValue[] =>
+    capability.offering.activities.filter(activity => productionAllowed(activity) && activity.production?.unitId
+        && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId);
+
+/**
+ * WHAT ONE OFFERING'S CARDS MAKE IN EACH MONTH AFTER THE OPENING:
+ * - A routine card makes its month's units (productionMakes) in the days it runs from the Opening Date, a part month its share of the days. Where several
+ *   cards are steps of the making, the slowest step sets the month (as productionLimit reads it).
+ * - A one-off card's units are ready when it ends, less those already ready by the opening (madeByTheOpening).
+ */
+function madeAfterOpening(input: StockLineInput, cards: readonly BusinessActivityValue[], openingDay: number, calendarWeeks: number): number[] {
+    const { capability, planStart, length } = input;
+    const made = new Array<number>(length).fill(0);
+    const unitOf = (card: BusinessActivityValue) => capability.offering.resources.find(slot => slot.id === card.production?.unitId);
+    const routine = cards.filter(card => !card.completed && card.timing === "routine").flatMap(card => {
+        const makes = productionMakes(card, unitOf(card), capability.openingHours);
+        return makes && makes.perMonth !== null ? [{ card, perMonth: makes.perMonth }] : [];
+    });
+    for (let index = 0; index < length; index++) {
+        const [first, next] = monthDays(planStart, index);
+        if (next <= openingDay || routine.length === 0) {
+            continue;
+        }
+        const steps = routine.map(({ card, perMonth }) => {
+            const from = Math.max(first, openingDay, dayOf(card.startDate) ?? first);
+            const to = Math.min(next, (dayOf(card.endDate) ?? next - 1) + 1);
+            return to > from ? perMonth * (to - from) / (next - first) : 0;
+        });
+        made[index] = Math.min(...steps);
+    }
+    // (One-off cards: each ready when it ends; several ending in one month are steps of one batch, the fewest.)
+    const batches = new Map<number, number[]>();
+    cards.filter(card => card.timing === "one-off").forEach(card => {
+        const end = dayOf(card.endDate) ?? dayOf(card.startDate);
+        const makes = productionMakes(card, unitOf(card), capability.openingHours);
+        if (end === null || end < openingDay || !makes) {
+            return;
+        }
+        const ready = madeByTheOpening(capability, card, input.opening!.date, calendarWeeks, input.opening!.place).reduce((sum, entry) => sum + entry.units, 0);
+        const index = monthIndexOf(new Date(end * 86_400_000).toISOString().slice(0, 10), planStart);
+        if (index !== null && index >= 0 && index < length) {
+            batches.set(index, [...(batches.get(index) ?? []), Math.max(0, makes.perPeriod - ready)]);
+        }
+    });
+    batches.forEach((units, index) => { made[index] += Math.min(...units); });
+    return made;
+}
+
+/** EACH PHYSICAL PRODUCT'S STOCK LINE, by Offering: only those whose Production cards make them. Empty without an Opening Date. */
+export function stockLines(input: StockLineInput): Record<string, OfferingStockLine> {
+    const { capability, revenuePage, planStart, length, opening } = input;
+    const openingDay = dayOf(opening?.date ?? "");
+    if (!opening || openingDay === null) {
+        return {};
+    }
+    const openingIndex = Math.max(0, monthIndexOf(opening.date, planStart) ?? 0);
+    const lines: Record<string, OfferingStockLine> = {};
+    opening.physical.forEach(offeringId => {
+        const cards = makingCards(capability, offeringId);
+        if (cards.length === 0) {
+            return;
+        }
+        const calendarWeeks = positive(capability.delivery[offeringId]?.duration) ?? 0;
+        // (The opening stock: what the cards have ready by the opening, every ready day added up, as openingStock counts it.)
+        const ready = cards.reduce((sum, card) => sum + madeByTheOpening(capability, card, opening.date, calendarWeeks, opening.place).reduce((all, entry) => all + entry.units, 0), 0);
+        const volumes = new Array<number>(length).fill(0);
+        revenuePage.streams.filter(stream => stream.offeringId === offeringId)
+            .forEach(stream => streamVolumes(stream, planStart).slice(0, length).forEach((volume, index) => { volumes[index] += volume; }));
+        const made = madeAfterOpening(input, cards, openingDay, calendarWeeks);
+        const gifts = Math.max(0, input.gifts?.[offeringId] ?? 0);
+        let held = 0;
+        const months: StockMonth[] = Array.from({ length }, (_, index) => {
+            if (index < openingIndex) {
+                return { start: 0, made: 0, sold: 0, given: 0, end: 0, short: 0 };
+            }
+            const start = index === openingIndex ? ready : held;
+            const available = start + made[index];
+            const sold = Math.min(Math.max(0, volumes[index]), available);
+            const given = Math.min(gifts, available - sold);
+            held = available - sold - given;
+            const short = Math.max(0, volumes[index] - sold);
+            return { start, made: made[index], sold, given, end: held, short: short > 0.05 ? short : 0 };
+        });
+        lines[offeringId] = { offeringId, openingIndex, opening: ready, months };
+    });
+    return lines;
+}
+
+/** Whole units, as the app shows a count of things (19 throws, never 18.9). */
+export const wholeUnits = (units: number): number => Math.floor(units + 1e-9);
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** A plan month (from 0) in words: "November 2025". */
+export function stockMonthWords(planStart: StrategyMonthValue, index: number): string {
+    const ordinal = Number(planStart.year) * 12 + Number(planStart.month) - 1 + index;
+    return MONTH_NAMES[ordinal % 12] + " " + Math.floor(ordinal / 12);
+}
+
+/** An Offering's first year of stock, from its opening month: the sum the Capacity & Delivery card and the Business Plan show. */
+export interface StockYear {
+    opening: number;
+    made: number;
+    sold: number;
+    given: number;
+    end: number;
+    /** The year's last month (from 0). */
+    endIndex: number;
+    /** The first month the sales need more than the stock holds, or null. */
+    firstShort: number | null;
+    /** The year's months in which the stock grows. */
+    growing: number;
+    months: number;
+}
+
+/** THE FIRST YEAR OF A STOCK LINE (S3): twelve months from the opening, or to the plan's end. */
+export function stockYear(line: OfferingStockLine): StockYear {
+    const months = line.months.slice(line.openingIndex, line.openingIndex + 12);
+    const add = (pick: (month: StockMonth) => number) => months.reduce((sum, month) => sum + pick(month), 0);
+    const short = months.findIndex(month => month.short > 0);
+    return {
+        opening: line.opening,
+        made: add(month => month.made),
+        sold: add(month => month.sold),
+        given: add(month => month.given),
+        end: months[months.length - 1]?.end ?? line.opening,
+        endIndex: line.openingIndex + Math.max(0, months.length - 1),
+        firstShort: short < 0 ? null : line.openingIndex + short,
+        growing: months.filter(month => month.end > month.start + 1e-9).length,
+        months: months.length
+    };
+}
+
+/**
+ * THE STOCK'S WARNING, in one plain sentence (S4), or null: the sales need more than the stock in a month, or it grows in nearly every month of the first year
+ * (all but at most one, an event's month).
+ */
+export function stockWarning(year: StockYear, planStart: StrategyMonthValue): string | null {
+    if (year.firstShort !== null) {
+        return "Runs out in " + stockMonthWords(planStart, year.firstShort) + ": make more, or expect fewer sales.";
+    }
+    if (year.months >= 6 && year.growing >= year.months - 1 && wholeUnits(year.end) > wholeUnits(year.opening)) {
+        return "More are made than the expected sales take: make fewer, sell more or give some away.";
+    }
+    return null;
+}

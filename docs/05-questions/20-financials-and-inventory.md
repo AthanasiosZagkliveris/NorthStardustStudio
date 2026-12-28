@@ -612,3 +612,10 @@ The Funding dialog ends with a titled section, "What Funders Check": a figure ti
 - **Funding Request, Cash to Raise Before the Opening:** one sentence under the table (`startingInventoryNote`): "Starting inventory at cost: £1,355, the stock bought (£797) and the production costs before the opening it carries (£557), moved from the Pre-Operating Expenses." With stock bought only: "..., the stock bought before the opening." The figures are the forecast's (`inventory.purchased`, `inventory.absorbed`; Foundation 1, C14).
 - **One figure everywhere (X2):** the export's Total Funding Need reads the Global Settings as the documents do (£31,613 for Lumen).
 - Checks: `documentsAsTyped.test.ts`, `ExportRenderers.test.ts`.
+
+## 31. Event sales in the event's month, and the Stock table (owner's go 2026-12-28 13:47 UTC+2, "start the stock line", on the doc "Stock in Tiles", S3 and S7)
+
+- **Event sales:** an event place's sales (Questions 18, S7) come in the months its events card runs. A stream's figure a month is its normal level, the other months' sales; the event months add each event's sales on top (`RevenueStreamValue.dated`, worked out, never stored; `withDemand`, `streamVolumes`). The Sales Forecast's figure a month is the year's average, with a twelfth of a year's events in it. So the year's revenue counts each event once, in its month, and the cash flow, the break even and the funding need see the event month as it comes.
+- **Business Plan, Operations:** "Stock", a table under "Ready at the Opening" for each Physical product, a row a year: Made, Sold, Given away (only where something is given), In stock at the end (Questions 19 s4.34).
+- **Lumen:** Handmade Chelsea, 600 visitors each November, about 24 throws there; the normal level 16.88 throws a month, with the fair buyers counted in the Recommended and Repeat customers.
+- Checks: `stockLine.test.ts`, `documentsAsTyped.test.ts`, the golden figures.

@@ -390,14 +390,21 @@ export function sustainability(
         };
     });
 
-    const reached = months.findIndex(month => month.position !== "below");
+    // (FROM THE LOWEST POINT ON (the stock line's S7, 2026-12-28): an event's sales come in its own month, so a month that covers its costs is break even only
+    // where the results never again fall below where they stood before it. With no event this is the first month that covers its costs, as before.)
+    const lasting = (results: readonly number[], covers: (index: number) => boolean): number => {
+        const before = results.map((_, index) => results.slice(0, index).reduce((sum, value) => sum + value, 0));
+        return results.findIndex((_, index) => covers(index)
+            && results.slice(index).every((__, ahead) => before[index] + results.slice(index, index + ahead + 1).reduce((sum, value) => sum + value, 0) >= before[index] - 0.5));
+    };
+    const reached = lasting(months.map(month => month.revenue - month.costs), index => months[index].position !== "below");
     const breakEvenMonth = reached >= 0 ? reached + 1 : null;
     // (BREAK EVEN WITH A FAIR PAY: the same months with the founders' top-up to a fair pay added to the costs before the tax.)
-    const fairReached = fairPay ? earned.slice(0, planLength(foundation)).findIndex((revenue, index) => {
+    const fairResults = fairPay ? months.map((month, index) => {
         const beforeTax = fixedIn(index + 1) + variableOut[index] + (fairPay[index] ?? 0);
-        const costs = beforeTax + Math.max(0, revenue - beforeTax) * taxRate;
-        return revenue > 0 && revenue - costs > -0.5;
-    }) : reached;
+        return month.revenue - (beforeTax + Math.max(0, month.revenue - beforeTax) * taxRate);
+    }) : [];
+    const fairReached = fairPay ? lasting(fairResults, index => months[index].revenue > 0 && fairResults[index] > -0.5) : reached;
     const fairBreakEvenMonth = fairReached >= 0 ? fairReached + 1 : null;
 
     const fundingOnly = cashTimeline(foundation, lines, funding);
