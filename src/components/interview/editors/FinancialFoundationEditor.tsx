@@ -1336,7 +1336,13 @@ export default function FinancialFoundationEditor({
                 {fundingHead()}
                 {capital.length > 0 && (
                     <div data-anchor="founders-capital">
-                        <DialogSectionBand title="Founders' Capital" info={["Each founder's capital, as written on Founders & Ownership: the business's first internal funding."]}>
+                        <DialogSectionBand title="Founders' Capital" info={[
+                            // (WHAT THE CAPITAL DOES (owner, 2026-12-28 21:51 UTC+2, "Improve the i"; Questions 20 s14): in hand from the plan's first month and spent like any
+                            // money (founderCapitalSources), the owners' equity, never revenue, and outside the break even (Specification 3.6 s25).)
+                            "The money the founders put into the business themselves. It is in hand from the plan's first month and pays the costs like any other money: none is set aside.",
+                            "It is the owners' share of the business: no repayments, no interest, never revenue.",
+                            "It pays towards the Total Funding Need and makes the cash last longer. The break even stays where the sales and costs set it."
+                        ]}>
                             {founderCapitalBands()}
                         </DialogSectionBand>
                     </div>
