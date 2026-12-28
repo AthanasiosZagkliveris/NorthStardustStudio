@@ -632,3 +632,10 @@ One plan, one cash: every card reads the same calculated lines (channel fees, ro
 - **Business Plan, Operations:** "Stock", a table under "Ready at the Opening" for each Physical product, a row a year: Made, Sold, Given away (only where something is given), In stock at the end (Questions 19 s4.34).
 - **Lumen:** Handmade Chelsea, 600 visitors each November, about 24 throws there; the normal level 16.88 throws a month, with the fair buyers counted in the Recommended and Repeat customers.
 - Checks: `stockLine.test.ts`, `documentsAsTyped.test.ts`, the golden figures.
+
+## 33. Each sale pays where it is made (the sales plan's D9, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks, sales, and break even")
+
+- A fee is charged on the sales made at its place. The paying places share an Offering's revenue by the sales its Customer Sources make there (`offeringPayingSplit`), in place of equally. The rule in full: Questions 17, section 5.
+- An event's sales pay the event's place in the months it runs (section 32). In those months the forecast charges the marketplace only on the month's other sales (`monthPart`).
+- Lumen & Loom: Etsy now takes its fee on about 76% of the throws in an ordinary month and none of the fair's (it was a third of every month). Figures moved: the throws' margin 16% to 13%, the funding need £32,481 to £35,969 (until Oct 2027), the loan cover £1,523 to £3,644 short, the back-up plan's sales 10% to 6% lower and costs 11% to 7% higher. Break even stays Nov 2025. Quillfield unchanged (its sources name no paying place).
+- Checks: `CalculatedLines.test.ts` ("each sale pays where it is made"), the documents' tests, the Lumen page snapshots.

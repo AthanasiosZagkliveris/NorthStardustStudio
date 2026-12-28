@@ -8,7 +8,7 @@ import {
     createBusinessResourceSlot
 } from "../answers/AnswerUtils";
 import { calculatedLines, channelFeeRowFor, chargedFeeFor, monthIndexOf, openingStockMonths, revenueFractions } from "./CalculatedLines";
-import { createDemand, createDemandSource, offeringPayingRevenue, referralOnly } from "../DemandCapacity";
+import { createDemand, createDemandSource, offeringPayingRevenue, offeringPayingSplit, offeringPlaceSales, referralOnly } from "../DemandCapacity";
 import { financialForecast, type ForecastTable } from "./FinancialForecast";
 import {
     asFinancialFoundationValue,
@@ -508,7 +508,8 @@ describe("a marketplace with no fee card takes its fee all the same (owner, 2026
             channel("web", "Website", "Online Store", ["purchase"]), channel("etsy", "Marketplace", "Etsy", ["purchase"])
         ] }],
         channelResources: links,
-        demand: { o1: { ...createDemand(), sources: [{ ...createDemandSource("other"), id: "s1", channelId: "etsy", estimate: "10" }] } }
+        // (Its sales made half in the Online Store and half on Etsy: the source names both, D9.)
+        demand: { o1: { ...createDemand(), sources: [{ ...createDemandSource("other"), id: "s1", channelId: "etsy", channelIds: ["web", "etsy"], estimate: "10" }] } }
     });
     const run = (engagement: ReturnType<typeof asBusinessEngagementValue>, notTaxRegistered = false, capability: object = {}) => {
         const { foundation, revenuePage, lines, value, settings } = scenario(capability, {}, { price: "100", volume: "100" });
@@ -536,6 +537,57 @@ describe("a marketplace with no fee card takes its fee all the same (owner, 2026
         const result = run(engagementWith([{ id: "l1", segmentId: "seg", channelId: "etsy", resourceId: "etsy-fees" }]), false, card);
         expect(result.percentageLines.some(line => line.id === "marketplace-fee:etsy")).toBe(false);
         expect(result.percentageLines.some(line => line.id === "etsy-fees")).toBe(true);
+    });
+});
+
+describe("each sale pays where it is made (the sales plan's D9, owner's go 2026-12-28 15:30 UTC+2)", () => {
+    const channel = (id: string, category: string, name: string, stages: string[]) => ({ id, category, name, offerings: ["*"], stages });
+    // (Throws found on Instagram, sold on Etsy, in the studio and at a fair; 1,000 Etsy visitors at 1%, 40 studio visitors at 10%, 100 at the fair at 5%;
+    // repeat buyers named on Instagram only.)
+    const engagement = asBusinessEngagementValue({
+        segments: [{ segmentId: "seg", offerings: [{ offeringId: "o1" }], channels: [
+            channel("insta", "Social Media", "Instagram", ["discovery"]), channel("etsy", "Marketplace", "Etsy", ["purchase"]),
+            channel("studio", "In Person", "Studio / Shop", ["purchase"]), channel("fair", "In Person", "Trade Fair / Exhibition", ["purchase"]),
+            channel("card", "Direct Payment", "Card", ["purchase"])
+        ] }],
+        channelResources: [],
+        demand: { o1: { ...createDemand(), sources: [
+            { ...createDemandSource("marketplace"), id: "v", channelId: "etsy", channelIds: ["etsy", "studio", "fair"], byPlace: true, calculate: true,
+                inputs: { "visitors:etsy": "1000", "buy:etsy": "1", "visitors:studio": "40", "buy:studio": "10", "event:fair": "100", "buy:fair": "5" } },
+            { ...createDemandSource("other"), id: "r", channelId: "insta", estimate: "7" }
+        ] } }
+    });
+    const places = engagement.segments[0].channels.filter(entry => entry.stages.includes("purchase") && entry.category !== "Direct Payment");
+
+    it("gives each place its own sales, an event's place its sales at each run, and sales made nowhere named follow the placed ones", () => {
+        const sales = offeringPlaceSales(engagement.demand.o1, engagement.demand, places);
+        // (Etsy 10 and the studio 4 a month, the 7 repeat buyers shared 10 : 4; the fair 5 at each run.)
+        expect(sales.monthly.etsy).toBeCloseTo(10 + 7 * 10 / 14);
+        expect(sales.monthly.studio).toBeCloseTo(4 + 7 * 4 / 14);
+        expect(sales.monthly.fair ?? 0).toBe(0);
+        expect(sales.perEvent.fair).toBeCloseTo(5);
+    });
+
+    it("charges a marketplace only on the sales made there: none at the fair, the studio's part through the card", () => {
+        const split = offeringPayingSplit(engagement.demand, ["o1"], engagement.segments, new Set()).o1;
+        expect(split.ordinary["Marketplace\u0001Etsy"]).toBeCloseTo(10 / 14);
+        expect(split.ordinary["Direct Payment\u0001Card"]).toBeCloseTo(4 / 14);
+        expect(split.event["Marketplace\u0001Etsy"] ?? 0).toBe(0);
+        expect(split.event["Direct Payment\u0001Card"]).toBeCloseTo(1);
+        // (One fair a year: 5 of the year's 21 x 12 + 5 sales.)
+        expect(split.eventShare).toBeCloseTo(5 / 12 / (21 + 5 / 12));
+    });
+
+    it("takes no Etsy fee on the units the fair sells in its month", () => {
+        const { foundation, lines, value, settings } = scenario({}, {}, { price: "100", volume: "21" });
+        const stream = { ...createRevenueStream(), offeringId: "o1", price: "100", volume: "21", start: { month: "04", year: "2027" }, frequency: "one-time" as const, itemsPerOrder: "1",
+            dated: [{ month: { month: "11", year: "2027" }, volume: 5 }] };
+        const revenuePage = asFinancialSustainabilityValue({ streams: [stream] });
+        const result = calculatedLines({ foundation, revenuePage, lines, capability: value, settings, openingDate: OPENING, drawings: false, country: "GB", engagement });
+        const etsy = result.percentageLines.find(line => line.id === "marketplace-fee:etsy")!;
+        // (October and November charge Etsy on the same 21 x 10 / 14 throws: the fair's 5 pay none.)
+        const perThrow = (etsy.values[9]) / (21 * 10 / 14);
+        expect(etsy.values[10]).toBeCloseTo(perThrow * 21 * 10 / 14, 1);
     });
 });
 

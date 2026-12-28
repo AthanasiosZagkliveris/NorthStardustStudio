@@ -1367,23 +1367,90 @@ interface PayingChannel {
 }
 
 /**
- * FEES FOLLOW WHERE THEY PAY (owner, 2026-11-17 09:09, option (a)): each Offering's revenue a month at each subchannel where its customers pay, by the same
- * "category\u0001name" keys as offeringChannelRevenue -- what a fee (a marketplace's, a payment service's) is charged on. The Offering's revenue is shared equally
- * among the Purchase-stage subchannels of its Segment that serve it (an Online Store, a marketplace, a Studio / Shop, a market, a stockist); the Discover channels
- * take none. The part paid on the founder's own subchannels (every one but a marketplace, which takes the money and its own fee) that no fee of its own covers is
- * paid through the Segment's payment services (Direct Payment) serving the Offering, equally. With no paying subchannel, the payment services share it all. The
- * revenue is the whole revenue (offeringMonthlyRevenue): only how the fees are charged moves.
+ * WHERE EACH SALE IS MADE (the sales plan's D9; owner's go 2026-12-28 15:30 UTC+2, "follow it for calculating precisely the stocks, sales, and break even"): each
+ * Offering's sales at each of its paying places (subchannel ids), from its Customer Sources. A Visitors source by place gives each place its own line (an event's
+ * place its sales at each run, `perEvent`); any other source shares its sales equally among the paying places it names. Sales a source makes at no paying place
+ * (repeat customers, the recommended, a Discover channel) follow the month's other sales: shared as the placed ones are, or equally where none is placed.
  */
-export function offeringPayingRevenue(
+export function offeringPlaceSales(
+    demand: DemandValue | undefined,
+    all: Readonly<Record<string, DemandValue | undefined>>,
+    places: readonly { id: string }[],
+    /** The events' runs in a year (eventRuns' perYear). */
+    eventsAYear = 1
+): { monthly: Record<string, number>; perEvent: Record<string, number> } {
+    const monthly: Record<string, number> = {};
+    const perEvent: Record<string, number> = {};
+    const paying = new Set(places.map(place => place.id));
+    const result = demandResult(demand, all, [], eventsAYear);
+    let unplaced = 0;
+    (demand?.sources ?? []).forEach(source => {
+        const part = result.sources.find(entry => entry.id === source.id);
+        if (!part || part.expected === null) {
+            return;
+        }
+        if (source.type === "marketplace" && source.byPlace) {
+            const ids = [...new Set(Object.keys(source.inputs).filter(key => key.includes(":")).map(key => key.slice(key.indexOf(":") + 1)))];
+            ids.forEach(id => {
+                const read = (figure: string) => readNumber(source.inputs[placeKey(figure, id)]);
+                const [stockists, orders, buy, visitors, atEvent, given] = [read("stockists"), read("orders"), read("buy"), read("visitors"), read(EVENT_FIGURE), read(GIFT_FIGURE)];
+                const share = buy === null ? 0 : Math.min(100, buy) / 100;
+                const month = stockists !== null && orders !== null ? stockists * orders * Math.max(1, read("units") ?? 1)
+                    : given !== null ? given * share
+                        : atEvent !== null ? 0
+                            : visitors !== null ? visitors * share : 0;
+                const run = stockists === null && given === null && atEvent !== null ? atEvent * share : 0;
+                if (paying.has(id)) {
+                    monthly[id] = (monthly[id] ?? 0) + month;
+                    perEvent[id] = (perEvent[id] ?? 0) + run;
+                } else {
+                    unplaced += month;
+                }
+            });
+            return;
+        }
+        const named = ((source.channelIds ?? []).length > 0 ? source.channelIds! : [source.channelId]).filter(id => paying.has(id));
+        if (named.length === 0) {
+            unplaced += part.expected;
+            return;
+        }
+        named.forEach(id => { monthly[id] = (monthly[id] ?? 0) + part.expected! / named.length; });
+    });
+    const placed = Object.values(monthly).reduce((sum, value) => sum + value, 0);
+    places.forEach(place => {
+        monthly[place.id] = (monthly[place.id] ?? 0) + (placed > 0 ? unplaced * (monthly[place.id] ?? 0) / placed : unplaced / Math.max(1, places.length));
+    });
+    return { monthly, perEvent };
+}
+
+/** An Offering's paying split (offeringPayingSplit): the part of its revenue paid at each subchannel ("category\u0001name"), in an ordinary month and at an event. */
+interface PayingSplit {
+    ordinary: Record<string, number>;
+    event: Record<string, number>;
+    /** The events' part of an average month's sales. */
+    eventShare: number;
+}
+
+/**
+ * FEES FOLLOW WHERE THEY PAY (owner, 2026-11-17 09:09, option (a)): the part of each Offering's revenue paid at each subchannel where its customers pay, by the
+ * same "category\u0001name" keys as offeringChannelRevenue -- what a fee (a marketplace's, a payment service's) is charged on. The paying places are the
+ * Purchase-stage subchannels of its Segment that serve it (an Online Store, a marketplace, a Studio / Shop, a market, a stockist); the Discover channels take
+ * none. EACH SALE PAYS WHERE IT IS MADE (D9, offeringPlaceSales): a place takes the part of the sales its Customer Sources make there, an event's place what each
+ * run sells (`event`, for the months the event runs); with no sales placed, the places share it equally. The part paid on the founder's own subchannels (every
+ * one but a marketplace, which takes the money and its own fee) that no fee of its own covers is paid through the Segment's payment services (Direct Payment)
+ * serving the Offering, equally. With no paying subchannel, the payment services share it all.
+ */
+export function offeringPayingSplit(
     demand: Readonly<Record<string, DemandValue | undefined>>,
-    streams: readonly { offeringId: string; price: string; itemsPerOrder: string }[],
+    offeringIds: readonly string[],
     segments: readonly { segmentId: string; channels: readonly PayingChannel[]; offerings?: readonly { offeringId: string }[] }[],
     /** The subchannels (ids) holding a fee of their own: their part is paid there, not through a payment service. */
-    feeCovered: ReadonlySet<string>
-): Record<string, Record<string, number>> {
-    const out: Record<string, Record<string, number>> = {};
+    feeCovered: ReadonlySet<string>,
+    eventsAYear = 1
+): Record<string, PayingSplit> {
+    const out: Record<string, PayingSplit> = {};
     const keyOf = (channel: PayingChannel) => channel.category.trim() + "\u0001" + channel.name.trim();
-    for (const [offeringId, revenue] of Object.entries(offeringMonthlyRevenue(demand, streams))) {
+    for (const offeringId of offeringIds) {
         // (The Offering's Segment: where the page lists it, else where its Customer Sources' channels are, else a channel naming it.)
         const named = (demand[offeringId]?.sources ?? []).flatMap(source => [source.channelId, ...(source.channelIds ?? [])]);
         const segment = segments.find(entry => (entry.offerings ?? []).some(offering => offering.offeringId === offeringId))
@@ -1395,13 +1462,45 @@ export function offeringPayingRevenue(
         const serving = segment.channels.filter(channel => channel.stages.includes("purchase") && (channel.offerings.includes("*") || channel.offerings.includes(offeringId)));
         const payments = serving.filter(channel => channel.category.trim() === PAYMENT_CHANNEL_CATEGORY);
         const places = serving.filter(channel => channel.category.trim() !== PAYMENT_CHANNEL_CATEGORY);
-        const add = (channel: PayingChannel, amount: number) => {
-            out[offeringId] = { ...(out[offeringId] ?? {}), [keyOf(channel)]: (out[offeringId]?.[keyOf(channel)] ?? 0) + amount };
+        const sales = offeringPlaceSales(demand[offeringId], demand, places, eventsAYear);
+        const splitOf = (byPlace: Record<string, number>): Record<string, number> => {
+            const split: Record<string, number> = {};
+            const total = places.reduce((sum, place) => sum + (byPlace[place.id] ?? 0), 0);
+            const add = (channel: PayingChannel, part: number) => { split[keyOf(channel)] = (split[keyOf(channel)] ?? 0) + part; };
+            const partOf = (place: PayingChannel) => total > 0 ? (byPlace[place.id] ?? 0) / total : 1 / places.length;
+            places.forEach(place => add(place, partOf(place)));
+            const own = places.length === 0 ? 1
+                : places.filter(place => place.category.trim() !== MARKETPLACE_CHANNEL_CATEGORY && !feeCovered.has(place.id)).reduce((sum, place) => sum + partOf(place), 0);
+            payments.forEach(payment => add(payment, own / payments.length));
+            return split;
         };
-        places.forEach(place => add(place, revenue / places.length));
-        const own = places.length === 0 ? 1
-            : places.filter(place => place.category.trim() !== MARKETPLACE_CHANNEL_CATEGORY && !feeCovered.has(place.id)).length / places.length;
-        payments.forEach(payment => add(payment, revenue * own / payments.length));
+        const monthlyTotal = Object.values(sales.monthly).reduce((sum, value) => sum + value, 0);
+        const eventTotal = Object.values(sales.perEvent).reduce((sum, value) => sum + value, 0) * eventsAYear / 12;
+        out[offeringId] = {
+            ordinary: splitOf(sales.monthly),
+            event: splitOf(eventTotal > 0 ? sales.perEvent : sales.monthly),
+            eventShare: monthlyTotal + eventTotal > 0 ? eventTotal / (monthlyTotal + eventTotal) : 0
+        };
+    }
+    return out;
+}
+
+/** Each Offering's revenue in an average month paid at each subchannel (offeringPayingSplit): its ordinary months' and its events' parts together. */
+export function offeringPayingRevenue(
+    demand: Readonly<Record<string, DemandValue | undefined>>,
+    streams: readonly { offeringId: string; price: string; itemsPerOrder: string }[],
+    segments: readonly { segmentId: string; channels: readonly PayingChannel[]; offerings?: readonly { offeringId: string }[] }[],
+    /** The subchannels (ids) holding a fee of their own: their part is paid there, not through a payment service. */
+    feeCovered: ReadonlySet<string>,
+    eventsAYear = 1
+): Record<string, Record<string, number>> {
+    const revenue = offeringMonthlyRevenue(demand, streams);
+    const split = offeringPayingSplit(demand, Object.keys(revenue), segments, feeCovered, eventsAYear);
+    const out: Record<string, Record<string, number>> = {};
+    for (const [offeringId, entry] of Object.entries(split)) {
+        const keys = new Set([...Object.keys(entry.ordinary), ...Object.keys(entry.event)]);
+        out[offeringId] = Object.fromEntries([...keys].map(key => [key,
+            revenue[offeringId] * ((entry.ordinary[key] ?? 0) * (1 - entry.eventShare) + (entry.event[key] ?? 0) * entry.eventShare)]));
     }
     return out;
 }
