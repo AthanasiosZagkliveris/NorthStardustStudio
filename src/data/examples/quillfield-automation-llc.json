@@ -442,10 +442,10 @@
                     "id": "profile-h5t9w2rk",
                     "name": "The Busy Ops Manager",
                     "description": {
-                      "personal": "Dana Morales, operations manager at a 22-person accounting firm in Downtown Brooklyn. The person everyone asks when a system breaks.",
-                      "psychographics": "Practical, organised and overloaded. Wants fewer manual steps and fewer mistakes. Wary of hype and of tools that create more work than they save.",
-                      "hubs": "NYSSCPA events, Brooklyn Chamber of Commerce mixers, webinars from the firm’s practice-management software vendor.",
-                      "habits": "Takes the proposal to the partners before anything is agreed."
+                      "personal": "Dana Morales is the operations manager at a 22-person accounting firm in Downtown Brooklyn, and the person everyone asks when a system breaks.",
+                      "psychographics": "She is practical, organised and overloaded. She wants fewer manual steps and fewer mistakes, and she is wary of hype and of tools that create more work than they save.",
+                      "hubs": "She goes to NYSSCPA events and Brooklyn Chamber of Commerce mixers, and joins the webinars of the firm's practice-management software vendor.",
+                      "habits": "She takes every proposal to the partners before anything is agreed."
                     },
                     "questions": {
                       "a1": [
@@ -529,9 +529,9 @@
                         "organisation:4"
                       ]
                     },
-                    "goals": "Make intake, reminders and reporting run on their own.",
-                    "challenges": "Copying data between the practice-management system, email and spreadsheets. Chasing clients for documents. No budget for a full-time developer. Past tools abandoned after setup.",
-                    "objections": "Worried the automations will break when staff or software change. Needs the partners to approve the spend. Wary of putting client data into a new tool.",
+                    "goals": "She wants intake, reminders and reporting to run on their own.",
+                    "challenges": "She copies data between the practice-management system, email and spreadsheets, and chases clients for documents. The firm has no budget for a full-time developer, and past tools were abandoned after setup.",
+                    "objections": "She worries the automations will break when staff or software change, needs the partners to approve the spend, and is wary of putting client data into a new tool.",
                     "needs": {
                       "functional": [
                         "Stop doing repetitive admin by hand",
@@ -555,10 +555,10 @@
                     "id": "profile-m8c4v6zp",
                     "name": "The Agency Founder",
                     "description": {
-                      "personal": "Sam Okafor, founder and creative director of a 9-person marketing agency in Williamsburg.",
-                      "psychographics": "Ambitious, curious about AI and quick to try new tools, but short on time to set them up properly.",
-                      "hubs": "Brooklyn tech and marketing meetups, Advertising Week New York, podcasts on agency growth.",
-                      "habits": "Books a call straight from a website. Decides quickly when a case study matches the agency’s own problem."
+                      "personal": "Sam Okafor is the founder and creative director of a 9-person marketing agency in Williamsburg.",
+                      "psychographics": "Ambitious and curious about AI, Sam tries new tools quickly but has little time to set them up properly.",
+                      "hubs": "Sam goes to Brooklyn tech and marketing meetups and Advertising Week New York, and listens to podcasts on agency growth.",
+                      "habits": "Sam books a call straight from a website and decides quickly when a case study matches the agency's own problem."
                     },
                     "questions": {
                       "a1": [
@@ -649,9 +649,9 @@
                         "integration:4"
                       ]
                     },
-                    "goals": "Keep headcount flat. Deliver client reports and onboarding faster. Use AI in a way that holds up in front of clients.",
-                    "challenges": "Team time lost to reporting, briefs and status updates. A pile of half-connected tools. Freelancers who build automations and then disappear.",
-                    "objections": "Has tried no-code tools alone and hit limits. Unsure about paying a consultant for something that might be done in-house. Concerned about lock-in.",
+                    "goals": "Sam wants to keep headcount flat, deliver client reports and onboarding faster, and use AI in a way that holds up in front of clients.",
+                    "challenges": "The team loses time to reporting, briefs and status updates, works across a pile of half-connected tools, and has seen freelancers build automations and then disappear.",
+                    "objections": "Sam has tried no-code tools alone and hit their limits, is unsure about paying a consultant for work that might be done in-house, and is concerned about lock-in.",
                     "needs": {
                       "functional": [
                         "Find where AI saves time",
@@ -679,16 +679,16 @@
                     "name": "Freelance specialists",
                     "type": "direct",
                     "description": {
-                      "offerings": "Zapier, Make and AI chatbot builds, priced by the task or the hour: about $50–$80 an hour for expert Zapier and AI freelancers on Upwork, $100–$160 for independents who write custom code.",
-                      "market": "Small businesses in any industry.",
-                      "acquisition": "Upwork, Fiverr and Contra profiles, and the Zapier and Make expert directories.",
-                      "experience": "Suited to simple tasks."
+                      "offerings": "Freelancers build Zapier, Make and AI chatbot automations, priced by the task or the hour. Expert Zapier and AI freelancers on Upwork charge about $50 to $80 an hour, and independents who write custom code $100 to $160.",
+                      "market": "They serve small businesses in every industry.",
+                      "acquisition": "Clients find them through Upwork, Fiverr and Contra profiles and the Zapier and Make expert directories.",
+                      "experience": "Working with them suits simple tasks."
                     },
-                    "strengths": "Strengths: Large pool of talent. Quick to start.\nWeaknesses: Little understanding of professional-services workflows or confidentiality. Documentation is rare.",
+                    "strengths": "Strengths: A large pool of talent, quick to start.\nWeaknesses: Little understanding of professional-services workflows or confidentiality, and documentation is rare.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Rising demand for AI automation is pulling more freelancers into the market.\nThreats: Marketplace fees and price competition. Clients burned by poor builds become wary of all outside help.",
+                    "opportunities": "Opportunities: Rising demand for AI automation is pulling more freelancers into the market.\nThreats: Marketplace fees and price competition, and clients burned by poor builds grow wary of all outside help.",
                     "threats": "",
-                    "insights": "Compete on industry focus, a documented audit, privacy review and a care retainer that keeps automations working, not on hourly rate.",
+                    "insights": "We compete on industry focus, a documented audit, a privacy review and a care retainer that keeps automations working.",
                     "questions": {
                       "k1": [
                         "Service"
@@ -762,16 +762,16 @@
                     "name": "Automation agencies",
                     "type": "direct",
                     "description": {
-                      "offerings": "Small Zapier and Make partner agencies: AutomateNexus (Seattle) offers a free audit, a $500 pilot and builds from $7,500. Christina Savage LLC (Denver) serves legal and professional-services firms from $2,500, most projects $5,000–$10,000. XRAY.Tech sells $250-an-hour blocks, a $2,500 design sprint and maintenance from $2,500 a month.",
-                      "market": "Small and mid-size firms across the United States, served remotely.",
-                      "acquisition": "The Zapier and Make partner directories, their websites and referrals.",
-                      "experience": "Capable and well documented. Remote, with a project team rather than one person, and few focus on New York or on one profession."
+                      "offerings": "Small Zapier and Make partner agencies. AutomateNexus in Seattle offers a free audit, a $500 pilot and builds from $7,500. Christina Savage LLC in Denver serves legal and professional-services firms from $2,500, with most projects at $5,000 to $10,000. XRAY.Tech sells $250-an-hour blocks, a $2,500 design sprint and maintenance from $2,500 a month.",
+                      "market": "They serve small and mid-size firms across the United States, remotely.",
+                      "acquisition": "Clients find them through the Zapier and Make partner directories, their websites and referrals.",
+                      "experience": "Their work is capable and well documented. They work remotely as a project team, and few focus on New York or on one profession."
                     },
-                    "strengths": "Strengths: Partner badges and directory listings. Teams that can run several builds at once.\nWeaknesses: Remote and general. Most do not know a law or accounting firm's confidentiality rules.",
+                    "strengths": "Strengths: Partner badges and directory listings, and teams that can run several builds at once.\nWeaknesses: Remote and general, and few know the confidentiality rules of a law or accounting firm.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: XRAY's $2,500 design sprint shows firms will pay $2,500 for planning before a build.\nThreats: Free audits, such as AutomateNexus's, and partner agencies packaging lower-cost offers for small firms.",
+                    "opportunities": "Opportunities: XRAY's $2,500 design sprint shows that firms will pay for planning before a build.\nThreats: Free audits, such as AutomateNexus's, and partner agencies packaging lower-cost offers for small firms.",
                     "threats": "",
-                    "insights": "Compete on being local and specialised: in person in New York, focused on law and accounting firms, with one accountable person from audit to care.",
+                    "insights": "We compete on being local and specialised: in person in New York, focused on law and accounting firms, with one accountable person from audit to care.",
                     "questions": {
                       "k1": [
                         "Service"
@@ -841,15 +841,15 @@
                     "type": "indirect",
                     "description": {
                       "offerings": "AI strategy, custom model work and enterprise integrations, sold as large engagements with a minimum size.",
-                      "market": "Mid-size and enterprise firms, often in finance and healthcare.",
+                      "market": "They serve mid-size and enterprise firms, often in finance and healthcare.",
                       "acquisition": "",
-                      "experience": "Polished and thorough."
+                      "experience": "Their work is polished and thorough."
                     },
-                    "strengths": "Strengths: Deep expertise, governance frameworks and strong references.\nWeaknesses: Minimum engagements. Not interested in 10-person clients.",
+                    "strengths": "Strengths: Deep expertise, governance frameworks and strong references.\nWeaknesses: Minimum engagement sizes, with little interest in 10-person clients.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Could launch packaged small-business offers.\nThreats: Their thought leadership raises expectations of what AI can do.",
+                    "opportunities": "Opportunities: They could launch packaged offers for small businesses.\nThreats: Their thought leadership raises expectations of what AI can do.",
                     "threats": "",
-                    "insights": "Borrow their rigor (audit, roadmap, governance) and package it at a small-firm price with a single accountable person.",
+                    "insights": "We borrow their rigour, with an audit, a roadmap and governance, and package it at a small-firm price with a single accountable person.",
                     "questions": {
                       "k1": [
                         "Service"
@@ -920,16 +920,16 @@
                     "name": "DIY AI tools",
                     "type": "substitutes",
                     "description": {
-                      "offerings": "Zapier, Make, Microsoft Copilot and AI features inside practice-management software, set up by the firm itself.",
-                      "market": "Every small firm with a cloud subscription.",
-                      "acquisition": "Free trials, in-app prompts and vendor marketing.",
-                      "experience": "Easy to start, but setups stay half-finished and break when nobody owns them."
+                      "offerings": "Firms set up Zapier, Make, Microsoft Copilot and the AI features inside their practice-management software themselves.",
+                      "market": "Every small firm with a cloud subscription can do it.",
+                      "acquisition": "Free trials, in-app prompts and vendor marketing draw firms in.",
+                      "experience": "It is easy to start, yet setups stay half-finished and break when nobody owns them."
                     },
-                    "strengths": "Strengths: Already paid for. No outside party involved.\nWeaknesses: Needs time and skills the firm does not have.",
+                    "strengths": "Strengths: Already paid for, with no outside party involved.\nWeaknesses: It needs time and skills the firm lacks.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Vendors keep adding AI features, making DIY more tempting.\nThreats: Could shrink the market for simple builds.",
+                    "opportunities": "Opportunities: Vendors keep adding AI features, which makes doing it in-house more tempting.\nThreats: It could shrink the market for simple builds.",
                     "threats": "",
-                    "insights": "Position Quillfield as the partner that makes these tools work together, and offer to maintain what the firm has already started.",
+                    "insights": "We position Quillfield as the partner that makes these tools work together, and offer to maintain what the firm has already started.",
                     "questions": {
                       "k1": [
                         "Digital product"
@@ -994,15 +994,15 @@
                     "type": "status-quo",
                     "description": {
                       "offerings": "Staff keep copying data and chasing documents by hand, or the firm hires another administrator.",
-                      "market": "Most small firms today.",
-                      "acquisition": "No acquisition: it is the default.",
-                      "experience": "Familiar, but error-prone and costly as the firm grows."
+                      "market": "Most small firms work this way today.",
+                      "acquisition": "It needs no acquisition, as it is the default.",
+                      "experience": "It is familiar, yet error-prone and costly as the firm grows."
                     },
-                    "strengths": "Strengths: No change needed. A new hire can also do other tasks.\nWeaknesses: An administrator in New York costs $50,000 to $60,000 a year before benefits. Manual work does not scale.",
+                    "strengths": "Strengths: Nothing has to change, and a new hire can also do other tasks.\nWeaknesses: An administrator in New York costs $50,000 to $60,000 a year before benefits, and manual work does not scale.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: A tight hiring market makes the manual route harder.\nThreats: Inertia: the pain is spread thinly, so it never feels urgent.",
+                    "opportunities": "Opportunities: A tight hiring market makes the manual route harder.\nThreats: Inertia, as the pain is spread thinly and never feels urgent.",
                     "threats": "",
-                    "insights": "Show the cost of the status quo in hours and dollars during the audit, and compare the Build and Retainer to the cost of a hire.",
+                    "insights": "In the audit we show the cost of the status quo in hours and dollars, and compare the Build and the Retainer with the cost of a hire.",
                     "questions": {
                       "k8-rating": [
                         "speed:1",
@@ -1039,8 +1039,8 @@
                     "description": {
                       "function": "A fixed-price discovery of how the firm works today, ending in a prioritised automation roadmap.",
                       "benefit": "The firm learns where AI and automation will save the most hours, what it will cost, and what to leave alone. The roadmap is the firm's to use with any builder.",
-                      "scope": "Two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\nOne decision-maker and one day-to-day user. Read-only access to the tools under review. A signed mutual NDA.",
-                      "delivery": "Booked through the website after a free 30-minute call. A recorded walkthrough and a written report.\nWeekly email updates during the audit. A follow-up call after 30 days."
+                      "scope": "The audit covers two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with the estimated hours saved and costs.\nThe firm provides one decision-maker and one day-to-day user, read-only access to the tools under review and a signed mutual NDA.",
+                      "delivery": "Firms book the audit through the website after a free 30-minute call. During the audit they receive a weekly email update, at the end a recorded walkthrough and a written report, and a follow-up call after 30 days."
                     },
                     "questions": {
                       "o4": [
@@ -1098,8 +1098,8 @@
                     "description": {
                       "function": "Design and build of two to four automations from the audit roadmap, using the firm's own tools plus Make, Zapier and AI models.",
                       "benefit": "Repetitive admin runs on its own, with fewer errors and faster turnaround for clients.",
-                      "scope": "Two to four automations, tested with real cases, a privacy review, staff training and written documentation. Extra automations quoted separately.\nA completed audit or equivalent scoping. A staff member available for testing.",
-                      "delivery": "A statement of work. 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan). A weekly progress call. 30 days of fixes and a training session after handover."
+                      "scope": "The build covers two to four automations, tested with real cases, with a privacy review, staff training and written documentation. Extra automations are quoted separately.\nIt needs a completed audit or equivalent scoping, and a staff member available for testing.",
+                      "delivery": "The work runs on a statement of work, with 50% paid at signing and 50% on handover about two months later. Jordan is the named point of contact and holds a weekly progress call. After handover come 30 days of fixes and a training session."
                     },
                     "questions": {
                       "o4": [
@@ -1153,8 +1153,8 @@
                     "description": {
                       "function": "Monthly monitoring, fixes and one small improvement to the firm's automations.",
                       "benefit": "Automations keep working as tools and staff change, and keep improving without a new project each time.",
-                      "scope": "Looks after up to five automations: error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month. Bigger changes are quoted separately.",
-                      "delivery": "Billed monthly through QuickBooks (card or ACH).\nA shared support channel. A monthly review call. Emergency fixes for failed automations.\nAn existing Quillfield build or an audited set of automations. 30 days' notice to cancel."
+                      "scope": "The retainer looks after up to five automations, with error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month. Bigger changes are quoted separately.",
+                      "delivery": "The retainer is billed monthly through QuickBooks, by card or ACH. Clients get a shared support channel, a monthly review call and emergency fixes for failed automations.\nIt needs an existing Quillfield build or an audited set of automations, and 30 days' notice to cancel."
                     },
                     "questions": {
                       "o4": [
@@ -1875,31 +1875,31 @@
                         "purpose": "Firms buy the audit on trust: a real person who understands their work must explain what AI can and cannot do for them before they commit.",
                         "interactions": {
                           "offering-a4k9r2td|discovery": {
-                            "approach": "Share honest, specific examples from similar firms. Reply personally to every comment and message.",
+                            "approach": "We share honest, specific examples from similar firms and reply personally to every comment and message.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-a4k9r2td|evaluation": {
-                            "approach": "Free 30-minute call to understand the firm's pain points and say plainly whether an audit is worth it.",
+                            "approach": "A free 30-minute call uncovers the firm's pain points and says plainly whether an audit is worth it.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-a4k9r2td|purchase": {
-                            "approach": "Short written proposal with a fixed price and dates. Paid upfront.",
+                            "approach": "A short written proposal gives a fixed price and dates, paid upfront.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-a4k9r2td|delivery": {
-                            "approach": "Interviews, weekly updates and a recorded walkthrough of the roadmap.",
+                            "approach": "Interviews, weekly updates and a recorded walkthrough of the roadmap keep the firm involved.",
                             "goals": [
                               "keep"
                             ]
                           },
                           "offering-a4k9r2td|support": {
-                            "approach": "30-day follow-up call. Offer the Build for the top roadmap items.",
+                            "approach": "A follow-up call after 30 days offers the Build for the top items on the roadmap.",
                             "goals": [
                               "keep",
                               "grow"
@@ -1923,31 +1923,31 @@
                         "purpose": "A build changes how the firm works, so it needs one accountable person from design to handover, and staff who feel supported while they learn it.",
                         "interactions": {
                           "offering-b7w3m5qx|discovery": {
-                            "approach": "Case studies with hours saved and before-and-after workflows.",
+                            "approach": "Case studies show the hours saved and the workflows before and after.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-b7w3m5qx|evaluation": {
-                            "approach": "Scoping call and a statement of work based on the audit roadmap.",
+                            "approach": "A scoping call leads to a statement of work based on the audit roadmap.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-b7w3m5qx|purchase": {
-                            "approach": "Online proposal acceptance and a 50% deposit invoice.",
+                            "approach": "The firm accepts the proposal online and pays the 50% deposit invoice.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-b7w3m5qx|delivery": {
-                            "approach": "Weekly progress call, staff training and written documentation for every automation.",
+                            "approach": "A progress call each week, and staff training and written documentation for every automation.",
                             "goals": [
                               "keep"
                             ]
                           },
                           "offering-b7w3m5qx|support": {
-                            "approach": "30 days of fixes after handover, then an offer of the Care Retainer.",
+                            "approach": "After handover come 30 days of fixes, then an offer of the Care Retainer.",
                             "goals": [
                               "keep",
                               "grow"
@@ -1972,32 +1972,32 @@
                         "purpose": "Retainer clients pay for peace of mind: the same person watches their automations, fixes problems quickly and suggests the next improvement.",
                         "interactions": {
                           "offering-c2p8j6nv|discovery": {
-                            "approach": "Show what happens to automations nobody maintains. Share uptime reports.",
+                            "approach": "We show what happens to automations nobody maintains, and share uptime reports.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-c2p8j6nv|evaluation": {
-                            "approach": "Explain the monitoring, response times and monthly improvement at handover.",
+                            "approach": "At handover we explain the monitoring, the response times and the monthly improvement.",
                             "goals": [
                               "get"
                             ]
                           },
                           "offering-c2p8j6nv|purchase": {
-                            "approach": "Monthly card or ACH billing through QuickBooks. Cancel with 30 days' notice.",
+                            "approach": "Billing is monthly by card or ACH through QuickBooks, with 30 days' notice to cancel.",
                             "goals": [
                               "get",
                               "keep"
                             ]
                           },
                           "offering-c2p8j6nv|delivery": {
-                            "approach": "Monitoring alerts, fixes within one business day and a monthly usage report.",
+                            "approach": "Clients receive monitoring alerts, fixes within one business day and a monthly usage report.",
                             "goals": [
                               "keep"
                             ]
                           },
                           "offering-c2p8j6nv|support": {
-                            "approach": "Monthly review call that proposes the next improvement or a new build.",
+                            "approach": "A monthly review call proposes the next improvement or a new build.",
                             "goals": [
                               "keep",
                               "grow"
@@ -2029,7 +2029,7 @@
                       "qualified": "15",
                       "buy": "25"
                     },
-                    "basis": "About 24 new firms reached a month through LinkedIn messages, posts and meetups. A pre-launch test of 20 messages brought 3 calls (15%). One call in four is expected to book an audit.",
+                    "basis": "Jordan reaches new firms through LinkedIn messages, posts and meetups. A pre-launch test of 20 messages brought 3 calls.",
                     "channelId": "",
                     "group": "Sales funnel",
                     "channelIds": [
@@ -2049,7 +2049,7 @@
                       "referrals": "1.5",
                       "buy": "40"
                     },
-                    "basis": "Introductions from the coworking community and two partner agencies. They arrive warm, so about 2 in 5 book.",
+                    "basis": "Introductions come from the coworking community and two partner agencies, and they arrive warm.",
                     "channelId": "",
                     "group": "Referrals",
                     "channelIds": [
@@ -2074,7 +2074,7 @@
                       "from": "offering-a4k9r2td",
                       "rate": "40"
                     },
-                    "basis": "Builds come from audits: about 40% of audited firms go on to a build (1.5 audits a month x 40%).",
+                    "basis": "Builds come from audits, as audited firms go on to build the top items on their roadmap.",
                     "channelId": "",
                     "group": "After another Offering",
                     "channelIds": [
@@ -2089,7 +2089,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Builds follow the audits: about 2 in 5 audited firms go on to a build, so the first builds arrive a month or two after the first audits.",
+                "assumptions": "The first builds arrive a month or two after the first audits.",
                 "readyFrom": {
                   "month": "5",
                   "year": "2027"
@@ -2106,7 +2106,7 @@
                       "from": "offering-b7w3m5qx",
                       "rate": "50"
                     },
-                    "basis": "About half of finished builds move onto the retainer (0.6 builds a month x 50%).",
+                    "basis": "Firms move onto the retainer once their build is handed over.",
                     "channelId": "",
                     "group": "After another Offering",
                     "channelIds": [
@@ -2315,7 +2315,7 @@
                       "name": "Electricity",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Included in the coworking membership.",
+                      "description": "The coworking membership includes it.",
                       "status": "partners-suppliers",
                       "cost": {
                         "price": "",
@@ -2357,7 +2357,7 @@
                       "name": "High-speed Wi-Fi",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Included in the coworking membership. Phone hotspot as backup.",
+                      "description": "The coworking membership includes it, with the phone's hotspot as a backup.",
                       "status": "partners-suppliers",
                       "cost": {
                         "price": "",
@@ -2399,7 +2399,7 @@
                       "name": "Air conditioning",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Included in the coworking membership.",
+                      "description": "The coworking membership includes it.",
                       "status": "partners-suppliers",
                       "cost": {
                         "price": "",
@@ -2449,7 +2449,7 @@
                       "name": "Laptop stand",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Already owned, with a keyboard and mouse.",
+                      "description": "Jordan already owns it, with a keyboard and mouse.",
                       "status": "exists",
                       "cost": {
                         "price": "",
@@ -2499,7 +2499,7 @@
                       "name": "Laptop",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Jordan's own laptop, bought in 2025.\n14-inch, 32 GB memory.",
+                      "description": "Jordan's own 14-inch laptop with 32 GB of memory, bought in 2025.",
                       "status": "exists",
                       "cost": {
                         "price": "",
@@ -2541,7 +2541,7 @@
                       "name": "27-inch monitor",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Already owned. Used at the hot desk.",
+                      "description": "Jordan already owns it and uses it at the hot desk.",
                       "status": "exists",
                       "cost": {
                         "price": "",
@@ -2625,7 +2625,7 @@
                       "name": "Video kit",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "A camera, microphone and light for remote workshops and handover calls with clients. Bought once the loan arrives. Used for about three years.",
+                      "description": "A camera, a microphone and a light for remote workshops and handover calls with clients, bought once the loan arrives and used for about three years.",
                       "status": "costs",
                       "cost": {
                         "price": "450",
@@ -2675,7 +2675,7 @@
                       "name": "Google Workspace",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Email, calendar, shared folders and documents for one user on the Business Standard plan, paid annually (Google Workspace, 2025 prices).",
+                      "description": "Email, a calendar, shared folders and documents for one user on the Business Standard plan, paid annually (Google Workspace, 2025 prices).",
                       "status": "costs",
                       "cost": {
                         "price": "14",
@@ -2717,7 +2717,7 @@
                       "name": "Make.com Core plan",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Internal automations and prototyping on the Core plan, paid annually (Zapier's Make pricing guide).",
+                      "description": "Runs the internal automations and prototypes on the Core plan, paid annually (Zapier's Make pricing guide).",
                       "status": "costs",
                       "cost": {
                         "price": "12",
@@ -2759,7 +2759,7 @@
                       "name": "Zapier Professional",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Testing client builds and internal workflows, billed monthly (Zapier's pricing page).",
+                      "description": "Tests client builds and runs internal workflows, billed monthly (Zapier's pricing page).",
                       "status": "costs",
                       "cost": {
                         "price": "30",
@@ -2801,7 +2801,7 @@
                       "name": "Notion Plus",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Project notes, documentation and client wikis. Approximate price.",
+                      "description": "Holds the project notes, the documentation and the client wikis. The price is approximate.",
                       "status": "costs",
                       "cost": {
                         "price": "12",
@@ -2885,7 +2885,7 @@
                       "name": "Miro and Loom",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Whiteboards for mapping client workflows and recorded walkthroughs of audits and builds: tools for the delivery work itself. Approximate combined price.",
+                      "description": "Whiteboards for mapping client workflows, and recorded walkthroughs of audits and builds: the tools of the delivery work itself. The combined price is approximate.",
                       "status": "costs",
                       "cost": {
                         "price": "22",
@@ -2927,7 +2927,7 @@
                       "name": "Domain",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "quillfieldautomation.com. Approximate price.",
+                      "description": "The domain quillfieldautomation.com. The price is approximate.",
                       "status": "costs",
                       "cost": {
                         "price": "20",
@@ -3025,7 +3025,7 @@
                     "id": "activity-f2l8c4ow",
                     "category": "pre-operational",
                     "name": "Register business name",
-                    "description": "Certificate of Assumed Name filed with the Kings County Clerk. The EIN issued by the IRS the same week.",
+                    "description": "File the Certificate of Assumed Name with the Kings County Clerk, and get the EIN from the IRS the same week.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3049,7 +3049,7 @@
                     "id": "activity-b6k1a9nt",
                     "category": "pre-operational",
                     "name": "Open a business bank account",
-                    "description": "Business checking account opened and connected to QuickBooks, with card and ACH payments switched on.",
+                    "description": "Open a business checking account, connect it to QuickBooks and switch on card and ACH payments.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3073,7 +3073,7 @@
                     "id": "activity-g3c7t4nl",
                     "category": "pre-operational",
                     "name": "Contract templates",
-                    "description": "Standard client contracts: master services agreement, NDA and retainer terms drafted with the lawyer. Each statement of work gives a right to payment for the work done so far.",
+                    "description": "Draft the standard client contracts with the lawyer: the master services agreement, the NDA and the retainer terms. Each statement of work gives a right to payment for the work done so far.",
                     "performerIds": [
                       "founder-q7m2x4ke",
                       "professional-lawyer"
@@ -3099,7 +3099,7 @@
                     "id": "activity-t5d8w1hs",
                     "category": "pre-operational",
                     "name": "Write privacy policy",
-                    "description": "Client data privacy and AI use: what data is sent to AI models, how it is protected, and how clients approve each use.",
+                    "description": "Write the policy on client data and AI use: what data is sent to AI models, how it is protected, and how clients approve each use.",
                     "performerIds": [
                       "founder-q7m2x4ke",
                       "professional-lawyer"
@@ -3125,7 +3125,7 @@
                     "id": "activity-w2b9s5ju",
                     "category": "pre-operational",
                     "name": "Launch the website with booking",
-                    "description": "Service pages, pricing, case studies and Calendly booking on Squarespace.",
+                    "description": "Build the Squarespace site with the service pages, the prices, the case studies and the Calendly booking.",
                     "performerIds": [
                       "founder-q7m2x4ke",
                       "professional-copywriter-designer"
@@ -3156,7 +3156,7 @@
                     "id": "activity-q3a5x8me",
                     "category": "pre-operational",
                     "name": "Set up bookkeeping",
-                    "description": "QuickBooks categories, receipts and a quarterly estimated tax routine agreed with the accountant.",
+                    "description": "Set up the QuickBooks categories and receipts, and agree a quarterly estimated tax routine with the accountant.",
                     "performerIds": [
                       "founder-q7m2x4ke",
                       "professional-accountant"
@@ -3241,7 +3241,7 @@
                     "id": "activity-qf-books",
                     "category": "operational",
                     "name": "Bookkeeping",
-                    "description": "Invoices sent, late payers chased, and payouts matched in QuickBooks with the accountant.",
+                    "description": "Send the invoices, chase late payers and match the payouts in QuickBooks with the accountant.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3365,7 +3365,7 @@
                 "startDate": "2027-01-01",
                 "endDate": "",
                 "name": "Accountant",
-                "description": "Brooklyn CPA practice: monthly bookkeeping review, quarterly estimated taxes and the annual returns.",
+                "description": "A Brooklyn CPA practice does the monthly bookkeeping review, the quarterly estimated taxes and the annual returns.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
                   "price": "150",
@@ -3397,7 +3397,7 @@
                 "startDate": "2027-01-04",
                 "endDate": "",
                 "name": "Lawyer",
-                "description": "Small-business attorney: master services agreement, NDA and retainer terms, reviewed once.",
+                "description": "A small-business attorney writes the master services agreement, the NDA and the retainer terms, reviewed once.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
                   "price": "1200",
@@ -3429,7 +3429,7 @@
                 "startDate": "2027-01-04",
                 "endDate": "",
                 "name": "Web designer",
-                "description": "Freelance copywriter and designer for the website, case study layout and proposal templates.",
+                "description": "A freelance copywriter and designer writes the website, lays out the case studies and designs the proposal templates.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
                   "price": "1500",
@@ -3481,7 +3481,7 @@
                   "name": "AI usage (Build)",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "AI model API calls and premium connector usage while building and testing. Approximate.",
+                  "description": "The AI model API calls and premium connector use while building and testing. The amount is approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "120",
@@ -3525,7 +3525,7 @@
                   "name": "AI usage (Retainer)",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Running and monitoring costs per retainer client per month: AI model calls, operations and a monitoring tool seat. Approximate.",
+                  "description": "The running and monitoring costs of each retainer client a month: AI model calls, operations and a monitoring tool seat. The amount is approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "45",
@@ -3569,7 +3569,7 @@
                   "name": "AI usage (Audit)",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Transcription and analysis of recorded process walkthroughs. Approximate.",
+                  "description": "Transcription and analysis of the recorded process walkthroughs. The amount is approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "40",
@@ -3664,7 +3664,7 @@
                   "name": "Calendly Standard",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Lets a firm book the free 30-minute call that starts every audit or build, with reminders and no email back and forth. Approximate price.",
+                  "description": "Lets a firm book the free 30-minute call that starts every audit or build, with reminders and no email back and forth. The price is approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "12",
@@ -3712,7 +3712,7 @@
                   "name": "Mailchimp Standard",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Sends The Quill each month and the invitations to past clients. About 500 contacts. Approximate price.",
+                  "description": "Sends The Quill each month and the invitations to past clients, to about 500 contacts. The price is approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "20",
@@ -3814,7 +3814,7 @@
                   "name": "LinkedIn Premium",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Profile insights and InMail to reach firm owners and operations managers directly. Approximate price.",
+                  "description": "Profile insights and InMail reach firm owners and operations managers directly. The price is approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "60",
@@ -3865,7 +3865,7 @@
                   "name": "Meetup and event costs",
                   "quantity": "24",
                   "hoursAvailable": "",
-                  "description": "Tickets and a table fee for about two meetups or chamber of commerce events a month, where the talk is given and firms are met. Estimate.",
+                  "description": "Tickets and a table fee for about two meetups or chamber of commerce events a month, where Jordan gives the talk and meets firms. The amount is an estimate.",
                   "status": "costs",
                   "cost": {
                     "price": "50",
@@ -3982,7 +3982,7 @@
                   "name": "Cyber insurance",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for. Estimate.",
+                  "description": "Technology errors and omissions and cyber liability in one policy, which most client contracts ask for. The amount is an estimate.",
                   "status": "costs",
                   "cost": {
                     "price": "1500",
@@ -4034,7 +4034,7 @@
                   "id": "activity-a8u2d5kx",
                   "category": "production",
                   "name": "Prepare the service: AI Workflow Audit",
-                  "description": "Get your equipment ready, and write your method, questions and report templates, and the audit's fixed-price proposal.",
+                  "description": "Write the audit method, the interview questions, the report template and the audit's fixed-price proposal.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4061,7 +4061,7 @@
                   "id": "activity-qf-deliver-audit",
                   "category": "production",
                   "name": "Deliver the service: AI Workflow Audit",
-                  "description": "Do the work each client has bought, from the first day to the hand-over.",
+                  "description": "Run the two interviews, review the workflows and the software, check privacy and risk, then write and present the roadmap.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4109,7 +4109,7 @@
                   "id": "activity-b1h6q3zr",
                   "category": "production",
                   "name": "Prepare the service: Automation Build",
-                  "description": "Get your equipment ready, and set up your method, templates and tools: tested Make and Zapier components for intake forms, document requests, reminders and reporting, and the statement-of-work template.",
+                  "description": "Set up the build method and tools: tested Make and Zapier components for intake forms, document requests, reminders and reporting, and the statement-of-work template.",
                   "performerIds": [
                     "founder-q7m2x4ke",
                     "partner-d8f3v6ls"
@@ -4138,7 +4138,7 @@
                   "id": "activity-qf-deliver-build",
                   "category": "production",
                   "name": "Deliver the service: Automation Build",
-                  "description": "Do the work each client has bought, from the first day to the hand-over.",
+                  "description": "Design, build and test the automations with real cases, run the privacy review, train the staff and hand over the documentation.",
                   "performerIds": [
                     "founder-q7m2x4ke",
                     "partner-d8f3v6ls"
@@ -4188,7 +4188,7 @@
                   "id": "activity-c5m9r7wj",
                   "category": "production",
                   "name": "Prepare the service: Automation Care Retainer",
-                  "description": "Get your equipment ready, write the checklist and set up the kit, with the tested components the retainer keeps running.",
+                  "description": "Write the monthly care checklist and set up the monitoring, with the tested components the retainer keeps running.",
                   "performerIds": [
                     "founder-q7m2x4ke",
                     "partner-d8f3v6ls"
@@ -4222,7 +4222,7 @@
                   "id": "activity-qf-deliver-care",
                   "category": "production",
                   "name": "Deliver the service: Automation Care Retainer",
-                  "description": "Do the work each client has bought, from the first day to the hand-over.",
+                  "description": "Watch the alerts, fix failed automations, update the AI models and prompts, make the month's small improvement and send the usage report.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4270,7 +4270,7 @@
                   "id": "activity-l8i3n6kd",
                   "category": "marketing",
                   "name": "Promote on social media and in groups",
-                  "description": "Three LinkedIn posts a week, written and scheduled in one sitting each month: demos, teardowns and lessons learned. Answers in the communities.",
+                  "description": "Write and schedule the month's LinkedIn posts in one sitting, three a week of demos, teardowns and lessons learned, and answer questions in the communities.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4322,7 +4322,7 @@
                   "id": "activity-n4e1w7zo",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Client email and portal messages, and a few lines a day towards the monthly newsletter.",
+                  "description": "Answer client emails and portal messages, and write a few lines a day towards the monthly newsletter.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4374,7 +4374,7 @@
                   "id": "activity-c1s4e7yb",
                   "category": "marketing",
                   "name": "Publish three case studies",
-                  "description": "One accounting, one legal and one agency case study, with hours saved and client quotes.",
+                  "description": "Write one accounting, one legal and one agency case study, with the hours saved and client quotes.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4400,7 +4400,7 @@
                   "id": "activity-k9r5f2vm",
                   "category": "marketing",
                   "name": "Recruit referral partners",
-                  "description": "Three partners: bookkeepers and managed IT providers serving small NYC firms.",
+                  "description": "Find three partners among the bookkeepers and managed IT providers who serve small NYC firms.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4427,7 +4427,7 @@
                   "id": "activity-qf-online",
                   "category": "sales",
                   "name": "Online representation",
-                  "description": "Prices and help pages kept up to date. New reviews answered.",
+                  "description": "Keep the prices and help pages up to date, and answer new reviews.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4475,7 +4475,7 @@
                   "id": "activity-qf-events",
                   "category": "marketing",
                   "name": "Markets, fairs and events",
-                  "description": "A talk at a small-business meetup in Brooklyn: prepare, travel and present.",
+                  "description": "Prepare a talk for a small-business meetup in Brooklyn, travel there and present it.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4518,7 +4518,7 @@
                   "id": "activity-qf-quote-audit",
                   "category": "sales",
                   "name": "Quote & agree the work: AI Workflow Audit",
-                  "description": "Talk through what each client needs, price the work, send the quote or proposal, then agree and sign the terms.",
+                  "description": "After the free 30-minute call, send the fixed-price audit proposal and agree the dates and the mutual NDA.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4559,7 +4559,7 @@
                   "id": "activity-qf-quote-build",
                   "category": "sales",
                   "name": "Quote & agree the work: Automation Build",
-                  "description": "Talk through what each client needs, price the work, send the quote or proposal, then agree and sign the terms.",
+                  "description": "Scope the build from the audit roadmap, send the statement of work with its fixed price, then agree and sign it.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4600,7 +4600,7 @@
                   "id": "activity-qf-quote-care",
                   "category": "sales",
                   "name": "Quote & agree the work: Automation Care Retainer",
-                  "description": "Talk through what each client needs, price the work, send the quote or proposal, then agree and sign the terms.",
+                  "description": "Agree which automations the retainer looks after, send the retainer terms and set up the monthly billing.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4660,7 +4660,7 @@
                   "startDate": "2027-01-01",
                   "endDate": "",
                   "name": "Referral partners",
-                  "description": "10% of the $2,500 audit fee ($250), paid to the partner only on a referred audit. About four audits in ten are referred, so 4% of the audit revenue on average.",
+                  "description": "A partner earns 10% of the audit fee, $250, only on an audit they referred. About four audits in ten are referred, so the fee comes to about 4% of the audit revenue.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "4",
@@ -4696,7 +4696,7 @@
                   "startDate": "2027-01-01",
                   "endDate": "",
                   "name": "Developer",
-                  "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour (most US Zapier developers on Upwork charge $55–$100 an hour).",
+                  "description": "An external developer takes the custom code and the overflow work on larger builds, about 20 hours of each build at about $75 an hour. Most US Zapier developers on Upwork charge $55 to $100 an hour.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "1500",
@@ -4735,7 +4735,7 @@
                   "startDate": "2027-01-01",
                   "endDate": "",
                   "name": "Card fees – QuickBooks",
-                  "description": "QuickBooks Payments, card and ACH processing: ACH bank transfer 1% (the cap depends on the account), an invoiced card 2.99%. Most clients pay by ACH, so about 0.7% of the revenue on average.",
+                  "description": "QuickBooks Payments processes card and ACH payments: 1% for an ACH bank transfer, with a cap that depends on the account, and 2.99% for an invoiced card. Most clients pay by ACH, so the fees come to about 0.7% of the revenue.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "0.7",
@@ -5064,12 +5064,12 @@
                   "instalments": [],
                   "milestones": []
                 },
-                "purpose": "Covers the launch months until audits, builds and retainers pay the running costs: the Funding Gap of about $14,000, with a small buffer.",
+                "purpose": "It carries the business through the launch months until the audits, builds and retainers pay the running costs, and covers most of the funding gap of about $15,200.",
                 "needIds": [
                   "establishment",
                   "initial-operating"
                 ],
-                "conditions": "Application submitted December 2026. Requires a business plan, a personal guarantee and business training with the intermediary. About 8% fixed over 36 months (SBA microloans: up to $50,000, at 8–13%).",
+                "conditions": "The application went in in December 2026. The lender asks for a business plan, a personal guarantee and business training with the intermediary. The loan is about 8% fixed over 36 months (SBA microloans run up to $50,000, at 8% to 13%).",
                 "equity": "",
                 "fees": "",
                 "share": "",
@@ -5142,7 +5142,7 @@
                 "paymentTiming": "upfront",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "Assumptions: the first audit in February 2027 and about one every two months at first, growing to three every two months over nine months as referrals and case studies build up. Fixed price paid in full at booking."
+                "description": "The first audit comes in February 2027, then about one every two months at first, growing to three every two months over nine months as referrals and case studies build up. The fixed price is paid in full at booking."
               },
               {
                 "id": "stream-offering-b7w3m5qx",
@@ -5168,7 +5168,7 @@
                 "paymentTiming": "split",
                 "paymentDelay": "2",
                 "firstPercent": "50",
-                "description": "Assumptions: the first builds from May 2027. About 40% of audits turn into a build of two to four automations. Average $7,500. 50% at signing and the rest on handover about two months later."
+                "description": "The first builds arrive from May 2027. About 40% of audits turn into a build of two to four automations, paid 50% at signing and the rest on handover about two months later."
               },
               {
                 "id": "stream-offering-c2p8j6nv",
@@ -5194,7 +5194,7 @@
                 "paymentTiming": "upfront",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "Assumptions: the first retainer client from July 2027, as builds are handed over. About 0.5 new clients a month and 10% cancelling level off at about five active clients within about 22 months. Billed monthly."
+                "description": "The first retainer client comes in July 2027, as builds are handed over. About 0.5 new clients a month, with 10% cancelling, level off at about five active clients within about 22 months. The retainer is billed monthly."
               }
             ]
           }
@@ -5366,7 +5366,7 @@
                           "frequency": "Quarterly",
                           "unit": "Number",
                           "currency": "",
-                          "description": "Cash at month end divided by average monthly running costs\nIn months of costs."
+                          "description": "Cash at month end divided by the average monthly running costs, in months."
                         }
                       ],
                       "ownerId": "founder-q7m2x4ke"
@@ -5463,7 +5463,7 @@
                 {
                   "id": "theme-qf7capa3-goal-1",
                   "name": "Deliver more",
-                  "description": "Raise the number of projects delivered while keeping quality high and the founder's week sustainable.\nWithout working longer hours.",
+                  "description": "Raise the number of projects delivered while keeping quality high and the founder's week sustainable, without longer hours.",
                   "objectives": [
                     {
                       "id": "theme-qf7capa3-objective-1",

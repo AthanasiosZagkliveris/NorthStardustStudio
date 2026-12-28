@@ -81,7 +81,12 @@ describe("the cards each Offering's answers make", () => {
         const withDuration = asBusinessCapabilityValue({ delivery: { o2: { sessionHours: "4" } } });
         const card = withOfferingActivities(withDuration, [classes], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!;
         expect(card).toMatchObject({ name: "Deliver the session: Needle Weaving Workshops", timing: "routine", frequency: "weekly", startsOn: "opening", startDate: "2027-03-01",
-            description: "Give each session of 04:00 hours, set up before it, clear away after, and restock the materials." });
+            description: "Give each session of 4 hours, set up before it, clear away after, and restock the materials." });
+        // (Its length in words, as people say it, never a clock time ("of 04:00 hours" until 2026-12-28).)
+        const said = (sessionHours: string) => withOfferingActivities(asBusinessCapabilityValue({ delivery: { o2: { sessionHours } } }), [classes], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!.description;
+        expect(said("1")).toBe("Give each session of 1 hour, set up before it, clear away after, and restock the materials.");
+        expect(said("1.5")).toBe("Give each session of 1 hour 30 minutes, set up before it, clear away after, and restock the materials.");
+        expect(said("0.75")).toBe("Give each session of 45 minutes, set up before it, clear away after, and restock the materials.");
         const course = withOfferingActivities(empty(), [{ ...classes, answers: { ...classes.answers, o25: ["course"] } }], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!;
         expect(course).toMatchObject({ name: "Deliver the course: Needle Weaving Workshops", description: "Give each course, set up before it, clear away after, and restock the materials." });
         // (A project is not given in sessions: its card delivers the work each client bought (Questions 19 s4.33).)

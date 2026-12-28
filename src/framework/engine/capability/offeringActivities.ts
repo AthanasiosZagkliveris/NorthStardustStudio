@@ -84,9 +84,16 @@ const DELIVER_NAME: Readonly<Record<string, string>> = {
     course: "Deliver the course"
 };
 /** Hours as a clock reads them ("04:00", "01:30"). */
-const clock = (hours: number) => {
+/** A session's length in words, as people say it: "4 hours", "1 hour 30 minutes", "45 minutes" (never a clock time such as 04:00). */
+const duration = (hours: number) => {
     const minutes = Math.round(hours * 60);
-    return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+    const whole = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    const parts = [
+        ...(whole > 0 ? [whole + (whole === 1 ? " hour" : " hours")] : []),
+        ...(rest > 0 ? [rest + (rest === 1 ? " minute" : " minutes")] : [])
+    ];
+    return parts.join(" ");
 };
 /** Prepare the service's name by What is one sale? (Questions 16, O25): the Offering card's own word. */
 const PREPARE_NAME: Readonly<Record<string, string>> = {
@@ -180,7 +187,7 @@ export const OFFERING_ACTIVITIES: readonly OfferingActivity[] = [
             }
             const hours = Number.parseFloat(offering.sessionHours ?? "");
             const each = first(offering.answers, "o25") === "course" ? "course" : "session";
-            return "Give each " + each + (hours > 0 ? " of " + clock(hours) + " hours" : "") + ", set up before it, clear away after, and restock the materials.";
+            return "Give each " + each + (hours > 0 ? " of " + duration(hours) : "") + ", set up before it, clear away after, and restock the materials.";
         }
     },
     {
