@@ -561,7 +561,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const intangible = line.billing === "lump-sum";
         const years = intangible
             ? settingNumber(line.amortisationYears ?? "") ?? amortisationOfCostOption(settings, line.costOption ?? "")
-            : settingNumber(line.usefulLife ?? "") ?? usefulLifeOf(settings, line.groupId ?? "");
+            : settingNumber(line.usefulLife ?? "") ?? usefulLifeOf(settings, line.groupId ?? "", input.country ?? "");
         if (years === null || years <= 0) {
             notes.push((line.name || "An asset") + ": no " + (intangible ? "amortisation period" : "useful life") + " is given, and Settings have none for its group: no " + (intangible ? "amortisation" : "depreciation") + ".");
         }
