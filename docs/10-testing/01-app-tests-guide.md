@@ -2466,7 +2466,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
   - gives a shop's visitors none
-  - gives the funnel's buy rate and the tenders won theirs
+  - gives the tenders won theirs, and a Bristol consultancy's funnel only its own help: no study supports a vendor's win rate or landing page rate
 - **the market-size check** (1)
   - says the customers a year as a share of the market's band, never changing a figure
 - **the Identity answers in the source suggestions** (1)

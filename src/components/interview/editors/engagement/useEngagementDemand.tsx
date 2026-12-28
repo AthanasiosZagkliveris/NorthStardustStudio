@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { openChannelCard } from "../../tiles/openChannel.ts";
 import SourceNote from "../../fields/SourceNote.tsx";
 /**
@@ -389,11 +390,16 @@ export function useEngagementDemand(earlier: Earlier) {
             const byPlace = calculated && source.byPlace === true && places.length > 0;
             const figures = type && !excluded && (
                 byPlace
-                    ? places.map(channel => (
-                        <div key={channel.id} className="business-demand-place">
-                            <SourceNote>{channel.name.trim() || channel.category}</SourceNote>
-                            {placeFigures(channel)}
-                        </div>
+                    // (EACH PLACE A GROUP OF ITS OWN (owner, 2026-12-28: "Make sure the Sales forecast follow the app's design system"; Design 2 s11, "Sales Forecast"):
+                    // its name and figures a field gap apart, one Line between two places, 12px either side.)
+                    ? places.map((channel, at) => (
+                        <Fragment key={channel.id}>
+                            {at > 0 && <CardBody parts={[{ line: true }]} />}
+                            <div className="business-demand-place">
+                                <SourceNote>{channel.name.trim() || channel.category}</SourceNote>
+                                {placeFigures(channel)}
+                            </div>
+                        </Fragment>
                     ))
                     : calculated
                     ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" || field.kind === "frequency" ? choiceField(field) : numberField(

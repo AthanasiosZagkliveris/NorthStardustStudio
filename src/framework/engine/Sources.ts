@@ -162,7 +162,8 @@ const ACCEPTED_DOMAINS = [
     "toronto.ca",         // City of Toronto, the city government (its backflow by-law; legal/MachineInstallation.ts)
     "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
     "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
-    "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
+    "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
+    "epub.uni-regensburg.de"     // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -1720,6 +1721,28 @@ export const SOURCES = {
         publisher: "Cardiff University",
         url: "https://orca.cardiff.ac.uk/id/eprint/94446/",
         checked: "2026-12-15"
+    },
+
+    inStoreMarketingConversion: {
+        authors: ["Fink, H.", "Graf, Y."],
+        year: "2018",
+        title: "Forecasting the effects of in-store marketing on conversion rates for online shops",
+        in: "Forecasting",
+        details: "1(1), pp. 70-89",
+        publisher: "University of Regensburg",
+        url: "https://epub.uni-regensburg.de/41647/",
+        checked: "2026-12-28"
+    },
+
+    shopperIntentPrediction: {
+        authors: ["Requena, B.", "Cassani, G.", "Tagliabue, J.", "Greco, C.", "Lacasa, L."],
+        year: "2020",
+        title: "Shopper intent prediction from clickstream e-commerce data with minimal browsing information",
+        in: "Scientific Reports",
+        details: "10, 16983",
+        publisher: "National Library of Medicine, PubMed Central",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7550603/",
+        checked: "2026-12-28"
     },
 
     websiteDesignConversion: {
