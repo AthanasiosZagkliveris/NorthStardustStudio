@@ -173,6 +173,10 @@ export function buyCostOf(groupId: string, cost: BusinessCostValue): BusinessCos
 /** Whether a resource's status says a partner or supplier supplies it. */
 export const isPartnered = (status: string) => status === "partners-suppliers";
 
+/** A resource card's supplier: its own Partners & Suppliers card, or the one a second status names beside its cost (the stock orders and their lead time). */
+export const supplierIdOf = (slot: { providerId?: string; extraStatuses?: readonly { status: string; providerId?: string }[] } | undefined): string =>
+    slot?.providerId || slot?.extraStatuses?.find(row => row.status === "partners-suppliers" && (row.providerId ?? "") !== "")?.providerId || "";
+
 /** Whether a status says the card is paid for with a price: Costs, or a space's Buy. */
 export const isCostingStatus = (status: string) => status === "costs" || status === "buy";
 

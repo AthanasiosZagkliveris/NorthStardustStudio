@@ -1,3 +1,4 @@
+import { isPartnered, supplierIdOf } from "../answers/AnswerBusinessCapability.ts";
 import { staffContract } from "./taskbookCosts.ts";
 import { employerCosts, type EmployerLine, type PayStream } from "./EmployerCosts.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
@@ -899,8 +900,13 @@ function materialOrders(
     const lines = stockLines({ capability, revenuePage: input.revenuePage, planStart: start, length, opening, gifts: giftsOf(input.engagement?.demand) });
     const suppliers = [...capability.providers, ...capability.offering.providers];
     Object.values(lines).forEach(line => {
-        const cards = counted.filter(cost => cost.place === "offering" && cost.groupId === "materials-stock" && isPerUnitFrequency(cost.frequency)
-            && cost.offeringIds.includes(line.offeringId));
+        // (A stock card with its own price, or one whose main status is Partners & Suppliers: its price is then its supplier's card, per unit.)
+        const partnered = capability.offering.resources.filter(slot => slot.group === "materials-stock" && isPartnered(slot.status) && slot.providerId
+            && slot.offeringIds.includes(line.offeringId));
+        const slotOf = (cost: CostLine) => capability.offering.resources.find(entry => entry.id === cost.id)
+            ?? partnered.find(slot => slot.providerId === cost.id.split(":")[0]);
+        const cards = counted.filter(cost => cost.place === "offering" && isPerUnitFrequency(cost.frequency) && cost.offeringIds.includes(line.offeringId)
+            && (cost.groupId === "materials-stock" || partnered.some(slot => slot.providerId === cost.id.split(":")[0])));
         if (cards.length === 0) {
             return;
         }
@@ -908,9 +914,9 @@ function materialOrders(
         cards.forEach(cost => {
             orderedLineIds.push(cost.id);
             const amount = cost.amount ?? 0;
-            const slot = capability.offering.resources.find(entry => entry.id === cost.id);
+            const slot = slotOf(cost);
             // (Its supplier: the card's own, or the one a second status names, "Partners & Suppliers" beside its cost.)
-            const supplierId = slot?.providerId || slot?.extraStatuses?.find(row => row.status === "partners-suppliers" && row.providerId !== "")?.providerId;
+            const supplierId = supplierIdOf(slot);
             const supplier = suppliers.find(entry => entry.id === supplierId);
             const weeks = Number.parseFloat(supplier?.leadWeeks ?? "");
             const ahead = Number.isFinite(weeks) && weeks > 0 ? Math.round(weeks * 7 / DAYS_A_MONTH) : 0;

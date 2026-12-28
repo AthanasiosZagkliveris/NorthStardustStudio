@@ -118,6 +118,10 @@ describe("Dates that cannot work (the opening stock plan, C7)", () => {
         expect(productionDateFaults(capability("2025-03-10", ordered, "3"), "2025-04-01")).toEqual([{ id: "yarn",
             text: "“Yarn” arrives about 12 days after “Weave the first throws” starts, with “Yarn mill”'s lead time of 3 weeks: order it earlier." }]);
     });
+    it("reads the supplier a second status names beside the stock card's cost, as the stock orders do", () => {
+        const beside = slot("yarn", "Yarn", "materials-stock", "2025-03-01", { status: "costs", extraStatuses: [{ status: "partners-suppliers", providerId: "mill" }] });
+        expect(productionDateFaults(capability("2025-03-10", beside, "3"), "2025-04-01").map(fault => fault.id)).toEqual(["yarn"]);
+    });
 });
 
 describe("Machines on Production cards (the production plan, rules 5 to 11)", () => {
