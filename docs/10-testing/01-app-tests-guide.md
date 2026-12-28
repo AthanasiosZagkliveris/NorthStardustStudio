@@ -2392,7 +2392,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (53)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2461,6 +2461,8 @@ What the business needs to deliver: activities and their hours, people, founders
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **the limit line** (1)
+  - has no verb to agree with a plural name (owner, 2026-12-28)
 
 #### demandReaders.test.ts (11)
 
@@ -2640,7 +2642,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,494
+  - the gap is found: $10,700 in hand against $26,678
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -3040,6 +3042,13 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 - **no saved price waits for the raise to its cost** (2)
   - Lumen & Loom Studio
   - Quillfield Automation
+
+#### revenueBuildUp.test.ts (2)
+
+- **an ongoing Offering's build-up** (1)
+  - clients add up as joining less the share cancelling: 0.5 a month, 10% leaving, 2.34 in month 6, never the straight line's 1.57
+- **repeat purchases** (1)
+  - none in the first month, a twelfth more each month, the full level from month 13: 18 a month with a quarter repeat start at 13.5
 
 #### revenueUnits.test.ts (2)
 

@@ -1989,21 +1989,23 @@
                       "channel-lnclassb01",
                       "segment-8lu427u5-channel",
                       "channel-lnstudio1",
-                      "channel-segment-8lu427u5-online-reviews-review-sites"
+                      "channel-segment-8lu427u5-online-reviews-review-sites",
+                      "channel-segment-8lu427u5-referral-affiliates-customer-referral"
                     ]
                   },
                   {
                     "id": "source-lumen-ws-referrals",
-                    "type": "referrals",
+                    "type": "recommended",
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "referrals": "15",
-                      "buy": "60"
+                      "recommend": "30",
+                      "buy": "50"
                     },
                     "basis": "Past participants bring their friends to a later Saturday.",
                     "channelId": "",
-                    "group": "Referrals",
+                    "fromAnswers": true,
+                    "group": "Recommended by customers",
                     "channelIds": [
                       "channel-segment-8lu427u5-referral-affiliates-customer-referral"
                     ]
@@ -3561,7 +3563,7 @@
                   "name": "Frame looms: Rico Design",
                   "quantity": "24",
                   "hoursAvailable": "",
-                  "description": "A small wooden frame loom for each participant to take home with the piece woven on it. The first 24 frames are ordered and paid on 26 March and arrive within 5 working days, before the first workshop on 5 April. After that the frames are ordered on the third Tuesday of each month with the throws' yarn: 24 on 15 April, then the frames used since the last order, about 21 a month. A full class of 8 is always on the shelf before the next delivery, even in a month with five Saturdays.",
+                  "description": "A small wooden frame loom for each participant to take home with the piece woven on it. The first 24 frames are ordered and paid on 26 March and arrive within 5 working days, before the first workshop on 5 April. After that the frames are ordered on the third Tuesday of each month with the throws' yarn: 24 on 15 April, then the frames used since the last order, about 14 a month. A full class of 8 is always on the shelf before the next delivery, even in a month with five Saturdays.",
                   "status": "costs",
                   "cost": {
                     "price": "15.52",
@@ -3605,7 +3607,7 @@
                   "name": "Workshop yarn: Woolyknit",
                   "quantity": "5",
                   "hoursAvailable": "",
-                  "description": "Woolyknit British Wool DK, at £28 for a 500 g cone, in 5 colours. Each participant uses 20 g of each colour, 100 g in all, so one cone of each colour serves 25 participants. The first order of 2 cones of each colour, 10 cones for about 50 participants, is ordered and paid on 26 March and arrives within 5 working days. After that one cone of each colour is ordered on the third Tuesday of each month. The order is skipped while 2 cones of each colour are still on the shelf, about twice a year, as the 21 places a month use about 4 cones.",
+                  "description": "Woolyknit British Wool DK, at £28 for a 500 g cone, in 5 colours. Each participant uses 20 g of each colour, 100 g in all, so one cone of each colour serves 25 participants. The first order of 2 cones of each colour, 10 cones for about 50 participants, is ordered and paid on 26 March and arrives within 5 working days. After that one cone of each colour is ordered on the third Tuesday of each month. The order is skipped while 2 cones of each colour are still on the shelf, about four times a year, as the 14 places a month use about 3 cones.",
                   "status": "costs",
                   "cost": {
                     "price": "56",
@@ -5687,7 +5689,7 @@
                 "offeringId": "offering-8e935f0e",
                 "model": "Service Fee",
                 "modelOther": "",
-                "price": "58.33",
+                "price": "62.30",
                 "unit": "Participant",
                 "unitOther": "",
                 "frequency": "per-sale",

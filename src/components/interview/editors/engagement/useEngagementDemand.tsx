@@ -358,7 +358,7 @@ export function useEngagementDemand(earlier: Earlier) {
             // Capacity & Delivery does not count them. Questions 18, section 3, R7.)
             const ceiling = type?.id === "capacity" ? offeringLimitsOf(capabilityValue, offeringId)[0] ?? null : null;
             const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
-                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: " + limitWords(ceiling) + " about " + ceiling.sales + " a month of this Offering alone."], placeholder: "e.g. " + ceiling.sales }
+                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: " + limitWords(ceiling) + "."], placeholder: "e.g. " + ceiling.sales }
                 : typical;
             // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
             const changePlace = (figure: string, channelId: string, next: string) => {
@@ -680,7 +680,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                 {/* (WHAT LIMITS IT (P2, K7): a ceiling to check against, read from Capacity & Delivery, never a start; founders have none, s4.19.) */}
                                 {(() => {
                                     const ceiling = result.recurring ? null : offeringLimitsOf(capabilityValue, offeringId)[0] ?? null;
-                                    return ceiling ? <SourceNote>{limitWords(ceiling).charAt(0).toUpperCase() + limitWords(ceiling).slice(1) + " about " + ceiling.sales + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
+                                    return ceiling ? <SourceNote>{limitWords(ceiling) + " (Capacity & Delivery)."}</SourceNote> : null;
                                 })()}
                                 <ul className="business-demand-working">
                                     {result.sources.filter(part => part.expected !== null).map(part => (

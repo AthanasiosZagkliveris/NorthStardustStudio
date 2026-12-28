@@ -41,8 +41,8 @@ describe("the financial cards count what the forecast counts", () => {
         const sessions = sessionsOf(lumenText);
         const plan = new MarkdownExporter().toMarkdown(sessions.business, "Foundation", financialPlan(sessions));
         const [planned] = rowsOf(plan, /^\| As planned \|/);
-        expect(planned[1]).toBe("Feb 2026 (Month 13)");
-        expect(plan).toContain("- Expected break even: Feb 2026 (Month 13)");
+        expect(planned[1]).toBe("Mar 2026 (Month 14)");
+        expect(plan).toContain("- Expected break even: Mar 2026 (Month 14)");
         const { lowest } = forecastCash(sessions);
         expect(planned[2]).toBe("£" + Math.round(lowest.amount).toLocaleString("en-GB") + ", " + lowest.label);
     });

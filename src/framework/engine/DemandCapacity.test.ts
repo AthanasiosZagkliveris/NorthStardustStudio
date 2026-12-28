@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, WEEKS_PER_MONTH, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, limitWords, createDelivery, deliveryAllocation, deliveryEffort, WEEKS_PER_MONTH, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -438,7 +438,9 @@ describe("demandResult: Repeat customers by how often they come back", () => {
     it("buys the purchases of their first year", () => {
         expect(demandResult(repeat({ again: "30", often: "monthly" })).expected).toBe(100 + 360);
         expect(demandResult(repeat({ again: "30", often: "annually" })).expected).toBe(130);
-        expect(demandResult(repeat({ again: "30", often: "monthly" })).working).toContain("monthly through their first year");
+        expect(demandResult(repeat({ again: "30", often: "monthly" })).working).toContain("30% buy again monthly within their first year");
+        // (Concise (owner, 2026-12-28): a yearly buyer buys once more; the base said once, "won".)
+        expect(demandResult(repeat({ again: "30", often: "annually" })).working).toContain("of the 100 a month won, 30% buy once more within their first year: about 30 a month");
     });
     it("reads Repeat Purchases Each where saved before", () => {
         expect(demandResult(repeat({ again: "30", times: "2" })).expected).toBe(160);
@@ -453,5 +455,12 @@ describe("demandResult: Visitors by place", () => {
         // (A place not fully typed is left out; the blended figures are not read by place.)
         expect(demandResult({ ...createDemand(), sources: [{ ...byPlace, inputs: { "visitors:store": "525", visitors: "900", buy: "50" } }] }).expected).toBeNull();
         expect(asDemandValue({ sources: [byPlace] }).sources[0].byPlace).toBe(true);
+    });
+});
+
+describe("the limit line", () => {
+    it("has no verb to agree with a plural name (owner, 2026-12-28)", () => {
+        expect(limitWords({ kind: "equipment", name: "Second-hand floor looms", sales: 24 })).toBe("Second-hand floor looms: at most about 24 a month of this Offering alone");
+        expect(limitWords({ kind: "person", name: "Ana", sales: 9 })).toBe("Ana's hours: at most about 9 a month of this Offering alone");
     });
 });

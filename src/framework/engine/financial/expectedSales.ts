@@ -124,9 +124,14 @@ export function withDemand(
             // works out how long the sales take to reach their level -- a recurring Offering's clients joining and cancelling --, the stream builds up from the clients
             // of its first month to the level in those months; the stream's own Build-up, First Month and Months to Normal are kept, read only where it is silent.)
             if (result.monthsToNormal !== null && result.joining !== null && stream.development !== "detailed") {
-                return { ...stream, volume: numberAsText(result.expected), development: "gradual", initialVolume: numberAsText(Math.min(result.joining, result.expected)), rampMonths: String(result.monthsToNormal) };
+                const cancelling = Number((demand?.[stream.offeringId]?.cancel ?? "").trim()) / 100;
+                return { ...stream, volume: numberAsText(result.expected), development: "gradual", initialVolume: numberAsText(Math.min(result.joining, result.expected)), rampMonths: String(result.monthsToNormal),
+                    ...(cancelling > 0 && cancelling < 1 ? { leaving: cancelling } : {}) };
             }
-            return { ...stream, volume: numberAsText(result.expected) };
+            // (The repeat purchases' share of the level: they build up over the first year in streamVolumes.)
+            const repeatIds = new Set((demand?.[stream.offeringId]?.sources ?? []).filter(source => source.type === "repeat").map(source => source.id));
+            const repeat = result.sources.filter(source => repeatIds.has(source.id)).reduce((sum, source) => sum + (source.expected ?? 0), 0);
+            return { ...stream, volume: numberAsText(result.expected), ...(repeat > 0 && result.expected > 0 ? { repeatShare: Math.min(1, repeat / result.expected) } : {}) };
         })
     };
 }
