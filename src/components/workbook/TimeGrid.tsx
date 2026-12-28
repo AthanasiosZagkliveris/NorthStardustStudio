@@ -187,6 +187,30 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, tool
         return () => window.removeEventListener("resize", fit);
     }, [size, span, shown.length, blocks.length]);
 
+    // (A block's initials and Hrs wrap between their words under its name (Layout rules s4, "The time grid": text is never clipped, nightly 2026-12-28,
+    // "MC 04:30 H" cut in two people's lanes); where they still run past the block's height, or a word is wider than its lane, the block keeps its name,
+    // as a block shorter than two lines does, its full words its name and tooltip. Read after every drawing and whenever the grid's width changes.)
+    useLayoutEffect(() => {
+        const element = table.current;
+        if (!element) {
+            return;
+        }
+        const fit = () => {
+            const all = [...element.querySelectorAll<HTMLElement>(".time-grid-day .time-grid-block")];
+            for (const block of all) delete block.dataset.fit;
+            const cut = all.filter(block => {
+                const meta = block.querySelector<HTMLElement>(".time-grid-block-meta");
+                if (block.dataset.size || !meta) return false;
+                return meta.scrollWidth > meta.clientWidth + 0.5 || meta.offsetTop + meta.offsetHeight > block.clientHeight + 0.5;
+            });
+            for (const block of cut) block.dataset.fit = "name";
+        };
+        fit();
+        const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
+        watch?.observe(element);
+        return () => watch?.disconnect();
+    });
+
     // (A held finger: once a block is picked up, the page must not scroll under it; touchmove is the only event whose default stops that.)
     useEffect(() => {
         const element = root.current;

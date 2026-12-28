@@ -909,6 +909,7 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 .taskbook .time-grid-block-name{
 
+    flex:none;
     overflow:hidden;
     font-weight:600;
     text-overflow:ellipsis;
@@ -916,10 +917,11 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* (The initials and Hrs wrap between their words, never clipped; where they do not fit, TimeGrid sets data-fit="name" and the block keeps its name.) */
 .taskbook .time-grid-block-meta{
 
+    flex:none;
     color:var(--text-secondary);
-    white-space:nowrap;
 
 }
 
@@ -1008,7 +1010,8 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 }
 
 .taskbook .time-grid-block[data-size="short"]{ flex-direction:row; gap:var(--gap-6); padding-block:0; }
-.taskbook .time-grid-block[data-size="short"] .time-grid-block-meta{ display:none; }
+.taskbook .time-grid-block[data-size="short"] .time-grid-block-meta,
+.taskbook .time-grid-block[data-fit="name"] .time-grid-block-meta{ display:none; }
 .taskbook .time-grid-block[data-size="tiny"] > span:not(.time-grid-handle){ display:none; }
 
 /* ==========================================================
