@@ -81,7 +81,7 @@ export const FUNDING_SCHEMES: readonly FundingScheme[] = [
         ]
     },
     {
-        id: "us-sba-microloan", country: "US", name: "SBA Microloan", gives: "Loan up to $50,000, repaid within 6 years",
+        id: "us-sba-microloan", country: "US", name: "SBA Microloan", gives: "Loan up to $50,000, repaid within 7 years",
         source: "sbaMicroloans",
         rules: [
             check("A small business run for profit, through an SBA approved lender near it.", "An SBA approved lender near you")
