@@ -7541,14 +7541,8 @@
     "affiliateRate": "15",
     "agentRate": "10",
     "capitalisationLimit": "500",
-    "usefulLife": {
-      "furniture-fittings": "10",
-      "devices-tools": "6",
-      "company-vehicles": "5",
-      "fixtures-displays": "10",
-      "production-machinery": "15",
-      "delivery-vehicles": "7"
-    },
+    "usefulLife": {},
+    "usefulLifeVersion": 2,
     "targetReserveMonths": "3",
     "startupContingencyRate": "10",
     "operationalContingencyRate": "4",

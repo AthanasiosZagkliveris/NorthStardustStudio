@@ -318,6 +318,10 @@ The confirmed problems that a diagnostic found and no turn has fixed (it was `do
 
 **Open today:**
 
+### New Zealand's asset lives from Inland Revenue
+
+Found by: the asset lives by country (2026-12-28, `UsefulLifeReferences.ts`) · Confirmed: 2026-12-28, Inland Revenue's General depreciation rates (IR265) and its rate finder were not reachable from the cloud environment · Fix: read IR265's estimated useful lives for the same items, add a New Zealand table beside the ATO's and the IRS's, and drop New Zealand from the guide sentences.
+
 ### Seven "Based on:" works with no accepted page
 
 Found by: the references check of Interface 9 s8 (`src/framework/engine/Sources.test.ts`, `UNCITED`) · Confirmed: 2026-12-15, by a search for each work on an accepted domain (Sources.ts, the accepted-sources rule): none found for Nielsen Norman Group (tone of voice, BA6), Unbounce 2024 (landing-page enquiries), HubSpot 2024 (sales win rate), LinkedIn (seniority levels), Totaljobs (hiring time), Littledata 2026 (online shop conversion) and Choo 2016 (the 85% ceiling); each line keeps its words and draws no citation link, the last three beside a cited reference · Fix: replace each with an accepted source that states the same figure or list, or drop the figure; then remove it from `UNCITED`.

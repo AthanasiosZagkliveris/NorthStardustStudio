@@ -5,6 +5,7 @@ import { ownFeeChannelNames, resetChannelFees, shownChannelFees } from "./financ
 import { asBusinessEngagementValue } from "./businessFoundation/engagementReaders";
 import { BUSINESS_CHANNEL_CATEGORIES } from "./businessFoundation/channelCategories";
 import { browserCountryHint } from "./BrowserRegion.ts";
+import { usefulLifeGuide, usefulLifePoints, usefulLifeSources } from "./UsefulLifeReferences.ts";
 
 /** The marketplaces K1 added, Amazon KDP among them, in the fee data's order. */
 const K1_NAMES = [...new Set(CHANNEL_FEE_DATA.map(row => row.provider).filter(name => (K1_PROVIDERS as readonly string[]).includes(name) || name === "Amazon KDP"))];
@@ -67,7 +68,8 @@ describe("the starting values", () => {
         expect(settings.channelFees.filter(row => row.status === "not-available").every(row => row.commission === "" && row.fixedFee === "")).toBe(true);
         expect(settings.channelFees.filter(row => row.status === "not-checked" && row.commission !== "").every(row => row.note.includes("secondary source"))).toBe(true);
         expect(settings.targetReserveMonths).toBe("3");
-        expect(settings.usefulLife).toEqual({ "furniture-fittings": "10", "devices-tools": "6", "company-vehicles": "5", "fixtures-displays": "10", "production-machinery": "15", "delivery-vehicles": "7" });
+        // (No life typed: each group takes its country's own, UsefulLifeReferences.ts.)
+        expect(settings.usefulLife).toEqual({});
         expect(settings.capitalisationLimit).toBe("");
         // (No employer on-cost %: each country's employer costs are worked out from the pay, Questions 19 s4.28.)
         expect("onCostRate" in settings).toBe(false);
@@ -134,9 +136,12 @@ describe("the readers", () => {
 
     it("give the useful life of a group, the capitalisation limit and the reserve", () => {
         const settings = { ...createGlobalSettings(), capitalisationLimit: "500", targetReserveMonths: "6" };
-        expect(usefulLifeOf(settings, "production-machinery")).toBe(15);
-        expect(usefulLifeOf(settings, "furniture-fittings")).toBe(10);
-        expect(usefulLifeOf({ ...settings, usefulLife: {} }, "furniture-fittings")).toBeNull();
+        // (Each country's own lives, owner 2026-12-28 "C - Go on": the IRS class lives in the US, the ATO's effective lives in Australia, the IRS lives as a guide elsewhere.)
+        expect(usefulLifeOf(settings, "production-machinery", "US")).toBe(10);
+        expect(usefulLifeOf(settings, "furniture-fittings", "AU")).toBe(15);
+        expect(usefulLifeOf(settings, "company-vehicles", "AU")).toBe(8);
+        expect(usefulLifeOf(settings, "company-vehicles", "GB")).toBe(4);
+        expect(usefulLifeOf({ ...settings, usefulLife: { "furniture-fittings": "7" } }, "furniture-fittings", "AU")).toBe(7);
         expect(capitalisationLimitOf(settings)).toBe(500);
         expect(targetReserveMonthsOf(settings)).toBe(6);
         expect(targetReserveMonthsOf({ ...settings, targetReserveMonths: "" })).toBe(3);
@@ -272,6 +277,27 @@ describe("the country a browser suggests", () => {
     it("suggests nothing for any other country", () => {
         expect(browserCountryHint(["de-DE"], "Europe/Berlin", SIX)).toBe("");
         expect(browserCountryHint([], "", SIX)).toBe("");
+    });
+
+});
+
+describe("each country's own asset lives (owner, 2026-12-28 11:24 UTC+2, \"C - Go on\")", () => {
+
+    it("gives a Brisbane bakery's oven the ATO's life, and a Dublin printer's van the IRS lives as a guide, said in the \"i\"", () => {
+        expect(usefulLifePoints("production-machinery", "AU")).toContainEqual({ title: "Large Commercial Cooking Appliances", text: "10 years" });
+        expect(usefulLifeSources("AU")[0].url).toContain("legislation.gov.au");
+        expect(usefulLifeGuide("AU")).toEqual([]);
+        expect(usefulLifeGuide("US")).toEqual([]);
+        expect(usefulLifePoints("delivery-vehicles", "IE")).toContainEqual({ title: "Light Trucks & Vans", text: "4 years" });
+        expect(usefulLifeGuide("IE")[0]).toContain("as a guide");
+        expect(usefulLifeSources("IE")[0].url).toContain("irs.gov");
+    });
+
+    it("takes a table saved with the old Texas lives as untyped, once, and keeps a life typed after that", () => {
+        const old = asGlobalSettings({ usefulLife: { "furniture-fittings": "10", "production-machinery": "15", "devices-tools": "4" } });
+        expect(old.usefulLife).toEqual({ "devices-tools": "4" });
+        expect(old.usefulLifeVersion).toBe(2);
+        expect(asGlobalSettings({ usefulLife: { "production-machinery": "15" }, usefulLifeVersion: 2 }).usefulLife).toEqual({ "production-machinery": "15" });
     });
 
 });
