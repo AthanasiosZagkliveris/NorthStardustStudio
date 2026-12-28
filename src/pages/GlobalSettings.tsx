@@ -466,6 +466,7 @@ export default function GlobalSettings() {
                                 <col className="settings-col-channel" />
                                 <col className="settings-col-figure" />
                                 <col className="settings-col-figure" />
+                                <col className="settings-col-figure" />
                             </colgroup>
                             <thead>
                                 <tr>
