@@ -224,11 +224,37 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    /* (At least --press-area across, 44px on a touch screen (owner, 2026-11-26 17:04 UTC+2); down, 24px: the bullets stand 18px and more apart, and a taller
-       box would take its neighbour's press.) */
+    /* (At least --press-area across, 44px on a touch screen (owner, 2026-11-26 17:04 UTC+2); down, as far as the next bullet: --press-area, or the
+       bullet and the list's 18px gap where that is less, so two boxes never overlap (owner, 2026-12-28: "Enlarge these tap areas ... The look stays the
+       same"; walk rows press-area-each, press-area-each-layer).) */
     width: max(100%, var(--press-area));
-    height: max(100%, 24px);
+    height: max(100%, min(var(--press-area), 100% + 18px));
     translate: -50% -50%;
+}
+
+/* (A rail laid across -- the phone's and the tablet's band, a short window's: the bullets side by side, so the box is --press-area down; across, as far as
+   the next bullet, the 18px gap on a tablet; a phone spreads its bullets wide.) */
+@media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+    .bullet-rail-item::after {
+        width: max(100%, min(var(--press-area), 100% + 18px));
+        height: max(100%, var(--press-area));
+    }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+    .bullet-rail-item::after { width: max(100%, var(--press-area)); }
+}
+
+.bullet-rail[data-across] .bullet-rail-item::after { height: max(100%, var(--press-area)); }
+
+/* (A phone held sideways: the bullets one under the other at the window's right, spread evenly between the arrows, 12px apart at the least: the box is
+   --press-area each way, and where two bullets stand closer the next one's box lies over the end of this one's, each keeping more than the 24px the law
+   asks (WCAG 2.2, 2.5.8) of its own.) */
+@media (orientation: landscape) and (max-height: 479px) {
+    .bullet-rail-item::after {
+        width: max(100%, var(--press-area));
+        height: max(100%, var(--press-area));
+    }
 }
 
 /* Its shape is the page status (status-shape.css), drawn in the
