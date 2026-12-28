@@ -2012,7 +2012,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 50 a year: none on the Handmade Chelsea weekend or the two Saturdays of summer leave, and a festive one at the Christmas open studio. A class holds 5 to 8 people, and five cover a session's costs."
+                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, the founders taking turns: on the Handmade Chelsea Saturday one teaches while the other runs the stand, and the Christmas open studio's is a festive one. A class holds 5 to 8 people, and five cover a session's costs."
               }
             },
             "channelResources": [
@@ -5057,7 +5057,7 @@
                   "id": "activity-lm-fair-2027",
                   "category": "marketing",
                   "name": "Run the Handmade Chelsea stand",
-                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and the Saturday, and Oliver the Friday, each going by Tube. On the Saturday Oliver clears the stand from 18:00, brings everything back by taxi and unpacks it. No workshop runs that Saturday (Handmade in Britain, 2024).",
+                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and Oliver the Friday, each going by Tube. On the Saturday the founder whose turn it is teaches the workshop at the studio and the other runs the stand. The one who taught then clears the stand from 18:00, brings everything back by taxi and unpacks it (Handmade in Britain, 2024).",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -6186,6 +6186,46 @@
                 "start": "",
                 "basis": 3.5,
                 "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2026-11-14-maya-clear",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "4",
+                "start": "17:30",
+                "basis": 7.5,
+                "date": "2026-11-14"
+              },
+              {
+                "id": "change-lm-fair-2026-11-14-oliver-stand",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "7.5",
+                "start": "10:30",
+                "basis": 4,
+                "date": "2026-11-14"
+              },
+              {
+                "id": "change-lm-fair-2027-11-13-maya-clear",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "4",
+                "start": "17:30",
+                "basis": 7.5,
+                "date": "2027-11-13"
+              },
+              {
+                "id": "change-lm-fair-2027-11-13-oliver-stand",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "7.5",
+                "start": "10:30",
+                "basis": 4,
+                "date": "2027-11-13"
               }
             ],
             "skillsNeeded": [
