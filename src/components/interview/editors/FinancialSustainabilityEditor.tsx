@@ -354,7 +354,9 @@ export default function FinancialSustainabilityEditor({
     function summaryPrice(stream: RevenueStreamValue): string {
         const price = parseAmount(stream.price);
         const unit = (stream.unit === "Other" ? stream.unitOther : stream.unit).trim();
-        const amount = price === null ? stream.price.trim() : format(price);
+        // (The price as typed, its pence kept, as the cards and documents print it: owner, 2026-12-13, "Values, and texts should be the same"; the tile read
+        // £58 beside the card's £58.33, owner's go 2026-12-28.)
+        const amount = price === null ? stream.price.trim() : moneyFormatter(currency)(price);
         return amount && (unit ? amount + " / " + unit : amount);
     }
 

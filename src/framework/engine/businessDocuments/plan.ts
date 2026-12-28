@@ -686,7 +686,7 @@ function riskBlocks(f: Foundation): ExportBlock[] {
  * dialog (whatItWouldTake, the funding sought counted). The cases themselves are the Financial Plan's Stress Test.
  */
 function backUpLines(f: Foundation): ExportBlock[] {
-    const take = whatItWouldTake(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format);
+    const take = whatItWouldTake(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format, f.calculated);
     const months = (count: number) => count + (count === 1 ? " month" : " months");
     if (take.holds && take.room) {
         return list([
@@ -781,6 +781,8 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
                 ["Opening inventory", format(f.funds.schedule.openingInventory)],
                 // (A deposit is returned later: an asset, never an expense; shown only where one is paid. The opening stock plan, X1.)
                 ...(f.funds.schedule.deposits > 0.005 ? [["Deposits", format(f.funds.schedule.deposits)]] : []),
+                // (Paid before the opening for the time after it, shown only where there is some: error 3, owner's go 2026-12-28.)
+                ...(f.funds.schedule.paidAhead > 0.005 ? [["Prepaid expenses", format(f.funds.schedule.paidAhead)]] : []),
                 ["Total", format(f.funds.cashToRaise)]
             ])),
             // (STARTING INVENTORY AT COST (the opening stock plan, C4): the stock bought and the production costs before the opening that it carries (C3), as
@@ -1058,8 +1060,8 @@ function economicsBlocks(f: Foundation): ExportBlock[] {
     const percent = (share: number | null) => share === null ? "" : Math.round(share * 100) + "%";
     return [
         ...paragraph(economics.rate !== null
-            ? "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone (" + f.format(economics.own) + "). The rest are shared at " + f.format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month, by the hours one sale takes."
-            : "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone. The rest are shared by each Offering's revenue."),
+            ? "The fixed costs, " + f.format(economics.running) + " a month as Break Even counts them, are each Offering's own where they serve it alone (" + f.format(economics.own) + "). The rest are shared at " + f.format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month, by the hours one sale takes."
+            : "The fixed costs, " + f.format(economics.running) + " a month as Break Even counts them, are each Offering's own where they serve it alone. The rest are shared by each Offering's revenue."),
         ...table(["Offering", "Price", "Direct cost", "Contribution", "Full cost", "Margin", "Sales a month"], rows.map(row => [
             offeringName(f.foundationValue, row.offeringId) || "Unnamed Offering",
             priceShown(row.price ?? 0, row.delivery, f.formatPrice),

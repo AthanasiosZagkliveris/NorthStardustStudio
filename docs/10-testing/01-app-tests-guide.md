@@ -2913,12 +2913,13 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - are kept on a stream, three at most, and dropped when there are none
   - read in words in the documents
 
-#### funderChecks.test.ts (7)
+#### funderChecks.test.ts (8)
 
-- **the loan's repayments, from the business's own cash** (5)
+- **the loan's repayments, from the business's own cash** (6)
   - covered: a year at a time from break even, each year's own cash pays its repayments
   - short: the year names its months and how much it falls short
   - the months before break even are not asked: the money raised repays them
+  - the equipment's wear is no cash: its depreciation is added back to the business's own cash (IAS 7 para 20(b))
   - no break even in the plan: not covered
   - a loan still asked for counts too; no loan, no check
 - **match funding: a grant's share of the costs leaves the rest to the business** (2)
@@ -3082,6 +3083,25 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 - **overtime by the place where the business works (the law by place proposal P2 and P3)** (2)
   - pays California's daily overtime on the hours past 8 a day, which the federal week leaves out
   - pays British Columbia's daily overtime, and Ontario's (the country's row) none within its 44-hour week
+
+#### taxLosses.test.ts (14)
+
+- **a loss carried forward** (7)
+  - GB: the whole of a later profit can be relieved
+  - IE: the whole of a later profit can be relieved
+  - CA: the whole of a later profit can be relieved
+  - AU: the whole of a later profit can be relieved
+  - NZ: the whole of a later profit can be relieved
+  - US: at most 80% of a year's profit (IRS, Publication 536)
+  - a loss is never taxed, and `taxable` uses nothing up until the period closes
+- **the tax on profit, named by the legal form** (7)
+  - GB Ltd: Corporation tax
+  - IE LTD: Corporation tax
+  - US C-Corp: Corporation income tax
+  - CA Corporation: Corporation income tax
+  - AU Pty Ltd: Company tax
+  - NZ Ltd: Income tax
+  - a sole trader, a partnership or no form yet: Income tax
 
 ## Strategy: every test
 
@@ -3272,7 +3292,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,282 both; with its stools bought on the opening day, £14,150 before and £14,270 with them)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
   - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,368; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3286,6 +3306,13 @@ The documents built from the answers, the Review, and the export: every printed 
   - the One-Page Summary tells the plan's story in its own words and figures: problem, offer, competition, milestones, team, figures, the ask (Questions 20 s26)
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
+
+#### financialCardsAgree.test.ts (3)
+
+- **the financial cards count what the forecast counts** (3)
+  - Lumen: the Stress Test's As planned is the plan's own break even and lowest cash
+  - Lumen: the Funding Need's months before any funding arrives are the forecast's net change in cash
+  - Quillfield: the cyber insurance paid a year ahead before the opening is a prepaid expense, and the gap is the forecast's shortfall and the contingency
 
 ### src/framework/engine/export/
 
@@ -3665,7 +3692,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/
 
-#### GlobalSettings.test.ts (21)
+#### GlobalSettings.test.ts (24)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -3694,6 +3721,10 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - is the region of the language
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
+- **an app fee's note in an "i" beside its name (owner, 2026-12-28 10:58 UTC+2: "Place the notes in i next to the related part")** (3)
+  - lists what a Cardiff potter's Etsy rate covers one point each, then the page and the day it was checked
+  - shows a row the founder made, a Leeds bakery's own courier, as its typed note
+  - gives a saved app row today's note on every load, so its Reset compares only the rates
 
 #### Search.test.ts (7)
 

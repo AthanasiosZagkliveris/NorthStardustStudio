@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asGlobalSettings, capitalisationLimitOf, createChannelFeeRow, createGlobalSettings, targetReserveMonthsOf, usefulLifeOf } from "./GlobalSettings";
+import { asGlobalSettings, capitalisationLimitOf, channelFeePoints, createChannelFeeRow, createGlobalSettings, targetReserveMonthsOf, usefulLifeOf } from "./GlobalSettings";
 import { CHANNEL_FEE_DATA, CHANNEL_FEE_PROVIDERS, FEE_COUNTRIES, K1_PROVIDERS, providerOffered } from "./channels/ChannelFeeData";
 import { ownFeeChannelNames, resetChannelFees, shownChannelFees } from "./financial/CalculatedLines";
 import { asBusinessEngagementValue } from "./businessFoundation/engagementReaders";
@@ -272,6 +272,34 @@ describe("the country a browser suggests", () => {
     it("suggests nothing for any other country", () => {
         expect(browserCountryHint(["de-DE"], "Europe/Berlin", SIX)).toBe("");
         expect(browserCountryHint([], "", SIX)).toBe("");
+    });
+
+});
+
+describe("an app fee's note in an \"i\" beside its name (owner, 2026-12-28 10:58 UTC+2: \"Place the notes in i next to the related part\")", () => {
+
+    it("lists what a Cardiff potter's Etsy rate covers one point each, then the page and the day it was checked", () => {
+        const points = channelFeePoints("fee-etsy-gb", "");
+        expect(points[0]).toBe("Transaction fee 6.5%.");
+        expect(points).toContain("Payment processing 4% + 20p.");
+        expect(points[points.length - 1]).toEqual({ title: "Source", text: "etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202, checked 14/12/2026", group: "references" });
+        // (One thing a point: no point joins two with a semicolon, and none runs past a short line.)
+        for (const row of CHANNEL_FEE_DATA) {
+            for (const point of row.points) {
+                expect(point, row.provider + " " + row.country).not.toMatch(/;|\u2014/);
+            }
+        }
+    });
+
+    it("shows a row the founder made, a Leeds bakery's own courier, as its typed note", () => {
+        expect(channelFeePoints("fee-own-courier-gb", "Paid by the week")).toEqual(["Paid by the week"]);
+        expect(channelFeePoints("fee-own-courier-gb", "")).toEqual([]);
+    });
+
+    it("gives a saved app row today's note on every load, so its Reset compares only the rates", () => {
+        const fresh = createGlobalSettings();
+        const saved = asGlobalSettings({ ...fresh, channelFees: fresh.channelFees.map(row => row.id === "fee-square-gb" ? { ...row, note: "In person, no fixed fee, checked 17/11/2026 (squareup.com/gb/en/pricing)" } : row) });
+        expect(saved.channelFees.find(row => row.id === "fee-square-gb")?.note).toBe("In person. No fixed fee. Checked 17/11/2026 on squareup.com/gb/en/pricing.");
     });
 
 });
