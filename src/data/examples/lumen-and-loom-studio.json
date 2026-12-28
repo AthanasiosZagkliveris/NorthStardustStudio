@@ -2012,7 +2012,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 50 a year: none on the Handmade Chelsea weekend or the two Saturdays of summer leave, and a festive one at the Christmas open studio. A class holds 5 to 8 people, and five cover a session's costs."
+                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, the founders taking turns: on the Handmade Chelsea Saturday one teaches while the other runs the stand, and the Christmas open studio's is a festive one. A class holds 5 to 8 people, and five cover a session's costs."
               }
             },
             "channelResources": [
@@ -2061,6 +2061,24 @@
                 "resourceId": "partner-lm-classbento",
                 "actionIds": [
                   "action-channel-lnclassb01-purchase-1"
+                ]
+              },
+              {
+                "id": "channel-resource-resource-lnfair-electrics",
+                "segmentId": "segment-8lu427u5",
+                "channelId": "channel-lnfair1",
+                "resourceId": "resource-lnfair-electrics",
+                "actionIds": [
+                  "action-lumen-fair-discovery-1"
+                ]
+              },
+              {
+                "id": "channel-resource-resource-lnfair-trips",
+                "segmentId": "segment-8lu427u5",
+                "channelId": "channel-lnfair1",
+                "resourceId": "resource-lnfair-trips",
+                "actionIds": [
+                  "action-lumen-fair-discovery-1"
                 ]
               }
             ]
@@ -3890,7 +3908,7 @@
                   "name": "Handmade Chelsea stand",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November, open to makers in their first three years.",
+                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November, open to makers in their first three years: £400 before VAT, with £250 paid on booking and the rest by early October (Handmade in Britain, 2024, exhibitor contract).",
                   "status": "costs",
                   "cost": {
                     "price": "400",
@@ -3908,6 +3926,94 @@
                   "deposit": "",
                   "category": "workspace",
                   "group": "site-hire",
+                  "startDate": "2025-09-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lnfair-electrics",
+                  "name": "Handmade Chelsea stand lighting",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Two spotlights and a socket for the stand, fitted by the fair's own electrical contractor, as the stand comes without power: £120 before VAT. The phone and card reader charge from the socket (Handmade in Britain, 2024, exhibitor contract).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "120",
+                    "frequency": "annually",
+                    "frequencyOther": "",
+                    "unit": "",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "workspace",
+                  "group": "site-hire",
+                  "startDate": "2025-09-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lnfair-trips",
+                  "name": "Fair trips: taxi & Tube",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Lumen has no van. A black cab carries the throws, the frame loom and the display to Chelsea Old Town Hall and back, about 9.5 miles each way: about £115 for both trips (TfL's fares reach £41 to £45 for 6 miles on a Saturday or evening, so the longer trip is an estimate). The founder on each day's opening goes by Tube, about £18 for the three days (an estimate) (Transport for London, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "133",
+                    "frequency": "annually",
+                    "frequencyOther": "",
+                    "unit": "",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "documents",
+                  "group": "tickets-trips",
                   "startDate": "2025-09-01",
                   "endDate": "",
                   "activityId": "",
@@ -4350,16 +4456,16 @@
                   "startsOn": "before"
                 },
                 {
-                  "id": "activity-lm-weaving",
+                  "id": "activity-lm-weaving-opening",
                   "category": "production",
-                  "name": "Make the products: Handwoven Throws",
-                  "description": "Wind long warps of several throws on the warping mill, dress the looms and weave the catalogue's patterns, then twist the fringes, wash, press and label each throw.",
+                  "name": "Make the opening stock: Handwoven Throws",
+                  "description": "Weave the throws for the opening, from 10 to 31 March 2025: wind long warps on the warping mill, dress the looms, weave the catalogue's patterns, then twist the fringes, wash, press and label each throw.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
                   ],
                   "responsibleId": "founder-3aux8uyh",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km"
                   ],
@@ -4368,7 +4474,7 @@
                   "timing": "routine",
                   "frequency": "weekly",
                   "startDate": "2025-03-10",
-                  "endDate": "",
+                  "endDate": "2025-03-31",
                   "offeringShares": {},
                   "resources": [
                     {
@@ -4458,6 +4564,266 @@
                         {
                           "id": "slot-lm-weave-oliver-fri",
                           "hours": "5",
+                          "times": "1",
+                          "start": "10:30",
+                          "day": "fri"
+                        }
+                      ]
+                    }
+                  },
+                  "production": {
+                    "unitId": "resource-m3zilp7e",
+                    "hours": "",
+                    "rateUnits": "1",
+                    "rateHours": "12",
+                    "inputs": [
+                      "resource-c1ehnp3b",
+                      "resource-lm-labels",
+                      "resource-packaging"
+                    ],
+                    "qty": "2"
+                  },
+                  "endsOn": "date"
+                },
+                {
+                  "id": "activity-lm-weaving-build",
+                  "category": "production",
+                  "name": "Make the products as sales build up: Handwoven Throws",
+                  "description": "Weave fewer throws while the sales build up after the opening, enough for the month's sales and the stock the Handmade Chelsea stand takes in November.",
+                  "performerIds": [
+                    "founder-3aux8uyh",
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-3aux8uyh",
+                  "completed": true,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-04-01",
+                  "endDate": "2025-10-31",
+                  "offeringShares": {},
+                  "resources": [
+                    {
+                      "id": "resource-25sgrc67",
+                      "units": "1"
+                    },
+                    {
+                      "id": "resource-lm-shuttles",
+                      "units": "2"
+                    }
+                  ],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "24",
+                    "founder-z2jgpf8v": "14.2"
+                  },
+                  "placements": {
+                    "founder-3aux8uyh": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-weave-build-maya-mon",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "mon"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-maya-tue",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "tue"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-maya-wed",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "wed"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-maya-thu",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "thu"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-maya-fri",
+                          "hours": "4",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "fri"
+                        }
+                      ]
+                    },
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-weave-build-oliver-mon",
+                          "hours": "3",
+                          "times": "1",
+                          "start": "10:20",
+                          "day": "mon"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-oliver-tue",
+                          "hours": "3",
+                          "times": "1",
+                          "start": "11:20",
+                          "day": "tue"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-oliver-wed",
+                          "hours": "3",
+                          "times": "1",
+                          "start": "10:50",
+                          "day": "wed"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-oliver-thu",
+                          "hours": "3",
+                          "times": "1",
+                          "start": "11:00",
+                          "day": "thu"
+                        },
+                        {
+                          "id": "slot-lm-weave-build-oliver-fri",
+                          "hours": "2.2",
+                          "times": "1",
+                          "start": "10:30",
+                          "day": "fri"
+                        }
+                      ]
+                    }
+                  },
+                  "production": {
+                    "unitId": "resource-m3zilp7e",
+                    "hours": "",
+                    "rateUnits": "1",
+                    "rateHours": "12",
+                    "inputs": [
+                      "resource-c1ehnp3b",
+                      "resource-lm-labels",
+                      "resource-packaging"
+                    ],
+                    "qty": "2"
+                  },
+                  "endsOn": "date"
+                },
+                {
+                  "id": "activity-lm-weaving",
+                  "category": "production",
+                  "name": "Make the products: Handwoven Throws",
+                  "description": "Wind long warps of several throws on the warping mill, dress the looms and weave the catalogue's patterns, then twist the fringes, wash, press and label each throw.",
+                  "performerIds": [
+                    "founder-3aux8uyh",
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-3aux8uyh",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-11-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [
+                    {
+                      "id": "resource-25sgrc67",
+                      "units": "1"
+                    },
+                    {
+                      "id": "resource-lm-shuttles",
+                      "units": "2"
+                    }
+                  ],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "34",
+                    "founder-z2jgpf8v": "23.5"
+                  },
+                  "placements": {
+                    "founder-3aux8uyh": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-weave-maya-mon",
+                          "hours": "7",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "mon"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-tue",
+                          "hours": "7",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "tue"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-wed",
+                          "hours": "7",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "wed"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-thu",
+                          "hours": "7",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "thu"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-fri",
+                          "hours": "6",
+                          "times": "1",
+                          "start": "09:00",
+                          "day": "fri"
+                        }
+                      ]
+                    },
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-weave-oliver-mon",
+                          "hours": "5.5",
+                          "times": "1",
+                          "start": "10:20",
+                          "day": "mon"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-tue",
+                          "hours": "4.5",
+                          "times": "1",
+                          "start": "11:20",
+                          "day": "tue"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-wed",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "10:50",
+                          "day": "wed"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-thu",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "11:00",
+                          "day": "thu"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-fri",
+                          "hours": "3.5",
                           "times": "1",
                           "start": "10:30",
                           "day": "fri"
@@ -4691,7 +5057,7 @@
                   "id": "activity-lm-fair-2027",
                   "category": "marketing",
                   "name": "Run the Handmade Chelsea stand",
-                  "description": "Set up the stand with a loom for live weaving and the throws for visitors to touch. Oliver sets it up and runs the Friday, his studio work that day put aside, and Maya takes the Saturday while Oliver teaches the workshop.",
+                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and Oliver the Friday, each going by Tube. On the Saturday the founder whose turn it is teaches the workshop at the studio and the other runs the stand. The one who taught then clears the stand from 18:00, brings everything back by taxi and unpacks it (Handmade in Britain, 2024).",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -4712,23 +5078,47 @@
                     {
                       "id": "resource-lnfair",
                       "units": ""
+                    },
+                    {
+                      "id": "resource-lnfair-electrics",
+                      "units": ""
+                    },
+                    {
+                      "id": "resource-lnfair-trips",
+                      "units": ""
                     }
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "8",
-                    "founder-3aux8uyh": "5"
+                    "founder-z2jgpf8v": "19",
+                    "founder-3aux8uyh": "15"
                   },
                   "channelActivity": "A5",
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
-                          "id": "slot-lm-fair-fri",
-                          "hours": "8",
+                          "id": "slot-lm-fair-wed",
+                          "hours": "7.5",
                           "times": "1",
-                          "start": "09:00",
-                          "on": "day-7",
+                          "start": "13:00",
+                          "on": "2-wed",
+                          "month": "11"
+                        },
+                        {
+                          "id": "slot-lm-fair-fri",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "10:30",
+                          "on": "2-fri",
+                          "month": "11"
+                        },
+                        {
+                          "id": "slot-lm-fair-clear",
+                          "hours": "4",
+                          "times": "1",
+                          "start": "17:30",
+                          "on": "2-sat",
                           "month": "11"
                         }
                       ]
@@ -4736,11 +5126,19 @@
                     "founder-3aux8uyh": {
                       "slots": [
                         {
-                          "id": "slot-lm-fair-sat",
-                          "hours": "5",
+                          "id": "slot-lm-fair-thu",
+                          "hours": "7.5",
                           "times": "1",
-                          "start": "10:00",
-                          "on": "day-8",
+                          "start": "10:30",
+                          "on": "2-thu",
+                          "month": "11"
+                        },
+                        {
+                          "id": "slot-lm-fair-sat",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "10:30",
+                          "on": "2-sat",
                           "month": "11"
                         }
                       ]
@@ -5037,8 +5435,8 @@
             "delivery": {
               "offering-nvfuu2km": {
                 "hours": {
-                  "founder-3aux8uyh": "6.7941",
-                  "founder-z2jgpf8v": "5.2059"
+                  "founder-3aux8uyh": "7.0957",
+                  "founder-z2jgpf8v": "4.9043"
                 },
                 "duration": "0.4",
                 "constraints": "",
@@ -5196,59 +5594,19 @@
             },
             "taskbookChanges": [
               {
-                "id": "change-lm-fair-care",
-                "section": "events",
-                "activityId": "activity-lm-care",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.3333,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-shop",
-                "section": "events",
-                "activityId": "activity-lm-shop",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.6667,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-listings",
-                "section": "events",
-                "activityId": "activity-lm-listings",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 0.5,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-tidy",
-                "section": "events",
-                "activityId": "activity-lm-tidy",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 1.5,
-                "date": "2027-11-05"
-              },
-              {
-                "id": "change-lm-fair-weave",
-                "section": "events",
-                "activityId": "activity-lm-weaving",
-                "personId": "founder-z2jgpf8v",
-                "hours": "0",
-                "start": "",
-                "basis": 5,
-                "date": "2027-11-05"
-              },
-              {
                 "id": "change-lm-books-weave",
                 "section": "monthly",
                 "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "1.5",
+                "start": "",
+                "basis": 4.5,
+                "on": "1-tue"
+              },
+              {
+                "id": "change-lm-books-weave-opening",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "2.6667",
                 "start": "",
@@ -5256,9 +5614,29 @@
                 "on": "1-tue"
               },
               {
+                "id": "change-lm-books-weave-build",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving-build",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3,
+                "on": "1-tue"
+              },
+              {
                 "id": "change-lm-stock-weave",
                 "section": "monthly",
                 "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "3",
+                "start": "",
+                "basis": 4.5,
+                "on": "3-tue"
+              },
+              {
+                "id": "change-lm-stock-weave-opening",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "4.1667",
                 "start": "",
@@ -5266,9 +5644,30 @@
                 "on": "3-tue"
               },
               {
+                "id": "change-lm-stock-weave-build",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving-build",
+                "personId": "founder-z2jgpf8v",
+                "hours": "1.5",
+                "start": "",
+                "basis": 3,
+                "on": "3-tue"
+              },
+              {
                 "id": "change-lm-patterns-weave",
                 "section": "quarterly",
                 "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "3",
+                "start": "",
+                "basis": 7,
+                "on": "2-wed",
+                "month": "1"
+              },
+              {
+                "id": "change-lm-patterns-weave-opening",
+                "section": "quarterly",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "4",
                 "start": "",
@@ -5277,9 +5676,31 @@
                 "month": "1"
               },
               {
+                "id": "change-lm-patterns-weave-build",
+                "section": "quarterly",
+                "activityId": "activity-lm-weaving-build",
+                "personId": "founder-3aux8uyh",
+                "hours": "1",
+                "start": "",
+                "basis": 5,
+                "on": "2-wed",
+                "month": "1"
+              },
+              {
                 "id": "change-lm-confirmation-weave",
                 "section": "annually",
                 "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "6.5",
+                "start": "",
+                "basis": 7,
+                "on": "1-tue",
+                "month": "3"
+              },
+              {
+                "id": "change-lm-confirmation-weave-opening",
+                "section": "annually",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "7.5",
                 "start": "",
@@ -5288,9 +5709,31 @@
                 "month": "3"
               },
               {
+                "id": "change-lm-confirmation-weave-build",
+                "section": "annually",
+                "activityId": "activity-lm-weaving-build",
+                "personId": "founder-3aux8uyh",
+                "hours": "4.5",
+                "start": "",
+                "basis": 5,
+                "on": "1-tue",
+                "month": "3"
+              },
+              {
                 "id": "change-lm-ico-weave",
                 "section": "annually",
                 "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "4.75",
+                "start": "",
+                "basis": 5,
+                "on": "3-wed",
+                "month": "2"
+              },
+              {
+                "id": "change-lm-ico-weave-opening",
+                "section": "annually",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "5.9167",
                 "start": "",
@@ -5299,13 +5742,24 @@
                 "month": "2"
               },
               {
+                "id": "change-lm-ico-weave-build",
+                "section": "annually",
+                "activityId": "activity-lm-weaving-build",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.75",
+                "start": "",
+                "basis": 3,
+                "on": "3-wed",
+                "month": "2"
+              },
+              {
                 "id": "change-lm-xmas-eve-weave-maya",
                 "section": "events",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-3aux8uyh",
-                "hours": "4",
+                "hours": "3",
                 "start": "",
-                "basis": 8,
+                "basis": 7,
                 "date": "2026-12-24"
               },
               {
@@ -5313,15 +5767,15 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-z2jgpf8v",
-                "hours": "2",
+                "hours": "1",
                 "start": "",
-                "basis": 6,
+                "basis": 5,
                 "date": "2026-12-24"
               },
               {
                 "id": "change-lm-weave-maya-03-21",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "5.5",
                 "start": "",
@@ -5331,7 +5785,7 @@
               {
                 "id": "change-lm-weave-maya-03-24",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "7",
                 "start": "",
@@ -5341,7 +5795,7 @@
               {
                 "id": "change-lm-weave-maya-03-25",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "7",
                 "start": "",
@@ -5351,7 +5805,7 @@
               {
                 "id": "change-lm-weave-maya-03-26",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "6",
                 "start": "",
@@ -5361,7 +5815,7 @@
               {
                 "id": "change-lm-weave-maya-03-27",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "6",
                 "start": "",
@@ -5371,7 +5825,7 @@
               {
                 "id": "change-lm-weave-maya-03-28",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "4.5",
                 "start": "",
@@ -5381,7 +5835,7 @@
               {
                 "id": "change-lm-weave-maya-03-31",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-3aux8uyh",
                 "hours": "7",
                 "start": "",
@@ -5391,27 +5845,27 @@
               {
                 "id": "change-lm-weave-maya-04-02",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-build",
                 "personId": "founder-3aux8uyh",
-                "hours": "7",
+                "hours": "4",
                 "start": "",
-                "basis": 8,
+                "basis": 5,
                 "date": "2025-04-02"
               },
               {
                 "id": "change-lm-weave-maya-04-03",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-build",
                 "personId": "founder-3aux8uyh",
-                "hours": "7",
+                "hours": "4",
                 "start": "",
-                "basis": 8,
+                "basis": 5,
                 "date": "2025-04-03"
               },
               {
                 "id": "change-lm-weave-oliver-03-21",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "3",
                 "start": "",
@@ -5421,7 +5875,7 @@
               {
                 "id": "change-lm-weave-oliver-03-24",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "4.6667",
                 "start": "",
@@ -5431,7 +5885,7 @@
               {
                 "id": "change-lm-weave-oliver-03-25",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "3.6667",
                 "start": "",
@@ -5441,7 +5895,7 @@
               {
                 "id": "change-lm-weave-oliver-03-26",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "4.1667",
                 "start": "",
@@ -5451,7 +5905,7 @@
               {
                 "id": "change-lm-weave-oliver-03-27",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "2",
                 "start": "",
@@ -5461,12 +5915,317 @@
               {
                 "id": "change-lm-weave-oliver-03-28",
                 "section": "events",
-                "activityId": "activity-lm-weaving",
+                "activityId": "activity-lm-weaving-opening",
                 "personId": "founder-z2jgpf8v",
                 "hours": "3",
                 "start": "",
                 "basis": 5,
                 "date": "2025-03-28"
+              },
+              {
+                "id": "change-lm-fair-2025-wed",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-12",
+                "moveTo": "2025-11-05"
+              },
+              {
+                "id": "change-lm-fair-2025-thu",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-13",
+                "moveTo": "2025-11-06"
+              },
+              {
+                "id": "change-lm-fair-2025-fri",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-14",
+                "moveTo": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-sat",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "",
+                "start": "",
+                "basis": 7.5,
+                "date": "2025-11-15",
+                "moveTo": "2025-11-08"
+              },
+              {
+                "id": "change-lm-fair-2025-clear",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "",
+                "start": "",
+                "basis": 4,
+                "date": "2025-11-15",
+                "moveTo": "2025-11-08"
+              },
+              {
+                "id": "change-lm-fair-2025-11-05-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.1667",
+                "start": "",
+                "basis": 5,
+                "date": "2025-11-05"
+              },
+              {
+                "id": "change-lm-fair-2025-11-06-maya-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "0",
+                "start": "",
+                "basis": 7,
+                "date": "2025-11-06"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.3333,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.6667,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-07-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3.5,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2026-11-11-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.1667",
+                "start": "",
+                "basis": 5,
+                "date": "2026-11-11"
+              },
+              {
+                "id": "change-lm-fair-2026-11-12-maya-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "0",
+                "start": "",
+                "basis": 7,
+                "date": "2026-11-12"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.3333,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.6667,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-13-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3.5,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2027-11-10-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "2.1667",
+                "start": "",
+                "basis": 5,
+                "date": "2027-11-10"
+              },
+              {
+                "id": "change-lm-fair-2027-11-11-maya-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "0",
+                "start": "",
+                "basis": 7,
+                "date": "2027-11-11"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.3333,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 0.6667,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3.5,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2026-11-14-maya-clear",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "4",
+                "start": "17:30",
+                "basis": 7.5,
+                "date": "2026-11-14"
+              },
+              {
+                "id": "change-lm-fair-2026-11-14-oliver-stand",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "7.5",
+                "start": "10:30",
+                "basis": 4,
+                "date": "2026-11-14"
+              },
+              {
+                "id": "change-lm-fair-2027-11-13-maya-clear",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-3aux8uyh",
+                "hours": "4",
+                "start": "17:30",
+                "basis": 7.5,
+                "date": "2027-11-13"
+              },
+              {
+                "id": "change-lm-fair-2027-11-13-oliver-stand",
+                "section": "events",
+                "activityId": "activity-lm-fair-2027",
+                "personId": "founder-z2jgpf8v",
+                "hours": "7.5",
+                "start": "10:30",
+                "basis": 4,
+                "date": "2027-11-13"
               }
             ],
             "skillsNeeded": [
@@ -6157,7 +6916,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. UK cards. Checked 15/11/2026 on Stripe's UK pricing page.",
+        "note": "In person. UK cards. Checked 15/11/2026 on stripe.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6168,7 +6927,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. EEA cards. Checked 15/11/2026 on Stripe's Ireland pricing page.",
+        "note": "In person. EEA cards. Checked 15/11/2026 on stripe.com.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6179,7 +6938,7 @@
         "commission": "2.7",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's US pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6190,7 +6949,7 @@
         "commission": "2.7",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's Canada pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6201,7 +6960,7 @@
         "commission": "1.65",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's Australia pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/au/payments/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6212,7 +6971,7 @@
         "commission": "2.6",
         "fixedFee": "0.05",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Stripe's New Zealand pricing page.",
+        "note": "In person. Checked 15/11/2026 on stripe.com/nz/payments/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6223,7 +6982,7 @@
         "commission": "1.5",
         "fixedFee": "0.20",
         "chargeback": "0.5",
-        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EEA cards 2.5% + 20p. International cards 3.15% + 20p. Checked 15/11/2026 on Stripe's UK pricing page.",
+        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EEA cards 2.5% + 20p. International cards 3.15% + 20p. Checked 15/11/2026 on stripe.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6234,7 +6993,7 @@
         "commission": "1.5",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Standard EEA cards online. Checked 15/11/2026 on Stripe's Ireland pricing page.",
+        "note": "Standard EEA cards online. Checked 15/11/2026 on stripe.com.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6245,7 +7004,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's US pricing page.",
+        "note": "Domestic cards online. Checked 15/11/2026 on stripe.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6256,7 +7015,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's Canada pricing page.",
+        "note": "Domestic cards online. Checked 15/11/2026 on stripe.com/ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6267,7 +7026,7 @@
         "commission": "1.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Standard domestic cards online. Checked 15/11/2026 on Stripe's Australia pricing page.",
+        "note": "Standard domestic cards online. Checked 15/11/2026 on stripe.com/au/payments/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6278,7 +7037,7 @@
         "commission": "2.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Domestic cards online. Checked 15/11/2026 on Stripe's New Zealand pricing page.",
+        "note": "Domestic cards online. Checked 15/11/2026 on stripe.com/nz/payments/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6289,7 +7048,7 @@
         "commission": "1.69",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. The rate for AmEx, premium, credit and non-EU cards. Payment links and invoices 2.5%. Checked 15/11/2026 on SumUp's UK pricing page.",
+        "note": "In person. The rate for AmEx, premium, credit and non-EU cards. Payment links and invoices 2.5%. Checked 15/11/2026 on sumup.com/en-gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6300,7 +7059,7 @@
         "commission": "1.69",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on SumUp's Ireland pricing page.",
+        "note": "In person. Checked 15/11/2026 on sumup.com/en-ie/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6311,7 +7070,7 @@
         "commission": "2.6",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. Online 3.5% + $0.15. Checked 15/11/2026 on SumUp's US pricing page.",
+        "note": "In person. Online 3.5% + $0.15. Checked 15/11/2026 on sumup.com/en-us/credit-card-processing-fees.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6322,7 +7081,7 @@
         "commission": "2.5",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, credit cards. Debit cards 0.9%. Checked 15/11/2026 on SumUp's Canada pricing page.",
+        "note": "In person, credit cards. Debit cards 0.9%. Checked 15/11/2026 on sumup.com.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6333,7 +7092,7 @@
         "commission": "1.4",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Payment links 2.1%. Checked 15/11/2026 on SumUp's Australia pricing page.",
+        "note": "In person. Payment links 2.1%. Checked 15/11/2026 on sumup.com.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6421,7 +7180,7 @@
         "commission": "1.75",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Checked 15/11/2026 on Zettle's UK pricing page.",
+        "note": "In person. Checked 15/11/2026 on zettle.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6487,7 +7246,7 @@
         "commission": "2",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on Shopify's UK pricing page.",
+        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on shopify.com/uk/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6498,7 +7257,7 @@
         "commission": "2",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on Shopify's Ireland pricing page.",
+        "note": "Basic plan, online. In person 1.7%. Checked 15/11/2026 on shopify.com/ie/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6509,7 +7268,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 15/11/2026 on Shopify's US pricing page.",
+        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 15/11/2026 on shopify.com.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6520,7 +7279,7 @@
         "commission": "2.8",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 2.6%. Checked 15/11/2026 on Shopify's Canada pricing page.",
+        "note": "Basic plan, online. In person 2.6%. Checked 15/11/2026 on shopify.ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6531,7 +7290,7 @@
         "commission": "1.7",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.85%. Checked 15/11/2026 on Shopify's Australia pricing page.",
+        "note": "Basic plan, online. In person 1.85%. Checked 15/11/2026 on shopify.com/au/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6542,7 +7301,7 @@
         "commission": "2.65",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 1.8%. Checked 15/11/2026 on Shopify's New Zealand pricing page.",
+        "note": "Basic plan, online. In person 1.8%. Checked 15/11/2026 on shopify.co.nz/pricing.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6630,7 +7389,7 @@
         "commission": "3.4",
         "fixedFee": "0.35",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Ireland fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com/ie/webapps/mpp/merchant-fees.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -6641,7 +7400,7 @@
         "commission": "3.49",
         "fixedFee": "0.49",
         "chargeback": "1",
-        "note": "PayPal Checkout. Checked 15/11/2026 on PayPal's US fees page.",
+        "note": "PayPal Checkout. Checked 15/11/2026 on paypal.com/us/webapps/mpp/merchant-fees.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6652,7 +7411,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Canada fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com/ca/business/fees.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6663,7 +7422,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's Australia fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com/au/webapps/mpp/merchant-fees.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6674,7 +7433,7 @@
         "commission": "3.4",
         "fixedFee": "0.45",
         "chargeback": "1",
-        "note": "Commercial transactions. Checked 15/11/2026 on PayPal's New Zealand fees page.",
+        "note": "Commercial transactions. Checked 15/11/2026 on paypal.com.",
         "country": "NZ",
         "currency": "NZD",
         "status": "checked"
@@ -6751,7 +7510,7 @@
         "commission": "12",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee. Checked 15/11/2026 on Amazon's UK Handmade page.",
+        "note": "Referral fee. Checked 15/11/2026 on services.amazon.co.uk/handmade.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6817,7 +7576,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. 8% on an item up to £20, 15% above. Checked 15/11/2026 on Amazon's UK selling fees page.",
+        "note": "Home referral fee. 8% on an item up to £20, 15% above. Checked 15/11/2026 on sell.amazon.co.uk/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6839,7 +7598,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. Checked 15/11/2026 on Amazon's US selling fees page.",
+        "note": "Home referral fee. Checked 15/11/2026 on sell.amazon.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6850,7 +7609,7 @@
         "commission": "15",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. Checked 15/11/2026 on Amazon's Canada selling fees page.",
+        "note": "Home referral fee. Checked 15/11/2026 on sell.amazon.ca/pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -6861,7 +7620,7 @@
         "commission": "13",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Home referral fee. Checked 15/11/2026 on Amazon's Australia selling fees page.",
+        "note": "Home referral fee. Checked 15/11/2026 on sell.amazon.com.au/pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -6883,7 +7642,7 @@
         "commission": "0",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "A private seller in the UK pays no selling fee. Checked 17/11/2026 on ebay.co.uk help, ids 4822 and 4809.",
+        "note": "A private seller in the UK pays no selling fee. Checked 17/11/2026 on ebay.co.uk help 4822 and 4809.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6971,7 +7730,7 @@
         "commission": "13.6",
         "fixedFee": "0.30",
         "chargeback": "0",
-        "note": "13.6% of the order. $0.30 an order ($0.40 over $10). Checked 17/11/2026 on ebay.com seller fees.",
+        "note": "13.6% of the order. $0.30 an order ($0.40 over $10). Checked 17/11/2026 on ebay.com help 4822.",
         "country": "US",
         "currency": "USD",
         "status": "checked"

@@ -35,6 +35,7 @@
     "figures:read": "node tools/scripts/figures/read.mjs",
     "figures:log": "node tools/scripts/figures/log.mjs",
     "figures:log:check": "node tools/scripts/figures/log.mjs --check",
+    "sources:check": "node tools/scripts/figures/sources.mjs",
     "docs:in-force": "node tools/scripts/docs/rules-in-force.mjs",
     "docs:in-force:check": "node tools/scripts/docs/rules-in-force.mjs --check",
     "log:gather": "node tools/scripts/docs/log-gather.mjs",

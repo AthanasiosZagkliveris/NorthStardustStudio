@@ -61,4 +61,6 @@ census.json
 
 # The nightly figures refresh writes these in the folder it runs in (tools/scripts/figures/refresh.mjs).
 /refresh.md
+/sources.md
+/sources.json
 /refresh.json

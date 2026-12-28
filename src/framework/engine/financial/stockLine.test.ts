@@ -88,3 +88,21 @@ describe("money follows stock (the doc Stock in Tiles, S2)", () => {
         expect(held[months - 1]).toBeCloseTo(expected, 0);
     });
 });
+
+describe("what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: \"follow it for calculating precisely the stocks\")", () => {
+    // (Lumen's plan starts in February 2025 and opens in April: April 2025 is month 2.)
+    const made = () => Object.values(foundationOf(lumenText).stock)[0].months.map(month => month.made);
+    test("Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)", () => {
+        const months = made();
+        expect(months[6]).toBe(9);
+        expect(months[6]).toBeLessThan(months[5]);
+        expect(months[11]).toBe(15);
+        expect(months[11]).toBeLessThan(months[10]);
+    });
+    test("Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November", () => {
+        const months = made();
+        expect(months.slice(2, 9)).toEqual([12, 12, 13, 14, 9, 14, 14]);
+        expect(months[9]).toBe(17);
+        expect(Math.min(...months.slice(12, 21))).toBeGreaterThan(Math.max(...months.slice(2, 9)) + 2);
+    });
+});
