@@ -22,6 +22,7 @@ export default function EyeButton({ off, className, ...rest }: ButtonHTMLAttribu
                 {off && <line className="eye-box-gap" x1="4" y1="4" x2="20" y2="20" strokeWidth="6" />}
                 {off && <line x1="4" y1="4" x2="20" y2="20" />}
             </svg>
+            <span className="press-area" aria-hidden="true" />
         </button>
     );
 }

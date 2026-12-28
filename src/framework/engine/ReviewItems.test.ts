@@ -23,6 +23,13 @@ function load(which: "Lumen" | "Quillfield" = "Lumen") {
 const pageOf = (session: InterviewSession, type: AnswerType) => session.getSections().find(section => section.answer?.type === type)!;
 
 describe("the Review page's items", () => {
+    test("Lumen's throws: the stock grows, so the second look says so and opens the Offering's Delivery (Questions 19 s4.34)", () => {
+        const stock = reviewItems({ sessions: load(), titles, organisationName: "Lumen", globalSettings: (examples.Lumen as { globalSettings?: never }).globalSettings }).filter(item => /More are made than the expected sales take/.test(item.text));
+        expect(stock).toHaveLength(1);
+        expect(stock[0].group).toBe("second-look");
+        expect(reviewItems({ sessions: load("Quillfield"), titles, organisationName: "Quillfield" }).some(item => /expected sales take|Runs out in/.test(item.text))).toBe(false);
+    });
+
 
     it("lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)", () => {
         const today = new Date(2026, 11, 14);

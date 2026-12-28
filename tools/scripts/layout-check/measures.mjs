@@ -6397,3 +6397,112 @@ export function measureSourcePlaces() {
     });
     return out;
 }
+
+/** EVERY CONTROL'S PRESS AREA, MEASURED (Design 2 s4, "A touch screen", and s6, "A button takes the click across at least 24 by 24px"; owner, 2026-12-28:
+ *  "Enlarge these tap areas, with a check that measures every control on every page. The look stays the same." and "Set minimum as part of the app's design
+ *  system"): every control shown takes a press over at least 44 by 44px on a touch screen and 24 by 24px with a mouse, centred on it -- its own box or its
+ *  invisible press area -- and no other control takes a press inside that square. Read by pressing: the square's corners and edge middles are asked which
+ *  element they reach (`elementFromPoint`), so a press area drawn by a ::after counts and a neighbour lying over it is caught. A link inside running words is
+ *  left out (WCAG 2.2, 2.5.8, its inline exception), as is a control under something else (a popup, the sticky title) and a point outside the window. */
+export function measureEachPressArea() {
+    const found = [];
+    const least = matchMedia("(pointer: coarse)").matches ? 44 : 24;
+    const controls = "button, a[href], summary, select, textarea, input:not([type='hidden']), [role='button'], [role='link'], [role='checkbox'], [role='radio'], [role='switch'], [role='tab'], [role='option'], [role='slider'], [role='menuitem']";
+    const nameOf = control => (control.getAttribute("aria-label") || control.getAttribute("title") || control.textContent.trim().replace(/\s+/g, " ").slice(0, 32) || control.className || control.tagName).toString().slice(0, 40);
+    const inRunningWords = control => {
+        if (control.tagName !== "A" || !/^inline/.test(getComputedStyle(control).display)) return false;
+        const parent = control.parentElement;
+        return !!parent && [...parent.childNodes].some(node => node !== control && node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 1);
+    };
+    const pressTarget = control => {
+        const label = control.matches("input") ? (control.closest("label") ?? (control.id ? document.querySelector("label[for='" + CSS.escape(control.id) + "']") : null)) : null;
+        return node => !!node && (node === control || control.contains(node) || (label !== null && (node === label || label.contains(node))));
+    };
+    const seen = new Set();
+    for (const control of document.querySelectorAll(controls)) {
+        if (control.matches(":disabled, [aria-disabled='true'], [tabindex='-1']:not(a, button, input, select, textarea, summary)") || control.closest("[inert], [aria-hidden='true']")) continue;
+        if (!control.getClientRects().length) continue;
+        const style = getComputedStyle(control);
+        if (style.visibility === "hidden" || style.pointerEvents === "none" || Number(style.opacity) === 0) continue;
+        const box = control.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2 || inRunningWords(control)) continue;
+        const hits = pressTarget(control);
+        const x = box.left + box.width / 2, y = box.top + box.height / 2;
+        if (x < 0 || y < 0 || x > innerWidth || y > innerHeight || !hits(document.elementFromPoint(x, y))) continue;
+        // (A control partly under something -- the band at a layer's foot, a popup -- is left to the rows about what covers it.)
+        const ownEdges = [[x, box.top + 1], [x, box.bottom - 1], [box.left + 1, y], [box.right - 1, y]].filter(([px, py]) => px >= 0 && py >= 0 && px < innerWidth && py < innerHeight);
+        if (ownEdges.some(([px, py]) => !hits(document.elementFromPoint(px, py)))) continue;
+        const halfX = Math.max(box.width, least) / 2 - 1, halfY = Math.max(box.height, least) / 2 - 1;
+        // (A point outside the window, or outside the box that scrolls the control -- a dialog's body, a table that scrolls sideways --, is another surface.)
+        let view = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+        for (let node = control.parentElement; node && node !== document.body; node = node.parentElement) {
+            const flow = getComputedStyle(node);
+            if (/(auto|scroll|hidden|clip)/.test(flow.overflowX + flow.overflowY)) {
+                const r = node.getBoundingClientRect();
+                view = { left: Math.max(view.left, r.left), top: Math.max(view.top, r.top), right: Math.min(view.right, r.right), bottom: Math.min(view.bottom, r.bottom) };
+                break;
+            }
+        }
+        const inWindow = ([px, py]) => px >= view.left && py >= view.top && px < view.right && py < view.bottom;
+        const inOwnBox = ([px, py]) => px > box.left && px < box.right && py > box.top && py < box.bottom;
+        const missed = [], missedWhat = [];
+        const reach = {};
+        const ownReach = (dx, dy, most) => {
+            let r = 0;
+            while (r < most && hits(document.elementFromPoint(x + dx * (r + 1), y + dy * (r + 1)))) r += 1;
+            return r;
+        };
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7071, 0.7071], [-0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, -0.7071]]) {
+            const point = [x + dx * halfX, y + dy * halfY];
+            if (!inWindow(point)) continue;
+            const reached = document.elementFromPoint(point[0], point[1]);
+            // (The app's header and a layer's foot band stand over what scrolls: the rows about those bands say what they cover.)
+            if (reached?.closest(".app-header, .workspace-footer, .carousel-rail") && !reached.closest(controls)) continue;
+            // (Past a layer's own edge, on the ground round it, is the screen round the layer: its edge is that layer's screen edge.)
+            if (reached?.matches(".section-tile-overlay, .floating-card-scroller, .floating-card-host") && control.closest(".section-tile-dialog, .floating-card-item")) continue;
+            if (hits(reached)) {
+                reach[dx + "," + dy] = dx ? halfX : halfY;
+                continue;
+            }
+            // (A box that passes a press on its ground to its nearest control (data-press-passes: a numbered list's lines): that control's, where it is the nearest.)
+            const passes = reached?.closest("[data-press-passes]");
+            if (passes && passes.contains(control) && !reached.closest(controls)) {
+                const away = (el) => { const r = el.getBoundingClientRect(); return Math.hypot(Math.max(r.left - point[0], 0, point[0] - r.right), Math.max(r.top - point[1], 0, point[1] - r.bottom)); };
+                const nearest = [...passes.querySelectorAll(passes.dataset.pressPasses)].filter((el) => el.getClientRects().length).sort((a, b) => away(a) - away(b))[0];
+                if (nearest === control) {
+                    reach[dx + "," + dy] = dx ? halfX : halfY;
+                    continue;
+                }
+                // (Nearer another of its controls: the two share the room, as neighbours.)
+                if (nearest) {
+                    if (dx && dy) continue;
+                    reach[dx + "," + dy] = ownReach(dx, dy, dx ? halfX : halfY);
+                    continue;
+                }
+            }
+            // (Inside its own drawn box, what stands there covers it: the rows about covering say so.)
+            if (inOwnBox(point)) continue;
+            // A neighbour's press area there: the two share the room, and each keeps at least the 24px the law asks (WCAG 2.2, 2.5.8) across, its own.
+            const neighbour = reached?.closest(controls) ?? reached?.closest("label")?.control ?? (passes && !passes.contains(control) ? passes : null);
+            if (neighbour && neighbour !== control) {
+                if (dx && dy) continue;
+                reach[dx + "," + dy] = ownReach(dx, dy, dx ? halfX : halfY);
+                continue;
+            }
+            missed.push(point);
+            missedWhat.push((dy < 0 ? "top" : dy > 0 ? "foot" : "") + (dx < 0 ? "left" : dx > 0 ? "right" : "") + "=" + (reached ? (reached.closest(controls) ? nameOf(reached.closest(controls)) : (reached.className || reached.tagName).toString().split(" ")[0]) : "none"));
+        }
+        for (const [a, b, name] of [["1,0", "-1,0", "across"], ["0,1", "0,-1", "down"]]) {
+            if (reach[a] !== undefined && reach[b] !== undefined && reach[a] + reach[b] < 22) {
+                missed.push([0, 0]);
+                missedWhat.push(name + " its own " + Math.round(reach[a] + reach[b] + 2) + "px beside a neighbour");
+            }
+        }
+        if (!missed.length) continue;
+        const detail = nameOf(control) + ": drawn " + Math.round(box.width) + " x " + Math.round(box.height) + "px, " + missed.length + " of 8 edges of its " + least + "px square miss it (" + missedWhat.join(", ") + ")";
+        if (seen.has(detail)) continue;
+        seen.add(detail);
+        found.push({ rule: "every control presses over 44px on a touch screen, 24px with a mouse", detail });
+    }
+    return found;
+}

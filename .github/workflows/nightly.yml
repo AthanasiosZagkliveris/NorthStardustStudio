@@ -17,6 +17,64 @@ permissions:
   issues: write
 
 jobs:
+  # THE SOURCES CHECKED AGAIN (Research 1 s2.1b; owner, 2026-12-28, "check fees and funding regularly"): the channel fees, US state fees, funding schemes,
+  # asset lives and the studies behind the typical figures, each read on its page (tools/scripts/figures/sources.mjs). A row found as held moves its
+  # evidence on; when one that was due is found so, one pull request holds the evidence and merges by itself once its checks pass. A figure a page no
+  # longer shows, a page that has changed, and a row due that a machine cannot read go to the one open issue "Sources due for review" for a person.
+  sources-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: The PDF reader
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Read every source on its page
+        run: node tools/scripts/figures/sources.mjs --write
+
+      - name: The evidence as a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(node -p 'require("./sources.json").pr')" != "true" ]; then echo "No source due was read again."; exit 0; fi
+          branch="sources/read-again-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add tools/scripts/figures/sources-evidence.json
+          git commit -m "Sources read again from their pages, $(date -u +%Y-%m-%d) (Research 1 s2.1b)"
+          git push -u origin "$branch"
+          count=$(node -p 'require("./sources.json").refreshed.length')
+          gh pr create --base main --head "$branch" --title "Sources read again, $(date -u +%Y-%m-%d)" \
+            --body "The nightly check read ${count} sources that were due on their pages and found each figure as held, so only their evidence changes. No figure changes (Research 1 s2.1b). Screens: none"
+          gh pr merge "$branch" --auto --squash
+          for workflow in ci.yml layout.yml screens.yml; do gh workflow run "$workflow" --ref "$branch"; done
+
+      - name: Open, add to or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          issue=$(node -p 'require("./sources.json").issue')
+          open=$(gh issue list --state open --search "Sources due for review in:title" --json number --jq '.[0].number // empty')
+          if [ "$issue" = "true" ]; then
+            if [ -z "$open" ]; then gh issue create --title "Sources due for review" --body-file sources.md; exit 0; fi
+            last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
+            if [ "$(printf '%s' "$last" | sed '1d')" = "$(sed '1d' sources.md)" ]; then echo "The list is unchanged."; exit 0; fi
+            gh issue comment "$open" --body-file sources.md
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Nothing is waiting for a person: every source was read again on its page."
+          fi
+
   # THE FIGURES REFRESH (Research 25 s5.4 and s5.8; the refresh proposal R4): every row of the figures register read on its official page. A row found as held
   # moves its evidence and checked day on; when one that was due is found so, one pull request holds the evidence and merges by itself once its checks pass
   # (it changes no figure). A changed figure, and a row due that a machine cannot read, go to the one open issue "Figures due for review" for a person.

@@ -30,11 +30,12 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, EVENT_FIGURE, GIFT_FIGURE, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
+import { eventRuns, isEventChannel, isGiftChannel } from "../../../../framework/engine/financial/eventSales.ts";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
 
@@ -94,7 +95,7 @@ export function useEngagementDemand(earlier: Earlier) {
 
         const demand = demandOf(offeringId);
 
-        const result = demandResult(demand, engagement.demand);
+        const result = demandResult(demand, engagement.demand, [], eventRuns(capabilityValue).perYear);
 
         /* Folded with the same arrow as the page's sections; folded,
            its head still says what it gives. Unlike the structural
@@ -232,10 +233,11 @@ export function useEngagementDemand(earlier: Earlier) {
             // (On the source's own card, the result as a row: its words alone as the value, its formula's "i" beside its label like every row's; owner, 2026-12-06,
             // the "i" stood after the value.)
             // (Its label says "a Month" (C8, one term): the value is the figure alone.)
+            // (An event place's sales come in the event's month (S7): the value adds what each event sells, so the figure typed shows its effect.)
             const resultValue = type && (
                 <span className="business-demand-figure">
                     <span className={"business-demand-pill" + (counted ? "" : " business-demand-pill-pending")}>
-                        {counted ? "About " + part!.expected : "Not counted yet"}
+                        {counted ? "About " + part!.expected + (part!.perEvent ? ", and about " + part!.perEvent + " at each event" : "") : "Not counted yet"}
                     </span>
                 </span>
             );
@@ -290,13 +292,13 @@ export function useEngagementDemand(earlier: Earlier) {
             // (Questions 18, section 3, C1/R8); a stockist serving a business Segment counts stockists, orders and units (R6).)
             const places = type?.id === "marketplace"
                 ? (source.group ? source.channelIds ?? [] : [source.channelId]).map(id => channelOf(id))
-                    .filter((channel): channel is NonNullable<typeof channel> => !!channel && channel.stages.includes("purchase") && demandSourceOf(channel.category, channel.name) === "marketplace")
+                    .filter((channel): channel is NonNullable<typeof channel> => !!channel && (channel.stages.includes("purchase") || isGiftChannel(channel)) && demandSourceOf(channel.category, channel.name) === "marketplace")
                 : [];
             const stockist = (channel: { category: string }) => channel.category === "Retail & Wholesale" && segmentIsBusiness(segment);
             const placesTyped = (): Record<string, string> => Object.fromEntries(Object.values(engagement.demand).flatMap(entry => entry?.sources ?? [])
                 .filter(other => other.type === "marketplace" && other.byPlace === true)
                 .flatMap(other => Object.entries(other.inputs))
-                .filter(([key, text]) => text.trim() !== "" && places.some(place => key === placeKey("visitors", place.id) || key === placeKey("stockists", place.id))));
+                .filter(([key, text]) => text.trim() !== "" && places.some(place => key === placeKey("visitors", place.id) || key === placeKey(EVENT_FIGURE, place.id) || key === placeKey("stockists", place.id))));
             const estimatedPicker = type && type.fields.length > 0 && !type.alwaysCalculated && (
                 <CardBody key="estimated" parts={[{ field: "Estimated", info: DEMAND_CALCULATION_HELP, side: own, by: "business", control: <>
                     <OptionPicker
@@ -363,7 +365,7 @@ export function useEngagementDemand(earlier: Earlier) {
             // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
             const changePlace = (figure: string, channelId: string, next: string) => {
                 const key = placeKey(figure, channelId);
-                const shared = figure === "visitors" || figure === "stockists";
+                const shared = figure === "visitors" || figure === EVENT_FIGURE || figure === "stockists";
                 const written = (entry: DemandValue): DemandValue => ({
                     ...entry,
                     sources: entry.sources.map(other => other.id === source.id || (shared && other.type === "marketplace" && other.byPlace === true && (other.channelIds ?? [other.channelId]).includes(channelId))
@@ -375,6 +377,12 @@ export function useEngagementDemand(earlier: Earlier) {
             };
             const placeFigures = (channel: NonNullable<ReturnType<typeof channelOf>>) => (stockist(channel)
                 ? [["stockists", "Stockists", "The shops or trade accounts that stock it.", NUMBER_LIMITS.perItem], ["orders", "Orders / Month", "The orders each stockist places in a month.", NUMBER_LIMITS.perItem], ["units", "Units / Order", "The units in each order.", NUMBER_LIMITS.perItem]] as const
+                // (A free sample counts what is given away a month, each Offering's own: the gifts leave the stock, S8.)
+                : isGiftChannel(channel)
+                ? [[GIFT_FIGURE, "Given Away / Month", "The units of this Offering given away a month to promote it, taken from its stock.", NUMBER_LIMITS.perItem], ["buy", "Buy (%)", "The share of those given a sample who go on to buy this Offering.", NUMBER_LIMITS.percent]] as const
+                // (An event's place counts its visitors each time it runs: its sales come in the months its activity runs, S7.)
+                : isEventChannel(channel)
+                ? [[EVENT_FIGURE, "Visitors / Event", ["People who visit the stand or stall each time the event runs, typed once for every Offering sold there. The sales come in the months its activity runs.", VISITORS_OF_SEGMENT], NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of the event's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
                 : [["visitors", "Visitors / Month", ["People who visit this place in a month, typed once for every Offering sold there.", VISITORS_OF_SEGMENT], NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
             ).map(([figure, label, help, limits]) => numberField(
                 label,

@@ -464,6 +464,16 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
+#### sourcesCheck.test.ts (6)
+
+- **the sources checked again each night** (6)
+  - gives every checked channel fee its provider's own page
+  - reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages
+  - finds a Galway jeweller's Etsy rates as held, and lists a changed rate at once
+  - lists a page that has changed since it was last read, until a person reads it again
+  - leaves a page a machine cannot read to a person once it is due, 90 days after a fee's check
+  - keeps an entry for every reading in the evidence, a page address with each
+
 #### staffPayPeriods.test.ts (8)
 
 - **a Staff card's pay periods** (3)
@@ -2401,7 +2411,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (55)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2470,6 +2480,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **the online shop's rate filled in (owner, 2026-12-28 14:36 UTC+2, "Yes": 2%, explained in the "i", the founder changes it)** (3)
+  - gives a Norwich candle maker's own web shop 2%, so its 900 visitors a month sell about 18
+  - keeps a rate the founder typed, and leaves Etsy, a studio and a landing page empty
+  - fills the web shop's place of a source by place, and leaves the studio's
 
 #### demandReaders.test.ts (11)
 
@@ -3065,6 +3079,16 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
+#### stockLine.test.ts (6)
+
+- **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
+  - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
+  - Lumen: 16 throws ready at the opening; in the first year more are made than the expected sales take, so the stock grows
+  - Quillfield makes nothing, so it has no stock line
+  - the sales need more than the stock holds: it runs out, and says in which month
+  - making as much as the sales take gives no warning
+  - gifts are read from the Free Sample place's Given Away / Month, by Offering
+
 #### survivalBudget.test.ts (7)
 
 - **the survival budget** (7)
@@ -3252,9 +3276,10 @@ The documents built from the answers, the Review, and the export: every printed 
   - switched off, Automation Build is in no document
   - switched off, Automation Care Retainer is in no document
 
-#### ReviewItems.test.ts (24)
+#### ReviewItems.test.ts (25)
 
-- **the Review page's items** (20)
+- **the Review page's items** (21)
+  - Lumen's throws: the stock grows, so the second look says so and opens the Offering's Delivery (Questions 19 s4.34)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
@@ -4530,7 +4555,7 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - is an ordered list, one item a line, in order
   - puts a line's badge at the end of the same line, after its text
 
-#### NumberedListInput.test.tsx (5)
+#### NumberedListInput.test.tsx (7)
 
 - **NumberedListInput's origins: where each line came from** (5)
   - keeps every line where it was while one is typed into
@@ -4538,6 +4563,9 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - drops a line removed by Backspace, and moves the ones under it up
   - follows a line dragged to another place
   - draws each line's own end and placeholder where asked, and only the first placeholder where not
+- **NumberedListInput's press area (Design 2 s6; owner, 2026-12-28)** (2)
+  - gives a press on the box's ground to the nearest line's words
+  - leaves a press on a line's number to the number (it drags the line)
 
 #### numberInput.test.ts (16)
 

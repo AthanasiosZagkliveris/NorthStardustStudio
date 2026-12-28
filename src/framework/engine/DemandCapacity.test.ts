@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, WEEKS_PER_MONTH, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, withTypicalRates, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, WEEKS_PER_MONTH, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -453,5 +453,38 @@ describe("demandResult: Visitors by place", () => {
         // (A place not fully typed is left out; the blended figures are not read by place.)
         expect(demandResult({ ...createDemand(), sources: [{ ...byPlace, inputs: { "visitors:store": "525", visitors: "900", buy: "50" } }] }).expected).toBeNull();
         expect(asDemandValue({ sources: [byPlace] }).sources[0].byPlace).toBe(true);
+    });
+});
+
+describe("the online shop's rate filled in (owner, 2026-12-28 14:36 UTC+2, \"Yes\": 2%, explained in the \"i\", the founder changes it)", () => {
+    const channels = [
+        { id: "shop", category: "Website", name: "Online Store" },
+        { id: "landing", category: "Website", name: "Landing Page" },
+        { id: "etsy", category: "Marketplace", name: "Etsy" },
+        { id: "studio", category: "In Person", name: "Studio / Shop" }
+    ];
+    const source = (patch: Partial<DemandSource>): DemandSource => ({ id: "a", type: "marketplace", calculate: true, estimate: "", inputs: { visitors: "900" }, basis: "", channelId: "shop", ...patch });
+    const value = (sources: DemandSource[]): DemandValue => ({ sources, recurring: false, cancel: "", channelIds: [], assumptions: "" });
+
+    it("gives a Norwich candle maker's own web shop 2%, so its 900 visitors a month sell about 18", () => {
+        const filled = withTypicalRates({ candle: value([source({})]) }, channels);
+        expect(filled.candle.sources[0].inputs.buy).toBe("2");
+        expect(demandResult(filled.candle).expected).toBe(18);
+    });
+
+    it("keeps a rate the founder typed, and leaves Etsy, a studio and a landing page empty", () => {
+        const kept = withTypicalRates({ o: value([source({ inputs: { visitors: "900", buy: "3.5" } })]) }, channels);
+        expect(kept.o.sources[0].inputs.buy).toBe("3.5");
+        for (const channelId of ["etsy", "studio", "landing"]) {
+            expect(withTypicalRates({ o: value([source({ channelId })]) }, channels).o.sources[0].inputs.buy, channelId).toBeUndefined();
+        }
+        expect(withTypicalRates({ o: value([source({ type: "funnel" })]) }, channels).o.sources[0].inputs.buy).toBeUndefined();
+    });
+
+    it("fills the web shop's place of a source by place, and leaves the studio's", () => {
+        const byPlace = source({ byPlace: true, channelIds: ["shop", "studio"], inputs: { "visitors:shop": "500", "visitors:studio": "200" } });
+        const filled = withTypicalRates({ o: value([byPlace]) }, channels).o.sources[0].inputs;
+        expect(filled["buy:shop"]).toBe("2");
+        expect(filled["buy:studio"]).toBeUndefined();
     });
 });

@@ -11,7 +11,7 @@ import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, firstMonthUnits, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { moneyFormatter, planLength, asFinancialFoundationValue, costStartDates, derivedPlanStart, firstMonthUnits, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -30,6 +30,9 @@ import type { BusinessCapabilityEditorProps } from "./types.ts";
 import { offeringShareWeights } from "../../../../framework/engine/DemandCapacity.ts";
 import { peopleASession } from "../../../../framework/engine/capability/activityHours.ts";
 import { asFinancialSustainabilityValue } from "../../../../framework/engine/financial/revenueStored.ts";
+import { eventRuns } from "../../../../framework/engine/financial/eventSales.ts";
+import { stockLines } from "../../../../framework/engine/financial/stockLine.ts";
+import { giftsOf } from "../../../../framework/engine/DemandCapacity.ts";
 
 export function useCapabilityState(props: BusinessCapabilityEditorProps) {
 
@@ -194,8 +197,10 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart);
+    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart, eventRuns(capability));
     const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation));
+    /** Each Physical product's stock line at the expected sales (S1): what Capacity & Delivery's Stock band shows. */
+    const stock = stockLines({ capability, revenuePage: rampRevenue, planStart: rampPlan.planStart, length: planLength(rampPlan), opening: openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation), gifts: giftsOf(engagementValue.demand) });
     /** Each Offering's sales in the Opening Date's month: what Make the products makes before the opening (madeCardDates). */
     const firstMonthSales = firstMonthUnits(rampRevenue, rampPlan.planStart, openingDate);
     /**
@@ -1123,6 +1128,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return billingOf(place, groupId, optionId) === "percentage" && cost.price.trim() === "" && rate !== "" ? { ...cost, price: rate } : cost;
     }
 
-    return { offeringActivityInfo, firstMonthSales, channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
+    return { stock, offeringActivityInfo, firstMonthSales, channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
 
 }

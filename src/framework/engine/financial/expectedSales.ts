@@ -15,6 +15,7 @@ import { offeringStartsById } from "../answers/EffectiveAnswers.ts";
 import { monthOrdinal } from "./period.ts";
 import { monthIndexOf } from "./CalculatedLines.ts";
 import { monthsToClose } from "../JourneySuggestions.ts";
+import { type EventRuns } from "./eventSales.ts";
 
 /* ==========================================================
    Expected sales from Sales Forecast
@@ -54,7 +55,9 @@ export function withDemand(
     /** The Opening Date (Settings, "YYYY-MM-DD"): an Offering on sale now sells from its month. */
     opening = "",
     /** The plan's first month (derivedPlanStart): where the plan starts with the business, a Sales funnel's or a tender's first sales wait the time to buy. */
-    planStart?: StrategyMonthValue
+    planStart?: StrategyMonthValue,
+    /** When the events run (eventRuns): an event's sales come in those months (S7). Without it, one run a month. */
+    runs: EventRuns = { perMonth: 1, perYear: 12 }
 ): FinancialSustainabilityValue {
     // WHEN THEY PAY HAS ONE OWNER, the Offering's O3t (owner, 2026-11-16): where it is answered, each stream's Payment Timing is its record.
     const segments = foundation === undefined ? [] : businessFoundationSegments(foundation);
@@ -116,7 +119,7 @@ export function withDemand(
         ...page,
         streams: page.streams.map(entry => {
             const stream = timed(entry);
-            const result = demand ? demandResult(demand[stream.offeringId], demand) : null;
+            const result = demand ? demandResult(demand[stream.offeringId], demand, [], runs.perYear) : null;
             if (!result || result.expected === null) {
                 return stream;
             }
@@ -125,6 +128,11 @@ export function withDemand(
             // of its first month to the level in those months; the stream's own Build-up, First Month and Months to Normal are kept, read only where it is silent.)
             if (result.monthsToNormal !== null && result.joining !== null && stream.development !== "detailed") {
                 return { ...stream, volume: numberAsText(result.expected), development: "gradual", initialVolume: numberAsText(Math.min(result.joining, result.expected)), rampMonths: String(result.monthsToNormal) };
+            }
+            // (EVENT SALES IN THEIR MONTHS (S7): what each run of an event sells, in the months it runs; with a card that runs every day, week or month, in each month.)
+            if (result.perEvent > 0 && "dated" in runs) {
+                const month = Math.round((result.expected - result.perEvent * runs.perYear / 12) * 100) / 100;
+                return { ...stream, volume: numberAsText(Math.max(0, month)), dated: runs.dated.map(run => ({ month: run.month, volume: result.perEvent * run.share })) };
             }
             return { ...stream, volume: numberAsText(result.expected) };
         })

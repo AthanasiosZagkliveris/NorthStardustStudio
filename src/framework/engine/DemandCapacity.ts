@@ -189,19 +189,22 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
 
 /**
  * TYPICAL RANGES IN A RATE'S "i" (Questions 2, rule 6; owner, 2026-11-17 00:10): only where a checked source supports them, each with its reference last, and the
- * placeholder the typical figure; no figure is ever filled in. Online shop visitors (a Visitors source through a Website channel) and the tenders won. None
- * for landing page enquiries, the funnel's buy rate, cancellations, shop footfall, marketplaces, trials or buying again.
+ * placeholder the typical figure. Online shop visitors (a Visitors source through a Website channel) and the tenders won. None for landing page enquiries,
+ * the funnel's buy rate, cancellations, shop footfall, marketplaces, trials or buying again. One rate is filled in (`fill`): the online shop's, 2%, which the
+ * founder changes when they know their own (owner, 2026-12-28 14:36 UTC+2, "Yes", for this field only). Every other figure stays empty.
  */
-const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string }[] = [
-    // (ONLINE SHOP VISITS THAT BUY (owner, 2026-12-28 11:24 UTC+2, "C - Go on"; Research 1 s2.1, when strong data is hard to find): two peer-reviewed studies
-    // of shops' own data, 2.08% (one fashion shop, 2018) and 3.02% and 3.24% (a shoe and a bed shop, February 2015), a guide with its data years. A phone
-    // visit buys less often than a computer one (Yuen, Townsend and Tsiros, 2026, 1.89% and 3.31%), a support in Questions 18 s2.6. The vendors' landing
-    // page and win-rate benchmarks (Unbounce 2024, HubSpot 2024) went: no study supports them, and those fields keep their own help.)
+export const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string; fill?: string }[] = [
+    // (ONLINE SHOP VISITS THAT BUY (owner, 2026-12-28 14:36 UTC+2, "Yes": a rate filled in, explained in the "i", the founder can change it; Research 1 s2.1,
+    // the journal rule). The Zurich survey leads: 369 shops, May to August 2022, 48% under 3% (9% under 1%, 39% at 1 to 2.9%), furniture and clothing lowest.
+    // Studies of shops' own data support it: 1.89% on phones and 3.31% on computers (Yuen, Townsend and Tsiros, 2026, 2018 to 2022), 2.08% (Requena et al.,
+    // 2018), 2.32% and 1.80% without a purchasing incentive (Fink and Graf, a shoe and a bed shop, February 2015). 2% is careful: a new shop has no
+    // returning customers yet. None of them covers the six countries clearly, so one rate holds for all, and the "i" says so.)
     {
         type: "marketplace", key: "buy", channel: channel => channel.category === "Website" && channel.name.trim() !== "Landing Page",
-        text: "Online shops in two studies turned about 2 to 3% of visits into a sale. A guide, from data of 2015 and 2018.",
-        source: "Based on: {shopperIntentPrediction}, {inStoreMarketingConversion}. Retail website design and conversion {websiteDesignConversion}.",
-        placeholder: "e.g. 2.5"
+        text: "About 2 in 100 visits end in a sale. A careful start, from studies of online shops between 2015 and 2022. Change it when you know your own.",
+        source: "Based on: a survey of 369 online shops {onlineRetailerSurvey2022}, {mobileConversionGap}, {shopperIntentPrediction}, {inStoreMarketingConversion}.",
+        placeholder: "e.g. 2",
+        fill: "2"
     },
     {
         type: "contracts", key: "win",
@@ -221,6 +224,35 @@ export function demandFieldShown(type: string, field: { key: string; help: strin
     return typical
         ? { help: [...own, typical.text, typical.source], placeholder: typical.placeholder ?? field.placeholder }
         : { help: own, placeholder: field.placeholder };
+}
+
+/**
+ * THE RATES FILLED IN (TYPICAL `fill`; owner, 2026-12-28 14:36 UTC+2): a Visitors source through the founder's own online shop, with no Buy (%) typed, takes the
+ * typical rate, read with the answers so the card and every figure show the same. A place of a source by place takes it where the place is the shop. A rate
+ * the founder typed stays.
+ */
+export function withTypicalRates(demand: Readonly<Record<string, DemandValue>>, channels: readonly { id: string; category: string; name: string }[]): Record<string, DemandValue> {
+    const filled = TYPICAL.filter(entry => entry.fill !== undefined);
+    const channelOf = (id: string) => channels.find(channel => channel.id === id);
+    const fits = (entry: (typeof TYPICAL)[number], list: readonly ({ category: string; name: string } | undefined)[]) =>
+        !entry.channel || (list.length > 0 && list.every(channel => channel !== undefined && entry.channel!(channel)));
+    return Object.fromEntries(Object.entries(demand).map(([offeringId, value]) => [offeringId, {
+        ...value,
+        sources: value.sources.map(source => {
+            const inputs = { ...source.inputs };
+            for (const entry of filled.filter(candidate => candidate.type === source.type)) {
+                if (source.byPlace) {
+                    for (const id of source.channelIds ?? [source.channelId]) {
+                        const key = placeKey(entry.key, id);
+                        if (inputs[key] === undefined && fits(entry, [channelOf(id)])) inputs[key] = entry.fill!;
+                    }
+                } else if (inputs[entry.key] === undefined && fits(entry, (source.group ? source.channelIds ?? [] : [source.channelId]).map(channelOf))) {
+                    inputs[entry.key] = entry.fill!;
+                }
+            }
+            return { ...source, inputs };
+        })
+    }]));
 }
 
 /** A Visitors figure is the Segment's own (Questions 18, section 3, P4): a place two Segments share is not counted in full twice. */
@@ -291,6 +323,28 @@ export interface DemandSource {
 
 /** A place's figure in a Visitors source by place: its key in `inputs`. */
 export const placeKey = (figure: string, channelId: string) => figure + ":" + channelId;
+
+/**
+ * THE FIGURE OF AN EVENT'S PLACE (S7): a fair, a market or a pop-up is visited each time it runs, so its place counts Visitors / Event under this key, in
+ * place of Visitors / Month; its sales come in the months its activity runs (eventRuns).
+ */
+export const EVENT_FIGURE = "event";
+
+/**
+ * THE FIGURE OF A FREE SAMPLE'S PLACE (the stock line's S8): the units given away a month, each Offering's own; the share of them who buy is its Buy (%). The
+ * gifts leave the stock with no revenue (giftsOf).
+ */
+export const GIFT_FIGURE = "given";
+
+/** EACH OFFERING'S GIFTS A MONTH (S8): its Visitors sources by place, every Free Sample place's Given Away / Month added up. */
+export function giftsOf(demand: Readonly<Record<string, DemandValue | undefined>> | undefined): Record<string, number> {
+    return Object.fromEntries(Object.entries(demand ?? {}).flatMap(([offeringId, entry]) => {
+        const given = (entry?.sources ?? []).filter(source => source.type === "marketplace" && source.byPlace === true)
+            .flatMap(source => Object.entries(source.inputs).filter(([key]) => key.startsWith(GIFT_FIGURE + ":")).map(([, text]) => readNumber(text) ?? 0))
+            .reduce((sum, value) => sum + Math.max(0, value), 0);
+        return given > 0 ? [[offeringId, given]] : [];
+    }));
+}
 
 export interface DemandValue {
     sources: DemandSource[];
@@ -442,13 +496,15 @@ interface DemandSourceResult {
     label: string;
     /** Sales (or new clients) a month from this source; null until complete. */
     expected: number | null;
+    /** Sales at each run of an event (a fair, a market, a pop-up): its places' Visitors / Event x Buy (%), counted apart from the month (S7). */
+    perEvent?: number;
     /** In words: how the figure was reached. */
     working: string;
     basis: string;
 }
 
 export interface DemandResult {
-    /** Expected sales a month, or active customers for a recurring Offering. */
+    /** Expected sales a month, or active customers for a recurring Offering; an event's sales counted at a twelfth of a year's runs. */
     expected: number | null;
     recurring: boolean;
     /** For a recurring Offering: new clients joining a month, all sources together. */
@@ -457,6 +513,11 @@ export interface DemandResult {
     monthsToNormal: number | null;
     /** Each source's part, in order. */
     sources: DemandSourceResult[];
+    /**
+     * EVENT SALES COME IN THE EVENT'S MONTH (the stock line's S7; owner's go 2026-12-28 13:47 UTC+2, "start the stock line"): what each run of an event sells,
+     * its places' Visitors / Event x Buy (%), all sources together; 0 where no event place is typed. withDemand puts it in the months its activity runs.
+     */
+    perEvent: number;
     /** In words, for Assumptions and the documents. */
     working: string;
 }
@@ -573,14 +634,30 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
                     const [stockists, orders] = [read("stockists"), read("orders")];
                     if (stockists !== null && orders !== null) {
                         const units = read("units") ?? 1;
-                        return [{ sales: stockists * orders * Math.max(1, units), words: stockists + " stockists ordering " + orders + " a month, " + Math.max(1, units) + " each" }];
+                        return [{ event: false, sales: stockists * orders * Math.max(1, units), words: stockists + " stockists ordering " + orders + " a month, " + Math.max(1, units) + " each" }];
                     }
-                    const [visitors, buy] = [read("visitors"), read("buy")];
-                    return visitors !== null && buy !== null ? [{ sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
+                    const buy = read("buy");
+                    // (An event's place (EVENT_FIGURE) counts its visitors at each run: its sales come in the months the event runs, not every month.)
+                    const [visitors, atEvent] = [read("visitors"), read(EVENT_FIGURE)];
+                    const given = read(GIFT_FIGURE);
+                    if (given !== null && buy !== null) {
+                        return [{ event: false, sales: given * Math.min(100, buy) / 100, words: given + " given away, " + round(Math.min(100, buy)) + "% of them buy" }];
+                    }
+                    if (atEvent !== null && buy !== null) {
+                        return [{ event: true, sales: atEvent * Math.min(100, buy) / 100, words: atEvent + " visitors at each event, " + round(Math.min(100, buy)) + "% buy" }];
+                    }
+                    return visitors !== null && buy !== null ? [{ event: false, sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
                 });
                 if (lines.length === 0) return done(null, "");
-                const expected = round(lines.reduce((sum, line) => sum + line.sales, 0));
-                return done(expected, lines.map(line => line.words).join(", ") + ": about " + expected + per);
+                const monthly = lines.filter(line => !line.event);
+                const events = lines.filter(line => line.event);
+                const expected = round(monthly.reduce((sum, line) => sum + line.sales, 0));
+                const perEvent = round(events.reduce((sum, line) => sum + line.sales, 0));
+                const words = [
+                    ...(monthly.length > 0 ? [monthly.map(line => line.words).join(", ") + ": about " + expected + per] : []),
+                    ...(events.length > 0 ? [events.map(line => line.words).join(", ") + ": about " + perEvent + " at each event"] : [])
+                ].join(". ");
+                return { ...done(expected, words), ...(events.length > 0 ? { perEvent } : {}) };
             }
             const [v, b] = [n("visitors"), pct("buy")];
             if (!all(v, b)) return done(null, "");
@@ -594,10 +671,16 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
 }
 
 /** What a demand entry gives: expected sales, and how they were worked out. */
-export function demandResult(demand: DemandValue | undefined, all?: Readonly<Record<string, DemandValue | undefined>>, seen: readonly DemandValue[] = []): DemandResult {
+export function demandResult(
+    demand: DemandValue | undefined,
+    all?: Readonly<Record<string, DemandValue | undefined>>,
+    seen: readonly DemandValue[] = [],
+    /** The events' runs in a year (eventRuns' perYear): an average month counts a twelfth of their sales. One where not said, a fair a year. */
+    eventsAYear = 1
+): DemandResult {
 
     const recurring = demand?.recurring === true;
-    const empty: DemandResult = { expected: null, recurring, joining: null, monthsToNormal: null, sources: [], working: "" };
+    const empty: DemandResult = { expected: null, recurring, joining: null, monthsToNormal: null, sources: [], working: "", perEvent: 0 };
     if (!demand || demand.sources.length === 0) {
         return empty;
     }
@@ -619,7 +702,7 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
         if (!other || other === demand || seen.includes(other)) {
             return null;
         }
-        const result = demandResult(other, all, [...seen, demand]);
+        const result = demandResult(other, all, [...seen, demand], eventsAYear);
         return result.recurring ? result.joining : result.expected;
     };
     const sumOf = (results: readonly DemandSourceResult[]) => {
@@ -627,7 +710,10 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
         return complete.length > 0 ? round(complete.reduce((sum, result) => sum + result.expected!, 0)) : null;
     };
     const firstResults = counted.filter(source => !isRepeat(source) && !isRecommended(source)).map(source => sourceResult(source, recurring, null, before(source)));
-    const won = sumOf(firstResults);
+    // (An event's buyers are customers won too (S7): a twelfth of a year's events joins the month's, so they recommend and come back like the rest.)
+    const eventWon = recurring ? 0 : firstResults.reduce((sum, result) => sum + (result.perEvent ?? 0), 0) * eventsAYear / 12;
+    const firstWon = sumOf(firstResults);
+    const won = firstWon === null ? null : round(firstWon + eventWon);
     const recommendedResults = counted.filter(isRecommended).map(source => sourceResult(source, recurring, won));
     const base = won === null ? null : round(won + (sumOf(recommendedResults) ?? 0));
     const byId = new Map([...firstResults, ...recommendedResults].map(result => [result.id, result]));
@@ -642,7 +728,9 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
     const sum = counts.length > 1 ? " Together about " + total + (recurring ? " new a month." : " a month.") : "";
 
     if (!recurring) {
-        return { ...empty, expected: total, sources, working: parts.join(" ") + sum };
+        // (What each run of an event sells: an average month counts a twelfth of a year's runs; withDemand puts each run's in the months the event runs.)
+        const perEvent = round(sources.reduce((all, result) => all + (result.perEvent ?? 0), 0));
+        return { ...empty, expected: round(total + perEvent * eventsAYear / 12), sources, working: parts.join(" ") + sum, perEvent };
     }
 
     // Joining and leaving balance where active = joining / cancel;
@@ -656,7 +744,7 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
     const expected = round(total / cancel);
     const months = Math.ceil(Math.log(10) / -Math.log(1 - cancel) - 1e-9);
     return {
-        expected, recurring, joining: total, monthsToNormal: months, sources,
+        expected, recurring, joining: total, monthsToNormal: months, sources, perEvent: 0,
         working: parts.join(" ") + sum + " With " + round(cancel * 100) + "% cancelling a month, they level off at about " +
             expected + " active clients, reached in about " + months + " months."
     };

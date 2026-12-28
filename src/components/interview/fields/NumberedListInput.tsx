@@ -1,4 +1,4 @@
-import { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FocusEvent, HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import TextField from "../../controls/TextField.tsx";
 import { consumeKey } from "./consumeKey.ts";
@@ -395,6 +395,25 @@ export default function NumberedListInput({
         );
     }
 
+    /** A press on the list's own ground, not on a line's words, number or buttons: the nearest line's words take it. */
+    function pressNearestLine(event: MouseEvent<HTMLDivElement>) {
+        const target = event.target as HTMLElement;
+        if (target.closest("textarea, button, input, a, [role], .numbered-list-number, .numbered-list-suggestions")) {
+            return;
+        }
+        const fields = [...event.currentTarget.querySelectorAll<HTMLTextAreaElement>("textarea.numbered-list-input")];
+        const away = (field: HTMLTextAreaElement) => {
+            const box = field.getBoundingClientRect();
+            return Math.hypot(Math.max(box.left - event.clientX, 0, event.clientX - box.right), Math.max(box.top - event.clientY, 0, event.clientY - box.bottom));
+        };
+        const nearest = fields.sort((a, b) => away(a) - away(b))[0];
+        if (!nearest || nearest.disabled) {
+            return;
+        }
+        event.preventDefault();
+        nearest.focus();
+    }
+
     const drag = useListDrag((from, to) => {
         const next = [...items];
         const origins = unmoved();
@@ -492,6 +511,10 @@ export default function NumberedListInput({
 
         <div
             ref={listRef}
+            // (A PRESS ON THE BOX'S GROUND -- its edge, the room round a line -- goes to the nearest line's words, so each line takes the press over 44px on a touch
+            // screen with the box as drawn (Design 2 s6, "A button takes the click"; owner, 2026-12-28; walk rows press-area-each).)
+            data-press-passes="textarea.numbered-list-input"
+            onMouseDown={pressNearestLine}
             className={
                 "numbered-list" +
                 /* The box clips itself to its rounded corners, which
