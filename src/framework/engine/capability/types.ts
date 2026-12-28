@@ -53,7 +53,8 @@ export const BUSINESS_EXTRAS = {
     "minimum-order": { label: "Minimum order", kind: "quantity", frequency: "per-unit" },
     "customs-duty": { label: "Customs duty", kind: "percent", frequency: "percent-cost" },
     "clearance-handling": { label: "Clearance & handling", kind: "money", frequency: "per-project" },
-    "other-duties": { label: "Other duties", kind: "percent", frequency: "percent-cost" }
+    "other-duties": { label: "Other duties", kind: "percent", frequency: "percent-cost" },
+    "sending-to-customers": { label: "Sending to customers", kind: "money", frequency: "per-unit" }
 } as const;
 
 export type BusinessExtraKey = keyof typeof BUSINESS_EXTRAS;

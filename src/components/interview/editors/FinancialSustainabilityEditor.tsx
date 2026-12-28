@@ -846,6 +846,14 @@ export default function FinancialSustainabilityEditor({
                                 "0 if free",
                                 ["What the customer pays towards delivery, per order. It is counted as revenue, shared by the " + plural(unit, 2) + " in the order."]
                             )}
+                            {moneyInput(
+                                "Free Over",
+                                what + " delivery free over an order value",
+                                stream.freeOver ?? "",
+                                (next) => changeStream(stream.id, { freeOver: next }),
+                                "Always charged",
+                                ["The order value from which delivery is free.", "An average order, the Price times Items per Order, at or above it pays no Delivery Charge."]
+                            )}
                     </div>
                     </>
                 )
