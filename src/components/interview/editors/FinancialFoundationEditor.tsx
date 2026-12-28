@@ -18,7 +18,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, openingStockInputOf, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, salesPlaceOf, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, openingStockInputOf, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, salesPlaceOf, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, loanConditions, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -1035,6 +1035,38 @@ export default function FinancialFoundationEditor({
     }
 
     /** A loan's repayment summary, and its schedule on request, under the card's grid. */
+    /*
+        THE SCHEME'S TERMS ON ITS LOAN CARD (Questions 20 s27.1): a loan named after one of the country's schemes lists each of its Loan Terms the scheme sets,
+        one a line, and says in words whether the card fits it (Design 2 s16, "Reading for everyone", items 3 and 4), in the repayment summary's panel. What the
+        application sends closes the list; who may borrow stays in Funding You Can Apply For.
+    */
+    function loanTermsCheck(source: FundingSourceValue) {
+        const found = loanConditions(source, legalEntity.organisation.country, format);
+        if (!found) {
+            return null;
+        }
+        const word = { met: "Fits", check: "Check", "not-met": "Does not fit" } as const;
+        return (
+            <div className="financial-loan-summary" data-anchor="financial-loan-terms-check">
+                <p>
+                    <InfoText text={found.scheme + " terms"}>
+                        <InfoNote label={found.scheme + " terms"} points={[
+                            "The terms the scheme sets for every loan, held against this card's Loan Terms.",
+                            "Who may borrow is in Funding You Can Apply For.",
+                            { title: "Source", source: SOURCES[found.source] }
+                        ] as InfoPoint[]} />
+                    </InfoText>
+                </p>
+                <ul className="financial-list">
+                    {found.conditions.map(condition => (
+                        <li key={condition.label}>{condition.label}: {condition.text}. <strong>{word[condition.standing]}</strong></li>
+                    ))}
+                    <li>To send: {found.send.join(", ").replace(/^./, letter => letter.toUpperCase())}</li>
+                </ul>
+            </div>
+        );
+    }
+
     function loanSummary(source: FundingSourceValue) {
 
         const loan = source.loan;
@@ -1235,7 +1267,8 @@ export default function FinancialFoundationEditor({
                     ["The share given in exchange. The Legal Entity remains where legal ownership is recorded."],
                     NUMBER_LIMITS.percent
                 ),
-                            nature === "debt" && loanSummary(source)
+                            nature === "debt" && loanSummary(source),
+                            nature === "debt" && loanTermsCheck(source)
                         ] },
                         { key: "for", title: "What It Is For", bands: [
                                         <CardBody parts={[{ note: "Purpose", ariaLabel: what + " purpose", placeholder: "What it supports", disabled: disabled, value: source.purpose, onChange: (next) => changeSource(source.id, { purpose: next }), bare: true }]} />
@@ -1339,9 +1372,11 @@ export default function FinancialFoundationEditor({
                         // (CASH RUNS OUT (owner, 2026-12-14 07:59 UTC+2, "what can I do for the last 2 warnings"): the money recorded falls short of it -- the risk tone and
                         // the shortfall beside the figure, the levers under the tiles.)
                         ...(position.gap > 0.005 ? { tone: "risk" as const } : {}),
-                        ...(cashBreakEvenUntil() || position.gap > 0.005 ? { detail: [
+                        // (LEFT OVER (the founders' capital proposal F1): once the money in hand and confirmed covers the need, what is beyond it, the gap's other side.)
+                        ...(cashBreakEvenUntil() || position.gap > 0.005 || position.surplus > 0.005 ? { detail: [
                             ...(cashBreakEvenUntil() ? ["Until " + cashBreakEvenUntil()] : []),
-                            ...(position.gap > 0.005 ? [format(position.gap) + " not covered yet"] : [])
+                            ...(position.gap > 0.005 ? [format(position.gap) + " not covered yet"] : []),
+                            ...(position.surplus > 0.005 ? [format(position.surplus) + " left over"] : [])
                         ] } : {}),
                         info: [
                             "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",

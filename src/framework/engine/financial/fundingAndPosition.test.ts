@@ -138,6 +138,24 @@ describe("financial position", () => {
 
     });
 
+    test("what is left over once the money in hand and confirmed covers the need (the Total Funding Need's detail)", () => {
+
+        const value = foundation({
+            costs: [{ ...createOwnCost("establishment"), amount: "20000", frequency: "one-time" as const }],
+            funding: [
+                { ...createFundingSource("other"), type: "existing-funds", amount: "18000", status: "received" },
+                { ...createFundingSource("external"), type: "grant", amount: "5000", status: "approved", schedule: { ...createFundingSource("external").schedule, month: month(3) } },
+                { ...createFundingSource("external"), type: "grant", amount: "8000", status: "requested" }
+            ]
+        });
+        const position = financialPosition(value, consolidateCosts(value, sources()), asLegalEntityValue(undefined), "EUR", format);
+
+        // Pending money is never counted: €18,000 in hand and €5,000 confirmed against €20,000.
+        expect(position.gap).toBe(0);
+        expect(position.surplus).toBe(3000);
+
+    });
+
     test("the operating need: running costs until revenue covers them", () => {
 
         // €1,000 a month to run; €1,500 a month of revenue from month 4.
