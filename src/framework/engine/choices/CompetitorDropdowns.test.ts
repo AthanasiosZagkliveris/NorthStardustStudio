@@ -117,7 +117,7 @@ describe("five scenarios", () => {
     });
 });
 
-describe("Lumen & Loom: Premium homeware brands, an indirect competitor", () => {
+describe("Lumen & Loom: Mill-woven designer throws, an indirect competitor", () => {
     const json = JSON.parse(lumenText) as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> };
     const segment = asBusinessFoundationValue(json.systems["3"].responses.find(response => response.sectionNumber === 1)!.value).segments[0];
     const identity = segmentIdentityOf((json.systems["1"].responses[2].value as { organisation: Parameters<typeof segmentIdentityOf>[0] }).organisation);
