@@ -192,7 +192,7 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
  * placeholder the typical figure; no figure is ever filled in. Online shop visitors (a Visitors source through a Website channel) and the tenders won. None
  * for landing page enquiries, the funnel's buy rate, cancellations, shop footfall, marketplaces, trials or buying again.
  */
-const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string }[] = [
+export const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string }[] = [
     // (ONLINE SHOP VISITS THAT BUY (owner, 2026-12-28 11:24 UTC+2, "C - Go on"; Research 1 s2.1, when strong data is hard to find): two peer-reviewed studies
     // of shops' own data, 2.08% (one fashion shop, 2018) and 3.02% and 3.24% (a shoe and a bed shop, February 2015), a guide with its data years. A phone
     // visit buys less often than a computer one (Yuen, Townsend and Tsiros, 2026, 1.89% and 3.31%), a support in Questions 18 s2.6. The vendors' landing
