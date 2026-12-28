@@ -48,7 +48,7 @@ function activityRepeats(activity: TimedActivity): boolean {
 }
 
 /** Whether an activity comes round in a steady month: a routine still running (one Completed has Ended on its day). */
-function activitySteady(activity: TimedActivity): boolean {
+export function activitySteady(activity: TimedActivity): boolean {
     return activityRepeats(activity) && !(activity.timing === "routine" && (activity.completed || activity.endsOn));
 }
 

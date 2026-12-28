@@ -168,7 +168,7 @@ export default function FinancialSustainabilityEditor({
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
-    const economics = offeringEconomicsOf(result, lines, capability);
+    const economics = offeringEconomicsOf(result, lines, capability, openingStockInputOf(foundation, openingDate, legalEntity.organisation));
 
 
     const offerings = uniqueChoices(

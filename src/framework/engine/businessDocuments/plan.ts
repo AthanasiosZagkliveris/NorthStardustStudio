@@ -1076,7 +1076,7 @@ function appendixBlocks(f: Foundation): ExportBlock[] {
  * as Cost of each Offering counts them (time-driven activity-based costing by the founders' delivery hours).
  */
 function economicsBlocks(f: Foundation): ExportBlock[] {
-    const economics = offeringEconomicsOf(f.outlook, f.lines, f.capability);
+    const economics = offeringEconomicsOf(f.outlook, f.lines, f.capability, f.openingStock);
     const rows = economics.rows.filter(row => row.price !== null);
     if (rows.length === 0) {
         return [];

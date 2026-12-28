@@ -33,7 +33,7 @@ export function organisationSessionMinimums(organizationId: string | null, busin
         const sales: Record<string, number> = {};
         f.outlook.streams.forEach(entry => { sales[entry.stream.offeringId] = (sales[entry.stream.offeringId] ?? 0) + entry.volume; });
         const people = Object.fromEntries(Object.keys(sales).map(id => [id, peopleASession(f.capability, id, sales[id])]));
-        const value = sessionMinimums(offeringEconomicsOf(f.outlook, f.lines, f.capability).rows, f.capability.delivery, people);
+        const value = sessionMinimums(offeringEconomicsOf(f.outlook, f.lines, f.capability, f.openingStock).rows, f.capability.delivery, people);
         last = { key, value };
         return value;
     } catch {

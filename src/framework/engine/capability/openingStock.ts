@@ -28,7 +28,7 @@ export function openingPlaceOf(organisation: { country: string; subdivision: str
 }
 
 /** What the opening stock reads of the capability. */
-type StockCapability = { offering: Pick<BusinessCapabilityValue["offering"], "activities" | "resources"> } & Partial<Pick<BusinessCapabilityValue, "openingHours" | "activities" | "founders" | "resources" | "taskbookChanges" | "usualStarts" | "breaks">>;
+export type StockCapability = { offering: Pick<BusinessCapabilityValue["offering"], "activities" | "resources"> } & Partial<Pick<BusinessCapabilityValue, "openingHours" | "activities" | "founders" | "resources" | "taskbookChanges" | "usualStarts" | "breaks">>;
 
 /** An ISO date's day number (days since 1970), or null where it is not a date. */
 function dayOf(iso: string): number | null {
@@ -68,6 +68,30 @@ function laidDays(capability: StockCapability, card: BusinessActivityValue, from
     }, from, to)
         .filter(block => block.activityId === card.id && !block.isBreak && !block.removed && !block.skipped && block.hours > 0)
         .map(block => ({ date: block.date, personId, hours: block.hours })));
+}
+
+/**
+ * THE HOURS THE TASKBOOK LAYS EACH PERSON, from `from` to `to` (owner, 2026-12-29 00:32 UTC+2, "calculate properly the costs"; Questions 20 s15.2): the hours
+ * of the given activities each founder or staff member works on the days the Taskbook places them -- after their leave, the public holidays, the closed days
+ * and the changes -- as laidDays counts one card's. The cost of an hour divides by these: the pay and the rent run through the weeks away.
+ */
+export function laidHoursByPerson(capability: StockCapability, activityIds: ReadonlySet<string>, from: string, to: string, place: OpeningPlace | undefined): Record<string, number> {
+    const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources?.["hr"] ?? []).flatMap(subsection => subsection.slots)];
+    const staffIds = new Set(staff.map(slot => slot.id));
+    const founders = capability.founders ?? [];
+    const activities = [...(capability.activities ?? []).flatMap(category => category.activities), ...capability.offering.activities]
+        .map(activity => withUnitLane(activity, capability.offering.resources));
+    const context: PlacingContext = { openingHours: capability.openingHours, holidays: place?.holidays ?? new Set<string>() };
+    const shared = breakTaken(capability.breaks, staffIds.size > 0) ? capability.breaks : undefined;
+    const awayOf = (id: string) => leaveDays(founders.find(founder => founder.id === id)?.datesAway ?? staff.find(slot => slot.id === id)?.datesAway);
+    const people = [...founders.map(founder => founder.id), ...staffIds];
+    return Object.fromEntries(people.map(personId => [personId, planPerson({
+        personId, activities, changes: capability.taskbookChanges ?? [], context, away: awayOf(personId),
+        usualStart: capability.usualStarts?.[personId] ?? "", breaks: staffIds.has(personId) ? place?.rule ?? null : null,
+        ...(shared ? { sharedBreak: shared } : {}), ...(staffIds.has(personId) ? { staffBreak: capability.breaks?.staff[personId] } : {})
+    }, from, to)
+        .filter(block => activityIds.has(block.activityId) && !block.isBreak && !block.removed && !block.skipped && block.hours > 0)
+        .reduce((sum, block) => sum + block.hours, 0)]));
 }
 
 /** Units of one card ready by a date: how many, and from when (the Opening Date where they are ready by it). */

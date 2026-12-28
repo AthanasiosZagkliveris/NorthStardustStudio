@@ -4,7 +4,10 @@ import { type CostLine } from "./costs.ts";
 import { offeringCosts } from "./offeringCosts.ts";
 import { type StreamAnalysis } from "./breakEven.ts";
 import { deliveryShare } from "./revenue.ts";
-import { activityHoursByOffering, peopleASession, plannedOfferings, steadyActivityHours } from "../capability/activityHours.ts";
+import { activityHoursByOffering, activitySteady, peopleASession, plannedOfferings, steadyActivityHours } from "../capability/activityHours.ts";
+import { laidHoursByPerson, type OpeningPlace, type StockCapability } from "../capability/openingStock.ts";
+import { addDays } from "../capability/activityPlacement.ts";
+import type { RevenueStreamValue } from "./revenueStored.ts";
 import { deliveryAllocation, type DeliveryValue, staffWithHours } from "../DemandCapacity.ts";
 
 /* ==========================================================
@@ -55,6 +58,18 @@ interface OfferingEconomics {
 }
 
 /**
+ * A STREAM'S SALES IN AN AVERAGE MONTH OF A YEAR (owner, 2026-12-29 00:32 UTC+2, "calculate properly the costs"; Questions 20 s15.2): its ordinary month and
+ * its event sales (`dated`, the fair's in November: S7) spread over the year's twelve months, so the throws sold at the fair share the running costs as the
+ * others do. IAS 2 para 13 takes the output "expected to be achieved on average over a number of periods or seasons". Lumen's throws: 16.88 + 24 / 12 = 18.88.
+ */
+export function salesAMonth(entry: { volume: number; stream: Pick<RevenueStreamValue, "dated"> }): number {
+    const dated = entry.stream.dated ?? [];
+    const years = new Set(dated.map(run => String(run.month.year)));
+    const events = years.size > 0 ? dated.reduce((sum, run) => sum + Math.max(0, run.volume), 0) / years.size / 12 : 0;
+    return Math.max(0, entry.volume) + events;
+}
+
+/**
  * THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2: "It would have been better to define the costs of each offering"), time-driven
  * activity-based costing with the founders' delivery hours as the one driver (Kaplan and Anderson, 2004): the running costs that serve one Offering alone are
  * its own; the rest are shared at a rate for each delivery hour AVAILABLE, so each Offering carries only the time it takes and hours left over stay free;
@@ -84,11 +99,12 @@ export function offeringEconomics(
         const hours = hoursPerSale[id] ?? null;
         const streamShare = offeringRevenue(id) > 0 ? entry.revenue / offeringRevenue(id) : 1;
         const ownMonthly = (ownOf[id] ?? 0) * streamShare;
-        const ownOfOne = entry.volume > 0 ? ownMonthly / entry.volume : 0;
+        const sales = salesAMonth(entry);
+        const ownOfOne = sales > 0 ? ownMonthly / sales : 0;
         const byHours = hours !== null && hours > 0 && rate !== null;
         const sharedOfOne = byHours
             ? hours * rate
-            : entry.volume > 0 && totalRevenue > 0 ? shared * (entry.revenue / totalRevenue) / entry.volume : 0;
+            : sales > 0 && totalRevenue > 0 ? shared * (entry.revenue / totalRevenue) / sales : 0;
         const runningOfOne = sharedOfOne + ownOfOne;
         const full = entry.variable + runningOfOne;
         return {
@@ -96,7 +112,7 @@ export function offeringEconomics(
             offeringId: id,
             price: entry.price,
             delivery: deliveryShare(entry.stream),
-            sales: entry.volume,
+            sales,
             direct: entry.variable,
             hours,
             ownMonthly,
@@ -120,14 +136,37 @@ export function offeringEconomics(
 export function offeringEconomicsOf(
     outlook: { inputs: { fixed: number; ownWear?: Record<string, number> }; streams: readonly StreamAnalysis[] },
     lines: CostLine[],
-    capability: { founders: readonly { id: string }[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] }; openingHours?: Parameters<typeof steadyActivityHours>[0]["openingHours"] }
+    capability: { founders: readonly { id: string }[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] }; openingHours?: Parameters<typeof steadyActivityHours>[0]["openingHours"] } & Partial<Omit<StockCapability, "offering" | "activities" | "founders" | "openingHours">>,
+    /** The Opening Date and its place's public holidays (openingStockInputOf): the year the founders' planned hours are counted over, after leave and holidays. */
+    opening?: { date: string; place?: OpeningPlace }
 ): OfferingEconomics {
+    // (THE HOURS WORKED, NOT THE HOURS TYPED FOR EVERY WEEK (owner, 2026-12-29 00:32 UTC+2, "calculate properly the costs"; Questions 20 s15.2): a routine's
+    // hours are typed for each of the 52 weeks, but the pay and the rent run through the weeks a founder is away. Each founder's planned hours are taken at the
+    // share of them the Taskbook lays over the second year from the Opening Date (the first at the normal level) once their leave, the public holidays and
+    // the closed days are taken out (laidHoursByPerson). Lumen's founders, 9 days of holiday and the bank holidays. Practical capacity: Kaplan and Anderson, 2004.)
+    const steadyIds = new Set([...(capability.activities ?? []).flatMap(category => category.activities), ...(capability.offering?.activities ?? [])].filter(activitySteady).map(activity => activity.id));
+    // (The share is the Taskbook's year with the leave, the public holidays and the closed days, over the same year without them: only what time away takes
+    // out, whatever else the Taskbook places or leaves listed.)
+    const ready = opening && /^\d{4}-\d{2}-\d{2}$/.test(opening.date) && capability.offering?.activities && capability.offering.resources;
+    const asStock = (founders: readonly { id: string }[], openingHours: typeof capability.openingHours) =>
+        ({ ...capability, founders, openingHours, offering: { activities: capability.offering!.activities!, resources: capability.offering!.resources! } }) as unknown as StockCapability;
+    const yearFrom = ready ? addDays(opening!.date, 365) : "";
+    const yearTo = ready ? addDays(opening!.date, 729) : "";
+    const laidAway = ready ? laidHoursByPerson(asStock(capability.founders, capability.openingHours), steadyIds, yearFrom, yearTo, opening!.place) : null;
+    const laidAll = ready ? laidHoursByPerson(
+        asStock(capability.founders.map(founder => ({ ...founder, datesAway: [] })), capability.openingHours ? { ...capability.openingHours, special: capability.openingHours.special.filter(day => !day.closed) } : undefined),
+        steadyIds, yearFrom, yearTo, opening!.place ? { ...opening!.place, holidays: new Set<string>() } : undefined) : null;
+    const shareOf: Record<string, number> = Object.fromEntries(capability.founders.map(founder => {
+        const all = laidAll?.[founder.id] ?? 0;
+        return [founder.id, laidAway && all > 0 ? Math.min(1, (laidAway[founder.id] ?? 0) / all) : 1];
+    }));
+    const worked = (personId: string, hours: number) => hours * (shareOf[personId] ?? 1);
     // (THE STAFF'S HOURS TOO (owner, 2026-12-15 11:58 UTC+2; Questions 19 s4.6): a Staff card's hours a month join the founders', and its hours a sale join
     // theirs, at the plan's normal level -- once all have started. A Partner's or Supplier's hours stay a cost of their own, on their card.)
     const staff = staffWithHours(capability);
     const teamIds = new Set([...capability.founders.map(founder => founder.id), ...staff.map(person => person.id)]);
     const salesOf: Record<string, number> = {};
-    outlook.streams.forEach(entry => { salesOf[entry.stream.offeringId] = (salesOf[entry.stream.offeringId] ?? 0) + entry.volume; });
+    outlook.streams.forEach(entry => { salesOf[entry.stream.offeringId] = (salesOf[entry.stream.offeringId] ?? 0) + salesAMonth(entry); });
     // (A session's hours shared by the people in it: the places sold over the sessions the Taskbook dates, else the average; Questions 19 s4.33.)
     const allocationOf = (offeringId: string) => deliveryAllocation(capability.delivery[offeringId], capability.offering?.activities
         ? peopleASession({ delivery: capability.delivery, offering: { activities: capability.offering.activities }, openingHours: capability.openingHours }, offeringId, salesOf[offeringId] ?? 0)
@@ -148,7 +187,7 @@ export function offeringEconomicsOf(
         : {};
     const activityOf = (id: string) => {
         const entry = activities[id];
-        return entry ? [...Object.values(entry.own), ...Object.values(entry.shared)].reduce((sum, hours) => sum + hours, 0) : 0;
+        return entry ? [...Object.entries(entry.own), ...Object.entries(entry.shared)].reduce((sum, [personId, hours]) => sum + worked(personId, hours), 0) : 0;
     };
     const hoursPerSale = Object.fromEntries(offeringIds.map(id => {
         const perSale = (deliveryOfSale[id] ?? 0) + (salesOf[id] > 0 ? activityOf(id) / salesOf[id] : 0);
@@ -162,13 +201,13 @@ export function offeringEconomicsOf(
     // Offerings no card plans, so no hour is counted twice.)
     const founderIds = new Set(capability.founders.map(founder => founder.id));
     const planned = capability.offering?.activities ? plannedOfferings({ offering: { activities: capability.offering.activities } }) : new Map<string, Set<string>>();
-    const founderDelivery = outlook.streams.reduce((sum, entry) => sum + entry.volume * Object.entries(allocationOf(entry.stream.offeringId))
+    const founderDelivery = outlook.streams.reduce((sum, entry) => sum + salesAMonth(entry) * Object.entries(allocationOf(entry.stream.offeringId))
         .filter(([personId]) => (personId === "" || founderIds.has(personId)) && !(planned.has(entry.stream.offeringId) && (personId === "" || planned.get(entry.stream.offeringId)!.has(personId))))
         .reduce((total, [, hours]) => total + hours, 0), 0);
     const steady = capability.activities && capability.offering?.activities
         ? steadyActivityHours({ activities: capability.activities, offering: { activities: capability.offering.activities }, openingHours: capability.openingHours })
         : {};
-    const founderActivities = [...founderIds].reduce((sum, id) => sum + (steady[id] ?? 0), 0);
+    const founderActivities = [...founderIds].reduce((sum, id) => sum + worked(id, steady[id] ?? 0), 0);
     const founders = founderDelivery + founderActivities;
     const staffHours = staff.reduce((sum, person) => sum + person.hours, 0);
     return offeringEconomics(outlook, lines, founders + staffHours > 0 ? founders + staffHours : null, hoursPerSale);
