@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak, measureSourcePlaces } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -2204,4 +2204,36 @@ export async function cornerLeakPlaces(page, ctx) {
         await (where === "Workbook" ? bookPages(where) : read(where));
     }
     return found;
+}
+
+export const SOURCE_PLACES = "a Customer Source's places: rows 12px apart, one line between two places, side to side";
+
+/** A Customer Source estimated by place (Design 2 s11, "Sales Forecast"; owner, 2026-12-28): on a page of its own seeded with the Lumen & Loom example, whose
+ *  Handwoven Throws come by three places, its Visitors card opened from Sales Forecast and measured by measureSourcePlaces. */
+export async function sourcePlaces(page, ctx) {
+    const where = "Business System › Sales Forecast › Handwoven Throws › Visitors";
+    if (ctx.freshPage) {
+        page = await ctx.freshPage();
+        await seedExample(page, ctx.base, readFileSync(new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), "utf8"));
+    }
+    if (!(await openPage(page, ctx.base, "Business System", "Foundation & Engagement"))) {
+        return [{ page: where, rule: SOURCE_PLACES, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const opened = await page.evaluate(async () => {
+        const wait = ms => new Promise(done => setTimeout(done, ms));
+        const press = start => [...document.querySelectorAll("button")].filter(node => node.getClientRects().length).find(node => (node.getAttribute("aria-label") ?? "").startsWith(start))?.click();
+        press("Sales Forecast");
+        await wait(900);
+        press("1. Handwoven Throws");
+        await wait(900);
+        press("Customer Source 1");
+        await wait(1200);
+        return document.querySelectorAll(".business-demand-side > .business-demand-place").length > 1;
+    });
+    if (!opened) {
+        return [{ page: where, rule: SOURCE_PLACES, detail: "no Customer Source by place" }];
+    }
+    const found = await page.evaluate(measureSourcePlaces);
+    return found.map(item => ({ page: where, ...item }));
 }
