@@ -160,7 +160,7 @@ describe("the forecast with a payment plan", () => {
 
     it("owes what is not yet paid under the plan, and the balance sheet still balances", () => {
         const forecast = run({ startDate: "2027-05-10", endDate: "2027-08-10", paymentPlan: plan("deposit-balance", [{ percent: "50" }, { percent: "50" }]) });
-        const due = row(forecast, "balanceSheet", "Payments due under payment plans")!.values;
+        const due = row(forecast, "balanceSheet", "Payments due to suppliers")!.values;
         expect(due[4]).toBe(1000);
         expect(due[6]).toBe(1000);
         expect(due[7]).toBe(0);
