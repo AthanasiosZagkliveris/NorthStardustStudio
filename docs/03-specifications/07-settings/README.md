@@ -53,6 +53,13 @@ The rates and limits the calculated lines read, held in one place (the cost mode
 
 There is no "+ Add channel" and no x: a row appears with its channel and leaves with it. Every value stays editable.
 
+**The note in an "i" beside the name** (owner, 2026-12-28 10:58 UTC+2: "Place the notes in i next to the related part"; the Assets' groups do the same). The table has no Note column. An app row's name is text, with an "i" after it that lists:
+
+- what the rate covers, one point each (`points` in the fee data, `channelFeePoints`),
+- then the source: the page it was read on and the day, as text. A provider's own page is not an accepted source to link to (Research 1, s2.1).
+
+An app row's note is the app's: it is read from the fee data on every load, so a rewritten note reaches every saved table, and Reset compares the rates only. A row the founder made keeps its name box with its note box under it, because the founder types that note.
+
 **Reset** (under the table) asks first, in the app's confirmation dialog, then gives the country's rows back as the fee data has them (a rate changed is restored, a row removed is back); the rows the user made and other countries' rows stay (`resetChannelFees`).
 
 **Who reads a row.** The match is by name, the longest name that matches winning wherever its row stands (Stripe Terminal before Stripe, Amazon KDP before Amazon, also in a table saved before the Amazon KDP row was added at its end; K1, 2026-12-23; `channelFeeRowFor`), in the Legal Entity's country; a row with no rate, or not available there, is never charged.

@@ -8,7 +8,9 @@ import { type FinancialFoundationValue } from "./stored.ts";
 import { isNonCash, type CashMonth } from "./position.ts";
 import { statusStanding } from "./lists.ts";
 import { type FinancialSustainabilityValue } from "./revenueStored.ts";
-import { sustainability } from "./breakEven.ts";
+import { streamFeeShares, sustainability } from "./breakEven.ts";
+import type { CalculatedResult } from "./CalculatedLines.ts";
+import { planLength } from "./period.ts";
 
 /* ==========================================================
    Page 5 -- the stress test
@@ -94,15 +96,24 @@ export function planCase(
     /** Percent change in every cost, founders' pay aside. */
     costs: number,
     /** Months later that customers pay. */
-    lag = 0
+    lag = 0,
+    /**
+     * The calculated lines (fees, royalties, commissions, employer costs, the equipment's wear), as Break Even counts them (owner's go 2026-12-28, error 1:
+     * "As planned" is the plan Break Even shows). A case that changes the sales or the costs moves them with it: the fees follow its revenue.
+     */
+    calculated?: CalculatedResult
 ): Omit<StressScenario, "id" | "label"> {
     const changed = withWhatIf(page, change, foundation.planStart);
+    const moves = change.price !== 0 || change.volume !== 0 || change.delay !== 0 || costs !== 0;
     const result = sustainability(
         lag > 0 ? { ...changed, streams: changed.streams.map(stream => ({ ...stream, receiptLag: lag })) } : changed,
         foundation,
         lines.map(line => dearer(line, 1 + costs / 100)),
         legalEntity,
-        format
+        format,
+        calculated,
+        undefined,
+        calculated && moves ? { feeShares: streamFeeShares(page, foundation.planStart, planLength(foundation), calculated), costFactor: 1 + costs / 100 } : undefined
     );
     const low = result.revenueTimeline.reduce(
         (lowest, month) => month.balance < lowest.balance ? month : lowest,
@@ -122,7 +133,8 @@ export function stressTest(
     foundation: FinancialFoundationValue,
     lines: CostLine[],
     legalEntity: LegalEntityValue,
-    format: (amount: number) => string
+    format: (amount: number) => string,
+    calculated?: CalculatedResult
 ): StressTest {
 
     // The funding being sought, as if it arrived as planned.
@@ -131,7 +143,7 @@ export function stressTest(
     const scenarios = STRESS_CASES.map(test => ({
         id: test.id,
         label: test.label,
-        ...planCase(page, withSought, lines, legalEntity, format, test.change, test.costs, test.lag)
+        ...planCase(page, withSought, lines, legalEntity, format, test.change, test.costs, test.lag, calculated)
     }));
 
     return { sought, scenarios };

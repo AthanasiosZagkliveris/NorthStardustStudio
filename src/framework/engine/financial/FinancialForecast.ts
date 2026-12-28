@@ -51,6 +51,7 @@ import type { LegalEntityValue } from "../answers/AnswerUtils.ts";
 import type { CalculatedResult } from "./CalculatedLines.ts";
 import { employerPlaceOf } from "./EmployerCosts.ts";
 import { ownContributions } from "./ownContributions.ts";
+import { lossPool, lossReliefCap } from "./taxLosses.ts";
 import {
     monthlyEquivalent,
     scheduledAmount,
@@ -153,6 +154,23 @@ const FOUNDER_PAY = "resource-group-founders";
  * or sole proprietor, a partnership, or an LLC (taxed as its owners
  * unless it elects otherwise). A company pays its founders a salary.
  */
+/**
+ * The name of the business's tax on its profit, as each tax authority calls it (owner's go 2026-12-28, error 6): a company's in its country's word --
+ * Corporation Tax (HMRC; Revenue), the Corporation Income Tax Return (IRS Form 1120; CRA T2), company tax (ATO), a company's income tax (IRD) --,
+ * income tax where the owners take drawings.
+ */
+export function profitTaxName(legalEntity: LegalEntityValue): string {
+    if (ownersTakeDrawings(legalEntity.organisation.legalForm) || legalEntity.organisation.legalForm.trim() === "") {
+        return "Income tax";
+    }
+    switch (legalEntity.organisation.country.trim().toUpperCase()) {
+        case "GB": case "IE": return "Corporation tax";
+        case "US": case "CA": return "Corporation income tax";
+        case "AU": return "Company tax";
+        default: return "Income tax";
+    }
+}
+
 export function ownersTakeDrawings(legalForm: string): boolean {
     return /sole|trader|proprietor|individu|einzel|enkeltmand|toiminimi|autónomo|ατομική|microempreendedor|partnership|partnerschaft|\bLLP\b|\bLLC\b|eenmanszaak|micro-entreprise/i
         .test(legalForm);
@@ -605,29 +623,35 @@ export function financialForecast(
     const fees = cut(fundingFees);
     const profit = operating.map((amount, index) => amount + grants[index] + presales[index] - interest[index] - fees[index]);
 
-    /* Income tax, where a rate on profit is given: the rate on each
-       plan year's profit before tax, and nothing on a loss (no loss
-       is carried forward). Accrued on the year-to-date profit: each
-       month's tax is the rate on the profit so far this year, less
-       the tax already accrued, so a month or quarter that is still
-       at a loss for the year shows none, a later loss month reverses
-       some, and each year's months add up to exactly its tax; owed
-       until paid in the first month of the next plan year, and the
-       last year's still owed at the plan's end. */
+    /* The tax on profit, where a rate on profit is given: the rate on
+       each plan year's profit before tax, after the losses of the
+       earlier plan years carried forward (taxLosses.ts: all six
+       countries carry a loss forward, the United States against 80%
+       of a year's profit), and nothing on a loss. Accrued on the
+       year-to-date profit: each month's tax is the rate on the profit
+       so far this year, less the tax already accrued, so a month or
+       quarter that is still at a loss for the year shows none, a
+       later loss month reverses some, and each year's months add up
+       to exactly its tax; owed until paid in the first month of the
+       next plan year, and the last year's still owed at the plan's
+       end. */
     const taxRate = calc ? calc.incomeTaxRate : incomeTaxRate(foundation);
     const passThrough = taxRate === null && foundation.incomeTax === "pass-through";
+    const taxName = profitTaxName(legalEntity);
     const tax = profit.map(() => 0);
     const taxPaid = profit.map(() => 0);
     if (taxRate !== null) {
+        const losses = lossPool(lossReliefCap(legalEntity.organisation.country));
         for (let from = 0; from < length; from += 12) {
             let toDate = 0;
             let accrued = 0;
             for (let index = from; index < Math.min(from + 12, length); index++) {
                 toDate += profit[index];
-                const due = Math.max(0, toDate) * taxRate;
+                const due = losses.taxable(toDate) * taxRate;
                 tax[index] = due - accrued;
                 accrued = due;
             }
+            losses.close(toDate);
             if (from + 12 < length) {
                 taxPaid[from + 12] = accrued;
             }
@@ -637,10 +661,10 @@ export function financialForecast(
     // "25%", "21.12%": the rate as it was typed.
     const ratePercent = taxRate === null ? "" : String(Math.round(taxRate * 10000) / 100) + "%";
     const taxRows: ForecastRow[] = taxRate !== null
-        ? [flow("Income tax", tax), { ...flow("Net profit", netProfit), total: true }]
+        ? [flow(taxName, tax), { ...flow("Net profit", netProfit), total: true }]
         : [
             // Without a rate: said, never guessed.
-            { label: "Income tax", kind: "flow", text: passThrough ? "None at business level" : "Not chosen yet", values: [] },
+            { label: taxName, kind: "flow", text: passThrough ? "None at business level" : "Not chosen yet", values: [] },
             ...(passThrough ? [{ ...flow("Net profit", profit), total: true }] : [])
         ];
 
@@ -708,7 +732,7 @@ export function financialForecast(
         flow("Opening inventory bought", negative(inventoryPurchased)),
         flow("Interest paid", negative(loanInterest)),
         flow("Funding fees paid", negative(fundingFees)),
-        flow("Income tax paid", negative(taxPaid))
+        flow(taxName + " paid", negative(taxPaid))
     ].filter(row => some(row.values) || row.label === "Receipts from customers");
     const investingRows = [
         flow("Purchase of equipment", negative(assetsBought)),
@@ -827,7 +851,7 @@ export function financialForecast(
     const currentLiabilities = group("Current liabilities", [
         { label: "Cash shortfall (unfunded)", values: shortfall, opening: openingShortfall },
         { label: "Loans: due within 12 months", values: loansCurrent, opening: openingLoansCurrent },
-        { label: "Income tax payable", values: taxOwed, opening: 0 },
+        { label: taxName + " payable", values: taxOwed, opening: 0 },
         { label: "Payments due under payment plans", values: paymentsDue, opening: 0 }
     ], "Total current liabilities");
     const nonCurrentLiabilities = group("Non-current liabilities", [
@@ -901,9 +925,10 @@ export function financialForecast(
             "Cash below zero is shown as a current liability, Cash shortfall (unfunded): money the plan still has to find.",
             "The part of a loan repaid within the next 12 months is a current liability. The rest is non-current.",
             ...(taxRate !== null
-                ? ["Income tax is estimated at a flat " + ratePercent + " of each plan year's profit before tax: none on a loss, and no loss carried forward to a later year. " +
-                    "It is accrued month by month on the profit so far that year, so a month or quarter still at a loss for the year shows none and a later loss month reverses some. It is a current liability (Income tax payable) until paid, and is paid in the first month of the following plan year. The final plan year's tax is still owed at the plan's end.",
-                "Break even, runway and the funding gap on Financials are before income tax.",
+                ? [taxName + " is estimated at a flat " + ratePercent + " of each plan year's profit before tax: none on a loss, and a loss is carried forward against the later years' profits" +
+                    (lossReliefCap(legalEntity.organisation.country) < 1 ? ", up to 80% of a year's profit (IRS)" : "") + ". " +
+                    "It is accrued month by month on the profit so far that year, so a month or quarter still at a loss for the year shows none and a later loss month reverses some. It is a current liability (" + taxName + " payable) until paid, and is paid in the first month of the following plan year. The final plan year's tax is still owed at the plan's end.",
+                "Break even, runway and the funding gap on Financials are before " + taxName.toLowerCase() + ".",
                 "VAT or sales tax is not estimated. " +
                     "There are no trade payables: every cost is taken as paid when due, as no supplier payment terms are recorded."]
                 : passThrough

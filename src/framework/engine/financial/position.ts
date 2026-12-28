@@ -11,6 +11,7 @@ import { type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { moneyFormatter } from "./presenting.ts";
 import { breakEvenInputs } from "./breakEven.ts";
 import { streamRevenue, streamVariableCost, streamVolumes } from "./revenue.ts";
+import type { CalculatedResult } from "./CalculatedLines.ts";
 
 /* ==========================================================
    Page 4 -- the financial position
@@ -451,7 +452,9 @@ export function fundingNeeds(
     format: (amount: number) => string = moneyFormatter("")
     ,
     /** With an Opening Date: the cash to raise before it, which the Establishment need is. */
-    launch?: LaunchNeed
+    launch?: LaunchNeed,
+    /** The calculated lines: the fees, royalties and commissions, the employer costs, and the materials the opening stock already holds. */
+    calculated?: CalculatedResult
 ): CalculatedNeed[] {
 
     const start = value.planStart;
@@ -505,6 +508,16 @@ export function fundingNeeds(
 
     const streams = revenuePage?.streams ?? [];
     const { inflow: received, outflow: variableOut } = revenueFlows(value, lines, funding, revenuePage);
+    // (EVERY COST THE FORECAST PAYS (owner's go 2026-12-28, error 2; Questions 20 s1): the fees, royalties and commissions with the costs of sales; the
+    // employer costs with the running costs; and the materials drawn from the opening stock taken off the costs of sales, as that stock is in the
+    // Establishment need already, so it is never counted twice.)
+    if (calculated) {
+        for (let index = 0; index < MODEL_MONTHS; index++) {
+            const fees = calculated.percentageLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0);
+            variableOut[index] = Math.max(0, variableOut[index] - (calculated.inventory.covered[index] ?? 0)) + fees;
+            outflow[index] += (calculated.onCosts.values[index] ?? 0) + (calculated.employeeInsurance.values[index] ?? 0);
+        }
+    }
 
     /*
         THE FIRST YEAR, MONTH BY MONTH: what goes out to keep running,
@@ -618,10 +631,18 @@ function revenueFlows(
     value: FinancialFoundationValue,
     lines: CostLine[],
     funding: FundingSourceValue[],
-    revenuePage?: FinancialSustainabilityValue
+    revenuePage?: FinancialSustainabilityValue,
+    /** Given: the fees, royalties and commissions and the employer costs go out too, as the forecast pays them (owner's go 2026-12-28, errors 1 and 2). */
+    calculated?: CalculatedResult
 ): { inflow: number[]; outflow: number[] } {
     const inflow = new Array<number>(MODEL_MONTHS).fill(0);
     const outflow = new Array<number>(MODEL_MONTHS).fill(0);
+    if (calculated) {
+        for (let index = 0; index < MODEL_MONTHS; index++) {
+            outflow[index] += calculated.percentageLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0) +
+                (calculated.onCosts.values[index] ?? 0) + (calculated.employeeInsurance.values[index] ?? 0);
+        }
+    }
     const streams = revenuePage?.streams ?? [];
     if (streams.length > 0) {
         const inputs = breakEvenInputs(value, lines, funding);
@@ -651,7 +672,9 @@ export function financialPosition(
     /** Sustainability's page: the revenue the operating need is net of. */
     revenuePage?: FinancialSustainabilityValue,
     /** With an Opening Date: the cash to raise before it. */
-    launch?: LaunchNeed
+    launch?: LaunchNeed,
+    /** The calculated lines, which the Funding Need counts (fundingNeeds). */
+    calculated?: CalculatedResult
 ): FinancialPosition {
 
     const start = value.planStart;
@@ -665,7 +688,7 @@ export function financialPosition(
         .filter(entry => isNonCash(entry.source))
         .reduce((sum, entry) => sum + entry.standing.total, 0);
 
-    const needs = fundingNeeds(value, lines, legalEntity, revenuePage, format, launch);
+    const needs = fundingNeeds(value, lines, legalEntity, revenuePage, format, launch, calculated);
     const need = needs.reduce((sum, entry) => sum + entry.amount, 0);
     // In hand: what has arrived, less what was already spent before the plan.
     const availableNow = standings.reduce((sum, entry) => sum + entry.standing.received, 0) -
@@ -680,7 +703,7 @@ export function financialPosition(
 
     const withRevenue = (revenuePage?.streams.length ?? 0) > 0;
     const { timeline } = cashTimeline(value, lines, funding,
-        withRevenue ? revenueFlows(value, lines, funding, revenuePage) : undefined);
+        withRevenue ? revenueFlows(value, lines, funding, revenuePage, calculated) : undefined);
     const runwayMonths = runwayOf(timeline);
 
     /*
@@ -705,7 +728,7 @@ export function financialPosition(
             const asConfirmed = funding.map(source =>
                 statusStanding(source.status || "planned") === "confirmed" ? source : { ...source, status: "approved" as const });
             const withSought = cashTimeline(value, lines, asConfirmed,
-                withRevenue ? revenueFlows(value, lines, asConfirmed, revenuePage) : undefined).timeline;
+                withRevenue ? revenueFlows(value, lines, asConfirmed, revenuePage, calculated) : undefined).timeline;
             const low = lowestOf(withSought);
             return { amount: pending, shortfall: Math.max(0, -low.balance), lowestLabel: low.label };
         })()
