@@ -3096,11 +3096,12 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (11)
+#### stockLine.test.ts (12)
 
-- **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (6)
+- **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (7)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
-  - Lumen: 16 throws ready at the opening; in the first year more are made than the expected sales take, so the stock grows
+  - Lumen: 16 throws ready at the opening; in the first year about as many are made as the expected sales take, so the stock holds no warning
+  - more are made than the sales take every month: the stock grows, and it says so
   - Quillfield makes nothing, so it has no stock line
   - the sales need more than the stock holds: it runs out, and says in which month
   - making as much as the sales take gives no warning
@@ -3304,7 +3305,7 @@ The documents built from the answers, the Review, and the export: every printed 
 #### ReviewItems.test.ts (25)
 
 - **the Review page's items** (21)
-  - Lumen's throws: the stock grows, so the second look says so and opens the Offering's Delivery (Questions 19 s4.34)
+  - the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed and Quillfield have none (Questions 19 s4.34)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing

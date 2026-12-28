@@ -197,8 +197,8 @@ describe("each figure says what it counts", () => {
     test("the Funding Request gives each use of funds its share, and the milestones the money reaches (Lumen)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
-        expect(documents).toMatch(/^\| Establishment \| £14,327 \| 32% \| Before Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Total \| £45,101 \| 100% \|/m);
+        expect(documents).toMatch(/^\| Establishment \| £14,327 \| 33% \| Before Apr 2025 \|/m);
+        expect(documents).toMatch(/^\| Total \| £42,775 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
         expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
     });
@@ -232,10 +232,10 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
-        expect(part).toMatch(/^\| Funding need \| £45,101 \|/m);
+        expect(part).toMatch(/^\| Funding need \| £42,775 \|/m);
         expect(part).toMatch(/^\| Available or confirmed \| £43,000 \|/m);
         expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
-        expect(documents).toContain("- Funding need: £45,101");
+        expect(documents).toContain("- Funding need: £42,775");
     });
 
 
@@ -285,8 +285,8 @@ describe("each figure says what it counts", () => {
         expect(plan).toContain("- Liability insurance: £431 annually");
         expect(plan).toMatch(/^\| 1\.1\.1 Receive the funding \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
-        expect(plan).toContain("- The cash stays above zero with sales up to 2% lower.");
-        expect(plan).toContain("- Or with costs up to 3% higher.");
+        expect(plan).toContain("- The cash stays above zero with sales up to 1% lower.");
+        expect(plan).toContain("- Or with costs up to 1% higher.");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
 
