@@ -123,8 +123,11 @@ export const OFFERING_ACTIVITIES: readonly OfferingActivity[] = [
     },
     {
         id: "suppliers", name: "Find suppliers & agree terms", place: STARTUP, timing: "one-off", startsOn: "before",
-        makes: offering => physical(offering) || (service(offering) && first(offering.answers, "o35") === "other"),
-        work: offering => service(offering) ? "Compare contractors, agree prices and terms, and approve a first job."
+        // (Also a Service with materials (owner's go 2026-12-28, S3 of the delivery and supplier terms proposal): its materials' suppliers are found before
+        // its Suppliers & stock starts.)
+        makes: offering => physical(offering) || (service(offering) && (first(offering.answers, "o35") === "other" || offering.materials === true)),
+        work: offering => service(offering) && first(offering.answers, "o35") === "other" ? "Compare contractors, agree prices and terms, and approve a first job."
+            : service(offering) ? "Compare the suppliers of your materials, agree prices and terms, and approve a first order."
             : youMake(offering) ? "Compare the suppliers of your materials, agree prices and terms, and approve a sample or a first order."
             : "Compare makers, suppliers or contractors, agree prices and terms, and approve a sample or a first order."
     },

@@ -361,7 +361,7 @@ describe("the Activity card's rows", () => {
         return topDialog().querySelector(".business-capability-activity") as HTMLElement;
     }
 
-    it("sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left", () => {
+    it("sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; no Completed tick (owner, 2026-12-28)", () => {
         const card = open();
         const row = card.querySelector(".business-capability-performer")!;
         expect([...row.children].map(child => [...child.classList].find(name => name !== "interview-input" && name !== "number-cell" && name !== "hours-cell"))).toEqual(["option-picker", "business-capability-performer-hours", "business-link-symbol", "plus-box"]);
@@ -375,9 +375,8 @@ describe("the Activity card's rows", () => {
         expect(css).toMatch(/\.card-box-open \.business-capability-performer > :is\(\.plus-box, \.strategy-box-remove, \.business-capability-performer-slot\) \{[^}]*--plus-size: 32px;[^}]*width: 32px;/);
         expect(css).toMatch(/\.card-box-open \.business-capability-performer > :is\(\.strategy-box-remove, \.business-capability-performer-slot\) \{[^}]*height: 32px;/);
         expect(css).toMatch(/\.card-box-open \.business-capability-performer > \.option-picker \{[^}]*flex: 1 1 auto;/);
-        expect(css).toMatch(/\.business-capability-activity \.business-capability-done \{[^}]*align-self: flex-start;/);
-        // Completed is the card's last row, outside the frozen fields.
-        expect(card.lastElementChild!.classList.contains("business-capability-done")).toBe(true);
+        // (An activity is Completed by its End date: no tick of its own.)
+        expect(within(card).queryByRole("checkbox", { name: "Activity 1 completed" })).toBeNull();
     });
 
     it("adds a performer's row with the +, repeating the dropdown and the x's column with an x; the + stays on the first row", () => {
@@ -397,7 +396,7 @@ describe("the Activity card's rows", () => {
 
 describe("a finished activity is frozen", () => {
 
-    it("puts every field in a disabled fieldset and leaves the Completed tick outside it", () => {
+    it("puts every field in a disabled fieldset and leaves its End date outside it, the one thing that can still change", () => {
         const base = asBusinessCapabilityValue(undefined);
         render(<Harness initial={{ ...base, activities: [{ id: "operational", name: "", activities: [{ ...createBusinessActivity(), name: "Done one", completed: true, performerIds: ["f1"] }] }] }} />);
         fireEvent.click(within(tileButton("Completed").parentElement!).getByRole("button", { name: "Done one" }));
@@ -407,7 +406,7 @@ describe("a finished activity is frozen", () => {
         expect(frozen.contains(card.querySelector("textarea.card-name-input"))).toBe(true);
         expect(frozen.contains(card.querySelector(".strategy-box-remove"))).toBe(true);
         expect(frozen.contains(card.querySelector(".plus-box"))).toBe(true);
-        const done = screen.getByRole("checkbox", { name: "Activity 1 completed" });
+        const done = screen.getByRole("textbox", { name: "Activity 1 end date" });
         expect(frozen.contains(done)).toBe(false);
         expect((done as HTMLInputElement).disabled).toBe(false);
         expect(css).toMatch(/\.business-capability-frozen \{[^}]*display: contents;/);

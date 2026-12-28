@@ -30,10 +30,10 @@ describe("the one card order: fields, the Description, the tick-box link lists, 
         }
     });
 
-    it("puts an Activity's Completed tick at the very end, after its Description and its links", () => {
+    it("puts a completed Activity's End date (its state, the one field it keeps) at the very end, after its Description and its links", () => {
         const text = capabilitySource();
         const links = text.indexOf("\"Activity \" + number + \" linked Offerings\"");
-        const completed = text.indexOf("\"Activity \" + number + \" completed\"");
+        const completed = text.lastIndexOf("\"Activity \" + number + \" end date\"");
         const description = text.indexOf("\"Activity \" + number + \" description\"");
         expect(description).toBeGreaterThan(0);
         expect(links).toBeGreaterThan(description);
