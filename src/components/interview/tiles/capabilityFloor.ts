@@ -86,6 +86,9 @@ export interface FloorRow {
     links: FloorLink[];
     /** Its dates, the first line of its tile ("01/10/2026 - 05/11/2026"). */
     dates?: string;
+    /** WHO PAYS IT, where the card is paid through someone else and so has no cost of its own (a Partners & Suppliers status, a space's Rent): that partner's or
+     * supplier's name, the tile's "Through Hackney Wick Maker Yard" line (owner, 2026-12-28: "B - Go on"); absent elsewhere. */
+    through?: string;
     /** An activity's Frequency and hours, the second line of its tile ("Weekly, 3 hours"; activityRhythmText); "" or absent elsewhere. */
     rhythm?: string;
     /** Its start date (an ISO date), for the date orders; "" or absent where it has none. */
@@ -251,6 +254,10 @@ export function floorRows(
         ...(slot.extraStatuses ?? []).filter(row => row.status === "partners-suppliers").map(row => row.providerId)
     ].filter(id => id.length > 0 && partners.has(id)))];
 
+    /** The partner or supplier a card is paid through: its status's own (Partners & Suppliers, a space's Rent), never one of a further status row. */
+    const throughOf = (status: string, providerId: string): { through?: string } =>
+        usesSupplier(status) && providerId && partners.has(providerId) ? { through: partners.get(providerId)!.partner.name.trim() || "Unnamed" } : {};
+
     resources.forEach(({ slot, path, groupId }) => {
         const links: FloorLink[] = [];
         chosenBy(slot).forEach(made => addTo(links, { id: made.id, name: made.name.trim() || "Unnamed Activity", type: "activity" }));
@@ -266,6 +273,7 @@ export function floorRows(
             id: slot.id, kind: "resource", name: slot.name.trim() || "Unnamed Resource", path,
             status: slot.status, statusLabel: statusLabel(slot.status),
             ...(isCostingStatus(slot.status) ? cost(slot.cost, slot.quantity, isPurchaseGroup(groupId)) : { frequency: "", frequencyLabel: "", amount: null }),
+            ...throughOf(slot.status, slot.providerId),
             links
         });
     });
@@ -344,6 +352,7 @@ export function floorRows(
         path: [INFRASTRUCTURE, "Workspace", "Premises"],
         status: workspace.status, statusLabel: statusLabel(workspace.status),
         ...(isCostingStatus(workspace.status) ? cost(workspace.cost) : { frequency: "", frequencyLabel: "", amount: null }),
+        ...throughOf(workspace.status, workspace.providerId),
         links: [
             ...spaces.filter(slot => slot.id === workspace.id).flatMap(chosenBy).map(made => ({ id: made.id, name: made.name.trim() || "Unnamed Activity", type: "activity" as const })),
             ...(workspace.status === "rent" && workspace.providerId && partners.has(workspace.providerId)
@@ -415,8 +424,9 @@ export function floorRows(
 }
 
 /**
- * The lines a card tile lists under its name (owner, 2026-12-17: "Just keep the date and the costs"): its dates and its cost, the information alone. Where it
- * belongs, its status and its warranty are on the card and in the Inventory's table, never on the tile.
+ * The lines a card tile lists under its name (owner, 2026-12-17: "Just keep the date and the costs"): its dates and its cost, the information alone. A card paid
+ * through someone else, with no cost of its own, says who in the cost's place: "Through <partner or supplier>" (owner, 2026-12-28). Where it belongs, its
+ * status and its warranty are on the card and in the Inventory's table, never on the tile.
  */
 export function tileLines(row: FloorRow, format: (amount: number) => string = String, organisationCurrency = ""): string[] {
     // (The price in bold. A share of revenue is a percentage, never money; a cost in another currency says its own code, as the table does.)
@@ -426,11 +436,12 @@ export function tileLines(row: FloorRow, format: (amount: number) => string = St
     return [
         ...(row.dates ? [row.dates] : []),
         ...(row.rhythm ? [row.rhythm] : []),
-        ...(cost ? [cost] : [])
+        ...(cost ? [cost] : []),
+        ...(!cost && row.through ? ["Through " + row.through] : [])
     ];
 }
 
-/** The marks of a tile's lines: the dates and an activity's rhythm are plain information (no bullet); the cost keeps its bullet. */
+/** The marks of a tile's lines: the dates and an activity's rhythm are plain information (no bullet); the cost, or the "Through" line in its place, keeps its bullet. */
 export function tileMarks(row: FloorRow, lines: readonly string[]): ({ plain: true } | { bullet: true })[] {
     const plain = (row.dates ? 1 : 0) + (row.rhythm ? 1 : 0);
     return lines.map((_line, at) => at < plain ? { plain: true } : { bullet: true });
