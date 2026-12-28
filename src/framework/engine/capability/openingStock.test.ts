@@ -38,8 +38,8 @@ describe("the opening stock from the Taskbook's hours", () => {
         const card = make("2025-02-03", { aoife: "32", cian: "18" }, "10", { aoife: week("aoife", "6.4"), cian: week("cian", "3.6") });
         const capability = business(card, loom("2"), "10");
         const place = { holidays: new Set(["2025-02-03"]), rule: null };
-        // (Before: each founder's whole bags a week, 3 and 1, spread over the days; the holiday unseen.)
-        expect(madeBeforeOpening(card, capability.offering.resources[0], "2025-03-01", 0, capability.openingHours)).toBe(14);
+        // (Before: the card's steady 5 bags a week spread over the days, the holiday unseen.)
+        expect(madeBeforeOpening(card, capability.offering.resources[0], "2025-03-01", 0, capability.openingHours)).toBe(18);
         expect(openingStock(capability, new Set(["made"]), "2025-03-01", place)).toEqual({ made: 19 });
     });
 

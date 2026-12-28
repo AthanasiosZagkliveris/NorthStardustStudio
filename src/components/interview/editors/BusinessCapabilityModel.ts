@@ -69,7 +69,7 @@ export const ACTIVITY_RESOURCES_HELP = ["Activities do not record costs directly
  * THE PRODUCTION SECTION'S "i" (owner, 2026-12-20 03:58 UTC+2, "i where it is necessary"): its purpose, the Rate's meaning, and what the inputs carry.
  */
 export const PRODUCTION_HELP = [
-    "The Unit that makes this Offering, its hours and what each unit uses: what the card makes follows from them, whole runs only.",
+    "The Unit that makes this Offering, its hours and what each unit uses: what the card makes follows from them. A machine makes whole runs, and work by hand carries over to the next period.",
     "Loading, unloading and finishing are their own activity cards."
 ];
 export const PRODUCTION_UNIT_HELP = [
