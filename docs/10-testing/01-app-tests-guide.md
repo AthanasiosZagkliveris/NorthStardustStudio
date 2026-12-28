@@ -3659,7 +3659,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/
 
-#### GlobalSettings.test.ts (21)
+#### GlobalSettings.test.ts (24)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -3688,6 +3688,10 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - is the region of the language
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
+- **an app fee's note in an "i" beside its name (owner, 2026-12-28 10:58 UTC+2: "Place the notes in i next to the related part")** (3)
+  - lists what a Cardiff potter's Etsy rate covers one point each, then the page and the day it was checked
+  - shows a row the founder made, a Leeds bakery's own courier, as its typed note
+  - gives a saved app row today's note on every load, so its Reset compares only the rates
 
 #### Search.test.ts (7)
 
