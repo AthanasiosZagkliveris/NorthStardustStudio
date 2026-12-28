@@ -312,7 +312,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 |---|---|---|---|---|---|
 | External | tile dialog | 10 | 3 | 208 | Non-repayable: Grants, subsidies and awards: nothing to repay, though often with conditions. Equity: Investment in exchange for a share of ownership. Debt: Loan... |
 | Fees ($) | floating card | 5 | 1 | 117 | What the lender charges to set up the loan, paid when the money arrives. It is a finance cost in the profit and loss. |
-| Founders' Capital | tile dialog | 5 | 1 | 98 | Each founder's capital, as written on Founders & Ownership: the business's first internal funding. |
+| Founders' Capital | tile dialog | 16 | 3 | 368 | The money the founders put into the business themselves. It is in hand from the plan's first month and pays the costs like any other money: none is set aside. I... |
 | Funding | tile dialog | 19 | 5 | 370 | Identify where the money will come from. Capital: Money contributed to the organisation, particularly by founders or investors. Funding: Financial resources pro... |
 | Loan repayment | floating card | 15 | 3 | 287 | Formula: Payment = P × r ÷ (1 − (1 + r)^−n) (annuity). Equal-principal: P ÷ n plus interest A fixed payment that covers interest and repays the loan over n peri... |
 | Loan repayments | tile dialog | 25 | 5 | 493 | A lender checks that the business's own cash can repay the loan. This counts a year at a time from the break even month: the year's revenue, less its costs, aga... |
@@ -320,7 +320,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Other | tile dialog | 6 | 1 | 123 | Reward crowdfunding, friends & family, in-kind contributions, funds your organisation already holds and other arrangements. |
 | Regulation Crowdfunding | tile dialog | 19 | 6 | 310 | Up to $5 million a year from the public. A business that sells shares or other securities. Through an SEC registered funding portal or broker dealer. To apply: ... |
 | Repayment Method | floating card | 10 | 2 | 208 | Equal payments: The same payment every time. The interest part shrinks as the loan is repaid. Equal principal: The same amount of principal every time, plus tha... |
-| SBA Microloan | tile dialog | 15 | 4 | 230 | Loan up to $50,000, repaid within 7 years. A small business run for profit, through an SBA approved lender near it. The app cannot tell, so check: An SBA approv... |
+| SBA Microloan | tile dialog | 15 | 4 | 230 | Loan up to $50,000, repaid within 6 years. A small business run for profit, through an SBA approved lender near it. The app cannot tell, so check: An SBA approv... |
 | Status | floating card | 23 | 7 | 448 | Planned: Identified, waiting to be pursued. Preparing: An application or proposal is being prepared. Requested / Applied: Asked for. No answer yet. Approved / A... |
 | Total Funding Need | tile dialog | 15 | 4 | 267 | The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches. Establishment: $9,456, By Feb 2027. O... |
 

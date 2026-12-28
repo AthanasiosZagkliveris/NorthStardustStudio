@@ -1394,19 +1394,21 @@
   {
    "label": "Founders' Capital",
    "place": "tile dialog",
-   "text": "Each founder's capital, as written on Founders & Ownership: the business's first internal funding.",
+   "text": "The money the founders put into the business themselves. It is in hand from the plan's first month and pays the costs like any other money: none is set aside.\nIt is the owners' share of the business: no repayments, no interest, never revenue.\nIt pays towards the Total Funding Need and makes the cash last longer. The break even stays where the sales and costs set it.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Each founder's capital, as written on Founders & Ownership: the business's first internal funding."
+      "The money the founders put into the business themselves. It is in hand from the plan's first month and pays the costs like any other money: none is set aside.",
+      "It is the owners' share of the business: no repayments, no interest, never revenue.",
+      "It pays towards the Total Funding Need and makes the cash last longer. The break even stays where the sales and costs set it."
      ]
     }
    ],
-   "lines": 5,
-   "points": 1,
+   "lines": 16,
+   "points": 3,
    "w": 360,
-   "chars": 98,
+   "chars": 368,
    "scenes": [
     "Business System / Financials / tile financial-funding",
     "Business System / Financials / tile financial-funding / card 1"
@@ -1494,12 +1496,12 @@
   {
    "label": "SBA Microloan",
    "place": "tile dialog",
-   "text": "Loan up to $50,000, repaid within 7 years.\nA small business run for profit, through an SBA approved lender near it.\nThe app cannot tell, so check: An SBA approved lender near you.\nSource: (U.S. Small Business Administration, n.d.)",
+   "text": "Loan up to $50,000, repaid within 6 years.\nA small business run for profit, through an SBA approved lender near it.\nThe app cannot tell, so check: An SBA approved lender near you.\nSource: (U.S. Small Business Administration, n.d.)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Loan up to $50,000, repaid within 7 years.",
+      "Loan up to $50,000, repaid within 6 years.",
       "A small business run for profit, through an SBA approved lender near it.",
       "The app cannot tell, so check: An SBA approved lender near you."
      ]
