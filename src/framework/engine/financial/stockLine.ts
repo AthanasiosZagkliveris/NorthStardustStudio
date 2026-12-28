@@ -11,7 +11,7 @@ import { streamVolumes } from "./revenue.ts";
 import type { FinancialSustainabilityValue } from "./revenueStored.ts";
 
 /** One month of an Offering's stock, in units. */
-export interface StockMonth {
+interface StockMonth {
     start: number;
     made: number;
     /** What the month sells: the expected sales, never more than the stock it has. */
@@ -33,7 +33,7 @@ export interface OfferingStockLine {
     months: StockMonth[];
 }
 
-export interface StockLineInput {
+interface StockLineInput {
     capability: BusinessCapabilityValue;
     /** The revenue page as withDemand gives it: each Offering's expected sales. */
     revenuePage: FinancialSustainabilityValue;
@@ -187,7 +187,7 @@ export function stockMonthWords(planStart: StrategyMonthValue, index: number): s
 }
 
 /** An Offering's first year of stock, from its opening month: the sum the Capacity & Delivery card and the Business Plan show. */
-export interface StockYear {
+interface StockYear {
     opening: number;
     made: number;
     sold: number;

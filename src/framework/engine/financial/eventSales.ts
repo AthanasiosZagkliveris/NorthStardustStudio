@@ -8,7 +8,7 @@ import { ACTIVITY_FREQUENCIES, type BusinessActivityValue } from "../capability/
 import { channelActivityOf } from "../channels/channelActivities.ts";
 
 /** The card the channels make for markets, fairs and events. */
-export const EVENT_ACTIVITY = "A5";
+const EVENT_ACTIVITY = "A5";
 
 /** Whether a channel's customers come at an event: an In Person subchannel that stands under the events card (a stall, a fair, a pop-up). */
 export function isEventChannel(channel: { category: string; name: string }): boolean {

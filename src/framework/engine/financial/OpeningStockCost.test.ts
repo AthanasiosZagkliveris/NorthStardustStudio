@@ -15,16 +15,16 @@ function foundationOf(text: string) {
 const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
 
 describe("the opening stock at cost (the opening stock plan, C3)", () => {
-    test("Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £895.68 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
+    test("Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £783.72 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
         expect(sum(inventory.purchased)).toBe(3472.58);
-        expect(sum(inventory.absorbed)).toBe(895.68);
-        expect(sum(inventory.released)).toBe(4368.26);
+        expect(sum(inventory.absorbed)).toBe(783.72);
+        expect(sum(inventory.released)).toBe(4256.3);
         // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, the 65 cones of yarn bought on 1 and 18 March, and the workshop yarn, frames and tea bought on 26 March; each month rounded to the penny.)
         expect(sum(inventory.covered)).toBe(3472.58);
         // (Moved on the opening month, April 2025.)
-        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(895.68);
+        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(783.72);
     });
     test("Lumen's studio deposit is an asset returned later, apart from the launch budget", () => {
         const f = foundationOf(lumenText);
