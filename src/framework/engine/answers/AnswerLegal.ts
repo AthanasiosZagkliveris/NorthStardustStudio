@@ -8,7 +8,7 @@ import { asText, randomId } from "./Readers.ts";
 import { todayIsoDate } from "./AnswerProcess.ts";
 import { isoDateText } from "./AnswerBusinessCapability.ts";
 import { AUDIENCE_IDS, BUYER_CATEGORY_KEYS, DIFFERENTIATION_IDS, MODEL_IDS, OUTCOME_IDS, PURPOSE_IDS, USER_OUTCOME_IDS, endUserFrom, userOutcomeFrom } from "../PositioningIds.ts";
-import { requirementTypeOf, withOneFeePerCard } from "../legal/RegistrationCards.ts";
+import { registrationCardMissing, registrationCards, registrationNamesOf, requirementTypeOf, withOneFeePerCard } from "../legal/RegistrationCards.ts";
 
 /* ==========================================================
    Legal Entity (see AnswerType.LegalEntity)
@@ -661,6 +661,11 @@ export function legalEntitySectionsEmpty(value: unknown): boolean[] {
         (entity.tax.consumptionTaxStatus === "yes" &&
             entity.tax.consumptionTaxNumber.trim().length === 0));
 
-    return [organisationEmpty, foundersEmpty, formationEmpty, taxEmpty, false, false];
+    // (A further card -- a number, a tax registration, a requirement -- that lacks a required answer leaves Registrations & Compliance to finish, as its box
+    // flashes: Interface 4 R11. The registry's, tax number's and VAT card's answers are the formation's and the tax's above.)
+    const cardsEmpty = registrationCards(entity, registrationNamesOf(entity))
+        .some(card => (card.kind === "requirement" || card.kind === "number" || card.kind === "tax-row") && registrationCardMissing(card).length > 0);
+
+    return [organisationEmpty, foundersEmpty, formationEmpty, taxEmpty, cardsEmpty, false];
 
 }

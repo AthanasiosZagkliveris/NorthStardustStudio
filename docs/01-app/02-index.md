@@ -59,7 +59,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Early Positioning (tile) | Identity System › Definition › Early Positioning; named by the business stage (Early, Core Market, Corporate & Portfolio Positioning) | Questions 8; Questions 2, 8.2; Questions 4 |
 | Ethics | See Purpose | Questions 9 |
 | Examples | Organisations (home): Lumen & Loom Studio, Quillfield Automation | 11-ai/05-folder-plan.md |
-| Expenses (Legal Entity) | Identity System › Definition › Registrations & Expenses › Expenses | Foundation 2 |
+| Expenses (Legal Entity) | Identity System › Definition › Registrations & Compliance (each fee on its card) | Foundation 2 |
 
 ## F
 
@@ -100,7 +100,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 
 | Item | Where in the app | Described in |
 |---|---|---|
-| Legal Entity | Identity System › Definition › Founders & Ownership and Registrations & Expenses (the section draws no page of its own) | Questions 2, 8.5; Foundation 2 |
+| Legal Entity | Identity System › Definition › Founders & Ownership and Registrations & Compliance (the section draws no page of its own) | Questions 2, 8.5; Foundation 2 |
 
 ## M
 
@@ -143,7 +143,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 |---|---|---|
 | Reading mode | Header › Menu › Appearance: light, sepia, dark, auto | Foundation 1, B.2 |
 | References | Landing page › Handbook › References (an "i"'s or a Glossary citation inside an Organisation opens them): every source the app cites, as a Harvard reference list; the "i" notes cite the same references | Research 1, 2.1 and 2.2 |
-| Registrations | Identity System › Definition › Registrations & Expenses › Registrations (one dialog card: the registry's and the tax's numbers as sections, the Additional Legal Requirements as nested tiles) | Foundation 2; layout rules, 13 |
+| Registrations | Identity System › Definition › Registrations & Compliance (one card each, its fee on it) | Foundation 2; layout rules, 13 |
 | Resources | Business › 2 Infrastructure & Capability (both cards) | Section 3 |
 | Revenue | Business › 3 Financials › Financial Foundation › Revenue Streams; the Revenue Summary: Workbook › Financial Documents › Financial Plan; the Delivery Check: Workbook › Business Documents › Business Plan, Operations, Capacity | Section 4; Questions 20, section 14 |
 | Review | Header › Workbook › Review (`/review` opens it there): Still open, Worth a second look, Key dates, Missing from the documents; on the Organisations screen, every organisation, with a funnel of the Organisations | Foundation 1, C.2 |

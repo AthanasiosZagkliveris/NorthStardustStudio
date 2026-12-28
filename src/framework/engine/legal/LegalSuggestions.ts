@@ -10,7 +10,7 @@ import { organisationSafety } from "./OfferingSafety.ts";
 import { organisationOfferingFacts } from "./OfferingLines.ts";
 import { holidayPlaceOfOrganisation } from "./PublicHolidays.ts";
 import { streamRevenue } from "../financial/revenue.ts";
-import { planMonthLabel } from "../financial/period.ts";
+import { monthOrdinal, planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
 import { figureNote, figureOn, legalFigure } from "./LegalFigures.ts";
 import { SOURCES } from "../Sources.ts";
@@ -68,6 +68,65 @@ export function thresholdMonth(earned: readonly number[], threshold: number): nu
     return null;
 }
 
+/** Days after which each country asks for the registration, counted from the day the threshold is passed (Research 25 F34). */
+const REGISTER_WITHIN: Readonly<Record<string, number>> = { IE: 30, CA: 29, AU: 21, NZ: 21 };
+
+const isoOf = (ordinal: number, day = 1) => Math.floor(ordinal / 12) + "-" + String(ordinal % 12 + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+const plusDays = (iso: string, days: number) => new Date(Date.parse(iso + "T00:00:00Z") + days * 86400000).toISOString().slice(0, 10);
+const lastDay = (ordinal: number) => plusDays(isoOf(ordinal + 1), -1);
+const shortDay = (iso: string) => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+
+/**
+ * The day a consumption-tax registration is due by (Research 25 F34), from the plan's first month (`first`, a month ordinal), the turnover each month, the
+ * index of the month it passes `amount`, and the country's rule.
+ */
+export function registrationDueDay(country: string, first: number, earned: readonly number[], index: number, amount: number): string {
+    const ordinal = first + index;
+    if (country === "GB") {
+        return plusDays(lastDay(ordinal), 30);
+    }
+    if (country === "CA") {
+        const quarterStart = ordinal - (ordinal % 3);
+        const quarter = earned.slice(Math.max(0, quarterStart - first), quarterStart - first + 3).reduce((sum, value) => sum + value, 0);
+        return quarter > amount ? plusDays(isoOf(ordinal), 29) : plusDays(lastDay(quarterStart + 3), 29);
+    }
+    return plusDays(isoOf(ordinal), REGISTER_WITHIN[country] ?? 30);
+}
+
+/**
+ * THE CONSUMPTION TAX'S DAY FROM THE FORECAST (plan P6, owner 2026-12-28 22:2x UTC+2): where the country has a threshold and the tax is not registered, the month
+ * the forecast's turnover passes it and the day the registration is due by, each country's own rule (Research 25 F34): GB within 30 days of the end of that month;
+ * IE 30, AU 21 and NZ 21 days from passing it, counted from the month's first day since the forecast is by month; CA, past $30,000 in one quarter 29 days from
+ * that month, else 29 days from the end of the month after the quarter. "under" where the forecast stays under it; null where nothing applies.
+ */
+export function consumptionTaxDay(f: Foundation, today: Date = new Date()): { tax: string; threshold: string; month: string; registerBy: string; note: string; source: string } | "under" | null {
+    const country = f.legalEntity.organisation.country;
+    const tax = CONSUMPTION_TAXES[country];
+    const threshold = tax ? figureOn<Record<string, number>>("consumption-tax-threshold", country, today) : null;
+    const first = monthOrdinal(f.financial.planStart);
+    if (!tax || !threshold || first === null || f.legalEntity.tax.consumptionTaxStatus === "yes") {
+        return null;
+    }
+    const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
+    const amount = (goods ? threshold.value.goods : undefined) ?? threshold.value.services ?? threshold.value["0"];
+    const earned = new Array<number>(120).fill(0);
+    f.outlook.streams.forEach(entry => streamRevenue(entry.stream, f.financial.planStart).earned.forEach((value, index) => { earned[index] += value; }));
+    const index = thresholdMonth(earned, amount);
+    if (index === null) {
+        return "under";
+    }
+    const registerBy = registrationDueDay(country, first, earned, index, amount);
+    return {
+        tax: tax.name,
+        threshold: money(tax.symbol, amount),
+        month: planMonthLabel(f.financial.planStart, index + 1),
+        registerBy,
+        // (R3, Research 25 s6: when the threshold started and when the app last read it, before the Source link.)
+        note: figureNote<Record<string, number>>("consumption-tax-threshold", country, today, bands => money(tax.symbol, (goods ? bands.goods : undefined) ?? bands.services ?? bands["0"])),
+        source: legalFigure("consumption-tax-threshold", country)!.source.url
+    };
+}
+
 /** The legal suggestions for the Review (Questions 10, stage 2). `today` dates the fees' check. */
 export function legalSuggestions(f: Foundation, today: Date = new Date()): LegalSuggestion[] {
     const { country, subdivision, legalForm } = f.legalEntity.organisation;
@@ -77,24 +136,14 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     const page = (id: string, where = country) => legalFigure(id, where)!.source.url;
 
     // (b) THE CONSUMPTION TAX at its threshold, from the forecast's monthly turnover; once registered, nothing is said.
-    const tax = CONSUMPTION_TAXES[country];
-    const threshold = tax ? figureOn<Record<string, number>>("consumption-tax-threshold", country, today) : null;
-    if (tax && threshold && f.legalEntity.tax.consumptionTaxStatus !== "yes") {
-        const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
-        const amount = (goods ? threshold.value.goods : undefined) ?? threshold.value.services ?? threshold.value["0"];
-        const earned = new Array<number>(120).fill(0);
-        f.outlook.streams.forEach(entry => streamRevenue(entry.stream, f.financial.planStart).earned.forEach((value, index) => { earned[index] += value; }));
-        const month = thresholdMonth(earned, amount);
-        if (month !== null) {
-            out.push({
-                rule: country + "-tax",
-                text: tax.name + ": register once your turnover passes " + money(tax.symbol, amount) + " in 12 months (or is expected to within the next 30 days). Your forecast passes it in "
-                    + planMonthLabel(f.financial.planStart, month) + ": register within 30 days of it. Registering earlier, by choice, is possible too. "
-                    // (R3, Research 25 s6: when the threshold started and when the app last read it, before the Source link.)
-                    + figureNote<Record<string, number>>("consumption-tax-threshold", country, today, bands => money(tax.symbol, (goods ? bands.goods : undefined) ?? bands.services ?? bands["0"])),
-                source: legalFigure("consumption-tax-threshold", country)!.source.url
-            });
-        }
+    const taxDay = consumptionTaxDay(f, today);
+    if (taxDay && taxDay !== "under") {
+        out.push({
+            rule: country + "-tax",
+            text: taxDay.tax + ": register once your turnover passes " + taxDay.threshold + " in 12 months (or is expected to within the next 30 days). Your forecast passes it in "
+                + taxDay.month + ": register by " + shortDay(taxDay.registerBy) + ". Registering earlier, by choice, is possible too. " + taxDay.note,
+            source: taxDay.source
+        });
     }
 
     // A REGULATED PROFESSION (Questions 10, stage 4): by the activity code, else the founder's answer in Definition (LF2); its body's registration, in every country.

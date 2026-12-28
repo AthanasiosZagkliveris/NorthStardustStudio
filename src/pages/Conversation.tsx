@@ -1057,7 +1057,8 @@ export default function Conversation() {
         legalEntitySection,
         changeLegalEntityHere,
         changeFoundersProfile,
-        openLegalEntity
+        openLegalEntity,
+        consumptionTaxLine
     } = readCrossSystem({ session, organizationId, systemNumber: system.number, navigate, redraw, persistAndRedraw, scrollToTop });
 
     // What the Strategy pages read from each other and from the Business System, and what they ask before a change (strategyReaders.ts).
@@ -1293,6 +1294,7 @@ export default function Conversation() {
                                 foundersProfile={foundersProfile}
                                 legalEntity={legalEntity}
                                 businessCapability={businessCapabilityValue}
+                                consumptionTaxLine={consumptionTaxLine}
                                 sessionMinimums={(answerDefinition ?? section.answer)?.type === AnswerType.BusinessFoundation ? organisationSessionMinimums(organizationId, session) : undefined}
                                 financialFoundation={financialFoundationValue}
                                 openingDate={openingDate}

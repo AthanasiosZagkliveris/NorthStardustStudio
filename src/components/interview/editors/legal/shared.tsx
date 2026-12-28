@@ -340,7 +340,8 @@ export const INFO = {
     ],
 
     expenses: [
-        "What it costs to register and keep registered: filing, renewal and agent fees. Each is linked to one registration or requirement.",
+        "One card for each registration, filing and legal duty of the business. The app makes the ones your legal form and country ask for, titled as the law names them.",
+        "A card's fee sits on it, paid on its Start date and again by its Frequency.",
         // (A part further on: Infrastructure & Capability is the page after this one; Interface 9 s8.)
         inGroup("after", "Licences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability.")
     ],
@@ -504,6 +505,8 @@ export interface LegalEntityEditorProps {
     paysAnyone?: boolean;
     /** Whether a member of staff is paid (employer registration, Questions 19 s4.28). */
     paysStaff?: boolean;
+    /** The VAT card's line from the forecast (consumptionTaxDay): the month it passes the threshold and the day to register by, "under" where it stays under. */
+    consumptionTaxLine?: { month: string; registerBy: string } | "under" | null;
 
     /** The Opening Date of the Global Settings: the company cannot be formed after it. */
     openingDate?: string;

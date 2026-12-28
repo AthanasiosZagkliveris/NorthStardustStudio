@@ -5,7 +5,7 @@ vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 import { InterviewSession } from "../../interview";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { reviewItems } from "../ReviewItems.ts";
-import { productLiability, thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
+import { productLiability, registrationDueDay, thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
 import { paidStaffOf } from "./LegalStarts.ts";
 import { asBusinessCapabilityValue, createBusinessResourceSlot } from "../answers/AnswerUtils.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
@@ -287,3 +287,22 @@ describe("the legal suggestions", () => {
     });
 });
 
+
+describe("the consumption tax's registration day, each country's rule (Research 25 F34; plan P6)", () => {
+    // (The plan starts in January 2026: month ordinal 2026 * 12. The turnover passes the threshold in month index 6, July 2026.)
+    const first = 2026 * 12;
+    const steady = new Array<number>(24).fill(8000);
+    test("GB: within 30 days of the end of the month it passes", () => {
+        expect(registrationDueDay("GB", first, steady, 6, 90000)).toBe("2026-08-30");
+    });
+    test("IE 30 days, AU and NZ 21 days, from that month's first day", () => {
+        expect(registrationDueDay("IE", first, steady, 6, 42500)).toBe("2026-07-31");
+        expect(registrationDueDay("AU", first, steady, 6, 75000)).toBe("2026-07-22");
+        expect(registrationDueDay("NZ", first, steady, 6, 60000)).toBe("2026-07-22");
+    });
+    test("CA: over four quarters, 29 days from the end of the month after the quarter; past $30,000 in one quarter, 29 days from that month", () => {
+        expect(registrationDueDay("CA", first, steady, 6, 30000)).toBe("2026-11-29");
+        const burst = [...new Array<number>(6).fill(0), 31000, ...new Array<number>(17).fill(0)];
+        expect(registrationDueDay("CA", first, burst, 6, 30000)).toBe("2026-07-30");
+    });
+});

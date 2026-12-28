@@ -156,7 +156,8 @@ describe("the Calendar's dates name their card and field", () => {
         expect(dates.find(date => date.label === "Starts")).toMatchObject({ card: "professional-lawyer", field: "start-date" });
         expect(dates.find(date => date.label === "Ends")).toMatchObject({ card: "professional-lawyer", field: "end-date" });
         const legal = legalEntityCardDates(asLegalEntityValue({ expenses: [{ id: "expense-1", name: "Confirmation statement", date: "2026-03-02" }] }));
-        expect(legal[0]).toMatchObject({ card: "expense-1", field: "date" });
+        // (A fee sits on its Registrations & Compliance card: the date names that card and its Start date, the card a fee with none becomes on read.)
+        expect(legal[0]).toMatchObject({ card: "requirement-from-expense-1", field: "start-date", name: "Confirmation statement" });
     });
 
 });

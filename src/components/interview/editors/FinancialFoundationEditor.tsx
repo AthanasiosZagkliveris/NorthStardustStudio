@@ -475,7 +475,9 @@ export default function FinancialFoundationEditor({
      */
     function openCostSource(line: CostLine): (() => void) | null {
         const open = line.origin === "legal-entity" || line.sourcePath.includes("legal-entity-founders") ? onOpenLegalEntity : line.origin === "own" ? undefined : onOpenCapability;
-        return open && line.sourcePath.length > 0 ? () => { open(); focusCard(line.sourcePath); } : null;
+        // (A Registrations & Compliance fee opens its card at the Price.)
+        const field = line.origin === "legal-entity" && line.sourcePath.includes("legal-entity-registrations") ? "price" : undefined;
+        return open && line.sourcePath.length > 0 ? () => { open(); focusCard(line.sourcePath, field); } : null;
     }
 
     /**

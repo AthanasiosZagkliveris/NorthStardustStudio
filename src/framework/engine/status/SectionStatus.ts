@@ -169,7 +169,8 @@ const BESPOKE: Partial<Record<AnswerType, BespokeSections>> = {
 function statusOf(answered: boolean, complete: boolean, optional: boolean, pageDefined: boolean): PageStatus {
 
     if (optional) {
-        return answered || pageDefined ? "defined" : "not-started";
+        // (An optional section that holds a card still missing a required answer is in progress: Interface 4 R11.)
+        return answered && !complete ? "in-progress" : answered || pageDefined ? "defined" : "not-started";
     }
 
     if (complete) {

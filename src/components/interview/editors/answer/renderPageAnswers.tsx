@@ -229,7 +229,7 @@ export function renderFinancialSustainability(scope: AnswerScope) {
 
 export function renderLegalEntity(scope: AnswerScope) {
 
-    const { value, onChange, disabled, legalEntityPrefill, foundersProfile, onChangeFoundersProfile, openingDate, columnsDivider, frameTitle, showInstructions, businessCapability } = scope;
+    const { value, onChange, disabled, legalEntityPrefill, foundersProfile, onChangeFoundersProfile, openingDate, columnsDivider, frameTitle, showInstructions, businessCapability, consumptionTaxLine } = scope;
 
     return (
 
@@ -239,6 +239,7 @@ export function renderLegalEntity(scope: AnswerScope) {
             paysAnyone={paysAnyone(businessCapability)}
             // (Whether a member of staff is paid: the employer registration of every legal form, Questions 19 s4.28.)
             paysStaff={paidStaffOf(businessCapability).length > 0}
+            consumptionTaxLine={consumptionTaxLine}
             prefill={legalEntityPrefill}
             foundersProfile={foundersProfile}
             onChangeFoundersProfile={onChangeFoundersProfile as ((value: FoundersProfileValue) => void) | undefined}

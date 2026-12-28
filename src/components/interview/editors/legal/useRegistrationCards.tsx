@@ -17,8 +17,8 @@ import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { LegalEntityValue, asLegalEntityValue, createLegalEntityExpense, createLegalEntityRequirement } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { LEGAL_ENTITY_EXPENSE_FREQUENCIES, LEGAL_REQUIREMENT_TYPES, limitedRegistrationNumber, registrationAuthorityFor, registrationNumberRule } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import { feeDayLine, registrationCardMissing, registrationCards, repeatingFrequency, type RegistrationCard } from "../../../../framework/engine/legal/RegistrationCards.ts";
+import { LEGAL_ENTITY_EXPENSE_FREQUENCIES, LEGAL_REQUIREMENT_TYPES, limitedRegistrationNumber, registrationNumberRule } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
+import { feeDayLine, registrationCardMissing, registrationCards, registrationNamesOf, repeatingFrequency, type RegistrationCard } from "../../../../framework/engine/legal/RegistrationCards.ts";
 import { legalFeesChecked, legalStartOf, officialSourceOf } from "../../../../framework/engine/legal/LegalStarts.ts";
 import { todayIsoDate } from "../../../../framework/engine/answers/AnswerProcess.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
@@ -39,14 +39,10 @@ const TICKS: Record<string, readonly ("fees" | "reference" | "notes")[]> = {
 
 export function useRegistrationCards(earlier: Earlier) {
 
-    const { amountLabel, changeRegistrationNumber, chosenSubdivision, commonRequirementsNote, consumptionTaxNote, countryChosen, currency, disabled, entity, latest, namedFounders, profile, profiled, update, updateFormation, updateTax } = earlier;
+    const { amountLabel, changeRegistrationNumber, commonRequirementsNote, consumptionTaxLine, consumptionTaxNote, currency, disabled, entity, latest, namedFounders, profile, update, updateFormation, updateTax } = earlier;
 
     const country = entity.organisation.country;
-    const cards = registrationCards(entity, {
-        registry: registrationAuthorityFor(country, entity.organisation.subdivision),
-        taxNumber: profile.taxIdName || "Tax Identification Number",
-        consumptionTax: countryChosen && profiled && !chosenSubdivision?.noConsumptionTax ? profile.consumptionTax : null
-    });
+    const cards = registrationCards(entity, registrationNamesOf(entity));
     const today = todayIsoDate();
 
     /* ---------- Writing a card back where its parts are saved ---------- */
@@ -201,7 +197,7 @@ export function useRegistrationCards(earlier: Earlier) {
                         ) }] },
                     { section: "status", parts: [
                         // (The VAT card's tick, above its Number: unticked, it asks for no number.)
-                        !!card.vat && { field: "Registered for " + card.name, side: true, by: "business", info: consumptionTaxNote, fullList: true, tick: {
+                        !!card.vat && { field: "Registered for " + card.name, side: true, by: "business", info: vatNote, fullList: true, tick: {
                             on: card.vat.registered,
                             onChange: (on: boolean) => updateTax({ consumptionTaxStatus: on ? "yes" : "no" }),
                             disabled,
@@ -276,9 +272,16 @@ export function useRegistrationCards(earlier: Earlier) {
             missingById.set(card.id, lacks);
         }
     });
+    // (The VAT card unticked, from the forecast (plan P6): the day to register by once it passes the threshold, else under it; "Not registered" where the
+    // country gives no threshold or there is no forecast yet.)
+    const unregisteredLine = consumptionTaxLine === "under" ? "Under the threshold"
+        : consumptionTaxLine ? "Register by " + shownDay(consumptionTaxLine.registerBy) : "Not registered";
+    const vatNote = consumptionTaxLine && consumptionTaxLine !== "under"
+        ? ["Your forecast passes the threshold in " + consumptionTaxLine.month + ": register by " + shownDay(consumptionTaxLine.registerBy) + ".", ...consumptionTaxNote]
+        : consumptionTaxNote;
     /** A box's lines, at most three: the number or reference (the VAT card unticked: "Not registered"), the fee in bold with its frequency, then its day. */
     const linesOf = (card: RegistrationCard): string[] => [
-        card.vat && !card.vat.registered ? "Not registered" : card.number.trim(),
+        card.vat && !card.vat.registered ? unregisteredLine : card.number.trim(),
         card.fee && card.fee.cost.trim() ? ["**" + moneyText(card.fee.cost, currency) + "**", card.fee.frequency].filter(Boolean).join(" ") : "",
         card.fee ? feeDayLine(card.start, card.fee.frequency, card.fee.endDate ?? "", today, shownDay) : ""
     ].filter(line => line.length > 0).slice(0, 3);
