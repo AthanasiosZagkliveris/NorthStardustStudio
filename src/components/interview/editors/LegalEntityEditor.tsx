@@ -118,8 +118,9 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                 <div className="legal-entity-body">{body}</div>
             </div>
         );
-        /** A card floating over its tile keeps the page's Legal Entity scope. */
-        const floating = (card: ReactNode) => <div className="column-tile-content legal-entity"><div className="legal-entity-body">{card}</div></div>;
+        /** A card floating over its tile keeps the page's Legal Entity scope, the card straight in its content as every floated card's (its head's number and
+            name in one cell, the name 12px after the number: Design 2 s2, `--list-number-gap`). */
+        const floating = (card: ReactNode) => <div className="column-tile-content legal-entity">{card}</div>;
         // WHAT A CARD STILL LACKS: its tile flashes red (useRegistrationCards.tsx).
         const missingById = registrationMissing;
         /** The page holds the founders' tiles (a page of the Identity System that is given the Founders Profile's saver). */
