@@ -16,15 +16,18 @@ describe("the typical ranges in a rate's i", () => {
     const buy = { key: "buy", help: "The share of visitors who buy.", placeholder: "e.g. 2" };
     it("gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder", () => {
         const shown = demandFieldShown("marketplace", buy, [{ category: "Website", name: "Online Store" }]);
-        expect(shown.placeholder).toBe("e.g. 1.3");
+        // (Two peer-reviewed studies of shops' own data, a guide with its data years: owner, 2026-12-28, "C - Go on"; Research 1 s2.1.)
+        expect(shown.placeholder).toBe("e.g. 2.5");
         expect(shown.help).toHaveLength(3);
-        expect(shown.help[2]).toMatch(/^Based on: Littledata/);
+        expect(shown.help[1]).toBe("Online shops in two studies turned about 2 to 3% of visits into a sale. A guide, from data of 2015 and 2018.");
+        expect(shown.help[2]).toBe("Based on: {shopperIntentPrediction}, {inStoreMarketingConversion}. Retail website design and conversion {websiteDesignConversion}.");
     });
     it("gives a shop's visitors none", () => {
         expect(demandFieldShown("marketplace", buy, [{ category: "In Person", name: "Studio / Shop" }])).toEqual({ help: [buy.help], placeholder: "e.g. 2" });
     });
-    it("gives the funnel's buy rate and the tenders won theirs", () => {
-        expect(demandFieldShown("funnel", { key: "buy", help: "h", placeholder: "e.g. 25" }, []).placeholder).toBe("e.g. 20");
+    it("gives the tenders won theirs, and a Bristol consultancy's funnel only its own help: no study supports a vendor's win rate or landing page rate", () => {
+        expect(demandFieldShown("funnel", { key: "buy", help: "h", placeholder: "e.g. 25" }, [])).toEqual({ help: ["h"], placeholder: "e.g. 25" });
+        expect(demandFieldShown("funnel", { key: "prospects", help: "h", placeholder: "e.g. 40" }, [{ category: "Website", name: "Landing Page" }])).toEqual({ help: ["h"], placeholder: "e.g. 40" });
         expect(demandFieldShown("contracts", { key: "win", help: "h", placeholder: "e.g. 25" }, []).help[1]).toBe("Small firms win about 1 tender in 4.");
     });
 });
