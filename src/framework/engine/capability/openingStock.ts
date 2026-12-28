@@ -17,10 +17,13 @@ export interface OpeningPlace {
     rule: BreakRule | null;
 }
 
-/** The OpeningPlace of an Organisation, for the two years before its Opening Date (the longest planning stage the plan holds). */
+/**
+ * The OpeningPlace of an Organisation: its public holidays from two years before its Opening Date (the longest planning stage the plan holds) to five years
+ * after it (the plan's longest reach), so the making after the opening is laid as the Taskbook lays it too (the sales plan's D2).
+ */
 export function openingPlaceOf(organisation: { country: string; subdivision: string; addressLine1: string }, openingDate: string): OpeningPlace {
     const place = holidayPlaceOfOrganisation(organisation);
-    const holidays = place && /^\d{4}-\d{2}-\d{2}$/.test(openingDate) ? publicHolidaysBetween(place.lists, addDays(openingDate, -731), openingDate) : [];
+    const holidays = place && /^\d{4}-\d{2}-\d{2}$/.test(openingDate) ? publicHolidaysBetween(place.lists, addDays(openingDate, -731), addDays(openingDate, 1827)) : [];
     return { holidays: new Set(holidays.map(holiday => holiday.date)), rule: breakRuleOf(organisation.country, organisation.subdivision) };
 }
 
@@ -134,6 +137,50 @@ export function madeByTheOpening(
         }
     });
     return [...ready.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([from, units]) => ({ units: Math.floor(units + 1e-9), from })).filter(entry => entry.units > 0);
+}
+
+/**
+ * WHAT A MAKING CARD MAKES IN EACH MONTH, FROM THE HOURS THE TASKBOOK LAYS (the sales plan's D2; owner's go 2026-12-28 15:30 UTC+2, "follow it for calculating
+ * precisely the stocks, sales, and break even"): its people's laid hours in each month from `from` to `to` (after leave, public holidays, closed days, the
+ * other work of the same days and the changes), at the Unit's rate, never more than its Units take at once, a crew's over the crew -- as madeByTheOpening
+ * counts them before the opening. Units carry on from month to month: a run begun in one month is made in the next. Null where the card's Unit has Hrs of
+ * its own or runs with nobody at it, or where the Taskbook lays it no hours: the card's own count stands.
+ */
+export function madeEachMonth(
+    capability: StockCapability,
+    card: BusinessActivityValue,
+    from: string,
+    to: string,
+    monthOf: (date: string) => number | null,
+    place?: OpeningPlace
+): Map<number, number> | null {
+    const unit = capability.offering.resources.find(slot => slot.id === card.production?.unitId);
+    const rate = unit ? productionRate(card, unit) : null;
+    if (!unit || !rate || unitHasHours(unit) || holdsTheWholePeriod(unit)) {
+        return null;
+    }
+    const days = laidDays(capability, card, from, to, place);
+    if (days.length === 0) {
+        return null;
+    }
+    const crew = unit.machine?.works === "crew" ? positive(unit.machine.crew) ?? 1 : 1;
+    const byPerson = new Map<string, number>();
+    days.forEach(day => byPerson.set(day.personId, (byPerson.get(day.personId) ?? 0) + day.hours));
+    const total = [...byPerson.values()].reduce((sum, hours) => sum + hours, 0);
+    const scale = Math.min(1, Math.max(...byPerson.values()) * unitCount(unit) / total) / crew;
+    const out = new Map<number, number>();
+    let held = 0;
+    let made = 0;
+    days.sort((a, b) => a.date.localeCompare(b.date)).forEach(day => {
+        held += day.hours * scale;
+        const now = Math.floor(held / rate.hours + 1e-9) * rate.units;
+        const index = monthOf(day.date);
+        if (index !== null && now > made) {
+            out.set(index, (out.get(index) ?? 0) + now - made);
+        }
+        made = now;
+    });
+    return out;
 }
 
 /**
