@@ -320,7 +320,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Other | tile dialog | 6 | 1 | 123 | Reward crowdfunding, friends & family, in-kind contributions, funds your organisation already holds and other arrangements. |
 | Regulation Crowdfunding | tile dialog | 19 | 6 | 310 | Up to $5 million a year from the public. A business that sells shares or other securities. Through an SEC registered funding portal or broker dealer. To apply: ... |
 | Repayment Method | floating card | 10 | 2 | 208 | Equal payments: The same payment every time. The interest part shrinks as the loan is repaid. Equal principal: The same amount of principal every time, plus tha... |
-| SBA Microloan | tile dialog | 15 | 4 | 230 | Loan up to $50,000, repaid within 6 years. A small business run for profit, through an SBA approved lender near it. The app cannot tell, so check: An SBA approv... |
+| SBA Microloan | tile dialog | 15 | 4 | 230 | Loan up to $50,000, repaid within 7 years. A small business run for profit, through an SBA approved lender near it. The app cannot tell, so check: An SBA approv... |
 | Status | floating card | 23 | 7 | 448 | Planned: Identified, waiting to be pursued. Preparing: An application or proposal is being prepared. Requested / Applied: Asked for. No answer yet. Approved / A... |
 | Total Funding Need | tile dialog | 15 | 4 | 267 | The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches. Establishment: $9,456, By Feb 2027. O... |
 

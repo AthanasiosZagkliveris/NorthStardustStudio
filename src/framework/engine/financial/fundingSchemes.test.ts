@@ -19,8 +19,8 @@ describe("funding you can apply for (Questions 20 s27)", () => {
     it("a US sole proprietor can ask the SBA but must form a company for Regulation Crowdfunding", () => {
         const results = fundingYouCanApplyFor({ ...lumen, country: "US", legalForm: "Sole Proprietorship" });
         expect(results.map(result => [result.id, result.standing])).toEqual([["us-sba-microloan", "open"], ["us-reg-cf", "not-yet"]]);
-        // The SBA's page gives six years at most (checked 2026-12-28; it said seven when first read).
-        expect(results[0].gives).toBe("Loan up to $50,000, repaid within 6 years");
+        // Seven years at most: the SBA's Microloans page, read 2026-12-28, as 13 CFR 120.707(b) sets it (an older copy of the page said six).
+        expect(results[0].gives).toBe("Loan up to $50,000, repaid within 7 years");
     });
 
     it("Ireland's microfinance counts people and turnover; Australia lists nothing", () => {

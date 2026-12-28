@@ -1496,12 +1496,12 @@
   {
    "label": "SBA Microloan",
    "place": "tile dialog",
-   "text": "Loan up to $50,000, repaid within 6 years.\nA small business run for profit, through an SBA approved lender near it.\nThe app cannot tell, so check: An SBA approved lender near you.\nSource: (U.S. Small Business Administration, n.d.)",
+   "text": "Loan up to $50,000, repaid within 7 years.\nA small business run for profit, through an SBA approved lender near it.\nThe app cannot tell, so check: An SBA approved lender near you.\nSource: (U.S. Small Business Administration, n.d.)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Loan up to $50,000, repaid within 6 years.",
+      "Loan up to $50,000, repaid within 7 years.",
       "A small business run for profit, through an SBA approved lender near it.",
       "The app cannot tell, so check: An SBA approved lender near you."
      ]
