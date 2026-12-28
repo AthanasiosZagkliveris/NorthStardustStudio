@@ -3,6 +3,7 @@
  * open pull requests conflicted there. A pull request now writes its row as its own file in docs/09-records/log/, and the gathering moves the rows into
  * Records 1. This test fails where an entry that is not one row dated as its name is taken, or the gathering changes a word or the order.
  */
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error: a plain script, without types
 import { gather, readEntry } from "../../tools/scripts/docs/log-gather.mjs";
@@ -23,5 +24,9 @@ describe("the log's entries, one file each", () => {
     it("gathers the rows under the table's head, newest day on top, and keeps every row there was", () => {
         const entries = ["2026-12-27-a.md", "2026-12-28-b.md"].map(name => readEntry(name, "| " + name.slice(0, 10) + " | **" + name + "** |"));
         expect(gather(LOG, entries)).toBe("# 1. Log\n\n## 4.1 Timeline\n\n| Dates | What happened |\n|---|---|\n| 2026-12-28 | **2026-12-28-b.md** |\n| 2026-12-27 | **2026-12-27-a.md** |\n| 2026-12-26 | **Older** row. |\n");
+    });
+
+    it("keeps the log's folder when every entry is gathered, so the log's link to it holds (nightly issue 798, 2026-12-28)", () => {
+        expect(existsSync("docs/09-records/log/.gitkeep")).toBe(true);
     });
 });
