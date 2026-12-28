@@ -3275,7 +3275,7 @@
                             "hours": "4",
                             "times": "1",
                             "start": "",
-                            "on": "first-working"
+                            "on": "1-fri"
                           }
                         ]
                       }
@@ -4317,7 +4317,7 @@
                           "hours": "6",
                           "times": "1",
                           "start": "",
-                          "on": "2-thu"
+                          "on": "3-fri"
                         }
                       ]
                     }

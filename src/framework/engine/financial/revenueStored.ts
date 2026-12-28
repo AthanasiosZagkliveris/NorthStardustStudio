@@ -171,6 +171,11 @@ export interface RevenueStreamValue {
      * withDemand from the Sales Forecast, never stored.
      */
     dated?: { month: StrategyMonthValue; volume: number }[];
+    /**
+     * SALES HELD TO THE STOCK (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse"):
+     * the share of each plan month's sales the stock line can serve, from 0 to 1, by plan month from 0. Set by `withSalesHeld` from the stock line, never stored.
+     */
+    held?: number[];
 }
 
 export interface PriceOption {

@@ -1,5 +1,6 @@
 import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
-import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { withSalesHeld } from "../../../framework/engine/financial/stockLine.ts";
+import { giftsOf, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
@@ -152,14 +153,15 @@ export default function FinancialFoundationEditor({
     const page = withPlanStart(stored, undefined, derivedStart);
     const start = page.planStart;
     const months = planLength(page);
-    const revenuePage = withDemand(
+    // (Each Physical product's sales held to what its stock serves (D3), as the documents read them.)
+    const revenuePage = withSalesHeld({ capability, revenuePage: withDemand(
         asFinancialSustainabilityValue(sustainabilityValue),
         asBusinessEngagementValue(engagementValue).demand,
         foundation,
         openingDate,
         start,
         eventRuns(capability)
-    );
+    ), planStart: start, length: months, opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(asBusinessEngagementValue(engagementValue).demand) });
 
     // (Kept in the answer too, so that the documents and the Sustainability page read the same month.)
     useEffect(() => {
