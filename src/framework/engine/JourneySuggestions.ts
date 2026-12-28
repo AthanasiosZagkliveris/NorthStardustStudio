@@ -898,7 +898,9 @@ export function firstSourceKind(segment: BusinessCustomerSegmentValue, offeringI
 
 /** The channels that serve an Offering and bring its customers: its Discover channels, and the places it is bought at Purchase. */
 function servingChannels(channels: readonly BusinessChannelValue[], offeringId: string): BusinessChannelValue[] {
-    const visited = (channel: BusinessChannelValue) => channel.stages.includes("purchase") && demandSourceOf(channel.category, channel.name) === "marketplace";
+    // (A free sample is handed over at Evaluation: its gifts and the share who buy are counted where it stands (S8).)
+    const handed = (channel: BusinessChannelValue) => channel.category.trim() === "Samples & Trials" && channel.name.trim() === "Free Sample";
+    const visited = (channel: BusinessChannelValue) => (channel.stages.includes("purchase") || handed(channel)) && demandSourceOf(channel.category, channel.name) === "marketplace";
     return channels.filter(channel => (channel.stages.includes("discovery") || visited(channel)) && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId)));
 }
 
@@ -945,7 +947,11 @@ const SOURCE_OF: Readonly<Record<string, string>> = {
  * then (visitors x the share who buy), where a main website or a landing page brings enquiries (owner, 2026-11-14 17:44: why does From your answers offer two
  * Customer Sources for the Online Store?).
  */
-const VISITED: Readonly<Record<string, readonly string[]>> = { Website: ["Online Store"] };
+const VISITED: Readonly<Record<string, readonly string[]>> = {
+    Website: ["Online Store"],
+    // (A free sample is handed over, then bought or not: Given Away / Month and the share who buy, its gifts out of the stock (the stock line's S8, 2026-12-28).)
+    "Samples & Trials": ["Free Sample"]
+};
 
 /** The Customer Source a channel's customers come by, from its category and its subchannel (as the Demand suggestions read it): "other" where they say none. */
 export const demandSourceOf = (category: string, name = "") =>

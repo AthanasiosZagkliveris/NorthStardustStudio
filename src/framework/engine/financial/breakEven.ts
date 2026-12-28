@@ -472,7 +472,9 @@ export function sustainability(
     const operating = {
         inflow: received,
         // (With the calculated lines: the on-costs and insurance too, which the cash timeline of Page 4's own lines does not hold.)
-        outflow: variableOut.map((amount, index) => amount + extraFixed[index])
+        // (And the opening stock as the forecast pays it: bought in its month, its materials not paid again as each unit sells from it.)
+        outflow: variableOut.map((amount, index) => amount + extraFixed[index]
+            + (calculated ? (calculated.inventory.purchased[index] ?? 0) - (calculated.inventory.covered[index] ?? 0) : 0))
     };
     const adjusted = cashTimeline(foundation, lines, funding, operating);
     // (BEFORE AND AFTER (the funding doc, section 4, "the cash line without the funding, and with it"; owner's go 2026-12-15 08:33 UTC+2): no source at all.)

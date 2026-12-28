@@ -28,6 +28,8 @@ import { PROFILE_QUESTIONS, PROFILE_USER_QUESTIONS, profileOutcomeLimit, profile
 import { AUDIENCE_IDS, RELATION_IDS_B2B, RELATION_IDS_B2C, USER_AGE_IDS, choiceLimit } from "./PositioningIds.ts";
 import { countWords, floorFit, productionDateFaults } from "./capability/production.ts";
 import { madeCardOrderFaults } from "./capability/madeCardDates.ts";
+import { stockWarning, stockYear } from "./financial/stockLine.ts";
+import { offeringName } from "./export/ExportRenderers.ts";
 
 /** A page as the rail names it: "4. Revenue & Pricing". */
 function pageName(section: { number: number; title: string }): string {
@@ -352,6 +354,32 @@ function floorItems(input: ReviewInput): ReviewItem[] {
 }
 
 /**
+ * THE STOCK RUNS OUT OR KEEPS GROWING (the stock line's S4; owner's go 2026-12-28 13:47 UTC+2, "start the stock line"): a Physical product whose expected
+ * sales need more than its stock in a month of its first year, or whose stock grows in nearly every month of it; each opens Capacity & Delivery.
+ */
+function stockItems(input: ReviewInput): ReviewItem[] {
+    const page = pageOf(input.sessions[3], AnswerType.BusinessCapability);
+    if (!page) {
+        return [];
+    }
+    const f = readFoundation(foundationSessions(input));
+    return Object.values(f.stock).flatMap(line => {
+        const warning = stockWarning(stockYear(line), f.financial.planStart);
+        return warning ? [{
+            group: "second-look" as const,
+            capability: "foundation",
+            text: input.titles[3] + " → " + pageName(page) + " → Capacity & Delivery: " + (offeringName(f.foundationValue, line.offeringId) || "An Offering") + ". " + warning,
+            place: {
+                systemNumber: 3,
+                sectionNumber: page.number,
+                key: fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_CAPABILITY_SECTIONS[1])] }),
+                anchors: ["section-offering-delivery"]
+            }
+        }] : [];
+    });
+}
+
+/**
  * DATES THAT CANNOT WORK (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C7): a Production card that starts before what it uses, or stock
  * that its supplier's lead time has arrive too late (productionDateFaults); each opens the card to change.
  */
@@ -558,7 +586,7 @@ function positioningLimitItems(input: ReviewInput, f: ReturnType<typeof readFoun
 
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...floorItems(input), ...productionDateItems(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...floorItems(input), ...stockItems(input), ...productionDateItems(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

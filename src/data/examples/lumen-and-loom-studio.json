@@ -1912,10 +1912,10 @@
                       "buy:channel-lnetsy01": "0.8",
                       "visitors:channel-lnstudio1": "40",
                       "buy:channel-lnstudio1": "10",
-                      "visitors:channel-lnfair1": "50",
+                      "event:channel-lnfair1": "600",
                       "buy:channel-lnfair1": "4"
                     },
-                    "basis": "Etsy visits come from Instagram stories and Etsy's own search. Most studio visitors come for the Saturday workshops or the open studio. Handmade Chelsea brings about 600 people to the stand over its four days, counted here as 50 a month.",
+                    "basis": "Etsy visits come from Instagram stories and Etsy's own search. Most studio visitors come for the Saturday workshops or the open studio. Handmade Chelsea brings about 600 people to the stand over its three days each November.",
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -4161,8 +4161,7 @@
                   "hours": {
                     "founder-z2jgpf8v": "15",
                     "founder-3aux8uyh": "5"
-                  },
-                  "channelActivity": "A5"
+                  }
                 },
                 {
                   "id": "activity-lm-ig-make",
@@ -4704,10 +4703,10 @@
                   ],
                   "type": "",
                   "madeBy": "",
-                  "timing": "one-off",
-                  "frequency": "",
-                  "startDate": "2027-11-05",
-                  "endDate": "2027-11-06",
+                  "timing": "routine",
+                  "frequency": "annually",
+                  "startDate": "2025-11-06",
+                  "endDate": "",
                   "offeringShares": {},
                   "resources": [
                     {
@@ -4720,6 +4719,7 @@
                     "founder-z2jgpf8v": "8",
                     "founder-3aux8uyh": "5"
                   },
+                  "channelActivity": "A5",
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
@@ -4728,7 +4728,8 @@
                           "hours": "8",
                           "times": "1",
                           "start": "09:00",
-                          "date": "2027-11-05"
+                          "on": "day-7",
+                          "month": "11"
                         }
                       ]
                     },
@@ -4739,7 +4740,8 @@
                           "hours": "5",
                           "times": "1",
                           "start": "10:00",
-                          "date": "2027-11-06"
+                          "on": "day-8",
+                          "month": "11"
                         }
                       ]
                     }
@@ -5723,7 +5725,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in February 2025 by Maya Chen and Oliver Grant, a couple who weave together, took its Hackney Wick studio in March 2025, wove the first 16 throws there and opened in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November. We have no website of our own at first: the throws sell on Etsy, in the studio and at the fair, and the workshop places on ClassBento. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each. With the rent the studio costs about £4,700 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in February 2026, once Etsy, the first Christmas and the Saturday workshops have built the sales.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in February 2025 by Maya Chen and Oliver Grant, a couple who weave together, took its Hackney Wick studio in March 2025, wove the first 16 throws there and opened in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November. We have no website of our own at first: the throws sell on Etsy, in the studio and at the fair, and the workshop places on ClassBento. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each. With the rent the studio costs about £4,700 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in November 2025, at Handmade Chelsea, once Etsy and the Saturday workshops have built the sales.",
             "situationSource": "",
             "swot": {
               "strengths": [
@@ -5854,8 +5856,8 @@
                           "year": "2025"
                         },
                         "end": {
-                          "month": "02",
-                          "year": "2026"
+                          "month": "11",
+                          "year": "2025"
                         }
                       },
                       "initiatives": [

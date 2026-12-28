@@ -23,6 +23,7 @@ import { brandGuidePictures, brandPictures, costName, coverLines, listItems, mon
 import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts";
 import { dateText, productionMakesText } from "../capability/production.ts";
 import { openingStockReady } from "../capability/openingStock.ts";
+import { stockMonthWords, wholeUnits } from "../financial/stockLine.ts";
 import { strategySwotShown } from "../answers/AnswerStrategy.ts";
 import { withRatedLines } from "../choices/StrategyChoices.ts";
 import { competitorTable } from "../choices/CompetitorQuestions.ts";
@@ -410,6 +411,26 @@ function startingInventoryNote(f: Foundation, format: (amount: number) => string
         : ", the stock bought before the opening."));
 }
 
+/** STOCK, YEAR BY YEAR (S3): the Business Plan's table; "Given away" only where samples are given. */
+function stockTable(f: Foundation): ExportBlock[] {
+    const rows = Object.values(f.stock).flatMap(line => {
+            const rows: string[][] = [];
+            for (let from = line.openingIndex; from < line.months.length; from += 12) {
+                const months = line.months.slice(from, from + 12);
+                const start = from === line.openingIndex ? line.opening : wholeUnits(line.months[from - 1].end);
+                const made = wholeUnits(months.reduce((sum, month) => sum + month.made, 0));
+                const given = wholeUnits(months.reduce((sum, month) => sum + month.given, 0));
+                const end = wholeUnits(months[months.length - 1].end);
+                rows.push([offeringName(f.foundationValue, line.offeringId) || "An Offering", stockMonthWords(f.financial.planStart, from + months.length - 1),
+                    String(made), String(Math.max(0, start + made - given - end)), String(given), String(end)]);
+            }
+            return rows;
+    });
+    const gifts = rows.some(row => row[4] !== "0");
+    const pick = (row: string[]) => gifts ? row : [...row.slice(0, 4), row[5]];
+    return titled("Stock", table(pick(["Offering", "Year to", "Made", "Sold", "Given away", "In stock at the end"]), rows.map(pick)));
+}
+
 function operationsBlocks(f: Foundation): ExportBlock[] {
     const { capability } = f;
     const people = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
@@ -442,6 +463,9 @@ function operationsBlocks(f: Foundation): ExportBlock[] {
                 String(entry.units),
                 stock.made ? dateText(entry.from) : "Bought before the opening"
             ])))),
+        // STOCK, YEAR BY YEAR (the stock line's S3, owner's go 2026-12-28 13:47 UTC+2): each Physical product its Production cards make, every twelve months
+        // from the opening: made, sold and given away, and the stock at the year's end, whole units, as the Capacity & Delivery card sums the first year.
+        ...stockTable(f),
         ...titled("Launch and Setup Tasks", table(["Task", "Category", "State"], [
             ...capability.activities.flatMap(category => category.activities
                 .filter(activity => activity.name.trim())

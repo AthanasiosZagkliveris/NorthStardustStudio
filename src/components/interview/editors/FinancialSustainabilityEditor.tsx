@@ -49,6 +49,7 @@ import { labelWithCurrency, nameWithCurrency } from "../../../framework/engine/f
 import TextLink from "../fields/TextLink.tsx";
 import { ASSUMPTIONS_HELP, ORDERS_HELP, SECTIONS, SECTION_HUES, STREAM_HELP } from "./financialSustainabilityTexts.ts";
 import { workPlaceOf } from "../../../framework/engine/legal/PlaceOfWork.ts";
+import { eventRuns } from "../../../framework/engine/financial/eventSales.ts";
 
 /** A Revenue Stream card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 /** A month's short name, for Begins: "Apr 2025". */
@@ -157,7 +158,7 @@ export default function FinancialSustainabilityEditor({
        every figure uses them (withDemand); the page shows them, and
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
-    const effective = withDemand(page, demand, foundation, openingDate, start);
+    const effective = withDemand(page, demand, foundation, openingDate, start, eventRuns(capability));
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
@@ -411,7 +412,7 @@ export default function FinancialSustainabilityEditor({
         };
         const charges = chargesAllowed(offeringSays.charged);
         const unitsFor = offeringSays.units ?? revenueUnitsFor(stream.frequency);
-        const fromDemand = demandResult(demand[stream.offeringId], demand);
+        const fromDemand = demandResult(demand[stream.offeringId], demand, [], eventRuns(capability).perYear);
         // (A session's hours shared by the people the plan counts in it: the places sold over the sessions the Taskbook dates, else the average.)
         const places = result.streams.filter(item => item.stream.offeringId === stream.offeringId).reduce((sum, item) => sum + item.volume, 0);
         const allocation = deliveryAllocation(capability.delivery[stream.offeringId], peopleASession(capability, stream.offeringId, places));

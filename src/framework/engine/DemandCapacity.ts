@@ -292,6 +292,28 @@ export interface DemandSource {
 /** A place's figure in a Visitors source by place: its key in `inputs`. */
 export const placeKey = (figure: string, channelId: string) => figure + ":" + channelId;
 
+/**
+ * THE FIGURE OF AN EVENT'S PLACE (S7): a fair, a market or a pop-up is visited each time it runs, so its place counts Visitors / Event under this key, in
+ * place of Visitors / Month; its sales come in the months its activity runs (eventRuns).
+ */
+export const EVENT_FIGURE = "event";
+
+/**
+ * THE FIGURE OF A FREE SAMPLE'S PLACE (the stock line's S8): the units given away a month, each Offering's own; the share of them who buy is its Buy (%). The
+ * gifts leave the stock with no revenue (giftsOf).
+ */
+export const GIFT_FIGURE = "given";
+
+/** EACH OFFERING'S GIFTS A MONTH (S8): its Visitors sources by place, every Free Sample place's Given Away / Month added up. */
+export function giftsOf(demand: Readonly<Record<string, DemandValue | undefined>> | undefined): Record<string, number> {
+    return Object.fromEntries(Object.entries(demand ?? {}).flatMap(([offeringId, entry]) => {
+        const given = (entry?.sources ?? []).filter(source => source.type === "marketplace" && source.byPlace === true)
+            .flatMap(source => Object.entries(source.inputs).filter(([key]) => key.startsWith(GIFT_FIGURE + ":")).map(([, text]) => readNumber(text) ?? 0))
+            .reduce((sum, value) => sum + Math.max(0, value), 0);
+        return given > 0 ? [[offeringId, given]] : [];
+    }));
+}
+
 export interface DemandValue {
     sources: DemandSource[];
     /** Bought every month until the customer cancels: a subscription or retainer. */
@@ -442,13 +464,15 @@ interface DemandSourceResult {
     label: string;
     /** Sales (or new clients) a month from this source; null until complete. */
     expected: number | null;
+    /** Sales at each run of an event (a fair, a market, a pop-up): its places' Visitors / Event x Buy (%), counted apart from the month (S7). */
+    perEvent?: number;
     /** In words: how the figure was reached. */
     working: string;
     basis: string;
 }
 
 export interface DemandResult {
-    /** Expected sales a month, or active customers for a recurring Offering. */
+    /** Expected sales a month, or active customers for a recurring Offering; an event's sales counted at a twelfth of a year's runs. */
     expected: number | null;
     recurring: boolean;
     /** For a recurring Offering: new clients joining a month, all sources together. */
@@ -457,6 +481,11 @@ export interface DemandResult {
     monthsToNormal: number | null;
     /** Each source's part, in order. */
     sources: DemandSourceResult[];
+    /**
+     * EVENT SALES COME IN THE EVENT'S MONTH (the stock line's S7; owner's go 2026-12-28 13:47 UTC+2, "start the stock line"): what each run of an event sells,
+     * its places' Visitors / Event x Buy (%), all sources together; 0 where no event place is typed. withDemand puts it in the months its activity runs.
+     */
+    perEvent: number;
     /** In words, for Assumptions and the documents. */
     working: string;
 }
@@ -573,14 +602,30 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
                     const [stockists, orders] = [read("stockists"), read("orders")];
                     if (stockists !== null && orders !== null) {
                         const units = read("units") ?? 1;
-                        return [{ sales: stockists * orders * Math.max(1, units), words: stockists + " stockists ordering " + orders + " a month, " + Math.max(1, units) + " each" }];
+                        return [{ event: false, sales: stockists * orders * Math.max(1, units), words: stockists + " stockists ordering " + orders + " a month, " + Math.max(1, units) + " each" }];
                     }
-                    const [visitors, buy] = [read("visitors"), read("buy")];
-                    return visitors !== null && buy !== null ? [{ sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
+                    const buy = read("buy");
+                    // (An event's place (EVENT_FIGURE) counts its visitors at each run: its sales come in the months the event runs, not every month.)
+                    const [visitors, atEvent] = [read("visitors"), read(EVENT_FIGURE)];
+                    const given = read(GIFT_FIGURE);
+                    if (given !== null && buy !== null) {
+                        return [{ event: false, sales: given * Math.min(100, buy) / 100, words: given + " given away, " + round(Math.min(100, buy)) + "% of them buy" }];
+                    }
+                    if (atEvent !== null && buy !== null) {
+                        return [{ event: true, sales: atEvent * Math.min(100, buy) / 100, words: atEvent + " visitors at each event, " + round(Math.min(100, buy)) + "% buy" }];
+                    }
+                    return visitors !== null && buy !== null ? [{ event: false, sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
                 });
                 if (lines.length === 0) return done(null, "");
-                const expected = round(lines.reduce((sum, line) => sum + line.sales, 0));
-                return done(expected, lines.map(line => line.words).join(", ") + ": about " + expected + per);
+                const monthly = lines.filter(line => !line.event);
+                const events = lines.filter(line => line.event);
+                const expected = round(monthly.reduce((sum, line) => sum + line.sales, 0));
+                const perEvent = round(events.reduce((sum, line) => sum + line.sales, 0));
+                const words = [
+                    ...(monthly.length > 0 ? [monthly.map(line => line.words).join(", ") + ": about " + expected + per] : []),
+                    ...(events.length > 0 ? [events.map(line => line.words).join(", ") + ": about " + perEvent + " at each event"] : [])
+                ].join(". ");
+                return { ...done(expected, words), ...(events.length > 0 ? { perEvent } : {}) };
             }
             const [v, b] = [n("visitors"), pct("buy")];
             if (!all(v, b)) return done(null, "");
@@ -594,10 +639,16 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
 }
 
 /** What a demand entry gives: expected sales, and how they were worked out. */
-export function demandResult(demand: DemandValue | undefined, all?: Readonly<Record<string, DemandValue | undefined>>, seen: readonly DemandValue[] = []): DemandResult {
+export function demandResult(
+    demand: DemandValue | undefined,
+    all?: Readonly<Record<string, DemandValue | undefined>>,
+    seen: readonly DemandValue[] = [],
+    /** The events' runs in a year (eventRuns' perYear): an average month counts a twelfth of their sales. One where not said, a fair a year. */
+    eventsAYear = 1
+): DemandResult {
 
     const recurring = demand?.recurring === true;
-    const empty: DemandResult = { expected: null, recurring, joining: null, monthsToNormal: null, sources: [], working: "" };
+    const empty: DemandResult = { expected: null, recurring, joining: null, monthsToNormal: null, sources: [], working: "", perEvent: 0 };
     if (!demand || demand.sources.length === 0) {
         return empty;
     }
@@ -619,7 +670,7 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
         if (!other || other === demand || seen.includes(other)) {
             return null;
         }
-        const result = demandResult(other, all, [...seen, demand]);
+        const result = demandResult(other, all, [...seen, demand], eventsAYear);
         return result.recurring ? result.joining : result.expected;
     };
     const sumOf = (results: readonly DemandSourceResult[]) => {
@@ -627,7 +678,10 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
         return complete.length > 0 ? round(complete.reduce((sum, result) => sum + result.expected!, 0)) : null;
     };
     const firstResults = counted.filter(source => !isRepeat(source) && !isRecommended(source)).map(source => sourceResult(source, recurring, null, before(source)));
-    const won = sumOf(firstResults);
+    // (An event's buyers are customers won too (S7): a twelfth of a year's events joins the month's, so they recommend and come back like the rest.)
+    const eventWon = recurring ? 0 : firstResults.reduce((sum, result) => sum + (result.perEvent ?? 0), 0) * eventsAYear / 12;
+    const firstWon = sumOf(firstResults);
+    const won = firstWon === null ? null : round(firstWon + eventWon);
     const recommendedResults = counted.filter(isRecommended).map(source => sourceResult(source, recurring, won));
     const base = won === null ? null : round(won + (sumOf(recommendedResults) ?? 0));
     const byId = new Map([...firstResults, ...recommendedResults].map(result => [result.id, result]));
@@ -642,7 +696,9 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
     const sum = counts.length > 1 ? " Together about " + total + (recurring ? " new a month." : " a month.") : "";
 
     if (!recurring) {
-        return { ...empty, expected: total, sources, working: parts.join(" ") + sum };
+        // (What each run of an event sells: an average month counts a twelfth of a year's runs; withDemand puts each run's in the months the event runs.)
+        const perEvent = round(sources.reduce((all, result) => all + (result.perEvent ?? 0), 0));
+        return { ...empty, expected: round(total + perEvent * eventsAYear / 12), sources, working: parts.join(" ") + sum, perEvent };
     }
 
     // Joining and leaving balance where active = joining / cancel;
@@ -656,7 +712,7 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
     const expected = round(total / cancel);
     const months = Math.ceil(Math.log(10) / -Math.log(1 - cancel) - 1e-9);
     return {
-        expected, recurring, joining: total, monthsToNormal: months, sources,
+        expected, recurring, joining: total, monthsToNormal: months, sources, perEvent: 0,
         working: parts.join(" ") + sum + " With " + round(cancel * 100) + "% cancelling a month, they level off at about " +
             expected + " active clients, reached in about " + months + " months."
     };
