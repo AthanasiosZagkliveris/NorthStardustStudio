@@ -72,8 +72,8 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 
 | # | Trigger | Generated item | Cost & frequency | Official source |
 |---|---|---|---|---|
-| IE1 | legalForm = LTD / DAC / CLG | Reg row "Company number (CRO)"; Expense "Company incorporation (Form A1)" | €50 online, One time **(excerpt)** | https://cro.ie/publications/fees/company/ (403 to the fetch tool; figure from the official page's search excerpt) |
-| IE2 | same | Req (`additional`) "Annual return (Form B1)"; Expense | €20 electronic, Annually **(excerpt)** | same |
+| IE1 | legalForm = LTD / DAC / CLG | Reg row "Company number (CRO)"; Expense "Company incorporation (Form A1)" | €50 online, One time (read again 2026-12-29 in the Companies Act 2014 (Fees) Regulations 2025, Schedule item 1; built) | https://www.irishstatutebook.ie/eli/2025/si/329/made/en/print (the CRO's fee page refuses an automated reader) |
+| IE2 | same | Req (`additional`) "Annual return (Form B1)"; Expense | €20 electronic, in time, Annually (the same Regulations, Schedule item 18; late: €120 plus €3 a day up to €1,220; built 2026-12-29) | same |
 | IE3 | same | Req (`beneficial-owner`) "Register of Beneficial Ownership (RBO)" within 5 months of incorporation; changes within 14 days | Free, One time **(excerpt)** | https://cro.ie/registration/beneficial-ownership/ ; https://rbo.gov.ie/faqs/ |
 | IE4 | forecast turnover over €42,500 (services only) or €85,000 (goods, or 90% goods) in a rolling 12 months | Tax status suggestion "Register for VAT" | Free | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx (thresholds from Revenue's thresholds page and Finance Act 2024 notes, **(excerpt)**) |
 | IE5 | a company form (directors count), or any team member with a salary | Tax row "Employer registration (PAYE)", before the first payment | Free | https://www.revenue.ie/en/employing-people/becoming-an-employer-and-ongoing-obligations/registration-of-employers-for-paye-purposes/index.aspx **(excerpt)** |
@@ -141,7 +141,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 - UK textile fibre-composition labelling for homeware (the gov.uk guidance URL tried returned 404).
 - UK premises licence for weaving workshops (Licensing Act 2003, regulated entertainment): not fetched.
 - ICO fee commencement date (17 February 2025): from law-firm summaries only; the gov.uk response states "early 2025".
-- Irish VAT, CRO and RBO figures: official pages refused the fetch tool; figures from search excerpts of those pages (marked "excerpt" above). Fetch again before building.
+- Irish VAT and RBO figures: official pages refused the fetch tool; figures from search excerpts of those pages (marked "excerpt" above). Fetch again before building. (The CRO fees, IE1 and IE2, were read in the Fees Regulations 2025 on the Irish Statute Book on 2026-12-29 and built.)
 - Australian state payroll tax thresholds and workers compensation premiums; NZ ACC employer levy; Canadian provincial incorporation fees and provincial sales taxes (PST/QST).
 - Business name (DBA / assumed name, ASIC business name) registrations: not researched in this pass.
 

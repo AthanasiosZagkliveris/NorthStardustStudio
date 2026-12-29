@@ -177,8 +177,12 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
         starts.push({ rule: "NZ2", kind: "requirement", type: "filing", name: "Annual return", says: "Filed with the Companies Office every year from the calendar year after incorporation.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
     }
     if (country === "IE" && /\((LTD|DAC|CLG)\)/.test(form)) {
-        // (Ireland's fees wait for their official pages, which refused the fetch: Questions 10, section 5.)
-        starts.push({ rule: "IE2", kind: "requirement", type: "filing", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", source: "https://cro.ie/" });
+        // (Ireland's fees from the Companies Act 2014 (Fees) Regulations 2025, filed online: Questions 10, section 5; owner, 2026-12-29.)
+        const fees = registryFee(country, "formation", today).source;
+        if (planned) {
+            starts.push({ rule: "IE1", kind: "expense", name: "Company incorporation (Form A1)", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company incorporation (Form A1)" }, source: fees });
+        }
+        starts.push({ rule: "IE2", kind: "requirement", type: "filing", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
         starts.push({ rule: "IE3", kind: "requirement", type: "register", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation. Changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
     }
     return starts;

@@ -376,13 +376,14 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (8)
+#### LegalStarts.test.ts (9)
 
 - **registering as an employer (Questions 19 s4.28)** (2)
   - once a member of staff is paid, whatever the legal form, in each country
   - not for a sole trader's own drawings
-- **the legal starts** (6)
+- **the legal starts** (7)
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
+  - make an Irish company's annual return with its official fee, and the incorporation fee while it is planned (S.I. No. 329 of 2025; owner, 2026-12-29)
   - make no incorporation fee once the company is registered, and nothing for a sole trader
   - make a New York LLC's state items and the federal EIN; every other state its own row's
   - make each item once, by its rule or its name, and never one the founder removed

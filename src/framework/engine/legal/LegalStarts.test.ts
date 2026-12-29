@@ -42,6 +42,12 @@ describe("the legal starts", () => {
         expect(fees).toEqual([["GB1", "100", "One time"], ["GB2", "50", "Annually"]]);
     });
 
+    it("make an Irish company's annual return with its official fee, and the incorporation fee while it is planned (S.I. No. 329 of 2025; owner, 2026-12-29)", () => {
+        const entity = entityWith({ country: "IE", legalForm: "Private Company Limited by Shares (LTD)" });
+        const fees = legalStartsFor({ entity, paid: false }).filter(start => start.fee).map(start => [start.rule, start.fee!.amount, start.fee!.frequency]);
+        expect(fees).toEqual([["IE1", "50", "One time"], ["IE2", "20", "Annually"]]);
+    });
+
     it("make no incorporation fee once the company is registered, and nothing for a sole trader", () => {
         expect(rules(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" }, "16234587"), paid: false }))).not.toContain("GB1");
         expect(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Sole Trader" }), paid: true })).toEqual([]);

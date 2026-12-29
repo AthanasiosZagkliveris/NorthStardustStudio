@@ -19,6 +19,7 @@ export const FIGURES_CHECKED: Readonly<Record<string, string>> = {
     "child-least|NZ": "2026-12-27",
     "company-fees|CA": "2026-12-27",
     "company-fees|GB": "2026-12-27",
+    "company-fees|IE": "2026-12-29",
     "company-fees|NZ": "2026-12-27",
     "company-tax-deadlines|GB": "2026-12-27",
     "confirmation-statement|GB": "2026-12-27",

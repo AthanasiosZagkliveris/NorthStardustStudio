@@ -171,6 +171,12 @@
     "quote": "£100 … £50",
     "fingerprint": "ebe57f09905ba9d0"
   },
+  "company-fees|IE": {
+    "url": "https://www.irishstatutebook.ie/eli/2025/si/329/made/en/print",
+    "read": "2026-12-29T17:03:22Z",
+    "quote": "€50 … €20",
+    "fingerprint": "a92f598564e4598c"
+  },
   "company-fees|NZ": {
     "url": "https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/",
     "read": "2026-12-27T06:02:33Z",

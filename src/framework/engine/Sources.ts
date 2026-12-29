@@ -1033,6 +1033,15 @@ export const SOURCES = {
         checked: "2026-11-19"
     },
 
+    ieCompaniesFees2025: {
+        authors: ["Ireland"],
+        year: "2025",
+        title: "Companies Act 2014 (Fees) Regulations 2025 (S.I. No. 329 of 2025)",
+        publisher: "Irish Statute Book, Office of the Attorney General",
+        url: "https://www.irishstatutebook.ie/eli/2025/si/329/made/en/print",
+        checked: "2026-12-29"
+    },
+
     nzCompaniesOfficeFees: {
         authors: ["New Zealand Companies Office"],
         year: "2026",
