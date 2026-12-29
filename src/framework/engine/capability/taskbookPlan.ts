@@ -7,6 +7,7 @@ import { addDays, asSlots, clock, closedDay, dayHours, daysIn, iso, keyDayIn, mi
 export { asSlots, type AtClosing, type PlacementSlot };
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 import { productionLanes } from "./production.ts";
+import { FILL_DAYS, fillsOpening } from "./productionFill.ts";
 
 /**
  * THE ORGANISATION PLANNER (the Taskbook Plan, version 4; owner's go 2026-12-19 15:45 UTC+2; Workbook spec, "The section: Taskbook"). The Activity card says what
@@ -378,7 +379,9 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
     const { activities, changes, context, away, partner, personId } = input;
     const ordered = TASKBOOK_SECTIONS.flatMap(section => activities
         .filter(activity => sectionOf(activity) === section.id && activity.performerIds.includes(personId))
-        .map(activity => ({ activity, section: section.id, slots: slotsOf(activity, personId, context, away), arranged: !!activity.placements?.[personId]?.slots || hasLegacyPlacing(activity, personId) })));
+        .map(activity => ({ activity, section: section.id, slots: slotsOf(activity, personId, context, away), arranged: !!activity.placements?.[personId]?.slots || hasLegacyPlacing(activity, personId),
+            // (Production fills the opening hours (productionFill.ts): laid last, in the time the day leaves; a partner and a Unit's lane are not bound by them.)
+            fill: !partner && !input.unit && fillsOpening(activity) })));
     const mine = changes.filter(change => change.personId === personId);
     const spill = new Map<string, PlanBlock[]>([...early].map(([day, blocks]) => [day, [...blocks]]));
     const missed = new Map<string, PlanBlock[]>();
@@ -395,11 +398,13 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
         const { from: opening, to: closing } = dayHours(date, context.openingHours);
         let raw: (PlanBlock & { untimed: boolean })[] = [];
         for (const entry of ordered) {
+            if (entry.fill) continue;
             for (const slot of entry.slots) {
                 raw.push(...slotBlocksOn(entry.activity, personId, entry.section, slot, date, context).map(block => ({ ...block, untimed: !entry.arranged && entry.section !== "weekly" })));
             }
         }
         // (The changes of this day, in the section order: each replaces the work of its activity that day.)
+        const changedFill = new Set<string>();
         for (const change of [...mine].sort((a, b) => RANK[a.section] - RANK[b.section])) {
             if (!changeOn(change, date, context)) continue;
             const target = ordered.find(entry => entry.activity.id === change.activityId);
@@ -410,8 +415,10 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
             const own = raw.filter(block => block.activityId === change.activityId);
             const before = own.reduce((sum, block) => sum + block.hours, 0);
             raw = raw.filter(block => block.activityId !== change.activityId);
+            // (A change to a filling card sets its Hrs that day: the day's free time is no longer filled with it.)
+            if (target.fill) changedFill.add(change.activityId);
             const hours = change.hours === "" ? before : number(change.hours);
-            const stale = Math.abs(before - change.basis) > 0.005;
+            const stale = !target.fill && Math.abs(before - change.basis) > 0.005;
             if (!hours) {
                 out.push({ date, activityId: change.activityId, personId, section: target.section, slotId: change.id, hours: 0, start: "", end: "", removed: true, changeId: change.id, ...(stale ? { changedSince: true } : {}) });
                 continue;
@@ -444,8 +451,9 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
         const taken: Span[] = (input.busy?.get(date) ?? []).filter(span => span.start && span.end).map(span => ({ from: minutes(span.start), to: minutes(span.end) }));
         const openMin = minutes(opening);
         const closeMin = partner ? DAY_END : minutes(closing);
-        const timedHours = raw.filter(block => !block.untimed).reduce((sum, block) => sum + block.hours, 0);
-        const hoursOfDay = raw.reduce((sum, block) => sum + block.hours, 0);
+        const fills = FILL_DAYS.includes(weekdayOf(date)) ? ordered.filter(entry => entry.fill && running(entry.activity, date) && !changedFill.has(entry.activity.id)) : [];
+        const timedHours = raw.filter(block => !block.untimed).reduce((sum, block) => sum + block.hours, 0) + (fills.length ? 1 : 0);
+        const hoursOfDay = fills.length ? Math.max(0, closeMin - openMin) / 60 : raw.reduce((sum, block) => sum + block.hours, 0);
         const breaks = timedHours > 0 ? breaksOf(input, hoursOfDay, minutes(input.usualStart || opening), date, taken) : { shared: null, blocks: [] };
         for (const breakBlock of [...(breaks.shared ? [breaks.shared] : []), ...breaks.blocks]) {
             taken.push({ from: minutes(breakBlock.start), to: minutes(breakBlock.end) });
@@ -510,6 +518,26 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
             const laid = pieces.reduce((sum, piece) => sum + piece.to - piece.from, 0);
             if (input.unit && laid < duration - 0.01) {
                 out.push({ ...stripUntimed(block), hours: 0, start: "", end: "", notPlaced: (duration - laid) / 60, ...(clash ? { clash: true } : {}) });
+            }
+        }
+        // (PRODUCTION FILLS THE REST (productionFill.ts): the free time between opening and closing, after every other work and the break, shared equally by
+        // the person's filling cards running that day.)
+        if (fills.length) {
+            let free = 0;
+            for (let at = openMin; at < closeMin;) {
+                const gap = freeFrom(at, taken);
+                if (gap.at >= closeMin) break;
+                free += Math.min(gap.room, closeMin - gap.at);
+                at = gap.at + Math.max(1, Math.min(gap.room, closeMin - gap.at));
+            }
+            const share = free / fills.length;
+            for (const entry of fills) {
+                if (share < 1) break;
+                for (const piece of lay(openMin, share, taken)) {
+                    taken.push(piece);
+                    if (piece.to - piece.from < 1) continue;
+                    out.push({ date, activityId: entry.activity.id, personId, section: "weekly", slotId: "fill-" + weekdayOf(date), hours: Math.round((piece.to - piece.from) / 60 * 10000) / 10000, start: clock(piece.from), end: clock(piece.to) });
+                }
             }
         }
         // (The shared break stands on a day whose work goes on after it: a morning's work alone takes none.)

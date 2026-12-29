@@ -230,16 +230,17 @@ describe("the Taskbook", () => {
         expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
         const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant"));
-        // (Oliver weaves from late morning to 13:30 (from 11:00 on Thursday) and from 14:00 around the examples' break, his card's hours a day, the weaving the
-        // sales take once they settle (the sales plan's D2, his 5.5, 4.5, 5, 5 and 3.5 Hrs); the First Tuesday's change keeps only his morning, so Monday to
-        // Friday afternoons show, each one whole (owner, 2026-12-27: "This is a typical week. no gaps.").)
+        // (Oliver weaves from late morning to 13:30 (from 11:00 on Thursday) and from 14:00 to closing: the weaving fills the opening hours his other work and the
+        // break leave (Questions 19 s4.35; owner, 2026-12-28: "Total opening hours - admin (breaks including) = production hours"), so no weekday has a gap;
+        // on Friday it goes round the studio tidy, 15:30 to 17:00.)
         expect(weaving).toContain("Make the products: Handwoven Throws, Oliver Grant, 11:00 to 13:30, 02:30 Hrs");
-        expect(weaving.filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant, 14:00 to "))).toEqual([
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:20, 02:20 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:20, 02:20 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:20, 02:20 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 16:30, 02:30 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 14:30, 00:30 Hrs"
+        expect(weaving.filter(label => /Oliver Grant, (14|17):00 to /.test(label))).toEqual([
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 15:30, 01:30 Hrs",
+            "Make the products: Handwoven Throws, Oliver Grant, 17:00 to 17:30, 00:30 Hrs"
         ]);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;

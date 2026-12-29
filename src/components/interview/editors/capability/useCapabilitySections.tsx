@@ -2,6 +2,7 @@
  * THE BOXES AND SECTIONS: the resource, activity and partner boxes and the Infrastructure and Offering sections. These call one another, so they stay in one file.
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
  */
+import { fillsOpening } from "../../../../framework/engine/capability/productionFill.ts";
 import { getResourceIcon } from "../../../../data/resourceIcons";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
@@ -465,7 +466,7 @@ export function useCapabilitySections(earlier: Earlier) {
                             ...[...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(partner => [partner.id, { noun: partnerNoun(partner.category), open: () => openPair(activity.id, partner.id) }] as const)
                         ]),
                         frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position),
-                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }) },
+                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }), worked: fillsOpening(activity) },
                         madeInfo?.team
                     )}
 

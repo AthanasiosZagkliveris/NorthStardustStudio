@@ -195,6 +195,18 @@ export function withSalesHeld(input: StockLineInput): FinancialSustainabilityVal
         : { ...page, streams: page.streams.map(stream => held[stream.offeringId] ? { ...stream, held: held[stream.offeringId] } : stream) };
 }
 
+/**
+ * EACH PRODUCED OFFERING'S UNITS PRODUCED A MONTH (Questions 20 s15.2; owner, 2026-12-28: "Units produced = production hours divided by the hours one unit
+ * takes"): what its stock line makes, on average, over the plan's last 12 months (the Taskbook's laid hours at the Unit's rate: madeEachMonth).
+ */
+export function unitsProduced(lines: Readonly<Record<string, OfferingStockLine>>): Record<string, number> {
+    return Object.fromEntries(Object.values(lines).flatMap(line => {
+        const months = line.months.slice(Math.max(line.openingIndex, line.months.length - 12));
+        const made = months.reduce((sum, month) => sum + month.made, 0);
+        return months.length > 0 && made > 0 ? [[line.offeringId, made / months.length]] : [];
+    }));
+}
+
 /** Whole units, as the app shows a count of things (19 throws, never 18.9). */
 export const wholeUnits = (units: number): number => Math.floor(units + 1e-9);
 

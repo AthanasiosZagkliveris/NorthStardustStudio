@@ -173,7 +173,7 @@ describe("fundingNeeds and financialPosition with a launch", () => {
 
 describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", () => {
 
-    it("draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its own costs, its share of the running costs, the full cost (A5)", async () => {
+    it("draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its variable costs, its share of the fixed costs, the full cost (A5; Questions 20 s15.2)", async () => {
         const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
         const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
         const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
@@ -205,7 +205,7 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
         });
         // (What one sale costs as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result; no price (A5).)
         const rows = [...body.querySelectorAll(".sum-steps-table tr")].map(row => [row.querySelector("th")?.textContent?.replace(/i$/, ""), row.querySelector("td")?.textContent]);
-        expect(rows.map(row => row[0])).toEqual(["Its own costs", "Add its share of the running costs", "Full cost of one sale"]);
+        expect(rows.map(row => row[0])).toEqual(["Its variable costs", "Add its share of the fixed costs", "Full cost of one sale"]);
         const pounds = rows.map(row => Number((row[1] ?? "").replace(/[£,]/g, "")));
         expect(pounds[0] + pounds[1]).toBe(pounds[2]);
         expect(body.textContent).not.toMatch(/[+−]|Price|of the price/);
