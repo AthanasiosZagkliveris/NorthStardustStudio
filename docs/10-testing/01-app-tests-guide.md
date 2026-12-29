@@ -147,13 +147,13 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 - **the Legal Entity expense in the value** (3)
   - has a Date, read as an ISO date
-  - links exactly one registration: an earlier answer with several keeps the first
+  - links exactly one card: an earlier answer with several keeps the first, and a fee whose card is gone becomes a card (one fee per card, 2026-12-28)
   - a one-time expense falls in the month of its own date, else the month of the formation
 - **the Legal Entity expense card** (5)
   - sets the Date straight after the name, before the Cost
   - draws the Frequency filling its place beside the Cost, as the cost row's Frequency in the other floated cards (owner, 2026-12-09)
   - types the Date into the expense
-  - chooses one linked registration from a dropdown; choosing another replaces it
+  - asks no linked registration: the fee sits on its card (one fee per card, owner 2026-12-28), and one with no card is given one
   - keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights
 - **what cannot be in the Formation's date** (1)
   - says a registered company's date is not in the future, nor after the Opening Date
@@ -463,6 +463,16 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - gives nothing outside the six countries
   - lays each holiday on the Calendar from last year to three years on, the substitute days named
 
+#### RegistrationCards.test.ts (6)
+
+- **the Registrations & Compliance cards** (6)
+  - Lumen & Loom: the app's three cards first, a fee on each card that has one, nothing required left empty
+  - Quillfield: a sole proprietorship has no registry card; the Assumed Name card holds its fee; the Sales Tax card is not registered
+  - splits a card with two fees in two: the second becomes a card of its own, named by it, the first left as it was
+  - reads today's Types into the six
+  - flags what a card lacks: the app's own from the start (owner, 2026-12-28 22:51 UTC+2), a founder's only once it holds something
+  - says a fee's day on its tile: Due the next time from today, Paid once passed or ended
+
 #### RoomCapacity.test.ts (1)
 
 - **the i beside Max** (1)
@@ -592,7 +602,7 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
 
-#### LegalEntityEditor.test.tsx (35)
+#### LegalEntityEditor.test.tsx (34)
 
 - **LegalEntityEditor folding** (3)
   - puts Expand all on the subsection's heading row
@@ -618,15 +628,14 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
   - takes up to four activities: the + goes at four
   - folds a finished activity to its code (with the scheme's initials) and its last category, and shows the saved ones folded
   - saves only the final code, and a change of country empties every activity
-- **LegalEntityEditor as tiles** (8)
+- **LegalEntityEditor as tiles** (7)
   - is one master tile, Registrations & Expenses (the Organisation and Founders & Ownership are tiles of Definition & Purpose; owner, 2026-11-09; the plan of 2026-11-18, step 3)
   - has no Capability tile, with the Founders Profile given too: the skills the business still needs are asked on Capacity & Delivery (owner, 2026-11-16 20:25)
   - opens a one-owner form's founder card straight: the name a cell, the capital an optional tick beside it that takes only a figure, no number, no ownership table
-  - opens a box for each expense, with the add box, in the Expenses sub tile of Registrations & Expenses
+  - opens Registrations & Compliance as one run of cards, a fee on its card, with one Add card (owner, 2026-12-28)
   - lists every expense and every founder on their tiles, no display cap (the list scrolls; owner, 2026-11-09)
-  - opens Registrations & Expenses as two sub tiles: Registrations (the formation's and the tax's numbers, the requirements nested), Expenses (owner, 2026-11-19 16:52)
-  - Lumen & Loom (UK): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line
-  - Quillfield (US): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line
+  - Lumen & Loom (UK): the Registrations & Compliance tile lists its cards in the dialog's order and words, the numbers' cards first
+  - Quillfield (US): the Registrations & Compliance tile lists its cards in the dialog's order and words, the numbers' cards first
 - **LegalEntityEditor the country, the legal form and the activities (the six countries and Other)** (3)
   - lists the six countries and Other; Other opens the list of every other country
   - gives Other the four generic legal forms and the typed activities; a country of the six keeps its own
@@ -2278,12 +2287,12 @@ What the business needs to deliver: activities and their hours, people, founders
 #### openingStock.test.ts (6)
 
 - **the opening stock from the Taskbook's hours** (6)
-  - adds up two founders' hours: Aoife 32 and Cian 18 a week, 10 hours a bag, 3 to 28 February 2025 with St Brigid's Day closed, make 19 bags, not 14
-  - lowers the stock for leave and public holidays: Tama's 4 days, 8 hours a bike, a day off on 4 July and Matariki take 16 of 160 hours, 18 bikes
-  - counts a unit still finishing as stock from the day it is ready: Jake's boards cure for a week, 8 on the opening day and 2 after it
-  - leaves a unit partly made at the opening out: 215:40 hours at 12 a throw are 17 throws, the 18th is finished after the opening
+  - adds up two founders' hours: Aoife and Cian fill their opening hours, 10 hours a bag, 3 to 28 February 2025 with St Brigid's Day closed, make 30 bags
+  - lowers the stock for leave and public holidays: Tama's weekdays, 8 hours a bike, a day off on 4 July and Matariki take 8 hours, 22 bikes, 23 without the holiday
+  - counts a unit still finishing as stock from the day it is ready: Jake's boards cure for a week, 9 on the opening day and 3 after it
+  - leaves a unit partly made at the opening out: 256 hours at 12 a throw are 21 throws, the 22nd is finished after the opening
   - never counts more under way at once than the Units: three people on one loom weave no faster than its busiest weaver
-  - counts a card the Taskbook has not placed by its Team's hours together, as one
+  - lays a card with no rows of its own in the opening hours too: two founders, 20 days of 8 hours each, 32 bags
 
 #### partnerGroups.test.ts (4)
 
@@ -2293,7 +2302,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
 
-#### production.test.ts (24)
+#### production.test.ts (25)
 
 - **Production on an activity card (Questions 19 s4.24)** (5)
   - offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)
@@ -2307,9 +2316,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - counts a routine card started before the opening at its rate over the days before it, and nothing from a card that starts at the opening
   - gives each Physical product its stock: made by its Production cards, or bought in as the fewest sales its stock cards serve
   - serves the first sales from the stock and carries the rest
-- **Dates that cannot work (the opening stock plan, C7)** (2)
+- **Dates that cannot work (the opening stock plan, C7)** (3)
   - finds a Production card that starts before its Unit, its Inputs or the workspace
   - finds stock that its supplier's lead time has arrive after the work that uses it
+  - reads the supplier a second status names beside the stock card's cost, as the stock orders do
 - **Machines on Production cards (the production plan, rules 5 to 11)** (9)
   - reads the rate from the machine's card and runs the Unit's Hrs on each of its Qty, never more than its card holds; helpers add nothing
   - gives a hand machine its people's hours over the run (part-made work carries over), a crew's over the crew, and a machine that needs no one a steady flow
@@ -2642,7 +2652,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a launch replaces the one-time costs it counts and the running months before the opening
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
-  - draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its own costs, its share of the running costs, the full cost (A5)
+  - draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its variable costs, its share of the fixed costs, the full cost (A5; Questions 20 s15.2)
 - **Costs by group (Questions 20, s1)** (4)
   - lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded
@@ -3035,7 +3045,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £940.46 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
+  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £832.70 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3109,11 +3119,11 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (12)
+#### stockLine.test.ts (16)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (7)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
-  - Lumen: 16 throws ready at the opening; in the first year about as many are made as the expected sales take, so the stock holds no warning
+  - Lumen: 17 throws ready at the opening; the weaving fills the opening hours (Questions 19 s4.35), so the first year makes more than the expected sales take, and the stock says so
   - more are made than the sales take every month: the stock grows, and it says so
   - Quillfield makes nothing, so it has no stock line
   - the sales need more than the stock holds: it runs out, and says in which month
@@ -3121,12 +3131,18 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - gifts are read from the Free Sample place's Given Away / Month, by Offering
 - **money follows stock (the doc Stock in Tiles, S2)** (1)
   - Lumen: the yarn is bought for the throws made, and what is not yet sold is Inventory
+- **a stock card priced on its supplier's card (main status Partners & Suppliers)** (1)
+  - Lumen with its yarn priced on a yarn supplier's card: the yarn is still ordered for the throws made, from that supplier
 - **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
   - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
-  - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
+  - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November, each filling the opening hours
 - **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
   - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
   - Lumen as it is: the stock serves every expected sale until the third year's fair, then holds back a few throws (the sales forecast through the year, Questions 18 s3)
+- **a supplier's delivery charge and when its orders are paid (supplier terms S1, S2)** (3)
+  - each month's orders pay the charge once, none where their value reaches Free over
+  - the orders are paid when delivered, their Weeks to deliver after they are placed, or as the supplier's terms say from then, and the balance sheet still balances
+  - the delivery charge is a cost of sales in the month delivered, paid on the supplier's terms
 
 #### survivalBudget.test.ts (7)
 
@@ -3318,7 +3334,7 @@ The documents built from the answers, the Review, and the export: every printed 
 #### ReviewItems.test.ts (25)
 
 - **the Review page's items** (21)
-  - the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed and Quillfield have none (Questions 19 s4.34)
+  - the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed makes more than its sales take, its weaving filling the opening hours (Questions 19 s4.35); Quillfield has none (Questions 19 s4.34)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
@@ -3361,7 +3377,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,413; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,305; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics

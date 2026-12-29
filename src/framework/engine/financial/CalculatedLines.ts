@@ -1,3 +1,4 @@
+import { isPartnered, supplierIdOf } from "../answers/AnswerBusinessCapability.ts";
 import { staffContract } from "./taskbookCosts.ts";
 import { employerCosts, type EmployerLine, type PayStream } from "./EmployerCosts.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
@@ -111,6 +112,9 @@ export interface CalculatedResult {
         given: number[];
         /** Each order, by stock card (its supplier) and plan month (from 0), in money and in units: what the supplier terms read. */
         orders: MaterialOrder[];
+        /** A SUPPLIER'S DELIVERY CHARGE (S2, owner's pick 2026-12-29 00:26 UTC+2): one for each supplier's orders delivered in a month, unless together they reach
+         * its Free over; a cost of sales in the month delivered. */
+        deliveries: SupplierDelivery[];
         /** The stock cards whose orders these are: the minimum order rule (X6) leaves them to this. */
         orderedLineIds: string[];
     };
@@ -812,18 +816,59 @@ export function openingStockMonths(inventory: { purchased: readonly number[]; re
 }
 
 /** One order of a stock card's materials (S2). */
+interface SupplierDelivery {
+    supplierId: string;
+    /** The plan month (from 0) the orders are placed. */
+    month: number;
+    /** The plan month (from 0) they are delivered. */
+    arrives: number;
+    amount: number;
+}
+
 interface MaterialOrder {
     lineId: string;
     /** The Supplier card the stock card names, if any. */
     supplierId: string | null;
-    /** The plan month (from 0) the order is placed and paid. */
+    /** The plan month (from 0) the order is placed. */
     month: number;
+    /** The plan month (from 0) it is delivered, its Lead weeks later: On delivery pays it then, a supplier's Paid terms move it from there (S1). */
+    arrives: number;
     units: number;
     amount: number;
 }
 
 /** About a month's days, for Lead weeks in months. */
 const DAYS_A_MONTH = 365.25 / 12;
+
+/**
+ * A SUPPLIER'S DELIVERY CHARGE (S2 of the delivery and supplier terms proposal, owner's pick 2026-12-29 00:26 UTC+2): a Producers & Wholesalers card's Delivery
+ * charge is charged once for its orders placed in the same month, unless their value together reaches its Free over (suppliers often deliver free above an order
+ * value: NI Business Info, "Negotiating supplier contracts"). An empty Free over always charges.
+ */
+function supplierDeliveries(orders: readonly MaterialOrder[], suppliers: readonly { id: string; extras: Partial<Record<string, string>> }[]): SupplierDelivery[] {
+    const out: SupplierDelivery[] = [];
+    const groups = new Map<string, { supplierId: string; month: number; arrives: number; value: number }>();
+    orders.forEach(order => {
+        if (order.supplierId === null) {
+            return;
+        }
+        const key = order.supplierId + ":" + order.month;
+        const group = groups.get(key) ?? { supplierId: order.supplierId, month: order.month, arrives: order.arrives, value: 0 };
+        group.value += order.amount;
+        group.arrives = Math.max(group.arrives, order.arrives);
+        groups.set(key, group);
+    });
+    groups.forEach(group => {
+        const supplier = suppliers.find(entry => entry.id === group.supplierId);
+        const charge = Number.parseFloat(supplier?.extras["delivery-charge"] ?? "");
+        const freeOver = Number.parseFloat(supplier?.extras["free-over"] ?? "");
+        if (!Number.isFinite(charge) || charge <= 0 || (Number.isFinite(freeOver) && freeOver > 0 && group.value >= freeOver - 1e-9)) {
+            return;
+        }
+        out.push({ supplierId: group.supplierId, month: group.month, arrives: group.arrives, amount: round(charge) });
+    });
+    return out;
+}
 
 /**
  * MONEY FOLLOWS STOCK (S2; owner's go 2026-12-28 13:47 UTC+2, "start the stock line", the doc "Stock in Tiles"): the materials of what is made after the
@@ -840,7 +885,7 @@ function materialOrders(
     counted: readonly CostLine[],
     natureOf: (line: CostLine) => ReturnType<typeof natureSplitOf>,
     coveredBy: Readonly<Record<string, number[]>>
-): Pick<CalculatedResult["inventory"], "bought" | "used" | "given" | "orders" | "orderedLineIds"> {
+): Pick<CalculatedResult["inventory"], "bought" | "used" | "given" | "orders" | "deliveries" | "orderedLineIds"> {
     const bought = zeros();
     const used = zeros();
     const given = zeros();
@@ -850,14 +895,19 @@ function materialOrders(
     const start = foundation.planStart;
     const opening = input.openingStock ? { date: input.openingStock.date, physical: input.openingStock.physical, place: input.openingStock.place } : undefined;
     if (!opening || !input.openingDate) {
-        return { bought, used, given, orders, orderedLineIds };
+        return { bought, used, given, orders, deliveries: [], orderedLineIds };
     }
     const length = Math.min(MODEL_MONTHS, planLength(foundation));
     const lines = stockLines({ capability, revenuePage: input.revenuePage, planStart: start, length, opening, gifts: giftsOf(input.engagement?.demand) });
     const suppliers = [...capability.providers, ...capability.offering.providers];
     Object.values(lines).forEach(line => {
-        const cards = counted.filter(cost => cost.place === "offering" && cost.groupId === "materials-stock" && isPerUnitFrequency(cost.frequency)
-            && cost.offeringIds.includes(line.offeringId));
+        // (A stock card with its own price, or one whose main status is Partners & Suppliers: its price is then its supplier's card, per unit.)
+        const partnered = capability.offering.resources.filter(slot => slot.group === "materials-stock" && isPartnered(slot.status) && slot.providerId
+            && slot.offeringIds.includes(line.offeringId));
+        const slotOf = (cost: CostLine) => capability.offering.resources.find(entry => entry.id === cost.id)
+            ?? partnered.find(slot => slot.providerId === cost.id.split(":")[0]);
+        const cards = counted.filter(cost => cost.place === "offering" && isPerUnitFrequency(cost.frequency) && cost.offeringIds.includes(line.offeringId)
+            && (cost.groupId === "materials-stock" || partnered.some(slot => slot.providerId === cost.id.split(":")[0])));
         if (cards.length === 0) {
             return;
         }
@@ -866,8 +916,10 @@ function materialOrders(
             orderedLineIds.push(cost.id);
             // (A box bought only for the throws sent, a bag only for those handed over: Questions 18 s3, S1.)
             const amount = (cost.amount ?? 0) * fallingFactor(cost, line.offeringId, input.revenuePage);
-            const slot = capability.offering.resources.find(entry => entry.id === cost.id);
-            const supplier = suppliers.find(entry => entry.id === slot?.providerId);
+            const slot = slotOf(cost);
+            // (Its supplier: the card's own, or the one a second status names, "Partners & Suppliers" beside its cost.)
+            const supplierId = supplierIdOf(slot);
+            const supplier = suppliers.find(entry => entry.id === supplierId);
             const weeks = Number.parseFloat(supplier?.leadWeeks ?? "");
             const ahead = Number.isFinite(weeks) && weeks > 0 ? Math.round(weeks * 7 / DAYS_A_MONTH) : 0;
             // (What the card bought before the opening beyond what the opening stock used: its units left over.)
@@ -883,7 +935,7 @@ function materialOrders(
                 if (units > 0) {
                     const at = Math.max(0, index - ahead);
                     bought[at] += units * amount;
-                    orders.push({ lineId: cost.id, supplierId: supplier?.id ?? null, month: at, units, amount: round(units * amount) });
+                    orders.push({ lineId: cost.id, supplierId: supplier?.id ?? null, month: at, arrives: index, units, amount: round(units * amount) });
                 }
             });
         });
@@ -893,7 +945,7 @@ function materialOrders(
             given[index] += month.given * perUnit;
         });
     });
-    return { bought: bought.map(round), used: used.map(round), given: given.map(round), orders, orderedLineIds };
+    return { bought: bought.map(round), used: used.map(round), given: given.map(round), orders, deliveries: supplierDeliveries(orders, suppliers), orderedLineIds };
 }
 
 /**

@@ -1,6 +1,7 @@
 /* Part of BusinessDocuments.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; BusinessDocuments.ts re-exports every part). */
 
 import { currencyMark } from "../financial/Currencies.ts";
+import { unitsProduced } from "../financial/stockLine.ts";
 import { ambassadorShown, asAmbassadorChoices, brandVoiceLine } from "../choices/AmbassadorChoices.ts";
 import { OFFERING_QUESTIONS, offeringAnswerLines, offeringOptions } from "../choices/OfferingQuestions.ts";
 import { workspacesOf, WORKSPACE_GROUP_ID, COST_FREQUENCY_COLUMN } from "../answers/AnswerUtils.ts";
@@ -1076,7 +1077,7 @@ function appendixBlocks(f: Foundation): ExportBlock[] {
  * as Cost of each Offering counts them (time-driven activity-based costing by the founders' delivery hours).
  */
 function economicsBlocks(f: Foundation): ExportBlock[] {
-    const economics = offeringEconomicsOf(f.outlook, f.lines, f.capability);
+    const economics = offeringEconomicsOf(f.outlook, f.lines, unitsProduced(f.stock), f.capability);
     const rows = economics.rows.filter(row => row.price !== null);
     if (rows.length === 0) {
         return [];

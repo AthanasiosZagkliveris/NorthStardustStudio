@@ -8,6 +8,7 @@ import { asText, randomId } from "./Readers.ts";
 import { todayIsoDate } from "./AnswerProcess.ts";
 import { isoDateText } from "./AnswerBusinessCapability.ts";
 import { AUDIENCE_IDS, BUYER_CATEGORY_KEYS, DIFFERENTIATION_IDS, MODEL_IDS, OUTCOME_IDS, PURPOSE_IDS, USER_OUTCOME_IDS, endUserFrom, userOutcomeFrom } from "../PositioningIds.ts";
+import { requirementTypeOf, withOneFeePerCard } from "../legal/RegistrationCards.ts";
 
 /* ==========================================================
    Legal Entity (see AnswerType.LegalEntity)
@@ -216,6 +217,20 @@ interface LegalEntityRequirementValue {
     offerInExpenses: boolean;
     /** The rule that made it (Questions 10, LegalStarts.ts: "GB2"), where the app made it; absent where the founder did. */
     rule?: string;
+    /** The card's Start date (an ISO date): its fee is paid on it (RegistrationCards.ts). */
+    startDate?: string;
+    /** The card's Responsible, a founder id. */
+    responsibility?: string;
+    /** The Responsible tick, unticked (absent = ticked). */
+    responsibleOff?: boolean;
+}
+
+/** What a number's card holds besides its number (RegistrationCards.ts): the registry's, the tax number's, the VAT card's and each further number's. */
+interface LegalCardDetails {
+    startDate?: string;
+    responsibility?: string;
+    responsibleOff?: boolean;
+    notes?: string;
 }
 
 export interface LegalEntityExpenseValue {
@@ -244,6 +259,8 @@ export interface LegalEntityExpenseValue {
     fromRequirement: string;
     /** The rule that made it (Questions 10, LegalStarts.ts: "GB2"), where the app made it; absent where the founder did. */
     rule?: string;
+    /** The End date of a repeating fee (an ISO date): it is paid no more from that day. */
+    endDate?: string;
 }
 
 export interface LegalEntityValue {
@@ -260,6 +277,8 @@ export interface LegalEntityValue {
     tax: LegalEntityTaxValue;
     requirements: LegalEntityRequirementValue[];
     expenses: LegalEntityExpenseValue[];
+    /** The number cards' own fields, by card id (RegistrationCards.ts). */
+    cards: Record<string, LegalCardDetails>;
     /** The rules whose items the founder removed (Questions 10, decision 8): never made again unseen. */
     dismissedStarts: string[];
 }
@@ -395,12 +414,16 @@ export function asLegalEntityValue(value: unknown): LegalEntityValue {
 
         return {
             id,
-            type: asText(row.type),
+            // (The six Types of a Registrations & Compliance card: an earlier answer's Types read into them.)
+            type: requirementTypeOf(asText(row.type), asText(row.name), asText(row.rule)),
             name: asText(row.name),
             reference: asText(row.reference),
             notes: asText(row.notes),
             offerInExpenses: typeof row.offerInExpenses === "boolean" ? row.offerInExpenses : linkedIds.has(id),
-            ...(asText(row.rule) ? { rule: asText(row.rule) } : {})
+            ...(asText(row.rule) ? { rule: asText(row.rule) } : {}),
+            ...(typeof row.startDate === "string" ? { startDate: isoDateText(row.startDate) } : {}),
+            ...(typeof row.responsibility === "string" ? { responsibility: row.responsibility } : {}),
+            ...(row.responsibleOff === true ? { responsibleOff: true } : {})
         };
 
     });
@@ -423,14 +446,27 @@ export function asLegalEntityValue(value: unknown): LegalEntityValue {
             links: (Array.isArray(row.links) ? row.links : []).map(asText).filter(Boolean).slice(0, 1),
             description: asText(row.description),
             fromRequirement: asText(row.fromRequirement),
-            ...(asText(row.rule) ? { rule: asText(row.rule) } : {})
+            ...(asText(row.rule) ? { rule: asText(row.rule) } : {}),
+            ...(isoDateText(row.endDate) ? { endDate: isoDateText(row.endDate) } : {})
         };
 
     });
 
     const status = asText(taxSource.consumptionTaxStatus);
 
-    return {
+    const cardsSource = source.cards && typeof source.cards === "object" && !Array.isArray(source.cards) ? source.cards as Record<string, unknown> : {};
+    const cards: Record<string, LegalCardDetails> = Object.fromEntries(Object.entries(cardsSource).map(([id, entry]) => {
+        const row = entry && typeof entry === "object" && !Array.isArray(entry) ? entry as Record<string, unknown> : {};
+        return [id, {
+            ...(typeof row.startDate === "string" ? { startDate: isoDateText(row.startDate) } : {}),
+            ...(typeof row.responsibility === "string" ? { responsibility: row.responsibility } : {}),
+            ...(row.responsibleOff === true ? { responsibleOff: true } : {}),
+            ...(typeof row.notes === "string" ? { notes: row.notes } : {})
+        }];
+    }));
+
+    // (One fee per card: RegistrationCards.ts.)
+    return withOneFeePerCard({
 
         organisation: {
             name: asText(organisationSource.name),
@@ -525,9 +561,11 @@ export function asLegalEntityValue(value: unknown): LegalEntityValue {
 
         expenses,
 
+        cards,
+
         dismissedStarts: (Array.isArray(source.dismissedStarts) ? source.dismissedStarts : []).map(asText).filter(Boolean)
 
-    };
+    });
 
 }
 
@@ -611,7 +649,8 @@ export function legalEntitySectionsEmpty(value: unknown): boolean[] {
         ? entity.formation.authority.trim().length === 0
         : (entity.formation.date.trim().length === 0 && registrationDateApplies(entity.organisation.country, entity.organisation.subdivision, entity.organisation.legalForm)) ||
             entity.formation.authority.trim().length === 0 ||
-            entity.formation.registrationNumber.trim().length === 0;
+            // (A legal form with no company registry has no registry number: RegistrationCards.ts.)
+            (!NO_REGISTRY_FORM.test(entity.organisation.legalForm) && entity.formation.registrationNumber.trim().length === 0);
 
     // The consumption tax is a tick now, and an unticked box is a
     // complete answer -- so what is left to ask for is the number

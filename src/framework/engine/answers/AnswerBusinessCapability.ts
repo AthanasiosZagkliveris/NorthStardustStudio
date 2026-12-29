@@ -2,6 +2,7 @@
  * THE BUSINESS SYSTEM, INFRASTRUCTURE AND CAPABILITY (page 3): resources, activities, partners, costs and responsibilities.
  * Split out of AnswerUtils.ts (still importable from there).
  */
+import { fillsOpening, withProductionFill } from "../capability/productionFill.ts";
 import { FLOOR_GROUPS, MACHINE_GROUPS, asMachine, asProduction } from "../capability/production.ts";
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
@@ -173,6 +174,10 @@ export function buyCostOf(groupId: string, cost: BusinessCostValue): BusinessCos
 /** Whether a resource's status says a partner or supplier supplies it. */
 export const isPartnered = (status: string) => status === "partners-suppliers";
 
+/** A resource card's supplier: its own Partners & Suppliers card, or the one a second status names beside its cost (the stock orders and their lead time). */
+export const supplierIdOf = (slot: { providerId?: string; extraStatuses?: readonly { status: string; providerId?: string }[] } | undefined): string =>
+    slot?.providerId || slot?.extraStatuses?.find(row => row.status === "partners-suppliers" && (row.providerId ?? "") !== "")?.providerId || "";
+
 /** Whether a status says the card is paid for with a price: Costs, or a space's Buy. */
 export const isCostingStatus = (status: string) => status === "costs" || status === "buy";
 
@@ -330,7 +335,7 @@ export function partnerExtraKeys(group: string, connections: SupplierConnections
     if (group === "producers-wholesalers") {
         // (SENDING TO CUSTOMERS (M1, owner's go 2026-12-28 13:24 UTC+2): the maker's charge for each order it sends to your customers; the card shows it only where
         // an Offering it serves is sent by the maker (sendingShown), and it counts as a cost of each order.)
-        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers"];
+        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers", "delivery-charge", "free-over"];
     }
     if (group === "property-vehicles-facilities" || group === "landlords-leasing-warehouses") {
         return [
@@ -1384,7 +1389,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         return { ...read, category, group: groups.some(group => group.id === read.group) ? read.group : soleGroupOf(groups) };
     };
 
-    return withDeliveryShares(withTasksAsActivities(withDepositsOnLandlords({
+    return withFilledProduction(withDeliveryShares(withTasksAsActivities(withDepositsOnLandlords({
 
         formatVersion: BUSINESS_CAPABILITY_FORMAT_VERSION,
 
@@ -1474,8 +1479,23 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         ...(Array.isArray(source.channelActivitiesMade) && source.channelActivitiesMade.length > 0 ? { channelActivitiesMade: [...new Set(source.channelActivitiesMade.map(asText).filter(Boolean))] } : {}),
         ...(Array.isArray(source.offeringActivitiesMade) && source.offeringActivitiesMade.length > 0 ? { offeringActivitiesMade: [...new Set(source.offeringActivitiesMade.map(asText).filter(Boolean))] } : {})
 
-    })));
+    }))));
 
+}
+
+/**
+ * PRODUCTION FILLS THE OPENING HOURS (productionFill.ts; owner, 2026-12-28 23:01 UTC+2; Questions 19 s4.22): each weekly Make the products card's Hrs and
+ * Taskbook rows are worked out from the opening hours its founders and staff have left once the break and their other work are taken out.
+ */
+function withFilledProduction(value: BusinessCapabilityValue): BusinessCapabilityValue {
+    if (!value.offering.activities.some(fillsOpening)) {
+        return value;
+    }
+    const staff = [...value.offering.resources.filter(slot => slot.category === "hr"), ...(value.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
+    const staffIds = new Set(staff.map(slot => slot.id));
+    const people = new Set([...value.founders.map(founder => founder.id), ...staffIds]);
+    const all = [...value.activities.flatMap(category => category.activities), ...value.offering.activities];
+    return { ...value, offering: { ...value.offering, activities: withProductionFill(value.offering.activities, all, value.openingHours, value.breaks, people, staffIds) } };
 }
 
 /**

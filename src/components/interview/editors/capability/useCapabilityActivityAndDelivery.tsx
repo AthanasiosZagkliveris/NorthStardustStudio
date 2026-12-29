@@ -205,7 +205,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         onNew?: (kind: TeamKind, rows: string[], position: number) => void,
         /** The hours each person gives it, in a box beside their dropdown (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each
             other"): a routine's each time its Frequency comes round ("a week"), a one-off's "in all" (the time budget, T1; Questions 19 s4.7). */
-        hours?: { values: Record<string, string>; period: string; onChange: (next: Record<string, string>) => void },
+        hours?: { values: Record<string, string>; period: string; onChange: (next: Record<string, string>) => void; worked?: boolean },
         /** What a channel-made activity's Team "i" says first (channelActivityInfo): the partners and suppliers its channels need. */
         teamInfo: readonly InfoPoint[] = []
     ) {
@@ -303,8 +303,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                     maxHours={Number.parseFloat(value) > TEAM_HOURS_MOST ? hoursLimitOfPeriod(hours.period) : Math.min(hoursLimitOfPeriod(hours.period), TEAM_HOURS_MOST)}
                                                     className="business-capability-performer-hours"
                                                     aria-label={what + " hours of " + label}
-                                                    title={"Hours " + hours.period}
-                                                    disabled={disabled}
+                                                    title={hours.worked ? "Worked out: the weekday opening hours less the other work and the break" : "Hours " + hours.period}
+                                                    disabled={disabled || hours.worked}
                                                     value={value}
                                                     onChange={(next) => hours.onChange({ ...hours.values, [id]: next })}
                                                 />

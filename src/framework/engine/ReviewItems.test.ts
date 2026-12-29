@@ -23,10 +23,10 @@ function load(which: "Lumen" | "Quillfield" = "Lumen") {
 const pageOf = (session: InterviewSession, type: AnswerType) => session.getSections().find(section => section.answer?.type === type)!;
 
 describe("the Review page's items", () => {
-    test("the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed and Quillfield have none (Questions 19 s4.34)", () => {
+    test("the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed makes more than its sales take, its weaving filling the opening hours (Questions 19 s4.35); Quillfield has none (Questions 19 s4.34)", () => {
         const stockItem = /expected sales take|Runs out in/;
         const globalSettings = (examples.Lumen as { globalSettings?: never }).globalSettings;
-        expect(reviewItems({ sessions: load(), titles, organisationName: "Lumen", globalSettings }).some(item => stockItem.test(item.text))).toBe(false);
+        expect(reviewItems({ sessions: load(), titles, organisationName: "Lumen", globalSettings }).filter(item => stockItem.test(item.text)).map(item => item.text.includes("expected sales take"))).toEqual([true]);
         const late: Saved = JSON.parse(lumenText);
         const activities = (late.systems["3"] as unknown as { responses: { value?: { offering?: { activities?: { id: string; startDate?: string }[] } } }[] }).responses
             .flatMap(response => response.value?.offering?.activities ?? []);

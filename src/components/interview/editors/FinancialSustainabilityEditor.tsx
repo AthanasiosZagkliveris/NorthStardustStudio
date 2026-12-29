@@ -1,5 +1,5 @@
 import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
-import { withSalesHeld } from "../../../framework/engine/financial/stockLine.ts";
+import { stockLines, unitsProduced, withSalesHeld } from "../../../framework/engine/financial/stockLine.ts";
 import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
 import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -160,7 +160,8 @@ export default function FinancialSustainabilityEditor({
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
     // (Each Physical product's sales held to what its stock serves (D3), as the documents read them.)
-    const effective = withSalesHeld({ capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability), salesPlaceOf(legalEntity.organisation.country, engagement)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) });
+    const stockInput = { capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability), salesPlaceOf(legalEntity.organisation.country, engagement)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) };
+    const effective = withSalesHeld(stockInput);
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
@@ -168,7 +169,7 @@ export default function FinancialSustainabilityEditor({
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
-    const economics = offeringEconomicsOf(result, lines, capability);
+    const economics = offeringEconomicsOf(result, lines, unitsProduced(stockLines(stockInput)), capability);
 
 
     const offerings = uniqueChoices(
@@ -220,7 +221,7 @@ export default function FinancialSustainabilityEditor({
     // full cost over a price -- a hire, a dearer material --, the price rises to it, as it does when one is typed under it. Only where the running costs are
     // shared by delivery hours: shared by revenue, the full cost moves with the price itself, so it is raised only where typed.)
     const raises = disabled ? [] : shownStreams
-        .filter(entry => !entry.orphan && economics.rows.find(row => row.streamId === entry.stream.id)?.sharedBy === "hours")
+        .filter(entry => !entry.orphan && ["hours", "produced"].includes(economics.rows.find(row => row.streamId === entry.stream.id)?.sharedBy ?? ""))
         .map(entry => ({ id: entry.stream.id, known: page.streams.some(stream => stream.id === entry.stream.id), patch: raisedStream(entry.stream, priceFloor(entry.stream.id)) }))
         .filter(entry => entry.known && entry.patch !== null);
     const raisesKey = JSON.stringify(raises);
@@ -927,7 +928,7 @@ export default function FinancialSustainabilityEditor({
                                 value: format(Math.abs(left)),
                                 detail: own.margin !== null ? Math.round(own.margin * 100) + "% of the price" : undefined,
                                 ...(left < 0 ? { tone: "risk" as const } : {}),
-                                info: ["The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering)."] as InfoPoint[]
+                                info: ["The price less the full cost of one sale: its variable costs and its share of the fixed costs, as the Costs tile counts them (Cost of each Offering)."] as InfoPoint[]
                             }))(Math.round(own.price) - Math.round(own.full)),
                             {
                                 label: "Suggested price",
