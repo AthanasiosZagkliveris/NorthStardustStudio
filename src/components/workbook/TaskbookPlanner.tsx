@@ -1,3 +1,4 @@
+import { fillsOpening } from "../../framework/engine/capability/productionFill.ts";
 import { productionFlags } from "../../framework/engine/capability/production.ts";
 import type { BusinessResourceSlotValue } from "../../framework/engine/capability/types.ts";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
@@ -141,6 +142,15 @@ function PersonRows({ activity, person, title, section, openingHours, slots, blo
         ...(lost > 0 ? [durationText(lost) + " not placed in the year ahead"] : [])
     ];
     const lateIds = new Set(late.map(block => block.slotId));
+    // (PRODUCTION FILLS THE OPENING HOURS (productionFill.ts; Questions 19 s4.22): its rows are worked out, never typed, so it shows its week in one line.)
+    if (fillsOpening(activity)) {
+        return (
+            <div className="taskbook-person-rows" style={{ "--tint-hue": person.hue } as CSSProperties} data-person={person.id}>
+                <p className="taskbook-person-name">{title ?? person.name}</p>
+                <p className="legal-entity-note-line">{"Fills the weekday opening hours the other work and the break leave: " + durationText(card) + " a week"}</p>
+            </div>
+        );
+    }
     // (Daily's one row needs no number: there is nothing to tell apart.)
     const numbered = section !== "daily" || rows.length > 1;
     return (

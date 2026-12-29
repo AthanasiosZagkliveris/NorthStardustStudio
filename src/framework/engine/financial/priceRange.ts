@@ -99,7 +99,7 @@ export function raisedPrice(typed: string, floor: number | null): string | null 
 interface RaisedRow extends PricedRow {
     streamId: string;
     delivery: number;
-    sharedBy: "hours" | "revenue";
+    sharedBy: "produced" | "hours" | "revenue";
 }
 
 /** A stream's floor: the full cost of one sale, its fees taken on the floor itself (floorOf, P5), less the delivery charge its price counts (Questions 20 s12.5); null while its economics are not known. */
@@ -134,7 +134,7 @@ export function raisedStream(stream: RevenueStreamValue, floor: number | null): 
 export function streamsRaisedToCost(page: FinancialSustainabilityValue, rows: readonly RaisedRow[]): { page: FinancialSustainabilityValue; raised: { id: string; patch: Partial<RevenueStreamValue> }[] } {
     const raised = page.streams.flatMap(stream => {
         const row = rows.find(entry => entry.streamId === stream.id);
-        const patch = row?.sharedBy === "hours" ? raisedStream(stream, priceFloorOf(row)) : null;
+        const patch = row && row.sharedBy !== "revenue" ? raisedStream(stream, priceFloorOf(row)) : null;
         return patch ? [{ id: stream.id, patch }] : [];
     });
     return raised.length === 0

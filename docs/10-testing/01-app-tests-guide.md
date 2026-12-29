@@ -2278,12 +2278,12 @@ What the business needs to deliver: activities and their hours, people, founders
 #### openingStock.test.ts (6)
 
 - **the opening stock from the Taskbook's hours** (6)
-  - adds up two founders' hours: Aoife 32 and Cian 18 a week, 10 hours a bag, 3 to 28 February 2025 with St Brigid's Day closed, make 19 bags, not 14
-  - lowers the stock for leave and public holidays: Tama's 4 days, 8 hours a bike, a day off on 4 July and Matariki take 16 of 160 hours, 18 bikes
-  - counts a unit still finishing as stock from the day it is ready: Jake's boards cure for a week, 8 on the opening day and 2 after it
-  - leaves a unit partly made at the opening out: 215:40 hours at 12 a throw are 17 throws, the 18th is finished after the opening
+  - adds up two founders' hours: Aoife and Cian fill their opening hours, 10 hours a bag, 3 to 28 February 2025 with St Brigid's Day closed, make 30 bags
+  - lowers the stock for leave and public holidays: Tama's weekdays, 8 hours a bike, a day off on 4 July and Matariki take 8 hours, 22 bikes, 23 without the holiday
+  - counts a unit still finishing as stock from the day it is ready: Jake's boards cure for a week, 9 on the opening day and 3 after it
+  - leaves a unit partly made at the opening out: 256 hours at 12 a throw are 21 throws, the 22nd is finished after the opening
   - never counts more under way at once than the Units: three people on one loom weave no faster than its busiest weaver
-  - counts a card the Taskbook has not placed by its Team's hours together, as one
+  - lays a card with no rows of its own in the opening hours too: two founders, 20 days of 8 hours each, 32 bags
 
 #### partnerGroups.test.ts (4)
 
@@ -2642,7 +2642,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a launch replaces the one-time costs it counts and the running months before the opening
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
-  - draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its own costs, its share of the running costs, the full cost (A5)
+  - draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its variable costs, its share of the fixed costs, the full cost (A5; Questions 20 s15.2)
 - **Costs by group (Questions 20, s1)** (4)
   - lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded
@@ -3035,7 +3035,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £940.46 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
+  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £832.70 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3100,7 +3100,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (7)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
-  - Lumen: 16 throws ready at the opening; in the first year about as many are made as the expected sales take, so the stock holds no warning
+  - Lumen: 17 throws ready at the opening; the weaving fills the opening hours (Questions 19 s4.35), so the first year makes more than the expected sales take, and the stock says so
   - more are made than the sales take every month: the stock grows, and it says so
   - Quillfield makes nothing, so it has no stock line
   - the sales need more than the stock holds: it runs out, and says in which month
@@ -3110,7 +3110,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - Lumen: the yarn is bought for the throws made, and what is not yet sold is Inventory
 - **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
   - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
-  - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
+  - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November, each filling the opening hours
 - **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
   - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
   - Lumen as it is: the stock serves every expected sale, so nothing is held back
@@ -3305,7 +3305,7 @@ The documents built from the answers, the Review, and the export: every printed 
 #### ReviewItems.test.ts (25)
 
 - **the Review page's items** (21)
-  - the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed and Quillfield have none (Questions 19 s4.34)
+  - the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed makes more than its sales take, its weaving filling the opening hours (Questions 19 s4.35); Quillfield has none (Questions 19 s4.34)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
@@ -3348,7 +3348,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,413; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,305; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
