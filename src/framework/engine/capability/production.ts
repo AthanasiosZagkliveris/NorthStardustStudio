@@ -6,6 +6,7 @@
  * except a run longer than the hours it has, which gives a steady flow; work by hand carries over, so its people's hours make a steady share.
  */
 import { activityHoursPeriod, routineMonthFactor } from "./activityHours.ts";
+import { supplierIdOf } from "../answers/AnswerBusinessCapability.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
 import type { BusinessActivityProduction, BusinessActivityValue, BusinessMachineValue, BusinessMachineWorks, BusinessRateTime, BusinessResourceSlotValue } from "./types.ts";
 
@@ -542,8 +543,8 @@ export function productionDateFaults(
     });
     const suppliers = [...capability.providers, ...capability.offering.providers];
     const opening = dayOf(openingDate);
-    capability.offering.resources.filter(slot => slot.group === "materials-stock" && slot.providerId && dayOf(slot.startDate) !== null).forEach(slot => {
-        const supplier = suppliers.find(entry => entry.id === slot.providerId);
+    capability.offering.resources.filter(slot => slot.group === "materials-stock" && supplierIdOf(slot) !== "" && dayOf(slot.startDate) !== null).forEach(slot => {
+        const supplier = suppliers.find(entry => entry.id === supplierIdOf(slot));
         const weeks = positive(supplier?.leadWeeks ?? "");
         if (!supplier || weeks === null) {
             return;

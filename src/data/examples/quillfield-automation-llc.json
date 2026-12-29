@@ -96,7 +96,7 @@
               "status": "registered",
               "date": "2026-08-17",
               "authority": "Kings County Clerk (New York)",
-              "registrationNumber": "KC-2026-0817",
+              "registrationNumber": "",
               "additionalNumbers": []
             },
             "tax": {
@@ -108,31 +108,25 @@
             "requirements": [
               {
                 "id": "requirement-p3u8b1lc",
-                "type": "additional",
+                "type": "registration",
                 "name": "Assumed Name",
-                "reference": "Filed with the Kings County Clerk on 2026-08-17",
+                "reference": "KC-2026-0817",
                 "notes": "A sole proprietor who trades under a name other than their own files a certificate of assumed name (a business certificate) with the county clerk before using it. It is the only registration a sole proprietorship needs in New York: no state filing, no publication, no annual fee. The Kings County Clerk's fee is $120 ($100 in the Bronx, Manhattan and Queens, $25 outside New York City), and $10 for each extra certified copy a bank asks for (NYC311, Business Registration).\nCertificate of Assumed Name, NY General Business Law, Section 130.",
-                "offerInExpenses": false
+                "offerInExpenses": true,
+                "startDate": "2026-08-17",
+                "responsibility": "founder-q7m2x4ke"
               },
               {
                 "id": "requirement-o9a3g6mk",
-                "type": "other",
+                "type": "duty",
                 "name": "Self-employment tax",
                 "reference": "First estimated payment due 2027-04-15",
                 "notes": "As a sole proprietor, Jordan pays income tax and self-employment tax (Social Security and Medicare, 15.3% of net earnings, the Social Security part up to the wage base, $192,300 in 2027) personally, in quarterly estimated payments. The first income comes in 2027, so the first payment is the one due on 15 April 2027. The business itself pays no income tax. To be confirmed with the accountant.\nEstimated payments: IRS Schedule SE, Form 1040-ES.",
                 "offerInExpenses": false
               },
               {
-                "id": "requirement-t2x7s4ve",
-                "type": "other",
-                "name": "New York State sales tax",
-                "reference": "Not registered",
-                "notes": "Consulting and automations built to a client's own specification are not subject to New York sales tax, so no Certificate of Authority is held. Reselling software licenses or pre-written software, or giving access to it, would change this. To be confirmed with the accountant.\nNY Tax Bulletin TB-ST-128, Computer Software.",
-                "offerInExpenses": false
-              },
-              {
                 "id": "requirement-u5b8t2rz",
-                "type": "additional",
+                "type": "filing",
                 "name": "NYC Business Tax",
                 "reference": "Files once gross business income passes $95,000",
                 "notes": "A sole proprietor doing business in New York City files the Unincorporated Business Tax return (NYC-202) for each year its gross business income passes $95,000. The tax is 4% of business income after a $5,000 exemption and an allowance for the owner's own services (20%, up to $10,000). A business tax credit cancels it in full while it is $3,400 or less. To be confirmed with the accountant each year.\nUnincorporated Business Tax (UBT), NYC-202 instructions.",
@@ -142,19 +136,24 @@
             "expenses": [
               {
                 "id": "expense-a1r7t3oz",
-                "name": "Assumed Name filing",
+                "name": "Assumed Name",
                 "date": "2026-08-17",
                 "responsibility": "founder-q7m2x4ke",
                 "cost": "120",
                 "frequency": "One time",
                 "links": [
-                  "formation-registration-number"
+                  "requirement-p3u8b1lc"
                 ],
                 "description": "",
-                "fromRequirement": ""
+                "fromRequirement": "requirement-p3u8b1lc"
               }
             ],
-            "dismissedStarts": []
+            "dismissedStarts": [],
+            "cards": {
+              "tax-consumption-number": {
+                "notes": "Consulting and automations built to a client's own specification are not subject to New York sales tax, so no Certificate of Authority is held. Reselling software licenses or pre-written software, or giving access to it, would change this. To be confirmed with the accountant.\nNY Tax Bulletin TB-ST-128, Computer Software."
+              }
+            }
           }
         },
         {

@@ -196,18 +196,21 @@ interface SubdivisionOption {
 }
 
 /**
- * The requirement types offered under Additional Legal
- * Requirements. Taken from the Legal Entity brief; the ids are
- * stored, the labels shown.
+ * THE TYPES OF A REGISTRATIONS & COMPLIANCE CARD (owner, 2026-12-28: one category of tiles, six Types). The grouping follows GOV.UK ("Company duties and
+ * filings", "Data protection") and ASIC ("Keep your company registered", "Maintaining records and registers"). The ids are stored, the labels shown; an answer
+ * saved with the earlier six is read into these (requirementTypeOf, AnswerLegal.ts).
  */
 export const LEGAL_REQUIREMENT_TYPES = [
-    { id: "licence", label: "Licence / Permit" },
-    { id: "professional", label: "Professional Registration" },
-    { id: "additional", label: "Additional Registration" },
-    { id: "officer", label: "Company Officer / Legal Role" },
-    { id: "beneficial-owner", label: "Beneficial Ownership / Control" },
-    { id: "other", label: "Other Legal Requirement" }
+    { id: "registration", label: "Registration" },
+    { id: "tax-registration", label: "Tax registration" },
+    { id: "filing", label: "Filing / Return" },
+    { id: "register", label: "Register" },
+    { id: "officer", label: "Officer / Agent" },
+    { id: "duty", label: "Duty" }
 ] as const;
+
+/** The Types whose card asks for a Number, always shown and required: a registration is proved by its number. */
+export const NUMBERED_REQUIREMENT_TYPES: readonly string[] = ["registration", "tax-registration"];
 
 /** How often a Legal Entity expense recurs. */
 export const LEGAL_ENTITY_EXPENSE_FREQUENCIES = [
@@ -215,7 +218,9 @@ export const LEGAL_ENTITY_EXPENSE_FREQUENCIES = [
     "Monthly",
     "Annually",
     // (A filing due every two years, from its first month: New York's Biennial Statement; Questions 10, decision 2.)
-    "Every two years"
+    "Every two years",
+    // (A trade mark's renewal, every ten years from its registration: GOV.UK, Renew a trade mark.)
+    "Every 10 years"
 ] as const;
 
 /**
@@ -231,7 +236,7 @@ const NEUTRAL_PROFILE: JurisdictionProfile = {
 };
 
 /** Common to most company forms wherever a UBO register exists. */
-const EU_COMPANY_REQUIREMENTS = ["beneficial-owner", "officer"];
+const EU_COMPANY_REQUIREMENTS = ["register", "officer"];
 
 /**
  * The curated set. Keyed by ISO 3166-1 alpha-2, so the country list
@@ -252,7 +257,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Gesellschaft mit beschränkter Haftung (GmbH)", capital: true },
             { label: "Aktiengesellschaft (AG)", capital: true }
         ],
-        commonRequirements: [...EU_COMPANY_REQUIREMENTS, "licence"]
+        commonRequirements: [...EU_COMPANY_REQUIREMENTS]
     },
 
     AU: {
@@ -268,7 +273,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Proprietary Limited Company (Pty Ltd)", capital: true },
             { label: "Trust", capital: false }
         ],
-        commonRequirements: ["officer", "licence"]
+        commonRequirements: ["officer"]
     },
 
     BE: {
@@ -304,7 +309,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Sociedade Limitada Unipessoal (SLU)", capital: true, soleFounder: true },
             { label: "Sociedade Anônima (S.A.)", capital: true }
         ],
-        commonRequirements: ["additional", "licence"]
+        commonRequirements: ["registration"]
     },
 
     CA: {
@@ -340,7 +345,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Corporation (federal)", capital: true },
             { label: "Corporation (provincial)", capital: true },
         ],
-        commonRequirements: ["officer", "licence"]
+        commonRequirements: ["officer"]
     },
 
     CH: {
@@ -407,7 +412,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Gesellschaft mit beschränkter Haftung (GmbH)", capital: true },
             { label: "Aktiengesellschaft (AG)", capital: true }
         ],
-        commonRequirements: [...EU_COMPANY_REQUIREMENTS, "licence"]
+        commonRequirements: [...EU_COMPANY_REQUIREMENTS]
     },
 
     DK: {
@@ -439,7 +444,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Sociedad Anónima (S.A.)", capital: true },
             { label: "Sociedad Cooperativa", capital: true }
         ],
-        commonRequirements: [...EU_COMPANY_REQUIREMENTS, "licence"]
+        commonRequirements: [...EU_COMPANY_REQUIREMENTS]
     },
 
     FI: {
@@ -475,7 +480,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Société anonyme (SA)", capital: true },
             { label: "Société en nom collectif (SNC)", capital: false }
         ],
-        commonRequirements: [...EU_COMPANY_REQUIREMENTS, "licence"]
+        commonRequirements: [...EU_COMPANY_REQUIREMENTS]
     },
 
     GR: {
@@ -492,7 +497,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Εταιρεία Περιορισμένης Ευθύνης (Ε.Π.Ε.)", capital: true },
             { label: "Ανώνυμη Εταιρεία (Α.Ε.)", capital: true }
         ],
-        commonRequirements: [...EU_COMPANY_REQUIREMENTS, "licence"]
+        commonRequirements: [...EU_COMPANY_REQUIREMENTS]
     },
 
     IE: {
@@ -524,7 +529,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "One Person Company (OPC)", capital: true, soleFounder: true },
             { label: "Private Limited Company", capital: true },
         ],
-        commonRequirements: ["officer", "additional"]
+        commonRequirements: ["officer", "registration"]
     },
 
     IT: {
@@ -542,7 +547,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "S.r.l. semplificata (S.r.l.s.)", capital: true },
             { label: "Società per azioni (S.p.A.)", capital: true }
         ],
-        commonRequirements: [...EU_COMPANY_REQUIREMENTS, "licence"]
+        commonRequirements: [...EU_COMPANY_REQUIREMENTS]
     },
 
     JP: {
@@ -572,7 +577,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Sociedad Anónima de C.V. (S.A. de C.V.)", capital: true },
             { label: "Sociedad por Acciones Simplificada (S.A.S.)", capital: true }
         ],
-        commonRequirements: ["officer", "additional"]
+        commonRequirements: ["officer", "registration"]
     },
 
     NL: {
@@ -606,7 +611,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Aksjeselskap (AS)", capital: true },
             { label: "Allmennaksjeselskap (ASA)", capital: true }
         ],
-        commonRequirements: ["officer", "beneficial-owner"]
+        commonRequirements: ["officer", "register"]
     },
 
     NZ: {
@@ -689,7 +694,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Limited Liability Partnership (LLP)", capital: false },
             { label: "Private Limited Company (Pte Ltd)", capital: true },
         ],
-        commonRequirements: ["officer", "beneficial-owner"]
+        commonRequirements: ["officer", "register"]
     },
 
     AE: {
@@ -722,7 +727,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Free Zone Company (FZ-LLC / FZE)", capital: true },
             { label: "Branch of a Foreign Company", capital: false }
         ],
-        commonRequirements: ["licence", "officer"]
+        commonRequirements: ["officer"]
     },
 
     GB: {
@@ -741,7 +746,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Private Company Limited by Guarantee", capital: false },
             { label: "Community Interest Company (CIC)", capital: true }
         ],
-        commonRequirements: ["officer", "beneficial-owner"]
+        commonRequirements: ["officer", "register"]
     },
 
     US: {
@@ -815,7 +820,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "C Corporation", capital: true },
             { label: "S Corporation", capital: true },
         ],
-        commonRequirements: ["licence", "additional"]
+        commonRequirements: ["registration"]
     },
 
     ZA: {
@@ -829,7 +834,7 @@ const JURISDICTIONS: Record<string, JurisdictionProfile> = {
             { label: "Private Company (Pty) Ltd", capital: true },
             { label: "Non-Profit Company (NPC)", capital: false }
         ],
-        commonRequirements: ["officer", "beneficial-owner"]
+        commonRequirements: ["officer", "register"]
     }
 
 };

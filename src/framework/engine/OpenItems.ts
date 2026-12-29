@@ -40,6 +40,7 @@ import {
 } from "./financial/FinancialModel.ts";
 import { fieldKey, sectionSegment } from "./fields/FieldKeys.ts";
 import { registrationDateApplies } from "./legal/LegalEntityJurisdictions.ts";
+import { NO_REGISTRY_FORM } from "./answers/AnswerLegal.ts";
 import { InterviewValidator } from "./InterviewValidator.ts";
 import { monthOrdinal } from "./financial/FinancialModel.ts";
 import { parseAmount } from "./financial/Amounts.ts";
@@ -200,7 +201,8 @@ export function openItemsOf(
                     // Not asked, required or checked for a sole trader / sole proprietorship (Questions 7, Registration Date; owner, 2026-11-01).
                     !planned && blank(entity.formation.date) && registrationDateApplies(entity.organisation.country, entity.organisation.subdivision, entity.organisation.legalForm) && "formation date",
                     blank(entity.formation.authority) && "registration authority",
-                    !planned && blank(entity.formation.registrationNumber) && "registration number"
+                    // (A legal form with no company registry -- a sole trader -- has no registry number to give: Registrations & Compliance makes it no registry card.)
+                    !planned && !NO_REGISTRY_FORM.test(entity.organisation.legalForm) && blank(entity.formation.registrationNumber) && "registration number"
                 ].filter((word): word is string => !!word);
                 if (formation.length > 0) {
                     sectionItem(LEGAL_ENTITY_SECTIONS[2], list(formation), ["legal-section-2"]);

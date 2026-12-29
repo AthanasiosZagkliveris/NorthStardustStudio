@@ -10,7 +10,7 @@ Other lists that are not this one:
 
 | Where | Options |
 |---|---|
-| Legal expense (Cost, Frequency) | One time, Monthly, Annually, Every two years |
+| Legal expense (Cost, Frequency) | One time, Monthly, Annually, Every two years, Every 10 years |
 | Strategy Metric (Frequency) | Weekly, Monthly, Quarterly, Semiannually, Annually |
 | Financial model (forecast lines) | One-time, Monthly, Quarterly, Annually, Every two years, Per project, Per unit, Per order, % of Rev, Other |
 | Founder (Salary, Frequency) | Monthly, Annually (and the others its card offers: see the Founders card) |

@@ -4,7 +4,7 @@ import { LEGAL_ENTITY_EXPENSE_FREQUENCIES } from "./LegalEntityJurisdictions.ts"
 import lumen from "../../../data/examples/lumen-and-loom-studio.json";
 import quill from "../../../data/examples/quillfield-automation-llc.json";
 import { asLegalEntityValue } from "../answers/AnswerLegal.ts";
-import { legalStartsFor, paysAnyone, pendingLegalStarts, withLegalStarts } from "./LegalStarts.ts";
+import { legalStartOf, legalStartsFor, paysAnyone, pendingLegalStarts, withLegalStarts } from "./LegalStarts.ts";
 
 /* THE LEGAL STARTS, STAGE 1 (Questions 10, section 6, decisions 1 (a), 5 and 8). */
 type Example = { systems: Record<string, { responses: { sectionNumber: number; value?: { formation?: unknown } }[] }> };
@@ -66,7 +66,9 @@ describe("the legal starts", () => {
         const entity = entityWith({ country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" });
         const made = withLegalStarts(entity, pendingLegalStarts({ entity, paid: false }), id, "2026-10-01");
         expect(pendingLegalStarts({ entity: made, paid: false })).toEqual([]);
-        expect(made.requirements.find(requirement => requirement.rule === "GB2")!.notes).toContain("Official source: https://www.gov.uk/");
+        // (What the rule asks and its page go in the card's Type "i", not its Notes (owner's plan of 2026-12-28, P7); its fee is paid on the card's Start date.)
+        expect(made.requirements.find(requirement => requirement.rule === "GB2")).toMatchObject({ notes: "", type: "filing", startDate: "2026-10-01" });
+        expect(legalStartOf(made, "GB2")!.source).toMatch(/^https:\/\/www\.gov\.uk\//);
         expect(made.expenses.find(expense => expense.rule === "GB1")).toMatchObject({ cost: "100", frequency: "One time", links: ["formation-registration-number"], date: "2026-10-01" });
         const removed = { ...made, requirements: made.requirements.filter(requirement => requirement.rule !== "GB7"), dismissedStarts: ["GB7"] };
         expect(pendingLegalStarts({ entity: removed, paid: false })).toEqual([]);

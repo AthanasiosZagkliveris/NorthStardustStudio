@@ -135,7 +135,7 @@
             "requirements": [
               {
                 "id": "requirement-b3ccbbds",
-                "type": "beneficial-owner",
+                "type": "register",
                 "name": "PSC register",
                 "reference": "Maya Chen 50%, Oliver Grant 50%",
                 "notes": "Persons with Significant Control, kept at Companies House.",
@@ -152,47 +152,61 @@
               },
               {
                 "id": "requirement-xag05b3o",
-                "type": "additional",
+                "type": "registration",
                 "name": "ICO registration",
                 "reference": "ZB712345",
-                "notes": "The ICO data protection fee, renewed each year: tier 1 (turnover up to £632,000 or up to 10 staff), £52, or £47 by Direct Debit.\nOfficial source: https://www.gov.uk/data-protection-register-notify-ico-personal-data/how-much-it-costs",
-                "offerInExpenses": true
+                "notes": "The ICO data protection fee, renewed each year: tier 1 (turnover up to £632,000 or up to 10 staff), £52, or £47 by Direct Debit.",
+                "offerInExpenses": true,
+                "startDate": "2025-02-17",
+                "responsibility": "founder-z2jgpf8v"
               },
               {
                 "id": "requirement-gb2",
-                "type": "additional",
+                "type": "filing",
                 "name": "Confirmation statement",
                 "reference": "",
-                "notes": "Sent to Companies House at least once every 12 months, confirming the company's details.\nOfficial source: https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees",
+                "notes": "",
                 "offerInExpenses": true,
-                "rule": "GB2"
+                "rule": "GB2",
+                "startDate": "2026-02-17",
+                "responsibility": "founder-z2jgpf8v"
               },
               {
                 "id": "requirement-gb3",
-                "type": "additional",
+                "type": "filing",
                 "name": "Annual accounts to Companies House",
                 "reference": "",
-                "notes": "Sent every year. A small or micro-entity company may send simpler accounts.\nOfficial source: https://www.gov.uk/annual-accounts",
+                "notes": "",
                 "offerInExpenses": false,
                 "rule": "GB3"
               },
               {
                 "id": "requirement-gb6",
-                "type": "additional",
+                "type": "filing",
                 "name": "Company Tax Return",
                 "reference": "",
-                "notes": "Filed within 12 months of the end of the accounting period. The Corporation Tax paid 9 months and 1 day after it.\nOfficial source: https://www.gov.uk/company-tax-returns",
+                "notes": "",
                 "offerInExpenses": false,
                 "rule": "GB6"
               },
               {
                 "id": "requirement-gb7",
-                "type": "other",
+                "type": "duty",
                 "name": "Company details on the website, order forms and letters",
                 "reference": "",
-                "notes": "The registered number, the registered office, the place of registration and \"Limited\".\nOfficial source: https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material",
+                "notes": "",
                 "offerInExpenses": false,
                 "rule": "GB7"
+              },
+              {
+                "id": "requirement-tm-renewal",
+                "type": "filing",
+                "name": "Trade mark renewal",
+                "reference": "UK00004012345",
+                "notes": "",
+                "offerInExpenses": true,
+                "startDate": "2035-02-12",
+                "responsibility": "founder-z2jgpf8v"
               }
             ],
             "expenses": [
@@ -210,20 +224,6 @@
                 "fromRequirement": ""
               },
               {
-                "id": "expense-4pm3sqt4",
-                "name": "Confirmation statement",
-                "date": "2026-03-02",
-                "responsibility": "founder-z2jgpf8v",
-                "cost": "50",
-                "frequency": "Annually",
-                "links": [
-                  "requirement-gb2"
-                ],
-                "description": "",
-                "fromRequirement": "requirement-gb2",
-                "rule": "GB2"
-              },
-              {
                 "id": "expense-y97pryvw",
                 "name": "Trade mark",
                 "date": "2025-02-12",
@@ -233,7 +233,7 @@
                 "links": [
                   "number-1sm5nsnz"
                 ],
-                "description": "Filed online with the Intellectual Property Office in two classes. The fee is £170 for the first class and £50 for the second, the rates that apply until 31 March 2026.",
+                "description": "",
                 "fromRequirement": ""
               },
               {
@@ -247,10 +247,50 @@
                   "requirement-xag05b3o"
                 ],
                 "description": "",
-                "fromRequirement": ""
+                "fromRequirement": "requirement-xag05b3o"
+              },
+              {
+                "id": "expense-4pm3sqt4",
+                "name": "Confirmation statement",
+                "date": "2026-02-17",
+                "responsibility": "founder-z2jgpf8v",
+                "cost": "50",
+                "frequency": "Annually",
+                "links": [
+                  "requirement-gb2"
+                ],
+                "description": "",
+                "fromRequirement": "requirement-gb2",
+                "rule": "GB2"
+              },
+              {
+                "id": "expense-tm-renewal",
+                "name": "Trade mark renewal",
+                "date": "2035-02-12",
+                "responsibility": "founder-z2jgpf8v",
+                "cost": "305",
+                "frequency": "Every 10 years",
+                "links": [
+                  "requirement-tm-renewal"
+                ],
+                "description": "",
+                "fromRequirement": "requirement-tm-renewal"
               }
             ],
-            "dismissedStarts": []
+            "dismissedStarts": [],
+            "cards": {
+              "formation-registration-number": {
+                "responsibility": "founder-z2jgpf8v"
+              },
+              "number-1sm5nsnz": {
+                "startDate": "2025-02-12",
+                "responsibility": "founder-z2jgpf8v",
+                "notes": "Filed online with the Intellectual Property Office in two classes. The fee is £170 for the first class and £50 for the second, the rates that apply until 31 March 2026."
+              },
+              "tax-consumption-number": {
+                "startDate": "2025-04-01"
+              }
+            }
           }
         },
         {

@@ -3,10 +3,10 @@ import { asBusinessCapabilityValue, isCostingStatus } from "../answers/AnswerBus
 import { parseAmount } from "../financial/Amounts.ts";
 import { founderMonthlySalary } from "../DemandCapacity.ts";
 import { US_STATES_CHECKED, usStateOf } from "./UsStates.ts";
-import { figureOn, legalFigure } from "./LegalFigures.ts";
+import { LEGAL_FIGURES, figureOn, legalFigure } from "./LegalFigures.ts";
 import { workPlaceOf } from "./PlaceOfWork.ts";
 import { jurisdictionProfile, subdivisionOption } from "./LegalEntityJurisdictions.ts";
-import { SOURCES } from "../Sources.ts";
+import { SOURCES, type Source } from "../Sources.ts";
 
 /*
     THE LEGAL STARTS, STAGE 1 (Questions 10, section 6, decisions 1 (a), 5 and 8; the owner's delegation of 2026-11-19 19:48 UTC+2): what a fact the app holds makes
@@ -38,7 +38,7 @@ interface LegalStart {
     /** What it asks, in a line, for the requirement's notes. */
     says?: string;
     /** The official fee, and how often (LEGAL_ENTITY_EXPENSE_FREQUENCIES); none where there is no fixed fee. */
-    fee?: { amount: string; frequency: "One time" | "Annually" | "Every two years"; expenseName: string };
+    fee?: { amount: string; frequency: "One time" | "Annually" | "Every two years" | "Every 10 years"; expenseName: string };
     /** The official page behind it. */
     source: string;
 }
@@ -104,19 +104,19 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
             if (planned) {
                 starts.push({ rule: "GB1", kind: "expense", name: "Company incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company incorporation" }, source: registryFee(country, "formation", today).source });
             }
-            starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every " + confirmation!.months + " months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
-            starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year. A small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
-            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors. Changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
+            starts.push({ rule: "GB2", kind: "requirement", type: "filing", name: "Confirmation statement", says: "Sent to Companies House at least once every " + confirmation!.months + " months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
+            starts.push({ rule: "GB3", kind: "requirement", type: "filing", name: "Annual accounts to Companies House", says: "Sent every year. A small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
+            starts.push({ rule: "GB4", kind: "requirement", type: "register", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors. Changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
         }
         if (company) {
-            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period. The Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
-            starts.push({ rule: "GB7", kind: "requirement", type: "other", name: "Company details on the website, order forms and letters", says: "The registered number, the registered office, the place of registration and \"Limited\".", source: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" });
+            starts.push({ rule: "GB6", kind: "requirement", type: "filing", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period. The Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
+            starts.push({ rule: "GB7", kind: "requirement", type: "duty", name: "Company details on the website, order forms and letters", says: "The registered number, the registered office, the place of registration and \"Limited\".", source: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" });
         }
     }
     if (country === "US") {
         const formed = /LLC|Corporation|\(LP\)/.test(form);
         if (formed || paid) {
-            starts.push({ rule: "US1", kind: "requirement", type: "additional", name: "EIN from the IRS", says: "Applied for once the state has formed the business. There is no fee.", source: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" });
+            starts.push({ rule: "US1", kind: "requirement", type: "tax-registration", name: "EIN from the IRS", says: "Applied for once the state has formed the business. There is no fee.", source: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" });
         }
         // EVERY STATE FROM ITS ROW (owner, 2026-11-19 21:44 UTC+2: "I need the registrations, tax and legal docs to cover the whole USA, not only NY"; Questions 10): the state's
         // formation filing and fee while the business is planned, its publication where the state asks for one, its periodic report (yearly or every two years) and
@@ -132,17 +132,17 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
             }
             if (filings.publication) {
                 const fee = filings.publication.fee;
-                starts.push({ rule: "US3", kind: "requirement", type: "additional", name: "Publication of " + what + " formation", says: filings.publication.says, ...(fee ? { fee: { amount: fee.amount, frequency: fee.frequency, expenseName: fee.name } } : {}), source });
+                starts.push({ rule: "US3", kind: "requirement", type: "filing", name: "Publication of " + what + " formation", says: filings.publication.says, ...(fee ? { fee: { amount: fee.amount, frequency: fee.frequency, expenseName: fee.name } } : {}), source });
             }
             if (filings.report) {
                 const report = filings.report;
                 const when = report.frequency === "Every two years" ? "every two years" : "every year";
-                starts.push({ rule: "US4", kind: "requirement", type: "additional", name: report.name, says: "Filed with the state " + when + ".", ...(parseFloat(report.amount) > 0 ? { fee: { amount: report.amount, frequency: report.frequency, expenseName: report.name } } : {}), source });
+                starts.push({ rule: "US4", kind: "requirement", type: "filing", name: report.name, says: "Filed with the state " + when + ".", ...(parseFloat(report.amount) > 0 ? { fee: { amount: report.amount, frequency: report.frequency, expenseName: report.name } } : {}), source });
             }
         }
         const fixed = state && kind ? state.fixedTax?.[kind] : undefined;
         if (fixed) {
-            starts.push({ rule: "US10", kind: "requirement", type: "additional", name: fixed.name, says: "Owed to the state every year, whatever the profit.", fee: { amount: fixed.amount, frequency: fixed.frequency, expenseName: fixed.name }, source });
+            starts.push({ rule: "US10", kind: "requirement", type: "filing", name: fixed.name, says: "Owed to the state every year, whatever the profit.", fee: { amount: fixed.amount, frequency: fixed.frequency, expenseName: fixed.name }, source });
         }
     }
     if (country === "CA" && form === "Corporation (federal)") {
@@ -150,7 +150,7 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
         if (planned) {
             starts.push({ rule: "CA1", kind: "expense", name: "Incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Incorporation" }, source: fees });
         }
-        starts.push({ rule: "CA2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with Corporations Canada every year.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
+        starts.push({ rule: "CA2", kind: "requirement", type: "filing", name: "Annual return", says: "Filed with Corporations Canada every year.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
     }
     // REGISTERED IN THE PROVINCE IT WORKS IN (the law by place proposal P2, G13; Corporations Canada: "Corporations are required to register in the provinces in
     // which they will conduct business"): a federal corporation in the province where it works (PlaceOfWork.ts), a provincial one in a province other than its
@@ -160,26 +160,26 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
     const province = works && works !== formedIn ? jurisdictionProfile("CA").subdivision?.options.find(option => option.code === works) : undefined;
     if (province) {
         const together = form === "Corporation (federal)" && ["ON", "NS", "NL"].includes(works) ? " It can be filed with the federal incorporation, in one application." : "";
-        starts.push({ rule: "CA3", kind: "requirement", type: "additional", name: "Registration in " + province.name, says: "Filed with " + province.authority + " before the corporation carries on business there." + together, source: SOURCES.caExtraProvincial.url });
+        starts.push({ rule: "CA3", kind: "requirement", type: "registration", name: "Registration in " + province.name, says: "Filed with " + province.authority + " before the corporation carries on business there." + together, source: SOURCES.caExtraProvincial.url });
     }
     if (country === "AU" && /Pty Ltd/.test(form)) {
         const fees = registryFee(country, "formation", today).source;
         if (planned) {
             starts.push({ rule: "AU1", kind: "expense", name: "Company registration", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company registration" }, source: fees });
         }
-        starts.push({ rule: "AU2", kind: "requirement", type: "additional", name: "Annual review", says: "ASIC's annual review of the company's details, with its fee.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual review fee" }, source: fees });
+        starts.push({ rule: "AU2", kind: "requirement", type: "filing", name: "Annual review", says: "ASIC's annual review of the company's details, with its fee.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual review fee" }, source: fees });
     }
     if (country === "NZ" && /Limited Company|\(LTC\)/.test(form)) {
         const fees = registryFee(country, "formation", today).source;
         if (planned) {
             starts.push({ rule: "NZ1", kind: "expense", name: "Incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Incorporation" }, source: fees });
         }
-        starts.push({ rule: "NZ2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with the Companies Office every year from the calendar year after incorporation.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
+        starts.push({ rule: "NZ2", kind: "requirement", type: "filing", name: "Annual return", says: "Filed with the Companies Office every year from the calendar year after incorporation.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
     }
     if (country === "IE" && /\((LTD|DAC|CLG)\)/.test(form)) {
         // (Ireland's fees wait for their official pages, which refused the fetch: Questions 10, section 5.)
-        starts.push({ rule: "IE2", kind: "requirement", type: "additional", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", source: "https://cro.ie/" });
-        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation. Changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
+        starts.push({ rule: "IE2", kind: "requirement", type: "filing", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", source: "https://cro.ie/" });
+        starts.push({ rule: "IE3", kind: "requirement", type: "register", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation. Changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
     }
     return starts;
 }
@@ -189,7 +189,7 @@ function present(entity: LegalEntityValue, start: LegalStart): boolean {
     const same = (name: string) => name.trim().toLowerCase() === start.name.toLowerCase();
     if (start.kind === "requirement") {
         // (A register of who controls the company is one, whatever the founder called it: "PSC register".)
-        return entity.requirements.some(requirement => requirement.rule === start.rule || same(requirement.name) || (start.type === "beneficial-owner" && requirement.type === "beneficial-owner"));
+        return entity.requirements.some(requirement => requirement.rule === start.rule || same(requirement.name) || (start.type === "register" && requirement.type === "register"));
     }
     if (start.kind === "tax-row") {
         return entity.tax.additionalRegistrations.some(row => row.rule === start.rule || same(row.label));
@@ -213,7 +213,8 @@ export function withLegalStarts(entity: LegalEntityValue, starts: readonly Legal
     });
     for (const start of starts) {
         if (start.kind === "requirement") {
-            const requirement = { id: id("requirement"), type: start.type ?? "additional", name: start.name, reference: "", notes: [start.says ?? "", "Official source: " + start.source].filter(Boolean).join("\n"), offerInExpenses: !!start.fee, rule: start.rule };
+            // (What the rule asks and its source are said in the card's Type "i", not in its Notes: the Notes are the founder's. The card's Start date is its fee's day.)
+            const requirement = { id: id("requirement"), type: start.type ?? "registration", name: start.name, reference: "", notes: "", offerInExpenses: !!start.fee, rule: start.rule, ...(start.fee && date ? { startDate: date } : {}) };
             next = { ...next, requirements: [...next.requirements, requirement], expenses: start.fee ? [...next.expenses, expense(start, requirement.id)] : next.expenses };
         } else if (start.kind === "tax-row") {
             next = { ...next, tax: { ...next.tax, additionalRegistrations: [...next.tax.additionalRegistrations, { id: id("number"), label: start.name, number: "", rule: start.rule }] } };
@@ -222,6 +223,19 @@ export function withLegalStarts(entity: LegalEntityValue, starts: readonly Legal
         }
     }
     return next;
+}
+
+/**
+ * A RULE'S OFFICIAL PAGE AS A REFERENCE, for the "i" beside a card's Type or Price (Cite Them Right, Harvard): the app's own reference where it holds one for the
+ * page (SOURCES, the figures register); else the page itself, by its site, with the day the country's fees were checked.
+ */
+export function officialSourceOf(url: string, title: string, checked: string): Source {
+    const known = [...(Object.values(SOURCES) as Source[]), ...LEGAL_FIGURES.map(figure => figure.source)].find(source => source.url === url);
+    if (known) {
+        return known;
+    }
+    const site = new URL(url).hostname.replace(/^www\./, "");
+    return { authors: [site], year: "n.d.", title, publisher: site, url, checked };
 }
 
 /** The rule behind an item, for its source line ("Official fee, checked 19 Nov 2026"). */

@@ -96,6 +96,23 @@ describe("money follows stock (the doc Stock in Tiles, S2)", () => {
     });
 });
 
+describe("a stock card priced on its supplier's card (main status Partners & Suppliers)", () => {
+    test("Lumen with its yarn priced on a yarn supplier's card: the yarn is still ordered for the throws made, from that supplier", () => {
+        const example = JSON.parse(lumenText) as { systems: Record<string, { responses: { value?: { offering?: { resources?: Record<string, unknown>[]; providers?: Record<string, unknown>[] } } }[] }> };
+        const offering = example.systems["3"].responses.map(response => response.value?.offering).find(entry => entry?.resources && entry.providers)!;
+        const yarn = offering.resources!.find(slot => slot.id === "resource-c1ehnp3b")!;
+        const courier = offering.providers!.find(partner => partner.id === "partner-lnroyal1")!;
+        offering.providers!.push({ ...courier, id: "partner-lm-yarn", name: "Yarn – the mill", group: "materials-stock", costOption: "", leadWeeks: "1",
+            cost: { ...(yarn.cost as object) }, startDate: yarn.startDate, offeringIds: ["offering-nvfuu2km"] });
+        Object.assign(yarn, { status: "partners-suppliers", providerId: "partner-lm-yarn", cost: { price: "", frequency: "", frequencyOther: "", unit: "", currency: "" } });
+        const inventory = foundationOf(JSON.stringify(example)).calculated!.inventory;
+        const fromMill = inventory.orders.filter(order => order.lineId.split(":")[0] === "partner-lm-yarn");
+        expect(fromMill.length).toBeGreaterThan(0);
+        expect(fromMill.every(order => order.supplierId === "partner-lm-yarn")).toBe(true);
+        expect(inventory.orderedLineIds.some(id => id.split(":")[0] === "partner-lm-yarn")).toBe(true);
+    });
+});
+
 describe("what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: \"follow it for calculating precisely the stocks\")", () => {
     // (Lumen's plan starts in February 2025 and opens in April: April 2025 is month 2.)
     const made = () => Object.values(foundationOf(lumenText).stock)[0].months.map(month => month.made);

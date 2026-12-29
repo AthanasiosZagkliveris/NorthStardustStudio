@@ -85,6 +85,9 @@ const MISSING_LABELS: Record<string, readonly string[]> = {
     "Timing": ["timing"],
     "Frequency": ["frequency"],
     "Responsible": ["responsible"],
+    // (A Registrations & Compliance card: its Number, its Type.)
+    "Number": ["number"],
+    "Type": ["type"],
     "Linked Offerings": ["linked to", "offerings"],
     "Offering shares": ["linked to", "offerings"],
     "Salary": ["salary"],
@@ -420,12 +423,16 @@ export function OptionalField({
 
     part,
 
+    ticked = false,
+
     children
 
 }: {
 
     label: string;
     info?: InfoPoint[];
+    /** It loads ticked though empty (a Registrations & Compliance card's Type ticks the parts it usually needs: RegistrationCards.ts). */
+    ticked?: boolean;
     /** The field's key where its label was renamed (FieldKeys.ts). */
     fieldId?: string;
     /** The control beside the label (on the same line, in the next column) rather than under it. */
@@ -441,7 +448,7 @@ export function OptionalField({
 
 }) {
 
-    const [open, setOpen] = useState(filled);
+    const [open, setOpen] = useState(filled || ticked);
     const [focusOnOpen, setFocusOnOpen] = useState(false);
     const body = useRef<HTMLDivElement | null>(null);
     const shown = open || filled;
@@ -522,13 +529,17 @@ export function OptionalNote({
 
     disabled = false,
 
-    fieldId
+    fieldId,
+
+    ticked = false
 
 }: {
 
     label: string;
     /** The field's key where its label was renamed (FieldKeys.ts). */
     fieldId?: string;
+    /** It loads ticked though empty (OptionalField's `ticked`). */
+    ticked?: boolean;
     value: string;
     onChange: (next: string) => void;
     info?: InfoPoint[];
@@ -539,7 +550,7 @@ export function OptionalNote({
 }) {
 
     return (
-        <OptionalField label={label} info={label === "Notes" ? undefined : info} filled={value.trim() !== ""} onClear={() => onChange("")} disabled={disabled} fieldId={fieldId} part="note">
+        <OptionalField label={label} info={label === "Notes" ? undefined : info} filled={value.trim() !== ""} onClear={() => onChange("")} disabled={disabled} fieldId={fieldId} part="note" ticked={ticked}>
             <StrategyTextArea
                 className={className}
                 ariaLabel={ariaLabel ?? label}

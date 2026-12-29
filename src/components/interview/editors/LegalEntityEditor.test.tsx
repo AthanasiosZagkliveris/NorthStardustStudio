@@ -459,12 +459,13 @@ describe("LegalEntityEditor as tiles", () => {
 
     });
 
-    it("opens a box for each expense, with the add box, in the Expenses sub tile of Registrations & Expenses", () => {
+    it("opens Registrations & Compliance as one run of cards, a fee on its card, with one Add card (owner, 2026-12-28)", () => {
         render(<Tiled />);
         fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
-        fireEvent.click(document.querySelector("[data-tile=expenses]")!);
-        expect(screen.getByRole("button", { name: /Expense 1: Filing fee/ })).toBeTruthy();
-        expect(screen.getByRole("button", { name: "Add Card" })).toBeTruthy();
+        // (No sub tiles: the cards stand in one run, the fee with no card of its own given one named by it.)
+        expect(document.querySelector("[data-tile=registration-numbers], [data-tile=expenses]")).toBeNull();
+        expect(screen.getByRole("button", { name: /Card \d+: Filing fee/ })).toBeTruthy();
+        expect(screen.getAllByRole("button", { name: "Add Card" })).toHaveLength(1);
     });
 
     it("lists every expense and every founder on their tiles, no display cap (the list scrolls; owner, 2026-11-09)", () => {
@@ -487,24 +488,10 @@ describe("LegalEntityEditor as tiles", () => {
         expect(many.every(at => (foundersTileFace(asLegalEntityValue({ founders: many.map(at => ({ ...createLegalEntityFounder(), name: "Founder " + at, ownership: "9" })) }), true).items ?? []).includes("Founder " + at))).toBe(true);
     });
 
-    it("opens Registrations & Expenses as two sub tiles: Registrations (the formation's and the tax's numbers, the requirements nested), Expenses (owner, 2026-11-19 16:52)", () => {
-        render(<Tiled />);
-        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
-        expect([...document.querySelectorAll(".section-tile-dialog .section-tile")].map(tile => tile.getAttribute("data-tile"))).toEqual(["registration-numbers", "expenses"]);
-        fireEvent.click(document.querySelector("[data-tile=registration-numbers]")!);
-        // (The requirements are a titled section of nested tiles in the same dialog card, under the numbers.)
-        expect(screen.getByRole("heading", { name: "Additional Legal Requirements" })).toBeTruthy();
-        expect(screen.getByRole("button", { name: "Add Card" })).toBeTruthy();
-    });
-
     it.each([
-        ["Lumen & Loom (UK)", lumenText, [
-            "Companies House: 16234587", "UK Trade Mark (LUMEN & LOOM): UK00004012345", "Tax Identification Number (UTR): 3456789012", "VAT: GB 412 3456 78", "PAYE Employer Reference: 120/AB45678"
-        ]],
-        ["Quillfield (US)", quillText, [
-            "New York Department of State: KC-2026-0817", "Tax Identification Number (EIN): 93-4567812"
-        ]]
-    ])("%s: the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line", (_name, text, numbers) => {
+        ["Lumen & Loom (UK)", lumenText, ["Companies House", "UK Trade Mark (LUMEN & LOOM)", "UTR", "VAT", "PAYE Employer Reference"]],
+        ["Quillfield (US)", quillText, ["EIN", "Sales Tax"]]
+    ])("%s: the Registrations & Compliance tile lists its cards in the dialog's order and words, the numbers' cards first", (_name, text, numbers) => {
         const saved = (JSON.parse(text) as { systems: Record<string, { responses: Array<{ value?: { formation?: unknown } }> }> }).systems["1"].responses.find(response => response.value?.formation)!.value;
         function Example() {
             const [value, setValue] = useState<unknown>(saved);
@@ -512,16 +499,12 @@ describe("LegalEntityEditor as tiles", () => {
         }
         render(<Example />);
         // (A tile's list is its links layer, laid over it in the tile's slot.)
-        const linesOf = (tile: string) => { let at = document.querySelector(`[data-tile=${tile}]`)?.parentElement ?? null; while (at && !at.querySelector(".section-tile-list > li")) { at = at.parentElement; } return [...(at?.querySelectorAll(".section-tile-list") ?? [])].slice(0, 1).flatMap(list => [...list.querySelectorAll(":scope > li")]).map(item => item.textContent?.trim() ?? ""); };
-        expect(linesOf("legal-entity-registrations")).toEqual(["Registrations", "Expenses"]);
-        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
-        // (The Registrations tile lists its numbers, then each requirement it holds.)
+        const lines = () => { let at = document.querySelector("[data-tile=legal-entity-registrations]")?.parentElement ?? null; while (at && !at.querySelector(".section-tile-list > li")) { at = at.parentElement; } return [...(at?.querySelectorAll(".section-tile-list") ?? [])].slice(0, 1).flatMap(list => [...list.querySelectorAll(":scope > li")]).map(item => item.textContent?.trim() ?? ""); };
         const requirements = asLegalEntityValue(saved).requirements.map(requirement => requirement.name);
-        expect(linesOf("registration-numbers")).toEqual([...numbers, ...requirements]);
-        // (The dialog holds the same: the registry and the tax number as written there.)
-        fireEvent.click(document.querySelector("[data-tile=registration-numbers]")!);
-        expect((screen.getByRole("textbox", { name: "Registration Number" }) as HTMLInputElement).value).toBe(numbers[0].split(": ")[1]);
-        expect(screen.getByLabelText("Registration Authority").textContent).toBe(numbers[0].split(": ")[0]);
+        expect(lines()).toEqual([...numbers, ...requirements]);
+        // (The dialog's boxes say the same, in the same order.)
+        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
+        expect(screen.getAllByRole("button", { name: /^Card \d+: / }).map(box => box.getAttribute("aria-label")!.replace(/^Card \d+: /, ""))).toEqual([...numbers, ...requirements]);
     });
 
 });
