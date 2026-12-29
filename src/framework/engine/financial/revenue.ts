@@ -16,8 +16,8 @@ export function monthlyPrice(stream: RevenueStreamValue): number | null {
     if (price === null) {
         return null;
     }
-    // What the customer pays for delivery, shared by the order's items.
-    const delivery = deliveryChargeOf(stream) / itemsPerOrder(stream);
+    // What the customer pays for delivery, shared by the order's items: only on the units sent (Questions 18 s3, S1).
+    const delivery = deliveryChargeOf(stream) / itemsPerOrder(stream) * sentShare(stream);
     return (price + delivery) * chargeFactor(stream);
 }
 
@@ -37,7 +37,7 @@ export function deliveryChargeOf(stream: RevenueStreamValue): number {
  * monthlyPrice above the price as typed.
  */
 export function deliveryShare(stream: RevenueStreamValue): number {
-    const delivery = deliveryChargeOf(stream) / itemsPerOrder(stream);
+    const delivery = deliveryChargeOf(stream) / itemsPerOrder(stream) * sentShare(stream);
     return delivery * chargeFactor(stream);
 }
 
@@ -74,6 +74,15 @@ export function normalVolume(stream: RevenueStreamValue): number {
     return Math.max(0, parseDecimal(stream.volume) ?? 0);
 }
 
+/**
+ * THE SHARE OF THE UNITS SENT (owner, 2026-12-29 01:10 UTC+2: "have you separate the online sales to the shop? That would effect the expenses for posting and
+ * packing"; Questions 18 s3, S1): the units sold where the customer is not there to take them (online, a marketplace), out of all, in an average month. What
+ * the customer pays for delivery and what the courier costs fall only on these; a sale in the studio, the shop or at a fair is handed over. 1 where unsaid.
+ */
+export function sentShare(stream: RevenueStreamValue): number {
+    return stream.sent === undefined ? 1 : Math.min(1, Math.max(0, stream.sent));
+}
+
 /** Units in an average order: 1 unless said otherwise. */
 export function itemsPerOrder(stream: RevenueStreamValue): number {
     const items = parseDecimal(stream.itemsPerOrder);
@@ -87,8 +96,13 @@ export function itemsPerOrder(stream: RevenueStreamValue): number {
  * items in an order.
  */
 export function streamVariableCost(stream: RevenueStreamValue, inputs: BreakEvenInputs): number {
-    return ((inputs.variableByOffering[stream.offeringId] ?? 0) +
-        (inputs.perOrderByOffering[stream.offeringId] ?? 0) / itemsPerOrder(stream)) * chargeFactor(stream);
+    const perOrder = inputs.perOrderByOffering[stream.offeringId] ?? 0;
+    const sending = inputs.sendingByOffering?.[stream.offeringId] ?? 0;
+    // (A resource ticked on the posting activity falls on the units sent, one ticked on a studio, fair or visit activity on those handed over: Questions 18 s3, S1.)
+    const falling = inputs.fallingByOffering?.[stream.offeringId] ?? { sentUnit: 0, handedUnit: 0, handedOrder: 0 };
+    const sent = sentShare(stream);
+    const unit = (inputs.variableByOffering[stream.offeringId] ?? 0) - falling.sentUnit * (1 - sent) - falling.handedUnit * sent;
+    return (unit + (perOrder - sending - falling.handedOrder + sending * sent + falling.handedOrder * (1 - sent)) / itemsPerOrder(stream)) * chargeFactor(stream);
 }
 
 /** Units in each month of the plan, index 0 = Month 1. */
@@ -146,10 +160,24 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
         const level = (stream.development === "gradual" && since < ramp - 1
             ? initial + (normal - initial) * since / (ramp - 1)
             : normal);
-        volumes[index] = repeat > 0 ? level * (1 - repeat) + normal * repeat * Math.min(since, 12) / 12 : level;
+        volumes[index] = (repeat > 0 ? level * (1 - repeat) + normal * repeat * Math.min(since, 12) / 12 : level) * grownBy(stream, since);
     }
     return withDated(volumes, stream, start, first);
 
+}
+
+/**
+ * GROWTH A YEAR BY PLACE (owner, 2026-12-29 01:10 UTC+2: "you need to increase them with a rate ... because of the consistent presence on social media, and as
+ * physical store"; Questions 18 s3, G1): each place's part of the level sales grows by its Growth / Year (%), month by month from the first month of sales,
+ * so a place growing faster takes a larger part in time. The events' own sales stay as typed. 1 without growth.
+ */
+function grownBy(stream: RevenueStreamValue, since: number): number {
+    const parts = stream.growth ?? [];
+    const total = parts.reduce((sum, part) => sum + part.share, 0);
+    if (parts.length === 0 || total <= 0) {
+        return 1;
+    }
+    return parts.reduce((sum, part) => sum + part.share / total * Math.pow(1 + part.rate, since / 12), 0);
 }
 
 /**
@@ -157,6 +185,14 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
  * month the stock line runs short of sells only its share.
  */
 function withDated(volumes: number[], stream: RevenueStreamValue, start: StrategyMonthValue, first: number): number[] {
+    // (THE YEAR'S SHOPPING PATTERN (Questions 18 s3, M1): each month's level sales by its calendar month's factor, before the events' own sales go on top.)
+    const months = stream.months;
+    const january = Number(start.month) - 1;
+    if (months && months.length === 12 && Number.isInteger(january) && january >= 0) {
+        for (let index = first; index < MODEL_MONTHS; index++) {
+            volumes[index] *= months[(january + index) % 12];
+        }
+    }
     (stream.dated ?? []).forEach(entry => {
         const index = (planMonth(start, entry.month) ?? 0) - 1;
         if (index >= first && index < MODEL_MONTHS) {

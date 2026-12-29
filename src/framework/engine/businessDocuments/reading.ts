@@ -9,7 +9,7 @@ import { type ExportSectionContent } from "../export/ExportContentBuilder.ts";
 import { sessionExportContext } from "../export/ExportContentBuilder.ts";
 import { ownersTakeDrawings } from "../financial/FinancialForecast.ts";
 import { capabilityOf, costLines, heading, labelled } from "../export/ExportRenderers.ts";
-import { planLength, withDemand, allFunding, asFinancialFoundationValue, asFinancialSustainabilityValue, financialPosition, fundingType, isNonCash, statusStanding, parseAmount, moneyFormatter, planMonthLabel, incomeTaxRate, assetUnitCostsOf, sustainability, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, fairPayTopUp, foundersMonthsOf, openingStockInputOf, type CostLine, type RevenueStreamValue } from "../financial/FinancialModel.ts";
+import { planLength, withDemand, salesPlaceOf, allFunding, asFinancialFoundationValue, asFinancialSustainabilityValue, financialPosition, fundingType, isNonCash, statusStanding, parseAmount, moneyFormatter, planMonthLabel, incomeTaxRate, assetUnitCostsOf, sustainability, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, fairPayTopUp, foundersMonthsOf, openingStockInputOf, type CostLine, type RevenueStreamValue } from "../financial/FinancialModel.ts";
 import { calculatedLines } from "../financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../financial/ContingencyFunds.ts";
 import { asGlobalSettings, capitalisationLimitOf, stageDurationsOf } from "../GlobalSettings.ts";
@@ -285,7 +285,8 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         business.responseOf?.(AnswerType.BusinessFoundation),
         sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate,
         financial.planStart,
-        eventRuns(capability)
+        eventRuns(capability),
+        salesPlaceOf(legalEntity.organisation.country, engagement)
     ), planStart: financial.planStart, length: planLength(financial), opening: openingStock, gifts: giftsOf(engagement.demand) });
     // Where the owners take drawings rather than a salary, as the
     // forecast counts them (see FinancialForecast.ts).

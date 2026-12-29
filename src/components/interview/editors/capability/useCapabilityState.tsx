@@ -11,7 +11,7 @@ import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { moneyFormatter, planLength, asFinancialFoundationValue, costStartDates, derivedPlanStart, firstMonthUnits, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { moneyFormatter, planLength, asFinancialFoundationValue, costStartDates, derivedPlanStart, firstMonthUnits, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, salesPlaceOf, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -197,7 +197,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart, eventRuns(capability));
+    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart, eventRuns(capability), salesPlaceOf(asLegalEntityValue(legalEntity).organisation.country, engagementValue));
     const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation));
     /** Each Physical product's stock line at the expected sales (S1): what Capacity & Delivery's Stock band shows. */
     const stock = stockLines({ capability, revenuePage: rampRevenue, planStart: rampPlan.planStart, length: planLength(rampPlan), opening: openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation), gifts: giftsOf(engagementValue.demand) });
@@ -272,7 +272,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         const documents = documentsPoints((made.documents ?? []).map(entry => ({ group: entry.group, names: entry.names.map(name => name === "music" ? musicLicenceOf(country) : name) })));
         return {
             title: [made.work, ...links, ...instead],
-            resources: [...list("Resources", made.resources), ...documents],
+            resources: [...list("Resources", made.resources), ...(made.falls ?? []), ...documents],
             team: list("Partners and suppliers", made.team)
         };
     }

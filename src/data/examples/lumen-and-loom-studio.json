@@ -1953,9 +1953,11 @@
                       "visitors:channel-lnstudio1": "40",
                       "buy:channel-lnstudio1": "10",
                       "event:channel-lnfair1": "600",
-                      "buy:channel-lnfair1": "4"
+                      "buy:channel-lnfair1": "4",
+                      "growth:channel-lnetsy01": "15",
+                      "growth:channel-lnstudio1": "10"
                     },
-                    "basis": "Etsy visits come from Instagram stories and Etsy's own search. Most studio visitors come for the Saturday workshops or the open studio. Handmade Chelsea brings about 600 people to the stand over its three days each November.",
+                    "basis": "Etsy visits come from Instagram stories and Etsy's own search. Most studio visitors come for the Saturday workshops or the open studio. Handmade Chelsea brings about 600 people to the stand over its three days each November. Etsy visits grow about 15% a year as the shop's sales and reviews lift it in Etsy's search, and the studio about 10% as Hackney Wick's creative workforce grows: both are the founders' estimates.",
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -3239,7 +3241,7 @@
                     "id": "activity-lm-tidy",
                     "category": "operational",
                     "name": "Operating a studio or shop",
-                    "description": "Tidy and clean the studio before Saturday's workshop. Each weaver keeps their own loom tensioned, cleaned and oiled, and the warping mill is checked.",
+                    "description": "Tidy and clean the studio before Saturday's workshop. Each weaver keeps their own loom tensioned, cleaned and oiled, and the warping mill is checked. A throw bought in the studio is wrapped in tissue with its care card and handed over in a paper carrier bag, within the time the studio is open.",
                     "performerIds": [
                       "founder-3aux8uyh",
                       "founder-z2jgpf8v"
@@ -3254,7 +3256,12 @@
                     "startDate": "2025-04-01",
                     "endDate": "",
                     "offeringShares": {},
-                    "resources": [],
+                    "resources": [
+                      {
+                        "id": "resource-lm-carrierbag",
+                        "units": ""
+                      }
+                    ],
                     "performerPeople": {},
                     "hours": {
                       "founder-z2jgpf8v": "1.5",
@@ -3733,14 +3740,152 @@
                   "insuresId": ""
                 },
                 {
-                  "id": "resource-packaging",
-                  "name": "Packaging & care card",
-                  "quantity": "18",
+                  "id": "resource-lm-tissue",
+                  "name": "Tissue paper",
+                  "quantity": "240",
                   "hoursAvailable": "",
-                  "description": "Each throw goes out in recycled tissue and a kraft box, with a printed care card that carries the maker's name.",
+                  "description": "Each throw is wrapped in four sheets of recycled tissue, about £0.03 a sheet before VAT (£0.14 with VAT for four) from a UK packaging supplier. The founders buy 240 sheets at a time, enough for 60 throws.",
                   "status": "costs",
                   "cost": {
-                    "price": "2.20",
+                    "price": "0.03",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "piece",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-03-07",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {
+                    "offering-nvfuu2km": "100"
+                  },
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-carecard",
+                  "name": "Care cards",
+                  "quantity": "100",
+                  "hoursAvailable": "",
+                  "description": "Each throw goes with a printed care card that carries the maker's name and how to wash and store the wool. About £0.25 a card for 100, printed locally: the founders' estimate.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "0.25",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "piece",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-03-07",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {
+                    "offering-nvfuu2km": "100"
+                  },
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-postbox",
+                  "name": "Postal boxes",
+                  "quantity": "25",
+                  "hoursAvailable": "",
+                  "description": "A throw sent by post goes in a kraft postal box for a medium parcel, about £0.92 before VAT (£1.10 with VAT) from a UK packaging supplier, sold in packs of 25. About £0.05 of paper tape a box is added, the founders' estimate. The label is printed on the studio's own printer.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "0.97",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "piece",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-03-07",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {
+                    "offering-nvfuu2km": "100"
+                  },
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-carrierbag",
+                  "name": "Paper carrier bags",
+                  "quantity": "25",
+                  "hoursAvailable": "",
+                  "description": "A throw bought in the studio or at the fair is handed over in a paper carrier bag, about £0.30 before VAT (£8.99 with VAT for 25) from a UK packaging supplier. England's carrier bag charge covers plastic bags only, so a paper bag is given free (GOV.UK, Carrier bag charges: retailers' responsibilities, opened 29 December 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "0.30",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "piece",
@@ -4650,7 +4795,7 @@
                     "inputs": [
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
-                      "resource-packaging"
+                      "resource-lm-tissue"
                     ],
                     "qty": "2"
                   }
@@ -4780,7 +4925,7 @@
                     "inputs": [
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
-                      "resource-packaging"
+                      "resource-lm-tissue"
                     ],
                     "qty": "2"
                   }
@@ -4910,7 +5055,7 @@
                     "inputs": [
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
-                      "resource-packaging"
+                      "resource-lm-tissue"
                     ],
                     "qty": "2"
                   }
@@ -4919,7 +5064,7 @@
                   "id": "activity-lm-shop",
                   "category": "sales",
                   "name": "Pack and send orders",
-                  "description": "Pack each throw sold online in tissue with its care card, and take the parcels to the Post Office before the midday cut-off. Throws sold in the studio or at the fair are wrapped on the spot.",
+                  "description": "Pack each throw sold online in tissue with its care card, box it and take the parcels to the Post Office before the midday cut-off, about 30 minutes a parcel with the walk, the founders' estimate.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4935,7 +5080,12 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "offeringShares": {},
-                  "resources": [],
+                  "resources": [
+                    {
+                      "id": "resource-lm-postbox",
+                      "units": ""
+                    }
+                  ],
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "1.5"
@@ -5155,6 +5305,10 @@
                     },
                     {
                       "id": "resource-lnfair-trips",
+                      "units": ""
+                    },
+                    {
+                      "id": "resource-lm-carrierbag",
                       "units": ""
                     }
                   ],
@@ -5385,10 +5539,10 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Courier – Royal Mail",
-                  "description": "Each throw goes in its own medium parcel, up to 2 kg, sent by Royal Mail Tracked 48. The label is bought on Click & Drop and printed on the studio's own printer.",
+                  "description": "Each throw goes in its own medium parcel, up to 2 kg, sent by Royal Mail Tracked 48 at £5.70 with VAT, £4.75 before it, which the business reclaims (royalmail.com/tracked-48, checked 28 December 2026). The label is bought on Click & Drop and printed on the studio's own printer.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
-                    "price": "5.70",
+                    "price": "4.75",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "order",
@@ -5516,7 +5670,10 @@
                 "needs": {
                   "resource-c1ehnp3b": "0.75",
                   "resource-lm-labels": "1",
-                  "resource-packaging": "1"
+                  "resource-lm-tissue": "4",
+                  "resource-lm-carecard": "1",
+                  "resource-lm-postbox": "1",
+                  "resource-lm-carrierbag": "1"
                 },
                 "batchSetup": "",
                 "batchUnits": "",
@@ -6163,7 +6320,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "The throws are priced by the square metre, at about £217 a m² before VAT and £260 with it. The price covers 8 hours of work a square metre, the yarn, the studio's running costs, the one-time costs spread over three years, the loan and Etsy's fees. With VAT a lap throw of 80 × 125 cm (1.00 m²) costs £260, a single of 80 × 180 cm (1.44 m²) £375 and a full throw of 130 × 180 cm (2.34 m²) £609. About 30% of the sales are lap throws, 50% singles and 20% full throws, so the average throw is 1.49 m². Throws woven by hand in the UK sell at about £153 to £158 a m² (Hearth Handwoven, Rhian Wymer, checked 28 December 2026)."
+                "description": "The throws are priced by the square metre, at about £217 a m² before VAT and £260 with it. The price covers 8 hours of work a square metre, the yarn, the studio's running costs, the one-time costs spread over three years, the loan and Etsy's fees. With VAT a lap throw of 80 × 125 cm (1.00 m²) costs £260, a single of 80 × 180 cm (1.44 m²) £375 and a full throw of 130 × 180 cm (2.34 m²) £609. About 30% of the sales are lap throws, 50% singles and 20% full throws, so the average throw is 1.49 m². Throws woven by hand in the UK sell at about £153 to £158 a m² (Hearth Handwoven, Rhian Wymer, checked 28 December 2026). A throw sent by post pays £4.95 for delivery before VAT, £5.94 with it, and a throw bought in the studio or at the fair pays none."
               },
               {
                 "id": "stream-2bibg9vb",

@@ -3049,7 +3049,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £832.70 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
+  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,496.93 of materials and £832.70 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3102,6 +3102,19 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - each charge lists only the units its price can be per, Other last
   - an earlier Subscription or Licence reads as Client, on a stream and on a competitor's range
 
+#### salesThroughYear.test.ts (6)
+
+- **the year's shopping months (M1)** (2)
+  - GB and US read their official series, the twelve factors average one; the four other countries stay level
+  - a level year keeps its total, and an event's own sales come once on top
+- **growth a year by place (G1)** (1)
+  - each place grows by its own rate: 12 a month at 15% and 4 at 10% reach 13.8 and 4.4 after a year
+- **posting only on what is sent (S1)** (2)
+  - a sale handed over in the studio or at a fair pays no delivery charge and no courier
+  - a resource ticked on the posting card falls on the units sent, one on a studio or fair card on those handed over, one on both on every unit
+- **whole units, rounded up (U1)** (1)
+  - shown rounded up, the money on the exact figure
+
 #### sessionMinimum.test.ts (4)
 
 - **Min and Max kept in order as a field is left** (4)
@@ -3129,7 +3142,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November, each filling the opening hours
 - **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
   - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
-  - Lumen as it is: the stock serves every expected sale, so nothing is held back
+  - Lumen as it is: the stock serves every expected sale, its growth and busy months included, so nothing is held back
 - **a supplier's delivery charge and when its orders are paid (supplier terms S1, S2)** (3)
   - each month's orders pay the charge once, none where their value reaches Free over
   - the orders are paid when delivered, their Weeks to deliver after they are placed, or as the supplier's terms say from then, and the balance sheet still balances
@@ -3367,8 +3380,8 @@ The documents built from the answers, the Review, and the export: every printed 
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,305; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,352 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,340 with them)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,330; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics

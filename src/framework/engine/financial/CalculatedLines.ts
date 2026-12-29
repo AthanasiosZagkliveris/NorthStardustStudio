@@ -32,6 +32,7 @@ import {
 import { giftsOf, MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingSplit } from "../DemandCapacity.ts";
 import { eventRuns } from "./eventSales.ts";
 import { planMonth } from "./period.ts";
+import { sentShare } from "./revenue.ts";
 import { productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
 import { peopleASession } from "../capability/activityHours.ts";
 import { openingStock } from "../capability/openingStock.ts";
@@ -704,7 +705,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         // (A stock card's cash is shared by the Offerings it is linked to; what one sale uses of it is each Offering's in full, as the forecast's own.)
         let materialsHeld = own.reduce((sum, line) => sum + (natureOf(line).before?.amount ?? 0) / Math.max(1, line.offeringIds.length), 0);
         // (A card priced a unit costs each sale its own cost a sale, which the sales' variable costs also carry; a card bought whole, its card price.)
-        const perSale = (line: CostLine) => isPerUnitFrequency(line.frequency) ? line.amount ?? 0 : line.unitAmount ?? line.amount ?? 0;
+        const perSale = (line: CostLine) => (isPerUnitFrequency(line.frequency) ? line.amount ?? 0 : line.unitAmount ?? line.amount ?? 0) * fallingFactor(line, offeringId, input.revenuePage);
         const materialsPerUnit = own.reduce((sum, line) => sum + perSale(line), 0);
         const runningPast = own.filter(line => isPerUnitFrequency(line.frequency)).reduce((sum, line) => sum + perSale(line), 0);
         let stock = units[offeringId] ?? 0;
@@ -910,10 +911,11 @@ function materialOrders(
         if (cards.length === 0) {
             return;
         }
-        const perUnit = cards.reduce((sum, cost) => sum + (cost.amount ?? 0), 0);
+        const perUnit = cards.reduce((sum, cost) => sum + (cost.amount ?? 0) * fallingFactor(cost, line.offeringId, input.revenuePage), 0);
         cards.forEach(cost => {
             orderedLineIds.push(cost.id);
-            const amount = cost.amount ?? 0;
+            // (A box bought only for the throws sent, a bag only for those handed over: Questions 18 s3, S1.)
+            const amount = (cost.amount ?? 0) * fallingFactor(cost, line.offeringId, input.revenuePage);
             const slot = slotOf(cost);
             // (Its supplier: the card's own, or the one a second status names, "Partners & Suppliers" beside its cost.)
             const supplierId = supplierIdOf(slot);
@@ -944,4 +946,17 @@ function materialOrders(
         });
     });
     return { bought: bought.map(round), used: used.map(round), given: given.map(round), orders, deliveries: supplierDeliveries(orders, suppliers), orderedLineIds };
+}
+
+/**
+ * THE SHARE OF AN OFFERING'S UNITS A COST FALLS ON (Questions 18 s3, S1): a resource ticked on the posting activity only, the units sent (the stream's `sent`);
+ * one ticked only on a studio, fair or visit activity, the rest; any other, every unit.
+ */
+export function fallingFactor(line: Pick<CostLine, "falls">, offeringId: string, revenuePage: FinancialSustainabilityValue): number {
+    if (!line.falls) {
+        return 1;
+    }
+    const stream = revenuePage.streams.find(entry => entry.offeringId === offeringId);
+    const sent = stream ? sentShare(stream) : 1;
+    return line.falls === "sent" ? sent : 1 - sent;
 }

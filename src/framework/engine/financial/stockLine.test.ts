@@ -47,7 +47,7 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
         expect(throws.opening).toBe(17);
         const year = stockYear(throws);
         expect(wholeUnits(year.made)).toBe(267);
-        expect(wholeUnits(year.sold)).toBe(142);
+        expect(wholeUnits(year.sold)).toBe(153);
         expect(year.firstShort).toBeNull();
         expect(stockWarning(year, f.financial!.planStart)).toBe("More are made than the expected sales take: make fewer, sell more or give some away.");
     });
@@ -142,7 +142,7 @@ describe("the money sells no more than the stock holds (the sales plan's D3; own
             .reduce((sum, stream) => sum + streamVolumes(stream, f.financial!.planStart).slice(0, line.months.length).reduce((all, volume) => all + volume, 0), 0);
         expect(Math.round(counted * 100) / 100).toBe(Math.round(sold * 100) / 100);
     });
-    test("Lumen as it is: the stock serves every expected sale, so nothing is held back", () => {
+    test("Lumen as it is: the stock serves every expected sale, its growth and busy months included, so nothing is held back", () => {
         const f = foundationOf(lumenText);
         expect(f.revenuePage.streams.some(stream => stream.held)).toBe(false);
     });

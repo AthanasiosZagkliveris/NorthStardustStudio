@@ -25,7 +25,7 @@ import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettin
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
 import { mostSales, timeContext, timeThereIs } from "../../../framework/engine/capability/timeThereIs.ts";
 import { salesToSurvive, survivalSaving } from "../../../framework/engine/financial/salesLevels.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, openingStockInputOf, planLength, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, openingStockInputOf, planLength, planMonthLabel, withPlanStart, withDemand, salesPlaceOf, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult, staffWithHours } from "../../../framework/engine/DemandCapacity.ts";
 import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
@@ -160,7 +160,7 @@ export default function FinancialSustainabilityEditor({
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
     // (Each Physical product's sales held to what its stock serves (D3), as the documents read them.)
-    const stockInput = { capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) };
+    const stockInput = { capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability), salesPlaceOf(legalEntity.organisation.country, engagement)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) };
     const effective = withSalesHeld(stockInput);
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
@@ -642,9 +642,9 @@ export default function FinancialSustainabilityEditor({
                         ? (
                             /* Taken from Sales Forecast: shown, and
                                changed there, never entered twice. */
-                            <CardBody parts={[{ field: recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working], inline: true, by: "business", control: <>
+                            <CardBody parts={[{ field: recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working, "Shown in whole units, rounded up. The money counts the exact " + formatUnits(fromDemand.expected) + "."], inline: true, by: "business", control: <>
                                 <span className="financial-derived">
-                                    <strong className="business-demand-pill">{formatUnits(fromDemand.expected)}</strong>
+                                    <strong className="business-demand-pill">{formatUnits(fromDemand.whole ?? fromDemand.expected)}</strong>
                                     {recurring ? "" : " a month"}
                                     {onOpenEngagement && (
                                         <TextLink
@@ -678,7 +678,7 @@ export default function FinancialSustainabilityEditor({
                         <CardBody parts={[{ field: "Build-up", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working], inline: true, by: "business", control: <>
                             <span className="financial-derived">
                                 From <strong className="business-demand-pill">{formatUnits(Math.min(fromDemand.joining, fromDemand.expected))}</strong> in the first month
-                                to <strong className="business-demand-pill">{formatUnits(fromDemand.expected)}</strong> in about {fromDemand.monthsToNormal} months
+                                to <strong className="business-demand-pill">{formatUnits(fromDemand.whole ?? fromDemand.expected)}</strong> in about {fromDemand.monthsToNormal} months
                                 {onOpenEngagement && (
                                     <TextLink
                                         type="button"

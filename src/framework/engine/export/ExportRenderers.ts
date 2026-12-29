@@ -93,6 +93,7 @@ import {
     FUNDING_STATUSES,
     planLength,
     withDemand,
+    salesPlaceOf,
     salesCapacity,
     openingStockInputOf,
     revenueModelLabel,
@@ -934,7 +935,7 @@ function exportRevenue(value: unknown, context: ExportContext, page: FinancialFo
     const demand = demandOf(context);
     return withSalesHeld({
         capability,
-        revenuePage: withDemand(asFinancialSustainabilityValue(value), demand, context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, page.planStart, eventRuns(capability)),
+        revenuePage: withDemand(asFinancialSustainabilityValue(value), demand, context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, page.planStart, eventRuns(capability), salesPlaceOf(context.legalEntity?.organisation.country, context.responseOf?.(AnswerType.BusinessEngagement))),
         planStart: page.planStart, length: planLength(page),
         opening: openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, (context.legalEntity ?? asLegalEntityValue(undefined)).organisation),
         gifts: giftsOf(demand)
@@ -1126,7 +1127,7 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
         // The plan gathers the signals under its Risks, and the capacity under its Operations.
         ...(document ? [] : list(result.signals.map(signal => signal.title + ": " + signal.text))),
         ...(document ? [] : capacityBlocks(
-            salesCapacity(withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart, eventRuns(capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context))), foundationPage,
+            salesCapacity(withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart, eventRuns(capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context)), salesPlaceOf(context.legalEntity?.organisation.country, context.responseOf?.(AnswerType.BusinessEngagement))), foundationPage,
                 capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context),
                 openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, (context.legalEntity ?? asLegalEntityValue(undefined)).organisation)),
             foundationPage.planStart

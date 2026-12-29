@@ -30,6 +30,12 @@ interface ChannelActivity {
     resources: { channels: readonly string[]; common: readonly string[] };
     /** The Team "i": the partners and suppliers its channels need, then the other common ones. */
     team: { channels: readonly string[]; common: readonly string[] };
+    /**
+     * The Resources "i" on which sales its ticked resources count (Questions 18 s3, S1; owner, 2026-12-29 01:47 and 01:49 UTC+2: "2 different activities could
+     * carry their expences and time", "they should carry the proper help"): the posting card's on the sales sent, a studio, fair or visit card's on the sales
+     * handed over (costs.ts, fallsOn).
+     */
+    falls?: readonly string[];
     /** The Documents & Rights its work needs, by group: names only ("music" stands for the country's music licence). */
     documents?: readonly { group: "Insurances" | "Licences" | "Royalties" | "Certificates"; names: readonly string[] }[];
 }
@@ -60,29 +66,55 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
     },
     {
         id: "A4", name: "Operating a studio or shop", place: SALES, frequency: "weekly", startsOn: "opening",
-        work: "Open and close, serve visitors, take payment and hand over collections in your opening hours.",
-        resources: { channels: ["Studio or shop", "Shop fit-out and signage", "Card reader"], common: ["Utilities", "Cleaning"] },
+        work: "Open and close, serve visitors, take payment, wrap and hand over sales and collections in your opening hours.",
+        resources: { channels: ["Studio or shop", "Shop fit-out and signage", "Card reader", "Carrier bags or wrapping"], common: ["Utilities", "Cleaning"] },
+        falls: [
+            "A resource you tick here, such as a carrier bag, counts only on the sales handed over in person. One you also tick on Pack and send orders, such as tissue, counts on every sale.",
+            "Add each one as a Materials & Stock card with its price, how many you buy at a time, and how many a sale uses on the Offering's Delivery card.",
+            "Wrapping and handing over a sale is part of this card's time.",
+            "Some places charge for single-use bags or ban plastic ones, so check your country's, state's or council's rules."
+        ],
+
         documents: [{ group: "Insurances", names: ["Property & stock cover", "Public liability"] }, { group: "Licences", names: ["music"] }],
         team: { channels: ["Landlord (when rented)"], common: ["Staff for opening hours"] }
     },
     {
         id: "A5", name: "Markets, fairs and events", place: MARKETING, frequency: "monthly", startsOn: "before",
-        work: "Book, prepare, travel to and run your stall or stand, then pack down.",
-        resources: { channels: ["Stall or stand fee", "Venue hire", "Stall kit", "Event travel", "Card reader"], common: ["Van hire"] },
+        work: "Book, prepare, travel to and run your stall or stand, wrap and hand over what you sell, then pack down.",
+        resources: { channels: ["Stall or stand fee", "Venue hire", "Stall kit", "Event travel", "Card reader", "Carrier bags or wrapping"], common: ["Van hire"] },
+        falls: [
+            "A resource you tick here, such as a carrier bag, counts only on the sales handed over in person. One you also tick on Pack and send orders, such as tissue, counts on every sale.",
+            "Add each one as a Materials & Stock card with its price, how many you buy at a time, and how many a sale uses on the Offering's Delivery card.",
+            "Wrapping and handing over a sale is part of this card's time.",
+            "Some places charge for single-use bags or ban plastic ones, so check your country's, state's or council's rules."
+        ],
+
         documents: [{ group: "Licences", names: ["A market trader licence (sometimes)"] }, { group: "Insurances", names: ["Public liability"] }, { group: "Certificates", names: ["An electrical safety test of stall kit (markets often ask)"] }],
         team: { channels: ["Event organiser", "Venue"], common: [] }
     },
     {
         id: "A6", name: "Visit customers and trade buyers", place: SALES, frequency: "monthly", startsOn: "opening",
         work: "Travel to meet shops, trade buyers and customers at their place. Pitch, take orders and re-orders.",
-        resources: { channels: ["Mileage", "Samples given away", "Printing (a price list)"], common: ["A vehicle", "Parking"] },
+        resources: { channels: ["Mileage", "Samples given away", "Printing (a price list)"], common: ["A vehicle", "Parking", "Carrier bags or wrapping"] },
+        falls: [
+            "A resource you tick here, such as a carrier bag, counts only on the sales handed over in person. One you also tick on Pack and send orders, such as tissue, counts on every sale.",
+            "Add each one as a Materials & Stock card with its price, how many you buy at a time, and how many a sale uses on the Offering's Delivery card.",
+            "Wrapping and handing over a sale is part of this card's time.",
+            "Some places charge for single-use bags or ban plastic ones, so check your country's, state's or council's rules."
+        ],
+
         documents: [{ group: "Insurances", names: ["Business use on your motor cover"] }],
         team: { channels: [], common: [] }
     },
     {
         id: "A7", name: "Pack and send orders", place: SALES, frequency: "weekly", startsOn: "opening",
         work: "Pack, label and send each order, and sort out lost parcels.",
-        resources: { channels: ["Packaging"], common: ["Label printer", "Scales", "Shipping software"] },
+        resources: { channels: ["Postal boxes or mailers", "Tissue or padding", "Tape and labels"], common: ["Label printer", "Scales", "Shipping software"] },
+        falls: [
+            "A resource you tick here, such as a postal box, counts only on the sales sent. One you also tick on a studio, fair or visit card, such as tissue, counts on every sale.",
+            "Add each one as a Materials & Stock card with its price, how many you buy at a time, and how many a sale uses on the Offering's Delivery card.",
+            "This card's time is packing, labelling and taking the parcels to the post. The postage itself goes on the courier's Logistics & Fulfilment card."
+        ],
         documents: [{ group: "Insurances", names: ["Goods in transit"] }],
         team: { channels: ["Courier", "Fulfilment service"], common: [] }
     },

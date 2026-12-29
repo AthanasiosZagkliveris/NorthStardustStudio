@@ -68,9 +68,10 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                that Offering's own block as a floating card. The ids are kept apart per tile (`rel:`, `dem:`), so a card asked for by id opens in its own tile. */
             const relTypes = (offeringId: string) => offeringRelationshipsOf(segment.id, offeringId).types
                 .map(type => relationshipTypeLabel(type) ?? "").filter(label => label !== "");
+            // (Whole units, rounded up: Questions 18 s3, U1.)
             const expected = (offeringId: string) => {
                 const result = demandResult(engagement.demand[offeringId], engagement.demand);
-                return result.expected === null ? "" : result.recurring ? result.expected + " active" : result.expected + " a month";
+                return result.expected === null ? "" : result.recurring ? (result.whole ?? result.expected) + " active" : (result.whole ?? result.expected) + " a month";
             };
             // (Under the Offering's name on its relationship tile, the Profiles it serves, then its relationship types: owner, 2026-11-12 19:54.)
             // (The Offering's types: those its answers create and those the founder added -- relationshipTypesOf; no suggestion is left to show; owner, 2026-11-13 00:31.)
@@ -245,7 +246,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // figure in bold under it, a line between one and the next (owner, 2026-11-14 20:08: "consistent ... like the Customer's Relationship Master Tile").
                     items: stacked(offeringIds.map(offeringId => {
                         const result = demandResult(engagement.demand[offeringId], engagement.demand);
-                        return { name: offeringName(segment, offeringId), under: result.expected === null ? "" : result.recurring ? result.expected + " active" : result.expected + " a month" };
+                        return { name: offeringName(segment, offeringId), under: result.expected === null ? "" : result.recurring ? (result.whole ?? result.expected) + " active" : (result.whole ?? result.expected) + " a month" };
                     })),
                     // (Each Offering a link to its tile in the dialog; the lines between them none.)
                     links: offeringIds.flatMap((offeringId, at) => [...(at > 0 ? [undefined] : []), { box: segment.id + ":dem:" + offeringId }]),
