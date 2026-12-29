@@ -3088,6 +3088,19 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - each charge lists only the units its price can be per, Other last
   - an earlier Subscription or Licence reads as Client, on a stream and on a competitor's range
 
+#### salesThroughYear.test.ts (6)
+
+- **the year's shopping months (M1)** (2)
+  - GB and US read their official series, the twelve factors average one; the four other countries stay level
+  - a level year keeps its total, and an event's own sales come once on top
+- **growth a year by place (G1)** (1)
+  - each place grows by its own rate: 12 a month at 15% and 4 at 10% reach 13.8 and 4.4 after a year
+- **posting only on what is sent (S1)** (2)
+  - a sale handed over in the studio or at a fair pays no delivery charge and no courier
+  - a resource ticked on the posting card falls on the units sent, one on a studio or fair card on those handed over, one on both on every unit
+- **whole units, rounded up (U1)** (1)
+  - shown rounded up, the money on the exact figure
+
 #### sessionMinimum.test.ts (4)
 
 - **Min and Max kept in order as a field is left** (4)
@@ -3113,7 +3126,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
 - **the money sells no more than the stock holds (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse")** (2)
   - Lumen with three times the Etsy visits: the stock runs short, and the revenue counts only the throws it serves
-  - Lumen as it is: the stock serves every expected sale, so nothing is held back
+  - Lumen as it is: the stock serves every expected sale until the third year's fair, then holds back a few throws (the sales forecast through the year, Questions 18 s3)
 
 #### survivalBudget.test.ts (7)
 

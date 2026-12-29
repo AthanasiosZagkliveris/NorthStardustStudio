@@ -90,5 +90,7 @@ export const DEMAND_BLOCK_HELP: InfoPoint[] = [
     "Where this Offering\u2019s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.",
     "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering\u2019s revenue on Financials.",
     // (Owner, 2026-11-16 20:22: "What if there is overlap?")
-    "Count each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice."
+    "Count each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
+    // (Questions 18 s3, U1: shown in whole units, rounded up; the money counts the exact figure.)
+    "Expected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure."
 ];

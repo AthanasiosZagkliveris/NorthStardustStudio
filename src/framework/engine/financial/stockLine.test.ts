@@ -46,8 +46,8 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
         expect(Object.keys(f.stock)).toHaveLength(1);
         expect(throws.opening).toBe(16);
         const year = stockYear(throws);
-        expect(wholeUnits(year.made)).toBe(144);
-        expect(wholeUnits(year.sold)).toBe(142);
+        expect(wholeUnits(year.made)).toBe(161);
+        expect(wholeUnits(year.sold)).toBe(153);
         expect(year.firstShort).toBeNull();
         expect(stockWarning(year, f.financial!.planStart)).toBeNull();
     });
@@ -125,8 +125,14 @@ describe("the money sells no more than the stock holds (the sales plan's D3; own
             .reduce((sum, stream) => sum + streamVolumes(stream, f.financial!.planStart).slice(0, line.months.length).reduce((all, volume) => all + volume, 0), 0);
         expect(Math.round(counted * 100) / 100).toBe(Math.round(sold * 100) / 100);
     });
-    test("Lumen as it is: the stock serves every expected sale, so nothing is held back", () => {
+    test("Lumen as it is: the stock serves every expected sale until the third year's fair, then holds back a few throws (the sales forecast through the year, Questions 18 s3)", () => {
         const f = foundationOf(lumenText);
-        expect(f.revenuePage.streams.some(stream => stream.held)).toBe(false);
+        const held = f.revenuePage.streams.find(stream => stream.held)?.held ?? [];
+        // (Plan month 34 is November 2027: the growing sales and the fair take more than the looms make, so the stock runs out.)
+        expect(held.slice(0, 33).every(share => share === 1)).toBe(true);
+        const line = Object.values(f.stock)[0];
+        const missed = line.months.reduce((sum, month) => sum + month.short, 0);
+        expect(missed).toBeGreaterThan(0);
+        expect(missed).toBeLessThan(10);
     });
 });

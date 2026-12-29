@@ -336,6 +336,18 @@ export const EVENT_FIGURE = "event";
  */
 export const GIFT_FIGURE = "given";
 
+/**
+ * A place's GROWTH / YEAR (%) (owner, 2026-12-29 01:10 UTC+2, "increase them with a rate ... consistent presence on social media, and as physical store";
+ * Questions 18 s3, G1): how much its sales grow in a year, typed once for the place; the level sales grow by it month by month (streamVolumes).
+ */
+export const GROWTH_FIGURE = "growth";
+
+/** The "i" of Growth / Year (%): what it does, and that no study gives one shop's rate (Questions 18 s3, G1). */
+export const GROWTH_HELP: readonly string[] = [
+    "How much this place's sales grow in a year, as more people find you: a steady social media presence, reviews, the shop known in its street. The sales grow by it month by month from the first sales.",
+    "No study gives one shop's rate, so it is your own estimate. Leave it empty for sales that stay level."
+];
+
 /** EACH OFFERING'S GIFTS A MONTH (S8): its Visitors sources by place, every Free Sample place's Given Away / Month added up. */
 export function giftsOf(demand: Readonly<Record<string, DemandValue | undefined>> | undefined): Record<string, number> {
     return Object.fromEntries(Object.entries(demand ?? {}).flatMap(([offeringId, entry]) => {
@@ -504,8 +516,10 @@ interface DemandSourceResult {
 }
 
 export interface DemandResult {
-    /** Expected sales a month, or active customers for a recurring Offering; an event's sales counted at a twelfth of a year's runs. */
+    /** Expected sales a month, or active customers for a recurring Offering; an event's sales counted at a twelfth of a year's runs. The money counts this. */
     expected: number | null;
+    /** The expected figure as the pages show it: whole units, rounded up (wholeUp). */
+    whole?: number;
     recurring: boolean;
     /** For a recurring Offering: new clients joining a month, all sources together. */
     joining: number | null;
@@ -672,6 +686,15 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
 
 }
 
+/**
+ * EXPECTED SALES SHOWN IN WHOLE UNITS, ROUNDED UP (owner, 2026-12-29 01:01 UTC+2: "better round the number up"; Questions 18 s3, U1): 16.88 throws a month
+ * show as 17, 13.8 places as 14. The money, the yearly totals and the funding need count the exact figure, so a rounding never adds customers nobody
+ * found. A figure already whole stays (the hundredths are rounded first, so 17.00 is never 18).
+ */
+export function wholeUp(value: number): number {
+    return Math.ceil(round(value) - 1e-9);
+}
+
 /** What a demand entry gives: expected sales, and how they were worked out. */
 export function demandResult(
     demand: DemandValue | undefined,
@@ -732,7 +755,8 @@ export function demandResult(
     if (!recurring) {
         // (What each run of an event sells: an average month counts a twelfth of a year's runs; withDemand puts each run's in the months the event runs.)
         const perEvent = round(sources.reduce((all, result) => all + (result.perEvent ?? 0), 0));
-        return { ...empty, expected: round(total + perEvent * eventsAYear / 12), sources, working: parts.join(" ") + sum, perEvent };
+        const expected = round(total + perEvent * eventsAYear / 12);
+        return { ...empty, expected, whole: wholeUp(expected), sources, working: parts.join(" ") + sum, perEvent };
     }
 
     // Joining and leaving balance where active = joining / cancel;
@@ -746,7 +770,7 @@ export function demandResult(
     const expected = round(total / cancel);
     const months = Math.ceil(Math.log(10) / -Math.log(1 - cancel) - 1e-9);
     return {
-        expected, recurring, joining: total, monthsToNormal: months, sources, perEvent: 0,
+        expected, whole: wholeUp(expected), recurring, joining: total, monthsToNormal: months, sources, perEvent: 0,
         working: parts.join(" ") + sum + " With " + round(cancel * 100) + "% cancelling a month, they level off at about " +
             expected + " active clients, reached in about " + months + " months."
     };

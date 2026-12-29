@@ -172,6 +172,18 @@ export interface RevenueStreamValue {
      */
     dated?: { month: StrategyMonthValue; volume: number }[];
     /**
+     * THE YEAR'S SHOPPING PATTERN (Questions 18 s3, M1): twelve factors, January to December, averaging one, that spread a Physical product's level sales to
+     * people over the calendar months (shoppingMonths). Set by withDemand from the Legal Entity's country, never stored.
+     */
+    months?: number[];
+    /**
+     * GROWTH A YEAR BY PLACE (Questions 18 s3, G1): each place's part of the level sales and its growth a year (0.15 for 15%), from the Sales Forecast's
+     * Growth / Year (%). Set by withDemand, never stored.
+     */
+    growth?: { share: number; rate: number }[];
+    /** THE SHARE OF THE UNITS SENT (sentShare; Questions 18 s3, S1), from where the Sales Forecast places the sales. Set by withDemand, never stored. */
+    sent?: number;
+    /**
      * SALES HELD TO THE STOCK (the sales plan's D3; owner, 2026-12-28 15:03 UTC+2: "sales cannot be more that the number that the organisation can produse"):
      * the share of each plan month's sales the stock line can serve, from 0 to 1, by plan month from 0. Set by `withSalesHeld` from the stock line, never stored.
      */

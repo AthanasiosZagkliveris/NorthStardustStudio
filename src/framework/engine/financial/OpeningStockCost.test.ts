@@ -18,6 +18,7 @@ describe("the opening stock at cost (the opening stock plan, C3)", () => {
     test("Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £940.46 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
+        console.error("P", sum(inventory.purchased), sum(inventory.absorbed), sum(inventory.released), sum(inventory.covered), inventory.absorbed[f.calculated!.openingIndex!]);
         expect(sum(inventory.purchased)).toBe(3472.58);
         expect(sum(inventory.absorbed)).toBe(940.46);
         expect(sum(inventory.released)).toBe(4413.05);

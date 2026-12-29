@@ -4,18 +4,35 @@ import { activityHoursByPerson, plannedOfferings, steadyActivityHours } from "..
 import { type BusinessCapabilityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { productionLimit, salesBeyondStock } from "../capability/production.ts";
 import { openingPlaceOf, openingStock, type OpeningPlace } from "../capability/openingStock.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, GROWTH_FIGURE, offeringPlaceSales, placeKey } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
 import { streamVolumes } from "./revenue.ts";
 import { planLength } from "./period.ts";
 import { businessFoundationSegments } from "../answers/AnswerBusinessFoundation.ts";
+import { asBusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
 import { offeringStartsById } from "../answers/EffectiveAnswers.ts";
 import { monthOrdinal } from "./period.ts";
 import { monthIndexOf } from "./CalculatedLines.ts";
 import { monthsToClose } from "../JourneySuggestions.ts";
 import { type EventRuns } from "./eventSales.ts";
+import { shoppingMonths } from "./shoppingMonths.ts";
+import { segmentIsBusiness } from "../SegmentContext.ts";
+
+/** The channel category of a place where the customer is there to take what they buy (a studio, a shop, a fair): nothing is sent. */
+const IN_PERSON = "In Person";
+
+/** Where the plan sells (withDemand): the Legal Entity's country and the Segments' channels. */
+export interface SalesPlace {
+    country?: string;
+    channels?: readonly { id: string; category: string; stages: readonly string[]; offerings: readonly string[] }[];
+}
+
+/** The SalesPlace from the Legal Entity's country and the Business Engagement answer: one reading for the pages, the documents and the exports. */
+export function salesPlaceOf(country: string | undefined, engagement: unknown): SalesPlace {
+    return { country: country ?? "", channels: asBusinessEngagementValue(engagement).segments.flatMap(segment => segment.channels) };
+}
 
 /* ==========================================================
    Expected sales from Sales Forecast
@@ -57,7 +74,12 @@ export function withDemand(
     /** The plan's first month (derivedPlanStart): where the plan starts with the business, a Sales funnel's or a tender's first sales wait the time to buy. */
     planStart?: StrategyMonthValue,
     /** When the events run (eventRuns): an event's sales come in those months (S7). Without it, one run a month. */
-    runs: EventRuns = { perMonth: 1, perYear: 12 }
+    runs: EventRuns = { perMonth: 1, perYear: 12 },
+    /**
+     * Where the plan sells: the Legal Entity's country (a Physical product sold to people follows its year's shopping pattern, shoppingMonths), and the
+     * Segments' channels (Business Engagement), whose places say which sales are sent and how each place grows.
+     */
+    place: SalesPlace = {}
 ): FinancialSustainabilityValue {
     // WHEN THEY PAY HAS ONE OWNER, the Offering's O3t (owner, 2026-11-16): where it is answered, each stream's Payment Timing is its record.
     const segments = foundation === undefined ? [] : businessFoundationSegments(foundation);
@@ -115,9 +137,50 @@ export function withDemand(
     if (!demand && segments.length === 0) {
         return page;
     }
+    // (THE YEAR'S SHOPPING PATTERN (Questions 18 s3, M1): a Physical product sold to a Segment of people spreads its level sales over the calendar months as the
+    // country's shoppers do; services, subscriptions and sales to businesses stay level.)
+    const pattern = shoppingMonths(place.country ?? "");
+    const withMonths = (stream: FinancialSustainabilityValue["streams"][number]): FinancialSustainabilityValue["streams"][number] => {
+        const segment = segments.find(entry => entry.offerings.some(offering => offering.id === stream.offeringId));
+        const offering = segment?.offerings.find(entry => entry.id === stream.offeringId);
+        const toPeople = segment !== undefined && !segmentIsBusiness(segment as unknown as { description: Record<string, string> });
+        const placed = placedOf(stream.offeringId);
+        return {
+            ...stream,
+            ...(pattern && toPeople && offering?.category === "Physical product" && !isRecurringRevenue(stream.frequency) ? { months: pattern } : {}),
+            ...placed
+        };
+    };
+    // (WHERE THE SALES ARE MADE (offeringPlaceSales, D9): the share sent -- every place but one in person, where the customer takes it --, and each ordinary
+    // place's part of the level sales with its Growth / Year (%).)
+    const placedOf = (offeringId: string): Pick<FinancialSustainabilityValue["streams"][number], "sent" | "growth"> => {
+        const entry = demand?.[offeringId];
+        const places = (place.channels ?? []).filter(channel => channel.stages.includes("purchase") && channel.category.trim() !== "Direct Payment"
+            && (channel.offerings.includes("*") || channel.offerings.includes(offeringId)));
+        if (!entry || places.length === 0) {
+            return {};
+        }
+        const sales = offeringPlaceSales(entry, demand!, places, runs.perYear);
+        const average = (id: string) => (sales.monthly[id] ?? 0) + (sales.perEvent[id] ?? 0) * runs.perYear / 12;
+        const total = places.reduce((sum, channel) => sum + average(channel.id), 0);
+        const sentPart = places.filter(channel => channel.category.trim() !== IN_PERSON).reduce((sum, channel) => sum + average(channel.id), 0);
+        const rateOf = (id: string) => {
+            const typed = entry.sources.filter(source => source.type === "marketplace" && source.byPlace === true)
+                .map(source => Number((source.inputs[placeKey(GROWTH_FIGURE, id)] ?? "").trim())).find(value => Number.isFinite(value) && value !== 0);
+            return typed === undefined ? 0 : Math.max(-100, typed) / 100;
+        };
+        const growth = places.map(channel => ({ share: sales.monthly[channel.id] ?? 0, rate: rateOf(channel.id) })).filter(part => part.share > 0);
+        return {
+            ...(total > 0 ? { sent: sentPart / total } : {}),
+            ...(growth.some(part => part.rate !== 0) ? { growth } : {})
+        };
+    };
     return {
         ...page,
-        streams: page.streams.map(entry => {
+        streams: page.streams.map(entry => withMonths(expectedOf(entry)))
+    };
+
+    function expectedOf(entry: FinancialSustainabilityValue["streams"][number]): FinancialSustainabilityValue["streams"][number] {
             const stream = timed(entry);
             const result = demand ? demandResult(demand[stream.offeringId], demand, [], runs.perYear) : null;
             if (!result || result.expected === null) {
@@ -141,8 +204,7 @@ export function withDemand(
                 return { ...stream, volume: numberAsText(Math.max(0, month)), dated: runs.dated.map(run => ({ month: run.month, volume: result.perEvent * run.share })), ...repeatShare };
             }
             return { ...stream, volume: numberAsText(result.expected), ...repeatShare };
-        })
-    };
+    }
 }
 
 /**

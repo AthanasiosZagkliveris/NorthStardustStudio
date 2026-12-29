@@ -30,7 +30,8 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, EVENT_FIGURE, GIFT_FIGURE, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, EVENT_FIGURE, GIFT_FIGURE, GROWTH_FIGURE, GROWTH_HELP, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
+import { shoppingMonthsLine } from "../../../../framework/engine/financial/shoppingMonths.ts";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
@@ -365,7 +366,7 @@ export function useEngagementDemand(earlier: Earlier) {
             // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
             const changePlace = (figure: string, channelId: string, next: string) => {
                 const key = placeKey(figure, channelId);
-                const shared = figure === "visitors" || figure === EVENT_FIGURE || figure === "stockists";
+                const shared = figure === "visitors" || figure === EVENT_FIGURE || figure === "stockists" || figure === GROWTH_FIGURE;
                 const written = (entry: DemandValue): DemandValue => ({
                     ...entry,
                     sources: entry.sources.map(other => other.id === source.id || (shared && other.type === "marketplace" && other.byPlace === true && (other.channelIds ?? [other.channelId]).includes(channelId))
@@ -383,7 +384,8 @@ export function useEngagementDemand(earlier: Earlier) {
                 // (An event's place counts its visitors each time it runs: its sales come in the months its activity runs, S7.)
                 : isEventChannel(channel)
                 ? [[EVENT_FIGURE, "Visitors / Event", ["People who visit the stand or stall each time the event runs, typed once for every Offering sold there. The sales come in the months its activity runs.", VISITORS_OF_SEGMENT], NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of the event's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
-                : [["visitors", "Visitors / Month", ["People who visit this place in a month, typed once for every Offering sold there.", VISITORS_OF_SEGMENT], NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
+                // (GROWTH / YEAR (%) (Questions 18 s3, G1): how much the place's sales grow in a year, typed once for the place.)
+                : [["visitors", "Visitors / Month", ["People who visit this place in a month, typed once for every Offering sold there.", VISITORS_OF_SEGMENT], NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent], [GROWTH_FIGURE, "Growth / Year (%)", GROWTH_HELP, NUMBER_LIMITS.percent]] as const
             ).map(([figure, label, help, limits]) => numberField(
                 label,
                 help,
@@ -670,7 +672,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                     {result.recurring
                                         ? (
                                             <>
-                                                <InfoText text={"Expected Sales: about " + result.expected + " active clients"}>
+                                                <InfoText text={"Expected Sales: about " + (result.whole ?? result.expected) + " active clients"}>
                                                     <InfoNote label="Active clients" points={DEMAND_ACTIVE_CLIENTS_HELP} />
                                                 </InfoText>
                                                 {result.monthsToNormal !== null && (
@@ -683,7 +685,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                                 )}
                                             </>
                                         )
-                                        : "Expected Sales: about " + result.expected + " a month"}
+                                        : "Expected Sales: about " + (result.whole ?? result.expected) + " a month"}
                                 </p>
                                 {/* (WHAT LIMITS IT (P2, K7): a ceiling to check against, read from Capacity & Delivery, never a start; founders have none, s4.19.) */}
                                 {(() => {
@@ -696,13 +698,19 @@ export function useEngagementDemand(earlier: Earlier) {
                                     ))}
                                     {result.recurring && result.joining !== null && (
                                         <li>
-                                            {result.sources.filter(part => part.expected !== null).length > 1 ? "Together about " : "About "}{result.joining} new clients a month. With {demand.cancel}% cancelling a month, they level off at about {result.expected} active clients.
+                                            {result.sources.filter(part => part.expected !== null).length > 1 ? "Together about " : "About "}{result.joining} new clients a month. With {demand.cancel}% cancelling a month, they level off at about {result.whole ?? result.expected} active clients.
                                         </li>
                                     )}
                                 </ul>
                                 {/* (THE MARKET-SIZE CHECK, against How many potential customers are there? -- a check, never a cap: marketShareLine; owner, 2026-11-17.) */}
                                 {(() => {
                                     const line = marketShareLine(result, effectiveSegmentAnswers(segment, identity).tam?.[0]);
+                                    return line ? <SourceNote>{line}</SourceNote> : null;
+                                })()}
+                                {/* (THE YEAR'S SHOPPING MONTHS (Questions 18 s3, M1): a Physical product sold to people, one line on how its months spread.) */}
+                                {(() => {
+                                    const offering = segment.offerings.find(entry => entry.id === offeringId);
+                                    const line = !result.recurring && offering?.category === "Physical product" && !segmentIsBusiness(segment) ? shoppingMonthsLine(identity?.country ?? "") : null;
                                     return line ? <SourceNote>{line}</SourceNote> : null;
                                 })()}
                             </>
@@ -822,8 +830,8 @@ export function useEngagementDemand(earlier: Earlier) {
                             <span className="business-demand-figure">
                                 <span className="business-demand-pill">
                                     {result.recurring
-                                        ? "Expected Sales: about " + result.expected + " active clients"
-                                        : "Expected Sales: about " + result.expected + " a month"}
+                                        ? "Expected Sales: about " + (result.whole ?? result.expected) + " active clients"
+                                        : "Expected Sales: about " + (result.whole ?? result.expected) + " a month"}
                                 </span>
                                 {foldedInfo && (
                                     <InfoNote label="Expected Sales" points={foldedInfo} />

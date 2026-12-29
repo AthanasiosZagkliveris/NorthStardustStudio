@@ -87,6 +87,11 @@ export interface CostLine {
     /** Where the card is filed on Page 3, for the cost nature: its place and group, its billing type and cost option, and whether it buys a physical asset. */
     place?: "infrastructure" | "offering";
     groupId?: string;
+    /**
+     * THE SALES IT FALLS ON (Questions 18 s3, S1): "sent" for a resource ticked on the posting activity (A7) only, "handed" for one ticked only on a studio,
+     * fair or visit activity (A4, A5, A6); absent, every sale (fallsOn).
+     */
+    falls?: "sent" | "handed";
     billing?: BillingType;
     costOption?: string;
     physicalAsset?: boolean;
@@ -742,10 +747,15 @@ export function consolidateCosts(
     });
     [...capability.professionals, ...capability.providers].forEach(partner => filePartner(partner, "infrastructure"));
     [...capability.offering.professionals, ...capability.offering.providers].forEach(partner => filePartner(partner, "offering"));
+    const falling = fallsOn(capability);
     lines.forEach(line => {
         const own = filed.get(line.id.split(":")[0]);
         if (own) {
             Object.assign(line, own);
+        }
+        const falls = falling.get(line.id.split(":")[0]);
+        if (falls) {
+            line.falls = falls;
         }
         // A dated Per project card is one payment, as a one-time cost is: it stands with the Establishment costs unless a group was chosen on this page.
         if (isProjectPayment(line) && line.group === "operating" && !value.classified[line.id]?.group) {
@@ -1008,4 +1018,29 @@ export function monthsBetween(from: string, to: string): number {
     const one = /^(\d{4})-(\d{2})/.exec(from);
     const other = /^(\d{4})-(\d{2})/.exec(to);
     return one && other ? (Number(other[1]) - Number(one[1])) * 12 + Number(other[2]) - Number(one[2]) : 0;
+}
+
+/** The channel activities that send an order, and those that hand it over in person (channelActivities.ts: A7; A4, A5, A6). */
+const SENDING_ACTIVITIES: readonly string[] = ["A7"];
+const HANDING_ACTIVITIES: readonly string[] = ["A4", "A5", "A6"];
+
+/**
+ * WHICH SALES A RESOURCE FALLS ON (Questions 18 s3, S1; owner, 2026-12-29 01:47 UTC+2: "2 different activities could carry their expences and time"): a
+ * resource ticked on the posting activity only is paid on the units sent (a postal box), one ticked only on a studio, fair or visit activity on the units handed
+ * over (a carrier bag). A resource ticked on both kinds, or on neither, is paid on every unit.
+ */
+export function fallsOn(capability: Pick<BusinessCapabilityValue, "activities" | "offering">): Map<string, "sent" | "handed"> {
+    const kinds = new Map<string, Set<"sent" | "handed">>();
+    [...capability.offering.activities, ...capability.activities.flatMap(category => category.activities)].forEach(activity => {
+        const kind = SENDING_ACTIVITIES.includes(activity.channelActivity ?? "") ? "sent" : HANDING_ACTIVITIES.includes(activity.channelActivity ?? "") ? "handed" : null;
+        (activity.resources ?? []).forEach(resource => {
+            const seen = kinds.get(resource.id) ?? new Set<"sent" | "handed">();
+            seen.add(kind ?? ("sent" as const));
+            if (kind === null) {
+                seen.add("handed");
+            }
+            kinds.set(resource.id, seen);
+        });
+    });
+    return new Map([...kinds].filter(([, seen]) => seen.size === 1).map(([id, seen]) => [id, [...seen][0]]));
 }

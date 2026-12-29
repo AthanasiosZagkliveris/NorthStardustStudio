@@ -13,6 +13,9 @@ import { monthlyPrice, normalVolume, streamRevenue, streamVariableCost, streamVo
 import type { CalculatedResult } from "./CalculatedLines.ts";
 import { lossPool, lossReliefCap } from "./taxLosses.ts";
 
+/** The cost group of the cards that send an order to the customer (a courier, a parcel service): Logistics & Fulfilment. */
+export const SENDING_GROUP = "logistics-fulfilment";
+
 /* ==========================================================
    Page 5 -- break even
 ========================================================== */
@@ -27,6 +30,17 @@ export interface BreakEvenInputs {
     variableByOffering: Record<string, number>;
     /** Cost per ORDER, by Offering id: shared by the items in an order. */
     perOrderByOffering: Record<string, number>;
+    /**
+     * The part of perOrderByOffering that sends the order (a Logistics & Fulfilment card, a courier): paid only on the units sent, not on those handed over in
+     * person at a studio, shop or event (the stream's `sent`; Questions 18 s3, S1). Absent: none.
+     */
+    sendingByOffering?: Record<string, number>;
+    /**
+     * The costs that fall on one kind of sale only, by Offering id (Questions 18 s3, S1): a resource ticked on the posting activity (A7) on the units sent, one
+     * ticked on a studio, fair or visit activity (A4, A5, A6) on the units handed over. `unit` is a cost a unit, `order` a cost an order (the order's sent part
+     * is sendingByOffering). Absent: none.
+     */
+    fallingByOffering?: Record<string, { sentUnit: number; handedUnit: number; handedOrder: number }>;
     /** Why the result is an estimate. */
     caveats: string[];
     /** The wear a month (depreciation and amortisation) of the assets linked to an Offering, by its id: that Offering's own running cost (P2). */
@@ -69,10 +83,23 @@ export function breakEvenInputs(
     let projects = 0;
     const variableByOffering: Record<string, number> = {};
     const perOrderByOffering: Record<string, number> = {};
-    /* A per-order cost is counted per order; a stream shares it out. */
+    const sendingByOffering: Record<string, number> = {};
+    const fallingByOffering: Record<string, { sentUnit: number; handedUnit: number; handedOrder: number }> = {};
+    /* A per-order cost is counted per order; a stream shares it out. (A courier's sends the order: SENDING_GROUP.) */
     const addPerUnit = (line: CostLine, amount: number) => {
         const into = line.frequency === "per-order" ? perOrderByOffering : variableByOffering;
         line.offeringIds.forEach(id => { into[id] = (into[id] ?? 0) + amount; });
+        const order = line.frequency === "per-order";
+        const falls = line.falls ?? (order && line.groupId === SENDING_GROUP ? "sent" : undefined);
+        line.offeringIds.forEach(id => {
+            if (falls === "sent" && order) {
+                sendingByOffering[id] = (sendingByOffering[id] ?? 0) + amount;
+            } else if (falls) {
+                const part = fallingByOffering[id] ?? { sentUnit: 0, handedUnit: 0, handedOrder: 0 };
+                fallingByOffering[id] = falls === "sent" ? { ...part, sentUnit: part.sentUnit + amount }
+                    : order ? { ...part, handedOrder: part.handedOrder + amount } : { ...part, handedUnit: part.handedUnit + amount };
+            }
+        });
     };
     const caveats: string[] = [];
 
@@ -206,6 +233,8 @@ export function breakEvenInputs(
         parts,
         variableByOffering,
         perOrderByOffering,
+        sendingByOffering,
+        fallingByOffering,
         caveats
     };
 
