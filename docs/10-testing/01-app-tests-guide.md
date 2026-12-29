@@ -4021,6 +4021,12 @@ Saving and loading an Organisation, bringing old answers up to date, undoing a r
   - lumen-and-loom-studio.json places all the Hrs of each running routine card
   - quillfield-automation-llc.json places all the Hrs of each running routine card
 
+#### examplesSituationFollowsDraft.test.ts (2)
+
+- **an example's Current Situation that follows its draft** (2)
+  - lumen-and-loom-studio.json holds the draft's words, written from its answers and Global Settings
+  - quillfield-automation-llc.json holds the draft's words, written from its answers and Global Settings
+
 ### src/framework/engine/
 
 #### answerReaders.test.ts (10)
