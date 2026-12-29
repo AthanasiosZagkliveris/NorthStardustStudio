@@ -2293,7 +2293,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
 
-#### production.test.ts (24)
+#### production.test.ts (25)
 
 - **Production on an activity card (Questions 19 s4.24)** (5)
   - offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)
@@ -2307,9 +2307,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - counts a routine card started before the opening at its rate over the days before it, and nothing from a card that starts at the opening
   - gives each Physical product its stock: made by its Production cards, or bought in as the fewest sales its stock cards serve
   - serves the first sales from the stock and carries the rest
-- **Dates that cannot work (the opening stock plan, C7)** (2)
+- **Dates that cannot work (the opening stock plan, C7)** (3)
   - finds a Production card that starts before its Unit, its Inputs or the workspace
   - finds stock that its supplier's lead time has arrive after the work that uses it
+  - reads the supplier a second status names beside the stock card's cost, as the stock orders do
 - **Machines on Production cards (the production plan, rules 5 to 11)** (9)
   - reads the rate from the machine's card and runs the Unit's Hrs on each of its Qty, never more than its card holds; helpers add nothing
   - gives a hand machine its people's hours over the run (part-made work carries over), a crew's over the crew, and a machine that needs no one a steady flow
@@ -3096,7 +3097,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
-#### stockLine.test.ts (15)
+#### stockLine.test.ts (16)
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (7)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
@@ -3108,6 +3109,8 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - gifts are read from the Free Sample place's Given Away / Month, by Offering
 - **money follows stock (the doc Stock in Tiles, S2)** (1)
   - Lumen: the yarn is bought for the throws made, and what is not yet sold is Inventory
+- **a stock card priced on its supplier's card (main status Partners & Suppliers)** (1)
+  - Lumen with its yarn priced on a yarn supplier's card: the yarn is still ordered for the throws made, from that supplier
 - **what is made each month follows the Taskbook (the sales plan's D2, owner's go 2026-12-28 15:30 UTC+2: "follow it for calculating precisely the stocks")** (2)
   - Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)
   - Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November
