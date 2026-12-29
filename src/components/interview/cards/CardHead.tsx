@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 
 import FoldArrow from "../fields/FoldArrow.tsx";
 import CardNumber from "./CardNumber.tsx";
@@ -22,7 +22,8 @@ export default function CardHead({ className, onToggle, open, foldLabel, number,
     children?: ReactNode;
 }) {
     return (
-        <div className={className} data-part="card-title">
+        // (A number of two figures or more widens the room before the name: --number-figures, global.css; owner, 2026-12-29, "10.Annual accounts".)
+        <div className={className} data-part="card-title" {...(String(number).length > 1 ? { "data-number-figures": "", style: { "--number-figures": String(number).length } as CSSProperties } : {})}>
             {onToggle && <FoldArrow open={open} label={foldLabel} onToggle={onToggle} />}
             <CardNumber number={number} kind={kind} legal={legal} />
             {mark}

@@ -248,10 +248,20 @@ body {
   --number-inset: 10px;
   --number-text-start: calc(var(--number-inset) + var(--font-body) + var(--list-number-gap));
   --number-name-start: calc(var(--font-body) + var(--list-number-gap));
+  /* (A NUMBER OF TWO FIGURES OR MORE: each further figure is one tabular figure wider, 0.6975em of --font-body in Inter (11.16px at 16px, 9.76px at 14px,
+     measured), so "10." and its name keep the 12px gap as "1." does (owner, 2026-12-29: "10.Annual accounts" stood 5px apart). The card's head carries
+     --number-figures (CardHead.tsx); the starts are worked out there, where it is set.) */
+  --number-figure-width: calc(var(--font-body) * 0.6975);
   /* A shown (read-only) bulleted list: the bullet dot, and the gap from
      its right edge to the text (the default 12px gap). */
   --bullet-size: 6px;
   --bullet-gap: 12px;
+}
+
+/* (A card's head whose number has two figures or more: the room before the name grows by a figure for each one past the first.) */
+[data-number-figures] {
+  --number-text-start: calc(var(--number-inset) + var(--font-body) + (var(--number-figures) - 1) * var(--number-figure-width) + var(--list-number-gap));
+  --number-name-start: calc(var(--font-body) + (var(--number-figures) - 1) * var(--number-figure-width) + var(--list-number-gap));
 }
 
 /* 3. CONTROLS ----------------------------------------------------- */
