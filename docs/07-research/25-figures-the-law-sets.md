@@ -31,7 +31,7 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 | # | Figure | Held for | Where it lives | Value held | Checked | Next known change |
 |---|---|---|---|---|---|---|
 | F1 | Consumption-tax registration threshold (VAT, GST, GST/HST) | GB, IE, CA, AU, NZ: one national value each | `legal/LegalFigures.ts` row `consumption-tax-threshold` | £90,000; €42,500 services / €85,000 goods; $30,000; $75,000; $60,000 | 2026-12-14 | none published |
-| F2 | Company formation and yearly filing fees (Companies House, Corporations Canada, ASIC, NZ Companies Office) | GB, AU, NZ national; CA federal incorporation only | `legal/LegalFigures.ts` row `company-fees` (read by `LegalStarts.ts`: GB1, GB2, CA1, CA2, AU1, AU2, NZ1, NZ2) | GB £100 incorporation, £50 confirmation statement; CA $200, $12; AU $636, $342; NZ $136.55, $57.20 | 2026-11-19 (AU from its 1 July 2026 values) | AU fees index each 1 July |
+| F2 | Company formation and yearly filing fees (Companies House, Corporations Canada, ASIC, NZ Companies Office, the CRO) | GB, IE, AU, NZ national; CA federal incorporation only | `legal/LegalFigures.ts` row `company-fees` (read by `LegalStarts.ts`: GB1, GB2, IE1, IE2, CA1, CA2, AU1, AU2, NZ1, NZ2) | GB £100 incorporation, £50 confirmation statement; IE €50 registration, €20 annual return in time (online; S.I. No. 329 of 2025); CA $200, $12; AU $636, $342; NZ $136.55, $57.20 | 2026-11-19 (AU from its 1 July 2026 values; IE 2026-12-29) | AU fees index each 1 July; IE when a new Fees Regulations is made |
 | F3 | US state filing fees, fixed yearly taxes, statewide sales tax | each of the 50 states and DC | `legal/UsStates.ts` | per state | 2026-11-19 (`US_STATES_CHECKED`) | varies by state |
 | F4 | Data protection fee (ICO) | UK | `legal/LegalFigures.ts` row `data-protection-fee` (read by `LegalSuggestions.ts`, GB13) | £52 smallest tier | 2026-12-26 | set by regulation |
 | F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | UK, IE |  `legal/LegalFigures.ts` rows `confirmation-statement`, `company-tax-deadlines`, `psc-change-days`, `paye-earliest` (GB) and `beneficial-owner-deadlines` (IE), read by `LegalStarts.ts`; the confirmation statement also by `KeyDates.ts`  | as text | 2026-12-26 | none published |
@@ -109,7 +109,7 @@ Every row rests on the government's or regulator's own page. The pages of the fi
 | # | Official page |
 |---|---|
 | F1 | HMRC, Revenue, the CRA, the ATO, Inland Revenue (cited in `LegalFigures.ts`); the acts in Research 27 s6 |
-| F2 | Companies House, Corporations Canada, ASIC, the NZ Companies Office (cited in `LegalFigures.ts`) |
+| F2 | Companies House, Corporations Canada, ASIC, the NZ Companies Office, the Companies Act 2014 (Fees) Regulations 2025 on the Irish Statute Book (cited in `LegalFigures.ts`) |
 | F3 | Each state's secretary of state and revenue department (`UsStates.ts`) |
 | F4 | ICO, *Data protection fee FAQs* (£52 to £3,763), and GOV.UK, *Data protection fee regime: government response* (tier 1 £52) |
 | F5 | GOV.UK, *Company Tax Returns* (file in 12 months, pay in 9 months and 1 day); *People with significant control* (14 days); *Register as an employer* (before the first payday); Companies House, *Confirmation statement* (each 12 months, 14 days to file); RBO, *FAQs* (5 months, S.I. 110/2019 reg.20(2)) |

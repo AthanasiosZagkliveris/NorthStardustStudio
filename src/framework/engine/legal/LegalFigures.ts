@@ -561,6 +561,9 @@ const ROWS: readonly LegalFigure[] = [
     companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),
     companyFees("CA", { from: "2026-11-19", startKnown: false, value: { formation: 200, annual: 12 } }, SOURCES.caCorporationsCanadaFees, { months: 12 }),
     { ...companyFees("AU", { from: "2026-07-01", value: { formation: 636, annual: 342 } }, SOURCES.auBusinessChangesJuly2026, { yearlyOn: "06-15" }), checked: "2026-12-27" },
+    // (Ireland: the Schedule's electronic-form fees, items 1 and 18 -- a company's registration €50, an annual return delivered in time €20; neither is
+    // taken on paper. Read on the Irish Statute Book, as the CRO's own pages refuse an automated reader.)
+    { ...companyFees("IE", { from: "2026-12-29", startKnown: false, value: { formation: 50, annual: 20 } }, SOURCES.ieCompaniesFees2025, { months: 12 }), checked: "2026-12-29" },
     companyFees("NZ", { from: "2026-11-19", startKnown: false, value: { formation: 136.55, annual: 57.2 } }, SOURCES.nzCompaniesOfficeFees, { months: 12 }),
     // THE CANADIAN PROVINCES AND TERRITORIES (each from its own government's page, read 2026-12-14): a province's rate applies to every employer but the
     // federally regulated ones, which pay the federal rate above (`minimumWageOn`). Values held from the first one confirmed on the page.
