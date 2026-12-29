@@ -51,6 +51,8 @@ interface FinancialPosition {
     pending: number;
     /** The need less money in hand and confirmed money arriving within the plan. */
     gap: number;
+    /** The money in hand and confirmed within the plan beyond the need: what is left over once it is met (0 while there is a gap). */
+    surplus: number;
     /**
      * With the funding being sought (pending sources) counted as if it
      * arrived as planned, repayments included: what is still short, and
@@ -714,6 +716,7 @@ export function financialPosition(
         short is the runway's to say.
     */
     const gap = Math.max(0, need - availableNow - confirmedInPlan);
+    const surplus = Math.max(0, availableNow + confirmedInPlan - need);
 
     const lowestOf = (months: CashMonth[]) => months.reduce(
         (low, month) => month.balance < low.balance ? month : low,
@@ -983,7 +986,7 @@ export function financialPosition(
     }
 
     return {
-        currency, need, availableNow, confirmedFuture, pending, gap, sought,
+        currency, need, availableNow, confirmedFuture, pending, gap, surplus, sought,
         runwayMonths, hasOutflows, timeline, mix, needs, coverage, obligations, signals, loans, uncounted,
         nonCash, duplicates
     };

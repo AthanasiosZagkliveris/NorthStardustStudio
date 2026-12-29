@@ -653,6 +653,9 @@ const ROWS: readonly LegalFigure[] = [
         "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-12-27"),
     // THE FIGURES ONCE HELD ONLY IN A SENTENCE (Research 25 F4, F5, F16 to F21; the refresh proposal R1, owner's go 2026-12-27 07:19 UTC+2): each sentence
     // reads its figure here, so the nightly refresh watches it like every other row. (Found in force on the day of reading: the pages give no start.)
+    // THE START UP LOAN'S RATE (a loan card's conditions, Questions 20 s27.1; Research 25 s2 line "Not held as figures", now held): fixed for the life of the
+    // loan at the rate on the day it is applied for. 6% from the scheme's start in 2012 (its day not given), 7.5% for applications from 6 April 2026.
+    { id: "start-up-loan-rate", country: "GB", label: "Start Up Loan interest rate, fixed", unit: "% a year", values: [{ from: "2012-01-01", startKnown: false, value: 6 }, { from: "2026-04-06", value: 7.5 }], source: SOURCES.startUpLoansRateChange, checked: "2026-12-28", review: { months: 12 } },
     figure("data-protection-fee", "GB", "Data protection fee, smallest tier", "per year", { fee: 52, directDebitOff: 5 }, SOURCES.dataProtectionFee, { months: 12 }),
     figure("company-tax-deadlines", "GB", "Company Tax Return and Corporation Tax", "after the accounting period", { returnMonths: 12, payMonths: 9, payDays: 1 }, SOURCES.companyTaxReturns, { months: 12 }),
     figure("confirmation-statement", "GB", "Confirmation statement", "each period", { months: 12, fileDays: 14 }, SOURCES.confirmationStatement, { months: 12 }),
