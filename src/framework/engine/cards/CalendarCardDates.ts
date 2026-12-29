@@ -89,7 +89,7 @@ function withAmount(label: string, price: number | null, count: number | null, f
 /** The months between two payments of a cost that comes again (the cards' frequencies, and the Legal Entity's expenses' words). */
 const MONTHS_APART: Record<string, number> = {
     monthly: 1, quarterly: 3, annually: 12, biennially: 24,
-    Monthly: 1, Annually: 12, "Every two years": 24
+    Monthly: 1, Annually: 12, "Every two years": 24, "Every 10 years": 120
 };
 
 /**
@@ -204,7 +204,7 @@ export function legalEntityCardDates(entity: LegalEntityValue, today?: string, f
     for (const expense of entity.expenses) {
         if (expense.date && /^\d{4}-\d{2}-\d{2}$/.test(expense.date)) {
             // (A fee that comes again -- a confirmation statement, a data-protection fee -- falls due on its date's day each time; the first is its date.)
-            const again = recurringPaymentDates(expense.date, "", expense.frequency, today).filter(date => date !== expense.date);
+            const again = recurringPaymentDates(expense.date, expense.endDate ?? "", expense.frequency, today).filter(date => date !== expense.date);
             [expense.date, ...again].forEach(date => dates.push({ key: expense.id + ":legal-expense:Fee due" + (date === expense.date ? "" : ":" + date), date, kind: "legal-expense", noun: "Expense", name: named(expense.name, "Unnamed expense"), label: withAmount("Fee due", parseAmount(expense.cost), null, format), card: expense.id, field: FIELD_OF["legal-expense"] }));
         }
     }
