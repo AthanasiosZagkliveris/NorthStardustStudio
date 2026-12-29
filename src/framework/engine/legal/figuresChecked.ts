@@ -130,6 +130,7 @@ export const FIGURES_CHECKED: Readonly<Record<string, string>> = {
     "self-employed-contributions|US": "2026-12-27",
     "sick-pay|GB": "2026-12-27",
     "sick-pay|NZ": "2026-12-27",
+    "start-up-loan-rate|GB": "2026-12-28",
     "uc-child-amounts|GB": "2026-12-27",
     "uc-standard-allowance|GB": "2026-12-27",
     "weekly-hours|GB": "2026-12-27",

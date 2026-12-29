@@ -95,6 +95,44 @@ describe("the Legal Entity expense card", () => {
 
 });
 
+describe("a card a legal rule made, with no official fee (owner, 2026-12-29)", () => {
+
+    it("does not open its Fees: no empty Price and Frequency", () => {
+        render(<LegalEntityEditor
+            value={asLegalEntityValue({
+                organisation: { country: "GB" },
+                formation: { status: "registered", registrationNumber: "12345678", date: "2020-02-01" },
+                requirements: [
+                    { id: "accounts", type: "filing", name: "Annual accounts to Companies House", rule: "GB3" },
+                    { id: "own", type: "filing", name: "Own filing" }
+                ]
+            })}
+            onChange={() => undefined}
+            asTiles
+        />);
+        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
+        const feesOf = (card: RegExp) => {
+            fireEvent.click(screen.getByRole("button", { name: card }));
+            const tick = screen.getByRole("checkbox", { name: /^Fees/ }) as HTMLInputElement;
+            return tick.checked;
+        };
+        expect(feesOf(/Card \d+: Annual accounts to Companies House/)).toBe(false);
+        cleanup();
+    });
+
+    it("opens the Fees of a card the founder adds of a Type that has them", () => {
+        render(<LegalEntityEditor
+            value={asLegalEntityValue({ organisation: { country: "GB" }, requirements: [{ id: "own", type: "filing", name: "Own filing" }] })}
+            onChange={() => undefined}
+            asTiles
+        />);
+        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
+        fireEvent.click(screen.getByRole("button", { name: /Card \d+: Own filing/ }));
+        expect((screen.getByRole("checkbox", { name: /^Fees/ }) as HTMLInputElement).checked).toBe(true);
+    });
+
+});
+
 describe("what cannot be in the Formation's date", () => {
     it("says a registered company's date is not in the future, nor after the Opening Date", async () => {
         const { formationIssues } = await import("../LegalEntityEditor.tsx");

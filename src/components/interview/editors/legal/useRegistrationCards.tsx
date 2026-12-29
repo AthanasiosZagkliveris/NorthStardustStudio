@@ -146,7 +146,9 @@ export function useRegistrationCards(earlier: Earlier) {
 
     function registrationCard(card: RegistrationCard, index: number): ReactNode {
         const what = card.name.trim() || "Card " + (index + 1);
-        const ticks = TICKS[card.type] ?? [];
+        // (A rule's card with no official fee does not open its Fees (owner, 2026-12-29: "generated registration cards with fees, but they do not carry any
+        // information"): its Type's tick is for a card the founder adds. The Fees tick stays there to tick by hand.)
+        const ticks = (TICKS[card.type] ?? []).filter(part => !(part === "fees" && card.rule && !card.fee));
         const fee = card.fee;
         return (
             <BusinessCard

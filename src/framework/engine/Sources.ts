@@ -162,7 +162,7 @@ const ACCEPTED_DOMAINS = [
     "toronto.ca",         // City of Toronto, the city government (its backflow by-law; legal/MachineInstallation.ts)
     "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
     "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
-    "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility and Startup Program pages only (funding you can apply for; Questions 20 s27)
+    "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its eligibility and Startup Program pages (funding you can apply for, Questions 20 s27; a loan card's conditions)
     "epub.uni-regensburg.de",    // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
     "digitalcollection.zhaw.ch"  // the Zurich University of Applied Sciences' own repository (Zumstein, Oswald and Brauer, 2022)
 ];
@@ -1530,6 +1530,15 @@ export const SOURCES = {
         publisher: "GOV.UK",
         url: "https://www.gov.uk/apply-start-up-loan",
         checked: "2026-12-15"
+    },
+
+    startUpLoansRateChange: {
+        authors: ["Start Up Loans"],
+        year: "2026",
+        title: "Interest rate & eligibility changes from 6th April 26",
+        publisher: "British Business Bank",
+        url: "https://www.startuploans.co.uk/support-and-guidance/frequently-asked-questions/changes-to-interest-rate-and-eligibility",
+        checked: "2026-12-28"
     },
 
     seisEligibility: {

@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak, measureSourcePlaces } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak, measureSourcePlaces, measureNumberGap } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1814,6 +1814,54 @@ export async function codeCellOneLine(_page, ctx) {
         const found = await page.evaluate(measureCodeCellOneLine);
         const seen = await page.locator(".card-name-one-line").count();
         return seen ? found.map(finding => ({ page: where, ...finding })) : [{ page: where, rule: CODE_CELL_ONE_LINE, detail: "no number box found" }];
+    } finally {
+        await page.context().close();
+    }
+}
+
+export const NUMBER_GAP_TWO_FIGURES = "a number of two figures stands 12px before what it numbers";
+
+/** A CARD NUMBERED 10 OR MORE KEEPS THE 12px GAP BEFORE ITS NAME (owner, 2026-12-29: "10.Annual accounts" stood 5px apart; Design 2 s2, `--list-number-gap`):
+ *  the walk opens a dialog's first card only, so a two-figure number was never measured. This opens Identity System › Registrations & Compliance › Card 10
+ *  (the example given cards of its own up to ten) and measures its head (measureNumberGap). */
+export async function numberGapTwoFigures(_page, ctx) {
+    const where = "Identity System › Registrations & Compliance › Card 10";
+    const page = await ctx.freshPage();
+    try {
+        // (The example is given cards of the founder's own up to ten, so a tenth card is there whatever the example holds.)
+        const example = JSON.parse(ctx.example);
+        const holder = (node) => {
+            if (!node || typeof node !== "object") return null;
+            if (Array.isArray(node.requirements) && Array.isArray(node.expenses)) return node;
+            for (const value of Object.values(node)) { const found = holder(value); if (found) return found; }
+            return null;
+        };
+        const entity = holder(example);
+        if (!entity) return [{ page: where, rule: NUMBER_GAP_TWO_FIGURES, detail: "the example has no Legal Entity" }];
+        for (let at = entity.requirements.length; at < 10; at++) {
+            entity.requirements.push({ id: "walk-card-" + at, type: "duty", name: "Walk card " + (at + 1), reference: "", notes: "" });
+        }
+        await seedExample(page, ctx.base, JSON.stringify(example));
+        if (!(await openPage(page, ctx.base, "Identity System", "Identity System"))) {
+            return [{ page: where, rule: NUMBER_GAP_TWO_FIGURES, detail: "the page did not open" }];
+        }
+        await page.waitForTimeout(600);
+        await page.evaluate(() => {
+            const tile = [...document.querySelectorAll(".section-tile")].find(node => node.getClientRects().length && (node.getAttribute("aria-label") ?? "").split(",")[0].trim() === "Registrations & Compliance");
+            tile?.scrollIntoView({ block: "center" });
+            tile?.click();
+        });
+        await page.waitForTimeout(1100);
+        const opened = await page.evaluate(() => {
+            const layer = [...document.querySelectorAll(".section-tile-overlay")].pop() ?? document;
+            const box = [...layer.querySelectorAll("button")].find(node => node.getClientRects().length && /^Card 10:/.test(node.getAttribute("aria-label") ?? ""));
+            box?.scrollIntoView({ block: "center" });
+            box?.click();
+            return !!box;
+        });
+        if (!opened) return [{ page: where, rule: NUMBER_GAP_TWO_FIGURES, detail: "no tenth card found" }];
+        await page.waitForTimeout(1100);
+        return (await page.evaluate(measureNumberGap)).map(found => ({ page: where, ...found, rule: NUMBER_GAP_TWO_FIGURES }));
     } finally {
         await page.context().close();
     }

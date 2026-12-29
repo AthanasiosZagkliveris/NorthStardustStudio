@@ -1105,6 +1105,12 @@
     "url": "https://lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
     "waiting": "the site could not be reached (0)"
   },
+  "start-up-loan-rate|GB": {
+    "url": "https://www.startuploans.co.uk/support-and-guidance/frequently-asked-questions/changes-to-interest-rate-and-eligibility",
+    "read": "2026-12-28T21:01:15Z",
+    "quote": "Similarly, if tranche A was drawn at an interest rate of 7.5%, then tranche B will also be offered at an interest rate of 7.5%.",
+    "fingerprint": "ca49900f6dee931a"
+  },
   "uc-child-amounts|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",
     "read": "2026-12-27T06:02:33Z",

@@ -143,7 +143,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 ### src/components/interview/editors/legal/
 
-#### LegalExpenseCard.test.tsx (10)
+#### LegalExpenseCard.test.tsx (12)
 
 - **the Legal Entity expense in the value** (3)
   - has a Date, read as an ISO date
@@ -155,6 +155,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - types the Date into the expense
   - asks no linked registration: the fee sits on its card (one fee per card, owner 2026-12-28), and one with no card is given one
   - keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights
+- **a card a legal rule made, with no official fee (owner, 2026-12-29)** (2)
+  - does not open its Fees: no empty Price and Frequency
+  - opens the Fees of a card the founder adds of a Type that has them
 - **what cannot be in the Formation's date** (1)
   - says a registered company's date is not in the future, nor after the Opening Date
 - **what a registration number may hold** (1)
@@ -2971,15 +2974,16 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a grant paying 70% of the costs: the other 30% against the other money
   - in kind is not money; a grant paying all of them asks nothing
 
-#### fundingAndPosition.test.ts (43)
+#### fundingAndPosition.test.ts (44)
 
 - **funding** (4)
   - Expected ≠ Confirmed ≠ Available: the specification's grant
   - planned money is pending, not available
   - an equal-payment loan: payment, interest and the last payment clearing it
   - an interest-free, equal-principal loan divides evenly
-- **financial position** (7)
+- **financial position** (8)
   - the specification's gap: €20,000 needed, €15,000 confirmed
+  - what is left over once the money in hand and confirmed covers the need (the Total Funding Need's detail)
   - the operating need: running costs until revenue covers them
   - a one-time cost paid before the plan starts is not in it
   - a cost per order is shared by the items in an order
@@ -3033,7 +3037,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - money still to come: the fee is paid in the month it arrives
   - planned money has no fee yet; an empty cell is none
 
-#### fundingSchemes.test.ts (5)
+#### fundingSchemes.test.ts (9)
 
 - **funding you can apply for (Questions 20 s27)** (5)
   - opens the UK schemes to a new company limited by shares, each with what the app cannot tell
@@ -3041,6 +3045,11 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a US sole proprietor can ask the SBA but must form a company for Regulation Crowdfunding
   - Ireland's microfinance counts people and turnover; Australia lists nothing
   - counts the months traded at the plan's first month
+- **a loan card's conditions under its scheme (Questions 20 s27.1)** (4)
+  - finds the scheme by the card's name in its own country only
+  - reads the Start Up Loan's fixed rate on the day the loan starts: 6% before 6 April 2026, 7.5% from it
+  - says what does not fit: over the limit, too long, variable, a fee
+  - leaves a lender's rate to check unless it is in the SBA's range, and asks for Futurpreneur's year of interest only and 1% fee
 
 #### oneSaleUses.test.ts (3)
 
