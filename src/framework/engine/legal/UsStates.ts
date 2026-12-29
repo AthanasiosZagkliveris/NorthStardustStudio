@@ -18,6 +18,8 @@ export interface UsFee {
     /** Plain dollars as digits, e.g. "200" or "138.75". */
     amount: string;
     frequency: UsFrequency;
+    /** The amounts the state's page gives it as, where it lists the parts and not their sum ("35" filing + "35" registered agent). */
+    parts?: readonly string[];
 }
 
 interface UsPublication {
@@ -47,11 +49,13 @@ interface UsState {
     sources: string[];
 }
 
-const once = (name: string, amount: string): UsFee => ({ name, amount, frequency: "One time" });
+const once = (name: string, amount: string, parts?: readonly string[]): UsFee => ({ name, amount, frequency: "One time", ...(parts ? { parts } : {}) });
 const yearly = (name: string, amount: string): UsFee => ({ name, amount, frequency: "Annually" });
 const biennial = (name: string, amount: string): UsFee => ({ name, amount, frequency: "Every two years" });
 
 const C = US_STATES_CHECKED;
+/** Read again on the state's own pages after the first nightly check (Research 1 s2.1b). */
+const C29 = "2026-12-29";
 
 export const US_STATES: readonly UsState[] = [
     {
@@ -192,9 +196,9 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "FL", name: "Florida", checked: C,
+        code: "FL", name: "Florida", checked: C29,
         llc: { formation: once("Articles of Organization", "125"), report: yearly("Annual Report", "138.75") },
-        corporation: { formation: once("Articles of Incorporation", "70"), report: yearly("Annual Report", "150") },
+        corporation: { formation: once("Articles of Incorporation", "70", ["35", "35"]), report: yearly("Annual Report", "150") },
         salesTax: true,
         salesTaxRegistration: "Sales and Use Tax Certificate of Registration (Form DR-1), Florida Department of Revenue",
         sources: [
@@ -224,9 +228,9 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "HI", name: "Hawaii", checked: C,
-        llc: { formation: once("Articles of Organization (Form LLC-1)", "51"), report: yearly("Annual Report", "15") },
-        corporation: { formation: once("Articles of Incorporation", "51"), report: yearly("Annual Report", "15") },
+        code: "HI", name: "Hawaii", checked: C29,
+        llc: { formation: once("Articles of Organization (Form LLC-1)", "51", ["50", "1"]), report: yearly("Annual Report", "15") },
+        corporation: { formation: once("Articles of Incorporation", "51", ["50", "1"]), report: yearly("Annual Report", "15") },
         salesTax: true,
         salesTaxRegistration: "General Excise Tax (GET) license (Form BB-1), Hawaii Department of Taxation",
         sources: [
@@ -249,13 +253,14 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "IL", name: "Illinois", checked: C,
+        code: "IL", name: "Illinois", checked: C29,
         llc: { formation: once("Articles of Organization (LLC-5.5)", "150"), report: yearly("Annual Report", "75") },
         corporation: { report: yearly("Annual Report", "75") },
         salesTax: true,
         salesTaxRegistration: "Certificate of Registration (Form REG-1), Illinois Department of Revenue",
         sources: [
             "https://www.ilsos.gov/publications/business-services/llc.html",
+            "https://ilga.gov/legislation/ilcs/documents/080501800K50-10.htm",
             "https://www.ilsos.gov/content/dam/publications/pdf_publications/bca210.pdf",
             "https://www.ilsos.gov/content/dam/publications/pdf_publications/bca1405d.pdf",
             "https://tax.illinois.gov/businesses/registration.html"
@@ -347,7 +352,7 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "MA", name: "Massachusetts", checked: C,
+        code: "MA", name: "Massachusetts", checked: C29,
         llc: { formation: once("Certificate of Organization", "500"), report: yearly("Annual Report", "500") },
         corporation: { formation: once("Articles of Organization", "250"), report: yearly("Annual Report", "100") },
         fixedTax: { corporation: yearly("Corporate excise minimum", "456") },
@@ -529,7 +534,7 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "OH", name: "Ohio", checked: C,
+        code: "OH", name: "Ohio", checked: C29,
         llc: { formation: once("Articles of Organization (Form 610)", "99") },
         corporation: { formation: once("Articles of Incorporation", "99") },
         salesTax: true,
@@ -540,11 +545,11 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "OK", name: "Oklahoma", checked: C,
+        code: "OK", name: "Oklahoma", checked: C29,
         llc: { formation: once("Articles of Organization", "100"), report: yearly("Annual Certificate", "25") },
         salesTax: true,
         sources: [
-            "https://www.sos.ok.gov/business/fees.aspx",
+            "https://oklahoma.gov/sos/businesses/business-services/fees.html",
             "https://oklahoma.gov/tax/newsroom/2023/07-26-23.html"
         ]
     },
@@ -631,13 +636,13 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "TX", name: "Texas", checked: C,
+        code: "TX", name: "Texas", checked: C29,
         llc: { formation: once("Certificate of Formation (Form 205)", "300"), report: yearly("Franchise Tax Report + Public Information Report", "0") },
         corporation: { formation: once("Certificate of Formation (Form 201)", "300"), report: yearly("Franchise Tax Report + Public Information Report", "0") },
         salesTax: true,
         salesTaxRegistration: "Sales and Use Tax Permit, Texas Comptroller of Public Accounts",
         sources: [
-            "https://www.sos.state.tx.us/corp/instructions/205.shtml",
+            "https://direct.sos.state.tx.us/help/help-corp-filing-205.html",
             "https://www.sos.texas.gov/corp/instructions/201.shtml",
             "https://comptroller.texas.gov/taxes/franchise/",
             "https://comptroller.texas.gov/taxes/permit/"
@@ -717,7 +722,7 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "WY", name: "Wyoming", checked: C,
+        code: "WY", name: "Wyoming", checked: C29,
         llc: { formation: once("Articles of Organization", "100") },
         corporation: { formation: once("Articles of Incorporation", "100") },
         salesTax: true,

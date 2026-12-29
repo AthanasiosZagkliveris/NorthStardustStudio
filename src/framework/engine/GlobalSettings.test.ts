@@ -25,7 +25,7 @@ describe("the starting values", () => {
             ["Shopify Payments", "2", "0.25", "0.5"],
             ["PayPal", "2.9", "0.30", "1"],
             ["Etsy", "10.98", "0.35", "0"],
-            ["Amazon Handmade", "12", "0", "0"],
+            ["Amazon Handmade", "12.24", "0", "0"],
             ["Amazon", "15", "0", "0"],
             // (Checked 2026-11-17, the owner's yes of 07:16: eBay's two UK rows, Not On The High Street, Folksy, Fiverr, Upwork, TikTok Shop.)
             ["eBay (private seller)", "0", "0", "0"],

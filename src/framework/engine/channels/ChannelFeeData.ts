@@ -57,6 +57,8 @@ const CHECKED_17 = "17/11/2026";
 const CHECKED_14 = "14/12/2026";
 const CHECKED_22 = "22/12/2026";
 const CHECKED_23 = "23/12/2026";
+/** Read again on the provider's own page after the first nightly check (Research 1 s2.1b). */
+const CHECKED_29 = "29/12/2026";
 const SIX = ["GB", "IE", "US", "CA", "AU", "NZ"] as const;
 /** HMRC's monthly exchange rates for December 2026 (trade-tariff.service.gov.uk, per £1: USD 1.3158, EUR 1.2003, CAD 1.8828, AUD 1.9556, NZD 2.3947): a fee a
  *  marketplace prices in US dollars is held in each country's own currency at these (owner, 2026-12-14 11:00 UTC+2: "Local amount at the official rate"). */
@@ -172,14 +174,14 @@ export function feeRowStatuses(): ReadonlySet<string> {
 
 export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Stripe Terminal", "GB", "1.4", "0.10", "0.5", ["In person", "UK cards"], CHECKED, "stripe.com/gb/pricing"),
-    checked("Stripe Terminal", "IE", "1.4", "0.10", "0.5", ["In person", "EEA cards"], CHECKED, "stripe.com"),
+    checked("Stripe Terminal", "IE", "1.4", "0.10", "0.5", ["In person", "EEA cards"], CHECKED_29, "stripe.com/ie/pricing"),
     checked("Stripe Terminal", "US", "2.7", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/pricing"),
     checked("Stripe Terminal", "CA", "2.7", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/ca/pricing"),
     checked("Stripe Terminal", "AU", "1.65", "0.10", "0.5", ["In person"], CHECKED, "stripe.com/au/payments/pricing"),
     checked("Stripe Terminal", "NZ", "2.6", "0.05", "0.5", ["In person"], CHECKED, "stripe.com/nz/payments/pricing"),
 
-    checked("Stripe", "GB", "1.5", "0.20", "0.5", ["UK standard cards online", "Premium UK cards 2.8% + 20p", "EEA cards 2.5% + 20p", "International cards 3.15% + 20p"], CHECKED, "stripe.com/gb/pricing"),
-    checked("Stripe", "IE", "1.5", "0.25", "0.5", ["Standard EEA cards online"], CHECKED, "stripe.com"),
+    checked("Stripe", "GB", "1.5", "0.20", "0.5", ["UK standard cards online", "Premium UK cards 2.8% + 20p", "EU cards 2.5% + 20p"], CHECKED_29, "stripe.com/gb/pricing"),
+    checked("Stripe", "IE", "1.5", "0.25", "0.5", ["Standard EEA cards online"], CHECKED_29, "stripe.com/ie/pricing"),
     checked("Stripe", "US", "2.9", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/pricing"),
     checked("Stripe", "CA", "2.9", "0.30", "0.5", ["Domestic cards online"], CHECKED, "stripe.com/ca/pricing"),
     checked("Stripe", "AU", "1.65", "0.30", "0.5", ["Standard domestic cards online"], CHECKED, "stripe.com/au/payments/pricing"),
@@ -188,8 +190,8 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("SumUp", "GB", "1.69", "0", "0.5", ["In person", "The rate for AmEx, premium, credit and non-EU cards", "Payment links and invoices 2.5%"], CHECKED, "sumup.com/en-gb/pricing"),
     checked("SumUp", "IE", "1.69", "0", "0.5", ["In person"], CHECKED, "sumup.com/en-ie/pricing"),
     checked("SumUp", "US", "2.6", "0.10", "0.5", ["In person", "Online 3.5% + $0.15"], CHECKED, "sumup.com/en-us/credit-card-processing-fees"),
-    checked("SumUp", "CA", "2.5", "0", "0.5", ["In person, credit cards", "Debit cards 0.9%"], CHECKED, "sumup.com"),
-    checked("SumUp", "AU", "1.4", "0", "0.5", ["In person", "Payment links 2.1%"], CHECKED, "sumup.com"),
+    checked("SumUp", "CA", "2.5", "0", "0.5", ["In person, credit cards", "Debit cards 0.9%"], CHECKED_29, "sumup.com/en-ca/payment-processing-pricing"),
+    checked("SumUp", "AU", "1.4", "0", "0.5", ["In person", "Payment links 2.1%"], CHECKED_29, "sumup.com/en-au/payment-processing-pricing"),
     checked("SumUp", "NZ", "1.7", "0", "0.5", ["In person, domestic cards", "International cards 2.5%"], CHECKED_17, "sumup.com/en-nz/solo-card-reader"),
 
     // (Square: checked 2026-11-17 on its own pages; it does not sell in New Zealand.)
@@ -209,7 +211,7 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
 
     checked("Shopify Payments", "GB", "2", "0.25", "0.5", ["Basic plan, online", "In person 1.7%"], CHECKED, "shopify.com/uk/pricing"),
     checked("Shopify Payments", "IE", "2", "0.25", "0.5", ["Basic plan, online", "In person 1.7%"], CHECKED, "shopify.com/ie/pricing"),
-    checked("Shopify Payments", "US", "2.9", "0.30", "0.5", ["Basic plan, online", "In person 2.6% + $0.10"], CHECKED, "shopify.com"),
+    checked("Shopify Payments", "US", "2.9", "0.30", "0.5", ["Basic plan, online", "In person 2.6% + $0.10"], CHECKED_29, "shopify.com/pricing"),
     checked("Shopify Payments", "CA", "2.8", "0.30", "0.5", ["Basic plan, online", "In person 2.6%"], CHECKED, "shopify.ca/pricing"),
     checked("Shopify Payments", "AU", "1.7", "0.30", "0.5", ["Basic plan, online", "In person 1.85%"], CHECKED, "shopify.com/au/pricing"),
     checked("Shopify Payments", "NZ", "2.65", "0.30", "0.5", ["Basic plan, online", "In person 1.8%"], CHECKED, "shopify.co.nz/pricing"),
@@ -236,7 +238,7 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Etsy", "AU", "9.5", "0.55", "0", ["Transaction fee 6.5%", "Payment processing 3% + A$0.25 (4% on international orders)", "Listing fee $0.20 (A$0.30), renewed with each sale", AT_HMRC_RATE], CHECKED_14, "etsy.com/legal/fees, Etsy Payments Policy"),
     checked("Etsy", "NZ", "9.5", "0.66", "0", ["Transaction fee 6.5%", "Payment processing 3% + NZ$0.30 (4% on international orders)", "Listing fee $0.20 (NZ$0.36), renewed with each sale", AT_HMRC_RATE], CHECKED_14, "etsy.com/legal/fees, Etsy Payments Policy"),
 
-    checked("Amazon Handmade", "GB", "12", "0", "0", ["Referral fee"], CHECKED, "services.amazon.co.uk/handmade"),
+    checked("Amazon Handmade", "GB", "12.24", "0", "0", ["Referral fee"], CHECKED_29, "sell.amazon.co.uk/programmes/handmade"),
     notAvailable("Amazon Handmade", "IE"),
     checked("Amazon Handmade", "US", "15", "0", "0", ["Referral fee", "At least $0.30 an item"], CHECKED_17, "sell.amazon.com/programs/handmade"),
     checked("Amazon Handmade", "CA", "15", "0", "0", ["Referral fee"], CHECKED_17, "sell.amazon.ca/programs/handmade"),
@@ -267,7 +269,7 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     ...["IE", "US", "CA", "AU", "NZ"].map(country => notAvailable("Folksy", country, "UK sellers only")),
 
     // (Gumroad prices in US dollars everywhere: $0.80 an order held in each country's currency at HMRC's rate, owner 2026-12-14 11:00 UTC+2.)
-    ...([["GB", "0.61"], ["IE", "0.73"], ["US", "0.80"], ["CA", "1.14"], ["AU", "1.19"], ["NZ", "1.46"]] as const).map(([country, fixed]) => checked("Gumroad", country, "12.9", fixed, "0", ["10% + $0.50 a direct sale", "Card processing 2.9% + $0.30 on top", "Discover sales 30% in all", ...(country === "US" ? [] : [AT_HMRC_RATE])], CHECKED_14, "gumroad.com help 66")),
+    ...([["GB", "0.61"], ["IE", "0.73"], ["US", "0.80"], ["CA", "1.14"], ["AU", "1.19"], ["NZ", "1.46"]] as const).map(([country, fixed]) => checked("Gumroad", country, "12.9", fixed, "0", ["10% + $0.50 a direct sale", "Card processing 2.9% + $0.30 on top", "Discover sales 30% in all", ...(country === "US" ? [] : [AT_HMRC_RATE])], CHECKED_29, "gumroad.com/help/article/66-gumroads-fees")),
 
     ...SIX.map(country => checked("Fiverr", country, "20", "0", "0", ["20% of the order, in every country"], CHECKED_17, "fiverr.com, Fiverr's own guide")),
 
@@ -279,13 +281,13 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     ...SIX.map(country => country !== "CA" ? checked("Airtasker", country, "20", "0", "0", ["12.5% to 20% of the task price by the Tasker's tier", "Plus tax", "20% the rate to use"], CHECKED_22, "support.airtasker.com 200294499") : notAvailable("Airtasker", country)),
     ...SIX.map(country => country === "AU" ? notChecked("Mad Paws", country) : notAvailable("Mad Paws", country)),
     ...SIX.map(country => country === "GB" ? notChecked("MyTutor", country, "MyTutor sets the tutor's pay for each lesson. No share of a price is published") : notAvailable("MyTutor", country)),
-    ...SIX.map(country => checked("Bandcamp", country, "15", "0", "0", ["15% on digital items", "10% on physical goods", "Digital 10% after US$5,000 of sales"], CHECKED_22, "get.bandcamp.help, What are Bandcamp's fees")),
-    ...SIX.map(country => checked("Leanpub", country, "20", "0", "0", ["Authors keep 80% from US$7.99", "80% minus 50 cents below it"], CHECKED_22, "leanpub.com/help, product pricing")),
+    ...SIX.map(country => checked("Bandcamp", country, "15", "0", "0", ["15% on digital items", "10% on physical goods", "Digital 10% after US$5,000 of sales"], CHECKED_29, "get.bandcamp.help/hc/en-us/articles/23020665520663")),
+    ...SIX.map(country => checked("Leanpub", country, "20", "0", "0", ["Authors keep 80% from US$7.99", "80% minus 50 cents below it"], CHECKED_29, "leanpub.com/help/leanpub-product-pricing-flexibility-to-enhance-your-book-marketing-opportunities")),
     ...SIX.map(country => notChecked("Steam", country)),
     ...SIX.map(country => notChecked("CGTrader", country)),
     // (THE APP STORES (owner, 2026-12-22 22:16 UTC+2): 15% for a small developer, Apple's Small Business Program under US$1M a year, Google Play on the first US$1M
     // a year; subscriptions 15% too.)
-    ...SIX.map(country => checked("Apple App Store", country, "15", "0", "0", ["15% in the App Store Small Business Program, under US$1M a year", "30% above it"], CHECKED_22, "developer.apple.com, App Store Small Business Program")),
+    ...SIX.map(country => checked("Apple App Store", country, "15", "0", "0", ["15% in the App Store Small Business Program, under US$1M a year", "The standard rate above it"], CHECKED_29, "developer.apple.com/app-store/small-business-program")),
     ...SIX.map(country => checked("Google Play", country, "15", "0", "0", ["15% on the first US$1M of earnings a year", "30% above it", "Subscriptions 15%"], CHECKED_22, "Google Play Console help, service fees")),
 
     checked("TikTok Shop", "GB", "9", "0", "0", ["9% including VAT", "Varies by category"], CHECKED_17),
@@ -311,9 +313,9 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     ...SIX.map(country => checked("Udemy", country, "63", "0", "0", ["Instructors earn 37% of sales Udemy brings", "97% of sales from their own coupons and links", "63% the rate to use"], CHECKED_23, "teach.udemy.com, business terms update, from 3 May 2021")),
     ...SIX.map(country => notChecked("Skillshare", country, "Teachers are paid from members' subscriptions by minutes watched, with no share of a price (help.skillshare.com)")),
     ...SIX.map(country => notChecked("Domestika", country, "Domestika makes the course with the teacher. No share is published (domestika.org/teachers)")),
-    ...SIX.map(country => ["GB", "IE"].includes(country) ? checked("Tes", country, "40", "0", "0", ["Bronze authors earn 60% of the price before VAT, under £1,000 of sales in 12 months", "Silver 70%", "Gold 80%", "40% the rate to use"], CHECKED_23, "tes.com, Selling resources FAQ") : notAvailable("Tes", country)),
+    ...SIX.map(country => ["GB", "IE"].includes(country) ? checked("Tes", country, "40", "0", "0", ["Bronze authors earn 60% of the price before VAT, under £1,000 of sales in 12 months", "Silver 70%", "Gold 80%", "The fee here is what Tes keeps at Bronze"], CHECKED_29, "tes.com/policies/help/selling-resources-faq") : notAvailable("Tes", country)),
     // (Teachers Pay Teachers prices in US dollars: $0.30 a resource held in each country's currency at HMRC's rate.)
-    ...SIX.map(country => ["GB", "IE"].includes(country) ? notAvailable("Teachers Pay Teachers", country) : checked("Teachers Pay Teachers", country, "45", ({ US: "0.30", CA: "0.43", AU: "0.45", NZ: "0.55" } as Record<string, string>)[country], "0", ["Basic sellers earn 55% and pay $0.30 a resource", "Exclusive sellers ($59.95 a year) earn 77.5%", ...(country === "US" ? [] : [AT_HMRC_RATE])], CHECKED_23, "teacherspayteachers.com, Become a seller")),
+    ...SIX.map(country => ["GB", "IE"].includes(country) ? notAvailable("Teachers Pay Teachers", country) : checked("Teachers Pay Teachers", country, "45", ({ US: "0.30", CA: "0.43", AU: "0.45", NZ: "0.55" } as Record<string, string>)[country], "0", ["Basic sellers earn 55% and pay $0.30 a resource", "Exclusive sellers ($59.95 a year) earn 77.5%", ...(country === "US" ? [] : [AT_HMRC_RATE])], CHECKED_29, "teacherspayteachers.com/Become-A-Seller")),
     ...SIX.map(country => checked("Eventbrite", country, "0", "0", "0", ["The ticket buyer pays the ticketing fees by default", "Fees a ticket: " + ({ GB: "6.95% + £0.59", IE: "5.9% + €0.79", US: "3.7% + $1.79, and 2.9% processing", CA: "3.5% + C$1.29, and 2.9% processing", AU: "5.35% + A$1.19", NZ: "4.2% + NZ$0.55, and 2.4% processing" } as Record<string, string>)[country], "The organiser can choose to absorb them"], CHECKED_23, "support.eventbrite.com 34868013324818")),
     ...SIX.map(country => checked("Airbnb Services & Experiences", country, "20", "0", "0", ["20% of an experience's price", "Services 15%, at least US$6"], CHECKED_23, "airbnb.com help 3164")),
     ...SIX.map(country => checked("Preply", country, "33", "0", "0", ["100% of a new student's trial lesson", "Then 33% to 18% by hours taught", "33% the rate to use"], CHECKED_23, "help.preply.com 4171383")),
