@@ -44,7 +44,7 @@ The master tile **1. Definition** holds these tiles, in this order (Mission and 
 | 1 | **Organisation** | Name, country, address, legal form, dates, activities, and the description (Notes) | the Legal Entity answer (`organisation`), the Opening Date in Settings, the description under the key "Description" | dialog with fields |
 | 2 | **Early Positioning** (named by the stage, section 8) | Who the business sells to, why, how it differs, and the result | the Legal Entity answer (`organisation`); its Notes under the key "Positioning" | dialog with choice questions |
 | 3 | **Founders & Ownership** (owner, 2026-11-09) | The owners, their shares and capital, and a tile for each founder's profile | the Legal Entity answer (`founders`) and the Founders Profile; its fields keep the Legal Entity's keys | dialog: the Ownership, then the founders' tiles (a one-owner form: the founder's card) |
-| 4 | **Registrations & Expenses** (owner, 2026-11-20 13:02 UTC+2: "Move the master Tile to the 1st page, in the Definition Chapter") | The registry's and the tax's numbers with the Additional Legal Requirements, and the Legal Entity's expenses | the Legal Entity answer; its tile, dialog and cards keep the Legal Entity's ids and keys (`handsTiles`, `SectionTile.section`) | dialog of two tiles, Registrations and Expenses |
+| 4 | **Registrations & Compliance** (owner, 2026-11-20 13:02 UTC+2: "Move the master Tile to the 1st page, in the Definition Chapter"; named 2026-12-28 14:28 UTC+2) | One card each: the registry's, the further numbers, the tax number's, the VAT card, the further tax registrations and the requirements, each with its one fee | the Legal Entity answer; its tile, dialog and cards keep the Legal Entity's ids and keys (`handsTiles`, `SectionTile.section`); the fees stay saved as its expenses | dialog of card boxes and one "+ Add card" |
 | (3) | **Mission**, drawn in Purpose | PB14 to PB16 (who, what, why), PB19 (who else it helps) and the text, its draft written from them (Questions 9, section 9) | the key "Mission" | the Mission & Vision dialog, its first text |
 | (4) | **Vision**, drawn in Purpose | PB17 and PB18 (what changes for the customers, what the business will be) and the text, its draft written from them (Questions 9, section 9) | the key "Vision" | the Mission & Vision dialog, its second text |
 
@@ -69,7 +69,7 @@ The behaviour is the shared one of `src/components/interview/tiles/SectionTiles.
 | The user does | What happens |
 |---|---|
 | Presses a tile | Its **dialog** opens in the place of its master tile, the size of the frame and in its hue; the other chapter (Purpose) is shaded and inert; the page does not scroll |
-| Presses another tile's bullet in the **section rail** ("Go to a section": Organisation, Early Positioning, Founders & Ownership, Registrations & Expenses) | That tile's dialog opens in place of the open one |
+| Presses another tile's bullet in the **section rail** ("Go to a section": Organisation, Early Positioning, Founders & Ownership, Registrations & Compliance) | That tile's dialog opens in place of the open one |
 | Presses the **Previous section / Next section** arrows, or ← and → | The dialog moves to the previous or next tile of the frame |
 | Presses **Escape**, the **Back** button, or the shaded space | The dialog closes; the page is as it was (the scroll position, the folds); the focus returns to the tile (with a visible ring after the keyboard) |
 | Presses the **"i"** beside the title | A pop-up with what the tile asks (the questions of the column); it closes as every pop-up does (Interface 6) |
@@ -140,7 +140,7 @@ The business stage (Planning, Launching, Managing, Growing) is **not asked**: it
 
 | Answer | Read by |
 |---|---|
-| Name, country, address, legal form, dates | Registrations & Expenses (Definition's fourth tile), the registration numbers and the jurisdiction profile, the currency and the tax name, the financials, the Calendar's key dates, the Review, the Business Plan and the exports (Questions 2, 8.1) |
+| Name, country, address, legal form, dates | Registrations & Compliance (Definition's fourth tile), the registration numbers and the jurisdiction profile, the currency and the tax name, the financials, the Calendar's key dates, the Review, the Business Plan and the exports (Questions 2, 8.1) |
 | Legal Form | The ownership questions (a one-owner form has none), owners' drawings, the open items |
 | Opening Date | The stage; the plan start; key dates; the Review's messages; the exported title |
 | Activities | The exports only (as codes with the scheme's initials) |

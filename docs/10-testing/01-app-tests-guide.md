@@ -386,7 +386,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (19)
+#### LegalSuggestions.test.ts (22)
 
 - **the legal suggestions** (19)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
@@ -408,6 +408,10 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - say Northern Ireland's rules for goods
   - say whom Australia's Privacy Act covers, its turnover line from the register
   - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
+- **the consumption tax's registration day, each country's rule (Research 25 F34; plan P6)** (3)
+  - GB: within 30 days of the end of the month it passes
+  - IE 30 days, AU and NZ 21 days, from that month's first day
+  - CA: over four quarters, 29 days from the end of the month after the quarter; past $30,000 in one quarter, 29 days from that month
 
 #### MachineInstallation.test.ts (4)
 

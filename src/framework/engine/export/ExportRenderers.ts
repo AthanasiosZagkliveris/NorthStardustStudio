@@ -1,4 +1,5 @@
 import { employerPlaceOf } from "../financial/EmployerCosts.ts";
+import { registrationCards, registrationNamesOf } from "../legal/RegistrationCards.ts";
 import { withSalesHeld } from "../financial/stockLine.ts";
 import { giftsOf } from "../DemandCapacity.ts";
 import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
@@ -375,23 +376,6 @@ function legalEntityBlocks(value: unknown, context: ExportContext): ExportBlock[
     const founderName = (id: string) =>
         entity.founders.find(founder => founder.id === id)?.name.trim() ?? "";
 
-    // The ids LegalEntityEditor's linkTargets gives what an expense is for.
-    const numberLabel = (id: string): string => {
-        if (id === "formation-registration-number") {
-            return "Registration Number: " + entity.formation.registrationNumber;
-        }
-        if (id === "tax-consumption-number") {
-            return "VAT / consumption tax: " + entity.tax.consumptionTaxNumber;
-        }
-        const extra = [...entity.formation.additionalNumbers, ...entity.tax.additionalRegistrations]
-            .find(entry => entry.id === id);
-        if (extra) {
-            return (extra.label || "Number") + ": " + extra.number;
-        }
-        const requirement = entity.requirements.find(entry => entry.id === id);
-        return requirement ? requirement.name : "";
-    };
-
     return [
         ...titled("Organisation", details([
             ["Name", organisation.name],
@@ -420,32 +404,21 @@ function legalEntityBlocks(value: unknown, context: ExportContext): ExportBlock[
                 : [founder.name, founder.ownership ? founder.ownership + "%" : ""])
         )),
 
-        ...titled("Formation & Registration", details([
+        // (One section, as the app holds them: Registrations & Compliance, one card each, its one fee on it; owner, 2026-12-28.)
+        ...titled("Registrations & Compliance", details([
             ["Status", entity.formation.status === "planned" ? "Not yet registered" : ""],
-            ["Formation Date", isoDate(entity.formation.date)],
-            ["Registration Authority", entity.formation.authority],
-            ["Registration Number", entity.formation.registrationNumber],
-            ...entity.formation.additionalNumbers.map(entry => [entry.label || "Number", entry.number] as [string, string])
+            ["Formation Date", isoDate(entity.formation.date)]
         ])),
-
-        ...titled("Tax & Business Registration", details([
-            ["Tax Identification Number", entity.tax.identificationNumber],
-            ["Consumption Tax", entity.tax.consumptionTaxStatus === "yes"
-                ? "Registered" + (entity.tax.consumptionTaxNumber ? " (" + entity.tax.consumptionTaxNumber + ")" : "")
-                : entity.tax.consumptionTaxStatus === "no" ? "Not registered" : ""],
-            ...entity.tax.additionalRegistrations.map(entry => [entry.label || "Registration", entry.number] as [string, string])
-        ])),
-
-        ...(entity.requirements.length > 0 ? [heading("Additional Legal Requirements")] : []),
-        ...table(["Type", "Requirement", "Reference", "Notes"], entity.requirements.map(requirement => [
-            labelOf(LEGAL_REQUIREMENT_TYPES, requirement.type), requirement.name, requirement.reference, requirement.notes
-        ])),
-
-        ...(entity.expenses.length > 0 ? [heading("Legal Entity Expenses")] : []),
-        ...table(["Expense", "Date", "Responsibility", "Cost", "Frequency", "Registration"],
-            entity.expenses.map(expense => [
-                expense.name, expense.date, founderName(expense.responsibility), moneyText(expense.cost, currency), expense.frequency,
-                expense.links.map(numberLabel).filter(Boolean).join(", ")
+        ...table(["Card", "Type", "Number or Reference", "Start Date", "Fee", "Frequency", "Responsible", "Notes"],
+            registrationCards(entity, registrationNamesOf(entity)).map(card => [
+                card.name,
+                card.kind === "vat" && !card.vat?.registered ? "Not registered" : labelOf(LEGAL_REQUIREMENT_TYPES, card.type),
+                card.number,
+                isoDate(card.start),
+                card.fee ? moneyText(card.fee.cost, currency) : "",
+                card.fee?.frequency ?? "",
+                card.responsibleOn ? founderName(card.responsibility) : "",
+                card.notes
             ]))
     ];
 

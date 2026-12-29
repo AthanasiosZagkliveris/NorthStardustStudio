@@ -272,6 +272,8 @@ export interface AnswerRendererProps {
     /** Saves the Founders Profile from the Legal Entity section, which holds the founders' tiles and the Capability tile (the Founders Profile is no page of its own). */
     onChangeFoundersProfile?: (value: unknown) => void;
     businessCapability?: unknown;
+    /** The VAT card's line from the forecast: the month it passes the threshold and the day to register by, "under" where it stays under (consumptionTaxDay). */
+    consumptionTaxLine?: { month: string; registerBy: string } | "under" | null;
 
     /** On Foundation & Engagement: each class or event's fewest participants that cover a session's costs, by Offering id (SessionMinimumService.ts). */
     sessionMinimums?: Readonly<Record<string, number>>;

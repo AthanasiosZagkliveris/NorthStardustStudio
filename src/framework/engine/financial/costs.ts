@@ -13,6 +13,7 @@ import { taskbookCosts } from "./taskbookCosts.ts";
 import { STATE_PAID_PARENTAL, maternityPayLeft, unpaidShares } from "./parentalLeave.ts";
 
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
+import { feeCardNames } from "../legal/RegistrationCards.ts";
 import { survivalDay, survivalResult } from "./survivalBudget.ts";
 import { PER_UNIT_FREQUENCIES, SCHEDULED_FREQUENCIES, hasLoan, type CostBehaviour, type CostFrequency, type CostGroup } from "./lists.ts";
 import { EMPTY_MONTH, type CostAsset, type FinancialFoundationValue, type OwnCostValue } from "./stored.ts";
@@ -39,7 +40,7 @@ export interface CostLine {
     id: string;
     name: string;
     origin: CostOrigin;
-    /** "Legal Entity → Expenses", "Infrastructure → Utilities → Internet". */
+    /** "Legal Entity → Registrations & Compliance", "Infrastructure → Utilities → Internet". */
     sourceLabel: string;
     group: CostGroup;
     behaviour: CostBehaviour;
@@ -372,15 +373,18 @@ export function consolidateCosts(
         const match = /^(\d{4})-(\d{2})/.exec(iso);
         return match ? { month: match[2], year: match[1] } : null;
     };
+    // (Each fee is named by the card it sits on, and opens that card at its Price: Registrations & Compliance, one fee per card.)
+    const feeCards = feeCardNames(sources.legalEntity);
     sources.legalEntity.expenses.forEach(expense => {
         if (parseAmount(expense.cost) === null) {
             return;
         }
+        const card = feeCards.get(expense.id);
         read(
             "legal-" + expense.id,
-            expense.name,
+            card?.name ?? expense.name,
             "legal-entity",
-            "Legal Entity → Expenses",
+            "Legal Entity → Registrations & Compliance",
             expense.cost,
             "",
             fromLegalFrequency(expense.frequency),
@@ -390,7 +394,7 @@ export function consolidateCosts(
             null,
             // (A one-time expense falls in the month of its own date; with none, in the month of the formation.)
             expense.frequency === "One time" ? monthOfDate(expense.date) ?? formationMonth : expense.frequency === "Every 10 years" ? monthOfDate(expense.date) : null,
-            ["legal-expense-" + expense.id, "legal-section-5"]
+            card ? [card.card, "legal-entity-registrations"] : ["legal-entity-registrations"]
         );
     });
 

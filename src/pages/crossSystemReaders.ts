@@ -18,7 +18,10 @@ import { valuesWithIds } from "../framework/engine/ValueIds.ts";
 import { jumpTo, type OpenPage } from "../components/interview/tiles/jumpTo.ts";
 import { systems } from "../data/systems";
 import { countedAnswer, countedFoundation, switchedOffOfferingIds } from "../framework/engine/countedOfferings";
-import { IDENTITY_SYSTEM_NUMBER, IDENTITY_DEFINITION_SECTION } from "./conversationHelpers";
+import { BUSINESS_SYSTEM_NUMBER, IDENTITY_SYSTEM_NUMBER, IDENTITY_DEFINITION_SECTION } from "./conversationHelpers";
+import { StorageService } from "../services/StorageService";
+import { readFoundation } from "../framework/engine/businessDocuments/reading.ts";
+import { consumptionTaxDay } from "../framework/engine/legal/LegalSuggestions.ts";
 
 /** What the page hands in: the open interview, the Organization, the System's number, and the page's own ways to redraw, save and move. */
 interface CrossSystemInput {
@@ -376,7 +379,21 @@ export function readCrossSystem({ session, organizationId, systemNumber, navigat
         }
         : undefined;
 
+    // THE VAT CARD'S DAY (plan P6): the month the forecast passes the consumption-tax threshold and the day to register by, read on the Identity System from
+    // the saved Business System, as the Review reads it (consumptionTaxDay).
+    const consumptionTaxDayOf = systemNumber === IDENTITY_SYSTEM_NUMBER && organizationId
+        ? consumptionTaxDay(readFoundation({
+            identity: session,
+            business: StorageService.loadInterview(organizationId, BUSINESS_SYSTEM_NUMBER),
+            organisationName: legalEntityPrefill.organisationName,
+            globalSettings: OrganizationService.getGlobalSettings(organizationId)
+        }))
+        : null;
+    const consumptionTaxLine = consumptionTaxDayOf === "under" ? "under" as const
+        : consumptionTaxDayOf ? { month: consumptionTaxDayOf.month, registerBy: consumptionTaxDayOf.registerBy } : null;
+
     return {
+        consumptionTaxLine,
         legalEntityPrefill,
         targetAudience,
         identityVision,
