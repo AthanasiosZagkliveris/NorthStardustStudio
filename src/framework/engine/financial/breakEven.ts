@@ -14,7 +14,7 @@ import type { CalculatedResult } from "./CalculatedLines.ts";
 import { lossPool, lossReliefCap } from "./taxLosses.ts";
 
 /** The cost group of the cards that send an order to the customer (a courier, a parcel service): Logistics & Fulfilment. */
-export const SENDING_GROUP = "logistics-fulfilment";
+const SENDING_GROUP = "logistics-fulfilment";
 
 /* ==========================================================
    Page 5 -- break even

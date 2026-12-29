@@ -137,23 +137,23 @@ describe("each figure says what it counts", () => {
         expect(documents.split("\n").filter(line => /^### \d+\. /.test(line))).toEqual([]);
     });
 
-    test("the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,327 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,315 with them)", () => {
+    test("the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,352 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,340 with them)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
-        expect(documents).toMatch(/^\| Establishment \| £14,327 \| Before Apr 2025 \|.*Prepaid expenses £46 \|$/m);
+        expect(documents).toMatch(/^\| Establishment \| £14,352 \| Before Apr 2025 \|.*Prepaid expenses £46 \|$/m);
         expect(documents).not.toContain("of one-time costs paid at or after the opening.");
         // (The same example with the workshop stools bought on the opening day instead.)
         const later = JSON.parse(lumenText.replace(/("id": "resource-lm-stools"[\s\S]*?"startDate": )"2025-03-26"/, "$1\"2025-04-01\"")) as Example;
         const { text: withLater } = documentsOf(later);
-        expect(withLater).toMatch(/^\| Establishment \| £14,315 \| By Apr 2025 \|/m);
-        expect(withLater).toContain("This table counts what is paid before the opening. The Establishment need, £14,315, adds £120 of one-time costs paid at or after the opening.");
+        expect(withLater).toMatch(/^\| Establishment \| £14,340 \| By Apr 2025 \|/m);
+        expect(withLater).toContain("This table counts what is paid before the opening. The Establishment need, £14,340, adds £120 of one-time costs paid at or after the opening.");
     });
 
-    test("the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,305; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)", () => {
+    test("the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,330; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)", () => {
         const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
         expect(lumen).toMatch(/^\| Offering \| Units \| From \|/m);
         expect(lumen).toMatch(/^\| Handwoven Throws \| 17 \| 01\/04\/2025 \|/m);
         expect(lumen).not.toMatch(/^\| Handwoven Throws \| \d+ \| 03\/04\/2025 \|/m);
-        expect(lumen).toContain("Starting inventory at cost: £4,305, the stock bought (£3,473) and the production costs before the opening it carries (£833), moved from the Pre-Operating Expenses.");
+        expect(lumen).toContain("Starting inventory at cost: £4,330, the stock bought (£3,497) and the production costs before the opening it carries (£833), moved from the Pre-Operating Expenses.");
         const { text: quillfield } = documentsOf(JSON.parse(quillfieldText) as Example);
         expect(quillfield).not.toContain("Ready at the Opening");
         expect(quillfield).not.toContain("Starting inventory at cost");
@@ -197,8 +197,8 @@ describe("each figure says what it counts", () => {
     test("the Funding Request gives each use of funds its share, and the milestones the money reaches (Lumen)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
-        expect(documents).toMatch(/^\| Establishment \| £14,327 \| 26% \| Before Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Total \| £55,467 \| 100% \|/m);
+        expect(documents).toMatch(/^\| Establishment \| £14,352 \| 34% \| Before Apr 2025 \|/m);
+        expect(documents).toMatch(/^\| Total \| £42,166 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
         expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
     });
@@ -223,7 +223,7 @@ describe("each figure says what it counts", () => {
         expect(documents).toContain("Physical: Second-hand floor looms, Warping mill");
         expect(documents).not.toMatch(/Physical: [^\n]*(Liability insurance|Fibre broadband)/);
         expect(documents).toContain("Founders' pay (£3,000 a month)");
-        expect(documents).toContain("Costs of each sale: £99 per product (Handwoven Throws), £31 per participant (Needle Weaving Workshops)");
+        expect(documents).toContain("Costs of each sale: £96 per product (Handwoven Throws), £31 per participant (Needle Weaving Workshops)");
         expect(documents).not.toContain("Instagram (Social Media)");
     });
 
@@ -232,10 +232,10 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
-        expect(part).toMatch(/^\| Funding need \| £55,467 \|/m);
+        expect(part).toMatch(/^\| Funding need \| £42,166 \|/m);
         expect(part).toMatch(/^\| Available or confirmed \| £43,000 \|/m);
         expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
-        expect(documents).toContain("- Funding need: £55,467");
+        expect(documents).toContain("- Funding need: £42,166");
     });
 
 
@@ -243,7 +243,7 @@ describe("each figure says what it counts", () => {
     test("the Funding Request says what funders check, and the documents a lender also asks for (Questions 20 s21, the funding doc s9)", () => {
         const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
         expect(lumen).toContain("### What Funders Check");
-        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £5,484 short, in Nov 2025 – Oct 2026 \| SBA, 13 CFR 120\.150 and Start Up Loans \|/m);
+        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| Covered \| SBA, 13 CFR 120\.150 and Start Up Loans \|/m);
         expect(lumen).toContain("### Other Documents to Gather");
         expect(lumen).toContain("Three months of personal bank statements, proof of identity and proof of address.");
         const { text: quill } = documentsOf(JSON.parse(quillfieldText) as Example);
@@ -263,8 +263,8 @@ describe("each figure says what it counts", () => {
         expect(summary).toContain("is seeking $15,000 of additional funding towards a funding gap of $17,027.");
         expect(summary).toContain("### Use of Funds");
         const lumen = documentsOf(JSON.parse(lumenText) as Example).sessions;
-        // (Lumen's weaving fills the opening hours (Questions 19 s4.35): its need passes the £43,000 it holds, so it asks for the rest.)
-        expect(new MarkdownExporter().toMarkdown(lumen.business, "Foundation", onePageSummary(lumen))).toContain("is seeking £12,467 of additional funding towards a funding gap of £12,467.");
+        // (Lumen's need, £42,166 with its sales growing by place (Questions 18 s3, G1), stays within the £43,000 it holds, so it asks for nothing more.)
+        expect(new MarkdownExporter().toMarkdown(lumen.business, "Foundation", onePageSummary(lumen))).not.toContain("is seeking");
         expect(summary).toMatch(/^\| Founder \| Ownership \|/m);
     });
 
@@ -286,8 +286,8 @@ describe("each figure says what it counts", () => {
         expect(plan).toContain("- Liability insurance: £431 annually");
         expect(plan).toMatch(/^\| 1\.1\.1 Receive the funding \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
-        expect(plan).toContain("The cash falls £11,825 short in Apr 2026, the funding sought counted. Any one of these keeps it above zero:");
-        expect(plan).toContain("- Sales 11% higher.");
+        expect(plan).toContain("- The cash stays above zero with sales up to 2% lower.");
+        expect(plan).toContain("- Or with costs up to 2% higher.");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
 

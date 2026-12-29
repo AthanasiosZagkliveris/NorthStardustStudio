@@ -63,6 +63,6 @@ export function shoppingMonthsLine(country: string): string {
 }
 
 /** The source of the country's pattern, for the "i"; null where its sales stay level. */
-export function shoppingMonthsSource(country: string): string | null {
+function shoppingMonthsSource(country: string): string | null {
     return SERIES[country]?.source ?? null;
 }

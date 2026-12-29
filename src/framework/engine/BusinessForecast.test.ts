@@ -912,10 +912,10 @@ describe("income tax in the forecast", () => {
         });
         const expected = taxableYears.map(amount => amount * 0.25);
         yearTotals(tax).forEach((amount, year) => expect(amount).toBeCloseTo(expected[year], 6));
-        // Each example has a year with profit: taxed, or (Lumen since 2026-12-28, its workshops at about 14 places a month) wholly covered by the
-        // earlier years' losses, so the rule's relief is tested too.
+        // Each example has a year with profit left to tax after the earlier years' losses (Lumen again since 2026-12-29, its sales growing by place:
+        // Questions 18 s3, G1), so the tax and the relief are both tested.
         expect(yearTotals(before).some(amount => amount > 0), "a year with profit").toBe(true);
-        expect(expected.some(amount => amount > 0), "a year with profit to tax").toBe(which === "Quillfield");
+        expect(expected.some(amount => amount > 0), "a year with profit to tax").toBe(true);
         // Accrued on the year-to-date profit after the losses held at the year's start: none while the year is still at a loss.
         let toDate = 0;
         let taxToDate = 0;

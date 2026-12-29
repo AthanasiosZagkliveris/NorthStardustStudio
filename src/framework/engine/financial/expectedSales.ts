@@ -24,7 +24,7 @@ import { segmentIsBusiness } from "../SegmentContext.ts";
 const IN_PERSON = "In Person";
 
 /** Where the plan sells (withDemand): the Legal Entity's country and the Segments' channels. */
-export interface SalesPlace {
+interface SalesPlace {
     country?: string;
     channels?: readonly { id: string; category: string; stages: readonly string[]; offerings: readonly string[] }[];
 }
