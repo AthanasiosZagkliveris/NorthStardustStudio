@@ -1040,12 +1040,12 @@
   {
    "label": "Costs",
    "place": "tile dialog",
-   "text": "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.\nCost: Money the organisation needs to spend.\nThe running costs that serve one Offering alone are its own. The rest are shared by the founders' and staff's delivery hours each sale takes.\n\nThe costs come from the Legal Entity and Infrastructure & Capability. To change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan.",
+   "text": "See what each Offering costs to sell: its variable costs, its share of the fixed costs, and what is left of its price.\nCost: Money the organisation needs to spend.\nThe running costs that serve one Offering alone are its own. The rest are shared by the founders' and staff's delivery hours each sale takes.\n\nThe costs come from the Legal Entity and Infrastructure & Capability. To change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.",
+      "See what each Offering costs to sell: its variable costs, its share of the fixed costs, and what is left of its price.",
       "Cost: Money the organisation needs to spend.",
       "The running costs that serve one Offering alone are its own. The rest are shared by the founders' and staff's delivery hours each sale takes."
      ]
@@ -1060,7 +1060,7 @@
    "lines": 23,
    "points": 4,
    "w": 360,
-   "chars": 508,
+   "chars": 498,
    "scenes": [
     "Business System / Financials / tile financial-costs",
     "Business System / Financials / tile financial-costs / card 1",
@@ -1211,12 +1211,12 @@
   {
    "label": "Running costs shared",
    "place": "tile dialog",
-   "text": "The running costs a month, $5,420: $370 serve one Offering alone and are its own. The other $5,050 are shared.\nShared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007). Each cost as a share of the total (Dahlquist and Knight, 2022).",
+   "text": "The fixed costs a month, $5,420, as Break Even counts them: the running costs, the equipment's wear and the loan interest. $370 serve one Offering alone and are its own. The other $5,050 are shared.\nShared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007). Each cost as a share of the total (Dahlquist and Knight, 2022).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The running costs a month, $5,420: $370 serve one Offering alone and are its own. The other $5,050 are shared.",
+      "The fixed costs a month, $5,420, as Break Even counts them: the running costs, the equipment's wear and the loan interest. $370 serve one Offering alone and are its own. The other $5,050 are shared.",
       "Shared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
@@ -1228,10 +1228,10 @@
      ]
     }
    ],
-   "lines": 23,
+   "lines": 26,
    "points": 4,
    "w": 360,
-   "chars": 486,
+   "chars": 574,
    "scenes": [
     "Business System / Financials / tile financial-costs",
     "Business System / Financials / tile financial-costs / card 1",
@@ -1240,21 +1240,21 @@
    ]
   },
   {
-   "label": "Its own costs",
+   "label": "Its variable costs",
    "place": "floating card",
-   "text": "Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them.",
+   "text": "The costs that follow each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."
+      "The costs that follow each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."
      ]
     }
    ],
    "lines": 7,
    "points": 1,
    "w": 360,
-   "chars": 149,
+   "chars": 154,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 1",
     "Business System / Financials / tile financial-costs / card 2",
@@ -1262,14 +1262,14 @@
    ]
   },
   {
-   "label": "Add its share of the running costs",
+   "label": "Add its share of the fixed costs",
    "place": "floating card",
-   "text": "Its share: 28.11 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 28.22 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 28.11 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.",
+      "Its share: 28.22 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1289,14 +1289,14 @@
    ]
   },
   {
-   "label": "Add its share of the running costs",
+   "label": "Add its share of the fixed costs",
    "place": "floating card",
-   "text": "Its share: 69.34 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 69.64 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 69.34 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.",
+      "Its share: 69.64 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1316,14 +1316,14 @@
    ]
   },
   {
-   "label": "Add its share of the running costs",
+   "label": "Add its share of the fixed costs",
    "place": "floating card",
-   "text": "Its share: 8.28 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 9.26 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 8.28 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.",
+      "Its share: 9.26 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1370,14 +1370,14 @@
   {
    "label": "Total Funding Need",
    "place": "tile dialog",
-   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,456, By Feb 2027.\nOperating: $16,450, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
+   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $10,862, By Feb 2027.\nOperating: $16,865, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
-      "Establishment: $9,456, By Feb 2027.",
-      "Operating: $16,450, Aug 2026 – Jul 2027.",
+      "Establishment: $10,862, By Feb 2027.",
+      "Operating: $16,865, Aug 2026 – Jul 2027.",
       "The money that covers it is recorded below, by where it comes from."
      ]
     }
@@ -1385,7 +1385,7 @@
    "lines": 15,
    "points": 4,
    "w": 360,
-   "chars": 267,
+   "chars": 268,
    "scenes": [
     "Business System / Financials / tile financial-funding",
     "Business System / Financials / tile financial-funding / card 1"
@@ -1995,12 +1995,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $1,311: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $1,323: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $1,311: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $1,323: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2044,8 +2044,14 @@
   {
    "label": "Expected Sales",
    "place": "floating card",
-   "text": "From this Offering's Sales Forecast on Foundation & Engagement: Sales funnel: 24 prospects a month, 15% qualified, 25% of those buy: about 0.9 a month. Referrals: 1.5 referrals a month, 40% buy: about 0.6 a month. Together about 1.5 a month.",
+   "text": "Shown in whole units, rounded up. The money counts the exact 1.5.\n\nFrom this Offering's Sales Forecast on Foundation & Engagement: Sales funnel: 24 prospects a month, 15% qualified, 25% of those buy: about 0.9 a month. Referrals: 1.5 referrals a month, 40% buy: about 0.6 a month. Together about 1.5 a month.",
    "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Shown in whole units, rounded up. The money counts the exact 1.5."
+     ]
+    },
     {
      "group": "before",
      "points": [
@@ -2053,10 +2059,10 @@
      ]
     }
    ],
-   "lines": 10,
-   "points": 1,
+   "lines": 13,
+   "points": 2,
    "w": 360,
-   "chars": 241,
+   "chars": 308,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2"
@@ -2262,19 +2268,19 @@
   {
    "label": "Left from one sale",
    "place": "floating card",
-   "text": "The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering).",
+   "text": "The price less the full cost of one sale: its variable costs and its share of the fixed costs, as the Costs tile counts them (Cost of each Offering).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering)."
+      "The price less the full cost of one sale: its variable costs and its share of the fixed costs, as the Costs tile counts them (Cost of each Offering)."
      ]
     }
    ],
    "lines": 6,
    "points": 1,
    "w": 360,
-   "chars": 146,
+   "chars": 149,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -2284,12 +2290,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $1,311, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $1,311, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
@@ -2366,12 +2372,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $4,607: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $4,606: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $4,607: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $4,606: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2426,12 +2432,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $4,607, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5).\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5).\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $4,607, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5).",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
@@ -2456,12 +2462,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $399: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $445: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $399: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $445: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2476,19 +2482,25 @@
   {
    "label": "Active Clients",
    "place": "floating card",
-   "text": "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
+   "text": "Shown in whole units, rounded up. The money counts the exact 3.4.\n\nFrom this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Recommended by customers: of the 0.3 new a month won, 30% recommend you and 40% of those buy: about 0.04 new a month. Together about 0.34 new a month. With 10% cancelling a month, they level off at about 3.4 active clients, reached in about 22 months.",
    "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Shown in whole units, rounded up. The money counts the exact 3.4."
+     ]
+    },
     {
      "group": "before",
      "points": [
-      "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months."
+      "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Recommended by customers: of the 0.3 new a month won, 30% recommend you and 40% of those buy: about 0.04 new a month. Together about 0.34 new a month. With 10% cancelling a month, they level off at about 3.4 active clients, reached in about 22 months."
      ]
     }
    ],
-   "lines": 14,
-   "points": 1,
+   "lines": 20,
+   "points": 2,
    "w": 360,
-   "chars": 378,
+   "chars": 500,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
@@ -2496,19 +2508,19 @@
   {
    "label": "Build-up",
    "place": "floating card",
-   "text": "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
+   "text": "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Recommended by customers: of the 0.3 new a month won, 30% recommend you and 40% of those buy: about 0.04 new a month. Together about 0.34 new a month. With 10% cancelling a month, they level off at about 3.4 active clients, reached in about 22 months.",
    "groups": [
     {
      "group": "before",
      "points": [
-      "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months."
+      "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Recommended by customers: of the 0.3 new a month won, 30% recommend you and 40% of those buy: about 0.04 new a month. Together about 0.34 new a month. With 10% cancelling a month, they level off at about 3.4 active clients, reached in about 22 months."
      ]
     }
    ],
-   "lines": 14,
+   "lines": 17,
    "points": 1,
    "w": 360,
-   "chars": 378,
+   "chars": 433,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
@@ -2516,12 +2528,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $399, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5).\nIt is charged again and again: compare it with what competitors charge for the same period.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $445, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5).\nIt is charged again and again: compare it with what competitors charge for the same period.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $399, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $445, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5).",
       "It is charged again and again: compare it with what competitors charge for the same period.",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
@@ -5702,13 +5714,14 @@
   {
    "label": "AI Workflow Audit",
    "place": "tile dialog",
-   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
+   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\nExpected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure.\n\nCount each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.",
-      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
+      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.",
+      "Expected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure."
      ]
     },
     {
@@ -5718,10 +5731,10 @@
      ]
     }
    ],
-   "lines": 22,
-   "points": 3,
+   "lines": 27,
+   "points": 4,
    "w": 360,
-   "chars": 465,
+   "chars": 589,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1"
    ]
@@ -5786,13 +5799,14 @@
   {
    "label": "Automation Build",
    "place": "tile dialog",
-   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
+   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\nExpected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure.\n\nCount each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.",
-      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
+      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.",
+      "Expected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure."
      ]
     },
     {
@@ -5802,10 +5816,10 @@
      ]
     }
    ],
-   "lines": 22,
-   "points": 3,
+   "lines": 27,
+   "points": 4,
    "w": 360,
-   "chars": 465,
+   "chars": 589,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2"
    ]
@@ -5813,13 +5827,14 @@
   {
    "label": "Automation Care Retainer",
    "place": "tile dialog",
-   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
+   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\nExpected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure.\n\nCount each new customer once, under the source that brought the sale. Repeat and recommended customers are worked out from the others, so they are never counted twice.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough. Add more, or calculate them, as the business develops.",
-      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
+      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.",
+      "Expected Sales show in whole units, rounded up. The revenue, the yearly totals and the funding need count the exact figure."
      ]
     },
     {
@@ -5829,10 +5844,10 @@
      ]
     }
    ],
-   "lines": 22,
-   "points": 3,
+   "lines": 27,
+   "points": 4,
    "w": 360,
-   "chars": 465,
+   "chars": 589,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3"
    ]
@@ -6892,19 +6907,19 @@
   {
    "label": "Prepare the service: AI Workflow Audit",
    "place": "floating card",
-   "text": "Get your equipment ready, and write your method, questions and report templates, and the audit's fixed-price proposal.",
+   "text": "Write the audit method, the interview questions, the report template and the audit's fixed-price proposal.",
    "groups": [
     {
-     "group": "app",
+     "group": "how",
      "points": [
-      "Get your equipment ready, and write your method, questions and report templates, and the audit's fixed-price proposal."
+      "Write the audit method, the interview questions, the report template and the audit's fixed-price proposal."
      ]
     }
    ],
-   "lines": 6,
+   "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 118,
+   "chars": 106,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Prepare the servic"
    ]
@@ -7028,12 +7043,12 @@
   {
    "label": "Markets, fairs and events",
    "place": "floating card",
-   "text": "Book, prepare, travel to and run your stall or stand, then pack down.\n\nEvent / Talk (In Person)",
+   "text": "Book, prepare, travel to and run your stall or stand, wrap and hand over what you sell, then pack down.\n\nEvent / Talk (In Person)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Book, prepare, travel to and run your stall or stand, then pack down."
+      "Book, prepare, travel to and run your stall or stand, wrap and hand over what you sell, then pack down."
      ]
     },
     {
@@ -7043,10 +7058,10 @@
      ]
     }
    ],
-   "lines": 6,
+   "lines": 7,
    "points": 2,
    "w": 360,
-   "chars": 95,
+   "chars": 129,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Markets, fairs and"
    ]
@@ -7077,24 +7092,33 @@
   {
    "label": "Resources",
    "place": "floating card",
-   "text": "Resources its channels need: stall or stand fee, venue hire, stall kit, event travel, card reader.\nOther common ones: van hire.\nLicences: a market trader licence (sometimes).\nInsurances: public liability.\nCertificates: an electrical safety test of stall kit (markets often ask).\nActivities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.",
+   "text": "Resources its channels need: stall or stand fee, venue hire, stall kit, event travel, card reader, carrier bags or wrapping.\nOther common ones: van hire.\nA resource you tick here, such as a carrier bag, counts only on the sales handed over in person. One you also tick on Pack and send orders, such as tissue, counts on every sale.\nWrapping and handing over a sale is part of this card's time.\nSome places charge for single-use bags or ban plastic ones, so check your country's, state's or council's rules.\nLicences: a market trader licence (sometimes).\nInsurances: public liability.\nCertificates: an electrical safety test of stall kit (markets often ask).\nActivities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.\n\nAdd each one as a Materials & Stock card with its price, how many you buy at a time, and how many a sale uses on the Offering's Delivery card.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Resources its channels need: stall or stand fee, venue hire, stall kit, event travel, card reader.",
+      "Resources its channels need: stall or stand fee, venue hire, stall kit, event travel, card reader, carrier bags or wrapping.",
       "Other common ones: van hire.",
+      "A resource you tick here, such as a carrier bag, counts only on the sales handed over in person. One you also tick on Pack and send orders, such as tissue, counts on every sale.",
+      "Wrapping and handing over a sale is part of this card's time.",
+      "Some places charge for single-use bags or ban plastic ones, so check your country's, state's or council's rules.",
       "Licences: a market trader licence (sometimes).",
       "Insurances: public liability.",
       "Certificates: an electrical safety test of stall kit (markets often ask).",
       "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier."
      ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Add each one as a Materials & Stock card with its price, how many you buy at a time, and how many a sale uses on the Offering's Delivery card."
+     ]
     }
    ],
-   "lines": 19,
-   "points": 6,
+   "lines": 41,
+   "points": 10,
    "w": 360,
-   "chars": 400,
+   "chars": 923,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Markets, fairs and"
    ]
@@ -7204,14 +7228,14 @@
   {
    "label": "AI Workflow Audit",
    "place": "tile dialog",
-   "text": "Expected: 1.50 a month.\nThe sales need 22.50 hours a month.\nIts cards plan 22.75 hours a month.",
+   "text": "Expected: 1.50 a month.\nThe sales need 22:30 hours a month.\nIts cards plan 22:45 hours a month.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Expected: 1.50 a month.",
-      "The sales need 22.50 hours a month.",
-      "Its cards plan 22.75 hours a month."
+      "The sales need 22:30 hours a month.",
+      "Its cards plan 22:45 hours a month."
      ]
     }
    ],
@@ -7229,21 +7253,21 @@
   {
    "label": "Automation Build",
    "place": "tile dialog",
-   "text": "Expected: 0.60 a month.\nThe sales need 24 hours a month.\nIts cards plan 23.83 hours a month.",
+   "text": "Expected: 0.60 a month.\nThe sales need 24:00 hours a month.\nIts cards plan 23:50 hours a month.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Expected: 0.60 a month.",
-      "The sales need 24 hours a month.",
-      "Its cards plan 23.83 hours a month."
+      "The sales need 24:00 hours a month.",
+      "Its cards plan 23:50 hours a month."
      ]
     }
    ],
-   "lines": 7,
+   "lines": 8,
    "points": 3,
    "w": 360,
-   "chars": 92,
+   "chars": 95,
    "scenes": [
     "Business System / Infrastructure / tile delivery",
     "Business System / Infrastructure / tile delivery / card 1",
@@ -7254,21 +7278,21 @@
   {
    "label": "Automation Care Retainer",
    "place": "tile dialog",
-   "text": "Expected: 5 clients.\nThe sales need 30 hours a month.\nIts cards plan 30.33 hours a month.",
+   "text": "Expected: 3.40 clients.\nThe sales need 20:24 hours a month.\nIts cards plan 30:20 hours a month.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Expected: 5 clients.",
-      "The sales need 30 hours a month.",
-      "Its cards plan 30.33 hours a month."
+      "Expected: 3.40 clients.",
+      "The sales need 20:24 hours a month.",
+      "Its cards plan 30:20 hours a month."
      ]
     }
    ],
-   "lines": 7,
+   "lines": 8,
    "points": 3,
    "w": 360,
-   "chars": 89,
+   "chars": 95,
    "scenes": [
     "Business System / Infrastructure / tile delivery",
     "Business System / Infrastructure / tile delivery / card 1",
@@ -7302,20 +7326,20 @@
   {
    "label": "AI Workflow Audit",
    "place": "floating card",
-   "text": "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\nOne decision-maker and one day-to-day user. Read-only access to the tools under review. A signed mutual NDA.\n\nPurchase & Delivery\n\nBooked through the website after a free 30-minute call. A recorded walkthrough and a written report.\nWeekly email updates during the audit. A follow-up call after 30 days.",
+   "text": "Content & Scope\n\nThe audit covers two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with the estimated hours saved and costs.\nThe firm provides one decision-maker and one day-to-day user, read-only access to the tools under review and a signed mutual NDA.\n\nPurchase & Delivery\n\nFirms book the audit through the website after a free 30-minute call. During the audit they receive a weekly email update, at the end a recorded walkthrough and a written report, and a follow-up call after 30 days.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\nOne decision-maker and one day-to-day user. Read-only access to the tools under review. A signed mutual NDA.",
-      "Purchase & Delivery\n\nBooked through the website after a free 30-minute call. A recorded walkthrough and a written report.\nWeekly email updates during the audit. A follow-up call after 30 days."
+      "Content & Scope\n\nThe audit covers two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with the estimated hours saved and costs.\nThe firm provides one decision-maker and one day-to-day user, read-only access to the tools under review and a signed mutual NDA.",
+      "Purchase & Delivery\n\nFirms book the audit through the website after a free 30-minute call. During the audit they receive a weekly email update, at the end a recorded walkthrough and a written report, and a follow-up call after 30 days."
      ]
     }
    ],
-   "lines": 21,
+   "lines": 23,
    "points": 4,
    "w": 360,
-   "chars": 484,
+   "chars": 569,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Financials / tile financial-costs / card 1",
@@ -7503,12 +7527,12 @@
   {
    "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Jordan Ellis: 01:11 hours",
+   "text": "Jordan Ellis: 01:21 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 01:11 hours"
+      "Jordan Ellis: 01:21 hours"
      ]
     }
    ],
@@ -7523,20 +7547,20 @@
   {
    "label": "Automation Build",
    "place": "floating card",
-   "text": "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation. Extra automations quoted separately.\nA completed audit or equivalent scoping. A staff member available for testing.\n\nPurchase & Delivery\n\nA statement of work. 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan). A weekly progress call. 30 days of fixes and a training session after handover.",
+   "text": "Content & Scope\n\nThe build covers two to four automations, tested with real cases, with a privacy review, staff training and written documentation. Extra automations are quoted separately.\nIt needs a completed audit or equivalent scoping, and a staff member available for testing.\n\nPurchase & Delivery\n\nThe work runs on a statement of work, with 50% paid at signing and 50% on handover about two months later. Jordan is the named point of contact and holds a weekly progress call. After handover come 30 days of fixes and a training session.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation. Extra automations quoted separately.\nA completed audit or equivalent scoping. A staff member available for testing.",
-      "Purchase & Delivery\n\nA statement of work. 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan). A weekly progress call. 30 days of fixes and a training session after handover."
+      "Content & Scope\n\nThe build covers two to four automations, tested with real cases, with a privacy review, staff training and written documentation. Extra automations are quoted separately.\nIt needs a completed audit or equivalent scoping, and a staff member available for testing.",
+      "Purchase & Delivery\n\nThe work runs on a statement of work, with 50% paid at signing and 50% on handover about two months later. Jordan is the named point of contact and holds a weekly progress call. After handover come 30 days of fixes and a training session."
      ]
     }
    ],
-   "lines": 20,
+   "lines": 22,
    "points": 4,
    "w": 360,
-   "chars": 459,
+   "chars": 541,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 2",
     "Business System / Financials / tile financial-costs / card 2",
@@ -7607,12 +7631,12 @@
   {
    "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Jordan Ellis: 01:16 hours",
+   "text": "Jordan Ellis: 01:26 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 01:16 hours"
+      "Jordan Ellis: 01:26 hours"
      ]
     }
    ],
@@ -7661,20 +7685,20 @@
   {
    "label": "Automation Care Retainer",
    "place": "floating card",
-   "text": "Content & Scope\n\nLooks after up to five automations: error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month. Bigger changes are quoted separately.\n\nPurchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).\nA shared support channel. A monthly review call. Emergency fixes for failed automations.\nAn existing Quillfield build or an audited set of automations. 30 days' notice to cancel.",
+   "text": "Content & Scope\n\nThe retainer looks after up to five automations, with error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month. Bigger changes are quoted separately.\n\nPurchase & Delivery\n\nThe retainer is billed monthly through QuickBooks, by card or ACH. Clients get a shared support channel, a monthly review call and emergency fixes for failed automations.\nIt needs an existing Quillfield build or an audited set of automations, and 30 days' notice to cancel.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Content & Scope\n\nLooks after up to five automations: error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month. Bigger changes are quoted separately.",
-      "Purchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).\nA shared support channel. A monthly review call. Emergency fixes for failed automations.\nAn existing Quillfield build or an audited set of automations. 30 days' notice to cancel."
+      "Content & Scope\n\nThe retainer looks after up to five automations, with error monitoring and alerts, fixes, AI model and prompt updates, one small improvement and a usage report each month. Bigger changes are quoted separately.",
+      "Purchase & Delivery\n\nThe retainer is billed monthly through QuickBooks, by card or ACH. Clients get a shared support channel, a monthly review call and emergency fixes for failed automations.\nIt needs an existing Quillfield build or an audited set of automations, and 30 days' notice to cancel."
      ]
     }
    ],
    "lines": 21,
    "points": 4,
    "w": 360,
-   "chars": 458,
+   "chars": 522,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 3",
     "Business System / Financials / tile financial-costs / card 3",
@@ -7752,12 +7776,12 @@
   {
    "label": "Delivering it",
    "place": "floating card",
-   "text": "Jordan Ellis: 30:00 hours",
+   "text": "Jordan Ellis: 20:24 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 30:00 hours"
+      "Jordan Ellis: 20:24 hours"
      ]
     }
    ],
@@ -7792,12 +7816,12 @@
   {
    "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Jordan Ellis: 01:35 hours",
+   "text": "Jordan Ellis: 01:14 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 01:35 hours"
+      "Jordan Ellis: 01:14 hours"
      ]
     }
    ],
@@ -8000,6 +8024,27 @@
    "points": 1,
    "w": 360,
    "chars": 138,
+   "scenes": [
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer"
+   ]
+  },
+  {
+   "label": "Paid",
+   "place": "floating card",
+   "text": "When you pay them. The cash flow pays each cost then, and the balance sheet holds what is paid ahead or still owed.\nPayment usually falls 7, 14, 21 or 30 days after delivery.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "When you pay them. The cash flow pays each cost then, and the balance sheet holds what is paid ahead or still owed.",
+      "Payment usually falls 7, 14, 21 or 30 days after delivery."
+     ]
+    }
+   ],
+   "lines": 9,
+   "points": 2,
+   "w": 360,
+   "chars": 174,
    "scenes": [
     "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer"
    ]
@@ -8824,6 +8869,52 @@
    ]
   },
   {
+   "label": "Square fees",
+   "place": "settings page",
+   "text": "In person.\n\nSource: squareup.com/us/en/pricing, checked 17/11/2026",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "In person."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Source: squareup.com/us/en/pricing, checked 17/11/2026"
+     ]
+    }
+   ],
+   "lines": 7,
+   "points": 2,
+   "w": 360,
+   "chars": 66,
+   "scenes": [
+    "Global Settings"
+   ]
+  },
+  {
+   "label": "Tes fees",
+   "place": "settings page",
+   "text": "Not available in the US.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Not available in the US."
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 24,
+   "scenes": [
+    "Global Settings"
+   ]
+  },
+  {
    "label": "Royalty on sales",
    "place": "settings page",
    "text": "The default rate. A card may set its own for its contract.",
@@ -8907,7 +8998,7 @@
   {
    "label": "Useful Life",
    "place": "settings page",
-   "text": "What it is: The years an asset serves the business before it is worn out, outdated or replaced.\nWhat it does: The cost (CapEx) is spread over those years, a share in each year of use.\nA group has one useful life in years. An asset of the group can have its own under it, and an empty one takes the group's.\nSource: (Texas Department of Family and Protective Services, 2011)",
+   "text": "What it is: The years an asset serves the business before it is worn out, outdated or replaced.\nWhat it does: The cost (CapEx) is spread over those years, a share in each year of use.\nA group has one useful life in years. An asset of the group can have its own under it, and an empty one takes the group's.\nSource: (Internal Revenue Service, 2025)",
    "groups": [
     {
      "group": "app",
@@ -8920,14 +9011,14 @@
     {
      "group": "references",
      "points": [
-      "Source: (Texas Department of Family and Protective Services, 2011)"
+      "Source: (Internal Revenue Service, 2025)"
      ]
     }
    ],
-   "lines": 19,
+   "lines": 17,
    "points": 4,
    "w": 360,
-   "chars": 373,
+   "chars": 347,
    "scenes": [
     "Global Settings"
    ]
@@ -9008,9 +9099,10 @@
     "Identity System / main / tile legal-entity-founders",
     "Identity System / main / tile legal-entity-registrations",
     "Identity System / main / tile legal-entity-registrations / card 1",
-    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name",
     "Identity System / main / tile legal-entity-registrations / card 2",
-    "Identity System / main / tile legal-entity-registrations / card 2 / Expense 1: Assumed Name filing",
+    "Identity System / main / tile legal-entity-registrations / card 3",
+    "Identity System / main / tile legal-entity-registrations / card 4",
+    "Identity System / main / tile legal-entity-registrations / card 5",
     "Identity System / main / tile mission-vision",
     "Identity System / main / tile values-principles",
     "Identity System / main / tile philosophy-manifesto"
@@ -9161,14 +9253,15 @@
    ]
   },
   {
-   "label": "Registrations & Expenses",
+   "label": "Registrations & Compliance",
    "place": "tile dialog",
-   "text": "What it costs to register and keep registered: filing, renewal and agent fees. Each is linked to one registration or requirement.\n\nLicences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability.",
+   "text": "One card for each registration, filing and legal duty of the business. The app makes the ones your legal form and country ask for, titled as the law names them.\nA card's fee sits on it, paid on its Start date and again by its Frequency.\nLicences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "What it costs to register and keep registered: filing, renewal and agent fees. Each is linked to one registration or requirement."
+      "One card for each registration, filing and legal duty of the business. The app makes the ones your legal form and country ask for, titled as the law names them.",
+      "A card's fee sits on it, paid on its Start date and again by its Frequency."
      ]
     },
     {
@@ -9178,44 +9271,22 @@
      ]
     }
    ],
-   "lines": 12,
-   "points": 2,
+   "lines": 17,
+   "points": 3,
    "w": 360,
-   "chars": 251,
+   "chars": 357,
    "scenes": [
-    "Identity System / main / tile legal-entity-registrations"
-   ]
-  },
-  {
-   "label": "Authority / Name",
-   "place": "tile dialog",
-   "text": "The body that keeps the public register your organisation is on. On a further row, the name of that registration.\n\nFilled in from the country you chose. For another country, write it.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The body that keeps the public register your organisation is on. On a further row, the name of that registration."
-     ]
-    },
-    {
-     "group": "before",
-     "points": [
-      "Filled in from the country you chose. For another country, write it."
-     ]
-    }
-   ],
-   "lines": 9,
-   "points": 2,
-   "w": 360,
-   "chars": 183,
-   "scenes": [
+    "Identity System / main / tile legal-entity-registrations",
     "Identity System / main / tile legal-entity-registrations / card 1",
-    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name"
+    "Identity System / main / tile legal-entity-registrations / card 2",
+    "Identity System / main / tile legal-entity-registrations / card 3",
+    "Identity System / main / tile legal-entity-registrations / card 4",
+    "Identity System / main / tile legal-entity-registrations / card 5"
    ]
   },
   {
-   "label": "Tax Identification Number (EIN)",
-   "place": "tile dialog",
+   "label": "Type",
+   "place": "floating card",
    "text": "The number the tax office knows the organisation by.\nIn some countries it is the registration number. In others it is issued separately when you register for tax.",
    "groups": [
     {
@@ -9231,13 +9302,12 @@
    "w": 360,
    "chars": 162,
    "scenes": [
-    "Identity System / main / tile legal-entity-registrations / card 1",
-    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name"
+    "Identity System / main / tile legal-entity-registrations / card 1"
    ]
   },
   {
-   "label": "Sales Tax",
-   "place": "tile dialog",
+   "label": "Registered for Sales Tax",
+   "place": "floating card",
    "text": "Sales Tax is a tax on sales: you add it to your prices, pay it to the tax authority and reclaim what you paid on your purchases.\nRegistration is required once your sales pass the threshold your country sets, and some businesses can register by choice. Check with your tax authority.\n\nTicked, it asks for your number, and the Financial Foundation reads your amounts as excluding Sales Tax unless you choose otherwise.",
    "groups": [
     {
@@ -9259,54 +9329,29 @@
    "w": 360,
    "chars": 416,
    "scenes": [
-    "Identity System / main / tile legal-entity-registrations / card 1",
-    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name"
+    "Identity System / main / tile legal-entity-registrations / card 2"
    ]
   },
   {
    "label": "Type",
    "place": "floating card",
-   "text": "Usually required here: Licence / Permit, Additional Registration.",
+   "text": "Usually required here: Registration.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Usually required here: Licence / Permit, Additional Registration."
+      "Usually required here: Registration."
      ]
     }
    ],
-   "lines": 3,
+   "lines": 2,
    "points": 1,
    "w": 360,
-   "chars": 65,
+   "chars": 36,
    "scenes": [
-    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name"
-   ]
-  },
-  {
-   "label": "Linked registration",
-   "place": "floating card",
-   "text": "Says which registration or requirement this expense pays for.\n\nIt lists the registration numbers and the requirements recorded under Registrations.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Says which registration or requirement this expense pays for."
-     ]
-    },
-    {
-     "group": "before",
-     "points": [
-      "It lists the registration numbers and the requirements recorded under Registrations."
-     ]
-    }
-   ],
-   "lines": 8,
-   "points": 2,
-   "w": 360,
-   "chars": 147,
-   "scenes": [
-    "Identity System / main / tile legal-entity-registrations / card 2 / Expense 1: Assumed Name filing"
+    "Identity System / main / tile legal-entity-registrations / card 3",
+    "Identity System / main / tile legal-entity-registrations / card 4",
+    "Identity System / main / tile legal-entity-registrations / card 5"
    ]
   },
   {

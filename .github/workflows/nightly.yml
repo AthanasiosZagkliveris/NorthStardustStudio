@@ -176,9 +176,10 @@ jobs:
             gh issue close "$open" --comment "Every log entry is gathered into Records 1."
           fi
 
+  # (180 minutes since 2026-12-29: the walk ran past 120 on 2026-12-28 and 2026-12-29 and was cut, so it left no findings; AI 3, "Continuous integration".)
   layout-full:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
 
@@ -239,7 +240,7 @@ jobs:
           gh issue create --title "Nightly layout check: findings on $(date -u +%Y-%m-%d)" --body-file body.md
 
   # THE SEPIA READING MODE (the tests review, 2026-12-11): the probe's pages at the desktop widths in sepia, the third reading mode, which layout-full
-  # leaves out (light and dark; it already runs most of its 120 minutes). Until 2026-12-11 sepia was checked only by `npm run check:layout:wide`, by hand,
+  # leaves out (light and dark; it already runs most of its 180 minutes). Until 2026-12-11 sepia was checked only by `npm run check:layout:wide`, by hand,
   # against baseline-wide.json: 1,147 accepted findings, most of them gone from the app, the rest (sepia contrast) hidden. Its own record, as
   # layout-full's; with no record yet it starts from an empty one, so the first night reports every sepia finding.
   layout-sepia:

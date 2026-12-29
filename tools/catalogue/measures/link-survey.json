@@ -442,9 +442,9 @@
     "Identity System / main / tile Organisation",
     "Identity System / main / tile Early Positioning",
     "Identity System / main / tile Founders & Ownership",
-    "Identity System / main / tile Registrations & Expenses",
-    "Identity System / main / tile Registrations & Expenses / card 1",
-    "Identity System / main / tile Registrations & Expenses / card 2",
+    "Identity System / main / tile Registrations & Compliance",
+    "Identity System / main / tile Registrations & Compliance / card 1",
+    "Identity System / main / tile Registrations & Compliance / card 2",
     "Identity System / main / tile Mission & Vision",
     "Identity System / main / tile Values & Principles",
     "Identity System / main / tile Philosophy & Manifesto",
@@ -548,7 +548,7 @@
     "Identity System / main / tile Organisation",
     "Identity System / main / tile Early Positioning",
     "Identity System / main / tile Founders & Ownership",
-    "Identity System / main / tile Registrations & Expenses",
+    "Identity System / main / tile Registrations & Compliance",
     "Identity System / main / tile Mission & Vision",
     "Identity System / main / tile Values & Principles",
     "Identity System / main / tile Philosophy & Manifesto",
@@ -586,21 +586,6 @@
     "Strategy System / main / tile Strategic Period",
     "Strategy System / main / tile Strategic Period / card 1",
     "Strategy System / main / tile Strategic Period / card 2"
-   ]
-  },
-  {
-   "tag": "button",
-   "cls": "text-link.dialog-heading-title.dialog-heading-crumb",
-   "text": "Registrations & Expenses",
-   "colour": "rgb(2, 58, 148)",
-   "weight": "400",
-   "size": 24,
-   "underlined": true,
-   "spacing": "1.2px",
-   "where": "tile dialog",
-   "scenes": [
-    "Identity System / main / tile Registrations & Expenses / card 1",
-    "Identity System / main / tile Registrations & Expenses / card 2"
    ]
   },
   {
