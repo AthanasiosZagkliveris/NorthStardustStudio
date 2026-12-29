@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode, useLayoutEffect, useRef } from "react";
 
 import FoldArrow from "../fields/FoldArrow.tsx";
 import CardNumber from "./CardNumber.tsx";
@@ -21,8 +21,29 @@ export default function CardHead({ className, onToggle, open, foldLabel, number,
     actions?: ReactNode;
     children?: ReactNode;
 }) {
+    // A NUMBER OF TWO FIGURES OR MORE (owner, 2026-12-29, "10.Annual accounts"): the room before the name is the number's own drawn width and the 12px gap,
+    // measured, so it holds in whatever face and size the screen draws it (--number-width, global.css; walk row "number-gap-two-figures").
+    const head = useRef<HTMLDivElement>(null);
+    const wide = String(number).length > 1;
+    useLayoutEffect(() => {
+        const node = head.current;
+        if (!wide || !node) return;
+        const measure = () => {
+            const shown = node.querySelector(":scope > :is(.strategy-box-number, .legal-entity-card-number) .list-number, :scope > :is(.strategy-box-number, .legal-entity-card-number)");
+            if (!shown) return;
+            const range = document.createRange();
+            range.selectNodeContents(shown);
+            const width = range.getBoundingClientRect().width;
+            if (width > 0) node.style.setProperty("--number-width", width.toFixed(2) + "px");
+        };
+        measure();
+        const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+        watch?.observe(node);
+        void document.fonts?.ready.then(measure);
+        return () => watch?.disconnect();
+    }, [wide, number]);
     return (
-        <div className={className} data-part="card-title">
+        <div ref={head} className={className} data-part="card-title" {...(wide ? { "data-number-figures": "", style: { "--number-figures": String(number).length } as CSSProperties } : {})}>
             {onToggle && <FoldArrow open={open} label={foldLabel} onToggle={onToggle} />}
             <CardNumber number={number} kind={kind} legal={legal} />
             {mark}

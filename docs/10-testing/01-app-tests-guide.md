@@ -143,7 +143,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 ### src/components/interview/editors/legal/
 
-#### LegalExpenseCard.test.tsx (10)
+#### LegalExpenseCard.test.tsx (12)
 
 - **the Legal Entity expense in the value** (3)
   - has a Date, read as an ISO date
@@ -155,6 +155,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - types the Date into the expense
   - asks no linked registration: the fee sits on its card (one fee per card, owner 2026-12-28), and one with no card is given one
   - keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights
+- **a card a legal rule made, with no official fee (owner, 2026-12-29)** (2)
+  - does not open its Fees: no empty Price and Frequency
+  - opens the Fees of a card the founder adds of a Type that has them
 - **what cannot be in the Formation's date** (1)
   - says a registered company's date is not in the future, nor after the Opening Date
 - **what a registration number may hold** (1)
