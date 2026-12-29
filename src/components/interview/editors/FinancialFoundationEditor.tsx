@@ -1049,9 +1049,9 @@ export default function FinancialFoundationEditor({
         return (
             <div className="financial-loan-summary" data-anchor="financial-loan-terms-check">
                 <p>
-                    <InfoText text={found.scheme + " terms"}>
-                        <InfoNote label={found.scheme + " terms"} points={[
-                            "The terms the scheme sets for every loan, held against this card's Loan Terms.",
+                    <InfoText text={found.scheme + " rules"}>
+                        <InfoNote label={found.scheme + " rules"} points={[
+                            "The rules the scheme sets for every loan, held against this card's Loan Terms.",
                             "Who may borrow is in Funding You Can Apply For.",
                             { title: "Source", source: SOURCES[found.source] }
                         ] as InfoPoint[]} />
