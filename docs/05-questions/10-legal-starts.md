@@ -233,3 +233,12 @@ Built from the plan "Physical product: Function questions", section "Digital pro
   - Public liability, for a Service given At their home or site, or whose end is A skill they learn or An experience or treatment: a customer or a member of the public can claim for an injury or damage. Not said where an Insurances card names public liability (or general liability, in the US and Canada).
 - Lumen & Loom (Workshops: A skill they learn, adults) gets no children's line; its Liability insurance card names public liability, so no insurance line. Quillfield (Build: Work made for them; Audit: Advice or a plan) gets no line, as its Cyber insurance card names errors and omissions.
 
+
+## 11. Registrations & Compliance: the cards the rules make (built 2026-12-28)
+
+The owner's go of 2026-12-28 22:49 UTC+2 on the plan's P1 to P11 ("make only tiles, and merge the expenses to the cards"; one fee per card; fixed titles on every card the app makes).
+
+- **Each rule's requirement is a card with a fixed title**, named for its official duty, of one of six Types: Registration, Tax registration, Filing / Return, Register, Officer / Agent, Duty (`LEGAL_REQUIREMENT_TYPES`). The rules' Types: GB2, GB3, GB6, US3, US4, US10, CA2, AU2, NZ2 and IE2 Filing / Return; US1 Tax registration; CA3 Registration; GB4 and IE3 Register; GB7 Duty. A saved answer reads into the six (`requirementTypeOf`): a licence or a professional registration is a Registration, keeping its number and fee.
+- **A rule's fee sits on its card**, paid on the card's Start date (the rule's date, else the formation's), and again by its Frequency. Its official page and the day it was checked are the Price's "i" (`officialSourceOf`); the rule's words and page the Type's "i".
+- **The VAT card from the forecast** (P6, Research 25 F34): where the country has a threshold and the tax is not registered, the card's box reads "Register by <day>" once the forecast's 12-month turnover passes it (each country's own deadline, `registrationDueDay`), else "Under the threshold"; the Review's suggestion says the same day (`consumptionTaxDay`). Ticked, the card asks for its number and its Start date is the effective date.
+- **A card the app makes flashes while it lacks a required answer** (owner, 2026-12-28 22:51 UTC+2; Interface 4 R11), and leaves the section to finish.

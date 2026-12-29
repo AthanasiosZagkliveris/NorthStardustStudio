@@ -1,4 +1,5 @@
 import { publicHolidaysBetween } from "../legal/PublicHolidays.ts";
+import { feeCardNames } from "../legal/RegistrationCards.ts";
 import { DATE_AWAY_KINDS, type DateAwayValue } from "../capability/datesAway.ts";
 
 const nextDay = (iso: string) => new Date(Date.parse(iso + "T00:00:00Z") + 86_400_000).toISOString().slice(0, 10);
@@ -198,14 +199,17 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
     return dates;
 }
 
-/** The dates of the Legal Entity section: each expense (the registration is one of the key dates). */
+/** The dates of the Legal Entity section: each fee, on its Registrations & Compliance card (the registration is one of the key dates). */
 export function legalEntityCardDates(entity: LegalEntityValue, today?: string, format?: (amount: number) => string): CardDate[] {
     const dates: CardDate[] = [];
+    // (Each fee is named by its card and opens it at the Start date that places it: Registrations & Compliance, one fee per card.)
+    const feeCards = feeCardNames(entity);
     for (const expense of entity.expenses) {
+        const owner = feeCards.get(expense.id);
         if (expense.date && /^\d{4}-\d{2}-\d{2}$/.test(expense.date)) {
             // (A fee that comes again -- a confirmation statement, a data-protection fee -- falls due on its date's day each time; the first is its date.)
             const again = recurringPaymentDates(expense.date, expense.endDate ?? "", expense.frequency, today).filter(date => date !== expense.date);
-            [expense.date, ...again].forEach(date => dates.push({ key: expense.id + ":legal-expense:Fee due" + (date === expense.date ? "" : ":" + date), date, kind: "legal-expense", noun: "Expense", name: named(expense.name, "Unnamed expense"), label: withAmount("Fee due", parseAmount(expense.cost), null, format), card: expense.id, field: FIELD_OF["legal-expense"] }));
+            [expense.date, ...again].forEach(date => dates.push({ key: expense.id + ":legal-expense:Fee due" + (date === expense.date ? "" : ":" + date), date, kind: "legal-expense", noun: "Card", name: named(owner?.name ?? expense.name, "Unnamed card"), label: withAmount("Fee due", parseAmount(expense.cost), null, format), card: owner?.card ?? expense.id, field: owner ? "start-date" : FIELD_OF["legal-expense"] }));
         }
     }
     return dates;

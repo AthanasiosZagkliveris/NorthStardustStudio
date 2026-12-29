@@ -9,7 +9,7 @@
 */
 import type { LegalEntityExpenseValue, LegalEntityValue } from "../answers/AnswerLegal.ts";
 import { NO_REGISTRY_FORM } from "../answers/AnswerLegal.ts";
-import { NUMBERED_REQUIREMENT_TYPES } from "./LegalEntityJurisdictions.ts";
+import { NUMBERED_REQUIREMENT_TYPES, jurisdictionIsProfiled, jurisdictionProfile, registrationAuthorityFor, subdivisionOption } from "./LegalEntityJurisdictions.ts";
 
 /** The ids of the three cards the app always makes (the ids their numbers and fees were saved under before). */
 const REGISTRY_CARD = "formation-registration-number";
@@ -90,6 +90,29 @@ interface RegistrationNames {
     registry: string;
     taxNumber: string;
     consumptionTax: string | null;
+}
+
+/** The names the entity's country gives the three cards the app makes (the registry's authority, the tax number's name, the VAT card's tax). */
+export function registrationNamesOf(entity: LegalEntityValue): RegistrationNames {
+    const { country, subdivision } = entity.organisation;
+    const profile = jurisdictionProfile(country);
+    const taxed = country.trim() !== "" && jurisdictionIsProfiled(country) && !subdivisionOption(country, subdivision)?.noConsumptionTax;
+    return {
+        registry: registrationAuthorityFor(country, subdivision),
+        taxNumber: profile.taxIdName || "Tax Identification Number",
+        consumptionTax: taxed ? profile.consumptionTax : null
+    };
+}
+
+/** Each fee's card name, by the fee's id: Costs, the Calendar and the documents name a fee by the card it sits on (P8). */
+export function feeCardNames(entity: LegalEntityValue): Map<string, { card: string; name: string }> {
+    const names = new Map<string, { card: string; name: string }>();
+    registrationCards(entity, registrationNamesOf(entity)).forEach(card => {
+        if (card.fee) {
+            names.set(card.fee.id, { card: card.id, name: card.name || card.fee.name });
+        }
+    });
+    return names;
 }
 
 /** Every card in one run: the registry's, the further numbers, the tax number's, the VAT card, the further tax registrations, then the requirements. */
