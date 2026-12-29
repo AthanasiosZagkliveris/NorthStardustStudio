@@ -32,6 +32,7 @@ jobs:
   # "Only the parts with work"); after main moves, a part green before re-checks only what both sides reach ("After main moves").
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
@@ -67,8 +68,12 @@ jobs:
   # the others still run.
   # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; Design 2 s18, "The rule table";
   # owner, 2026-12-10); the nightly run (nightly.yml) walks every row at every size. Started by hand, the whole check runs.
+  # A TIME LIMIT ON EVERY JOB (2026-12-29: a phone part hung 6 hours on PR 830 and again on 2026-12-29, holding the one layout slot every pull request
+  # waits for): a part takes 11 minutes at most (the 15 runs before 2026-12-29), so 30 minutes ends a hung part red and frees the slot; without it
+  # GitHub waits 6 hours (docs.github.com, "Workflow syntax", jobs.<job_id>.timeout-minutes). AI 9, 3.2.
   layout:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: plan
     if: needs.plan.outputs.count != '0'
     strategy:
@@ -112,6 +117,7 @@ jobs:
     needs: [plan, layout]
     if: always() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: layout result
     steps:
       - name: Every part green or not needed
