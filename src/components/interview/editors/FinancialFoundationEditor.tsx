@@ -1,5 +1,5 @@
 import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
-import { withSalesHeld } from "../../../framework/engine/financial/stockLine.ts";
+import { stockLines, unitsProduced, withSalesHeld } from "../../../framework/engine/financial/stockLine.ts";
 import { giftsOf, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
@@ -154,14 +154,17 @@ export default function FinancialFoundationEditor({
     const start = page.planStart;
     const months = planLength(page);
     // (Each Physical product's sales held to what its stock serves (D3), as the documents read them.)
-    const revenuePage = withSalesHeld({ capability, revenuePage: withDemand(
+    const stockInput = { capability, revenuePage: withDemand(
         asFinancialSustainabilityValue(sustainabilityValue),
         asBusinessEngagementValue(engagementValue).demand,
         foundation,
         openingDate,
         start,
         eventRuns(capability)
-    ), planStart: start, length: months, opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(asBusinessEngagementValue(engagementValue).demand) });
+    ), planStart: start, length: months, opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(asBusinessEngagementValue(engagementValue).demand) };
+    const revenuePage = withSalesHeld(stockInput);
+    // (Each produced Offering's units produced a month: its share of the fixed costs is shared over them, Questions 20 s15.2.)
+    const produced = unitsProduced(stockLines(stockInput));
 
     // (Kept in the answer too, so that the documents and the Sustainability page read the same month.)
     useEffect(() => {
@@ -407,7 +410,25 @@ export default function FinancialFoundationEditor({
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
-        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, capability);
+        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, produced, capability);
+    }
+
+    /** A produced Offering's share of the fixed costs, in words (Questions 20 s15.2): the fixed costs it carries a month over its units produced a month. */
+    function producedShare(row: ReturnType<typeof offeringEconomicsHere>["rows"][number]): string {
+        const units = (row.produced ?? 0).toLocaleString("en-GB", { maximumFractionDigits: 2 });
+        return "Its share: the fixed costs it carries, " + format(Math.round((row.carried ?? 0) + row.ownMonthly)) + " a month, over its " + units + " units produced a month.";
+    }
+
+    /** A session's share of the fixed costs, one class first (Questions 20 s15.2): the fixed costs it carries over its classes, then a class over its places. */
+    function sessionShare(row: ReturnType<typeof offeringEconomicsHere>["rows"][number]): string {
+        const monthly = (row.carried ?? 0) + row.ownMonthly;
+        const places = peopleASession(capability, row.offeringId, row.sales);
+        const classes = places > 0 ? row.sales / places : 0;
+        if (classes <= 0) {
+            return "Its share: the fixed costs it carries, " + format(Math.round(monthly)) + " a month, over its " + row.sales.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " sales a month.";
+        }
+        return "Its share: the fixed costs it carries, " + format(Math.round(monthly)) + " a month, over " + classes.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " classes a month: " +
+            format(Math.round(monthly / classes)) + " a class, over its " + places.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " places.";
     }
 
     /** The id of an Offering's tile in Cost of each Offering (its Revenue Stream's). */
@@ -445,12 +466,16 @@ export default function FinancialFoundationEditor({
                         return (
                             <SumSteps
                                 caption="One sale costs"
-                                start={{ words: "Its own costs", value: format(direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }}
+                                start={{ words: "Its variable costs", value: format(direct), info: ["The costs that follow each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }}
                                 steps={running > 0 ? [{
-                                    words: "Add its share of the running costs",
+                                    words: "Add its share of the fixed costs",
                                     value: format(running),
                                     info: [
-                                        row.sharedBy === "hours" && row.hours !== null
+                                        row.sharedBy === "produced" && row.produced !== undefined
+                                            ? producedShare(row)
+                                            : row.sharedBy === "hours" && row.hours !== null && row.carried !== undefined
+                                            ? sessionShare(row)
+                                            : row.sharedBy === "hours" && row.hours !== null
                                             ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate of Running costs shared" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
                                             : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
                                         // (A6: the rate it is shared at, one link away in the same dialog.)

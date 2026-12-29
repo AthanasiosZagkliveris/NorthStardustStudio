@@ -143,7 +143,7 @@ The place and the typical behaviour of each cost source are the decided ones in 
 - Strategyzer, Key Partnerships building block: support.strategyzer.com
 - Four Week MBA, Key Partners: fourweekmba.com/key-partners-business-model-canvas
 - Porter's value chain: wrike.com/blog/porters-value-chain, digitalleadership.com/unite-articles/porters-value-chain
-- Fixed, variable and semi-variable costs: bdc.ca (semi-variable costs glossary), superfastcpa.com (fixed, variable and mixed costs), patriotsoftware.com (fixed vs variable)
+- Fixed, variable and semi-variable costs: bdc.ca (semi-variable costs glossary), OpenStax (2022) *Principles of Managerial Accounting*, s2.2 (variable, fixed and mixed costs) and s6.5 (fixed overhead in each unit), opened 28 December 2026 (superfastcpa.com and patriotsoftware.com were rejected: vendors)
 - Compensation types: aihr.com/blog/types-of-compensation, quotapath.com/glossary/compensation-structure
 - Channels and their five phases: Stanford GSB, The Impact of the BMC (Channels); uhack-guide-2017 Business Model Canvas A3
 - Legal and professional fees as administrative overhead, and formation vs operating costs: superfastcpa.com (administrative overhead), freeagent.com (overheads), zenind.com (startup costs)

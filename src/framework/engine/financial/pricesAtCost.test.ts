@@ -1,3 +1,4 @@
+import { unitsProduced } from "./stockLine.ts";
 import { describe, expect, test } from "vitest";
 import { InterviewSession } from "../../interview";
 import { readFoundation } from "../BusinessDocuments.ts";
@@ -22,7 +23,7 @@ describe("no saved price waits for the raise to its cost", () => {
         const example = JSON.parse(text) as Example;
         const load = (number: number, id: string) => InterviewSession.fromJSON(example.systems[String(number)], frameworkRegistry.getFramework(id));
         const f = readFoundation({ identity: load(1, "identity"), brand: load(2, "brand"), business: load(3, "business"), strategy: load(4, "strategy"), organisationName: example.name, globalSettings: example.globalSettings });
-        const economics = offeringEconomicsOf(f.outlook, f.lines, f.capability);
+        const economics = offeringEconomicsOf(f.outlook, f.lines, unitsProduced(f.stock), f.capability);
         expect(streamsRaisedToCost(f.revenuePage, economics.rows).raised).toEqual([]);
     });
 });

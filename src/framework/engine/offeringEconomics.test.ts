@@ -85,7 +85,7 @@ describe("the staff's hours in the rate, a partner's not (Questions 19 s4.6)", (
         const outlook = { inputs: { fixed: 2000 }, streams: [analysis("product", 160, 90, 10)] };
         const founder = { id: "f", name: "Founder" };
         const delivery = { product: { ...createDelivery(), hours: { f: "2", staff: "2", partner: "1" } } };
-        const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {
+        const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {}, {
             founders: [founder], delivery,
             offering: { resources: [{ id: "staff", category: "hr", hoursAvailable: "40", startDate: "" }] }
         });
@@ -104,7 +104,7 @@ describe("a card that plans an Offering's delivery is counted once (Questions 19
         // A founder's Make the products card plans 10 hours a week (43.33 a month) for the product; one sale needs 4 hours on the Delivery card.
         const outlook = { inputs: { fixed: 2000 }, streams: [analysis("product", 160, 90, 10)] };
         const make = { ...createBusinessActivity("production"), id: "make", offeringActivity: "make:product", offeringIds: ["product"], performerIds: ["f"], timing: "routine" as const, frequency: "weekly", hours: { f: "10" } };
-        const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {
+        const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {}, {
             founders: [{ id: "f" }],
             delivery: { product: { ...createDelivery(), effort: "4", hours: { f: "4" } } },
             offering: { resources: [], activities: [make] }, activities: []
