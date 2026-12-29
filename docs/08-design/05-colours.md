@@ -567,25 +567,25 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/conversation/02-dynamic-tables.css:1158` | #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00 | `background:linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);` |
 | `src/styles/conversation/02-dynamic-tables.css:1166` | #fff | `border:2px solid #fff;` |
 | `src/styles/conversation/02-dynamic-tables.css:1168` | #0006, #0006 | `box-shadow:0 0 0 1px #0006, inset 0 0 0 1px #0006;` |
-| `src/styles/global.css:394` | #ffffff | `--floating-caption-ink: #ffffff;` |
-| `src/styles/global.css:406` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
-| `src/styles/global.css:407` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
-| `src/styles/global.css:410` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
-| `src/styles/global.css:411` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:416` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
-| `src/styles/global.css:507` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
-| `src/styles/global.css:508` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
-| `src/styles/global.css:509` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
-| `src/styles/global.css:510` | rgba(0, 0, 0, 0.45) | `--cell-shade: rgba(0, 0, 0, 0.45);` |
-| `src/styles/global.css:517` | rgba(255, 252, 244, 0.8) | `--box-light: rgba(255, 252, 244, 0.8);` |
-| `src/styles/global.css:518` | rgba(60, 40, 20, 0.2) | `--box-shade: rgba(60, 40, 20, 0.2);` |
-| `src/styles/global.css:519` | rgba(255, 252, 244, 0.55) | `--cell-light: rgba(255, 252, 244, 0.55);` |
-| `src/styles/global.css:520` | rgba(60, 40, 20, 0.14) | `--cell-shade: rgba(60, 40, 20, 0.14);` |
-| `src/styles/global.css:531` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
-| `src/styles/global.css:532` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
-| `src/styles/global.css:533` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
-| `src/styles/global.css:534` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:535` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/global.css:395` | #ffffff | `--floating-caption-ink: #ffffff;` |
+| `src/styles/global.css:407` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
+| `src/styles/global.css:408` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
+| `src/styles/global.css:411` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
+| `src/styles/global.css:412` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
+| `src/styles/global.css:417` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/global.css:508` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
+| `src/styles/global.css:509` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
+| `src/styles/global.css:510` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
+| `src/styles/global.css:511` | rgba(0, 0, 0, 0.45) | `--cell-shade: rgba(0, 0, 0, 0.45);` |
+| `src/styles/global.css:518` | rgba(255, 252, 244, 0.8) | `--box-light: rgba(255, 252, 244, 0.8);` |
+| `src/styles/global.css:519` | rgba(60, 40, 20, 0.2) | `--box-shade: rgba(60, 40, 20, 0.2);` |
+| `src/styles/global.css:520` | rgba(255, 252, 244, 0.55) | `--cell-light: rgba(255, 252, 244, 0.55);` |
+| `src/styles/global.css:521` | rgba(60, 40, 20, 0.14) | `--cell-shade: rgba(60, 40, 20, 0.14);` |
+| `src/styles/global.css:532` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
+| `src/styles/global.css:533` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
+| `src/styles/global.css:534` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
+| `src/styles/global.css:535` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
+| `src/styles/global.css:536` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
 | `src/styles/pages/capability-overview.css:592` | #fbf4ec | `--table-ground: #fbf4ec;` |
 | `src/styles/pages/capability-overview.css:593` | #303339 | `--table-ink: #303339;` |
 | `src/styles/pages/capability-overview.css:594` | rgba(48, 51, 57, 0.16) | `--table-line: rgba(48, 51, 57, 0.16);` |
