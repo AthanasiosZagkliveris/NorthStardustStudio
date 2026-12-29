@@ -75,7 +75,9 @@ export function offeringEconomics(
      * An Offering that is produced (Questions 20 s15.2; owner, 2026-12-28): its units produced a month and the hours its work takes a month (its production
      * and its activities). Its share of the fixed costs is shared over the units produced, not the units sold.
      */
-    produced: Record<string, { units: number; hours: number }> = {}
+    produced: Record<string, { units: number; hours: number }> = {},
+    /** Where an Offering is produced: each other Offering's delivery hours a month, the hours it carries (its class or its work, not its activities). */
+    deliveryHours: Record<string, number> = {}
 ): OfferingEconomics {
 
     const running = Math.max(0, outlook.inputs.fixed);
@@ -94,7 +96,7 @@ export function offeringEconomics(
     const carriedHours = !anyProduced ? 0 : offeringIds.reduce((sum, id) => {
         const made = produced[id];
         const volume = outlook.streams.filter(entry => entry.stream.offeringId === id).reduce((total, entry) => total + entry.volume, 0);
-        return sum + (made && made.units > 0 ? made.hours : (hoursPerSale[id] ?? 0) * volume);
+        return sum + (made && made.units > 0 ? made.hours : deliveryHours[id] ?? (hoursPerSale[id] ?? 0) * volume);
     }, 0);
 
     const rows = outlook.streams.map(entry => {
@@ -111,7 +113,7 @@ export function offeringEconomics(
         // (PRODUCED: cost of one unit = its variable costs + its share of the fixed costs, the fixed costs it carries over the units produced a month
         // (OpenStax, Principles of Managerial Accounting, 6.5). Where an Offering is produced, the shared fixed costs are carried in full, split between the
         // Offerings by the hours their work takes a month (owner, 2026-12-28 22:16 UTC+2: "5 days ... for throws and admin, and 1 day ... for the workshop").)
-        const carried = carriedHours > 0 ? shared * (made ? made.hours : (hours ?? 0) * entry.volume / streamShare) / carriedHours * streamShare : null;
+        const carried = carriedHours > 0 ? shared * (made ? made.hours : deliveryHours[id] ?? (hours ?? 0) * entry.volume / streamShare) / carriedHours * streamShare : null;
         const runningOfOne = carried !== null && made
             ? (carried + ownMonthly) / (made.units * streamShare)
             : carried !== null && byHours && entry.volume > 0
@@ -201,11 +203,18 @@ export function offeringEconomicsOf(
     const founderActivities = [...founderIds].reduce((sum, id) => sum + (steady[id] ?? 0), 0);
     const founders = founderDelivery + founderActivities;
     const staffHours = staff.reduce((sum, person) => sum + person.hours, 0);
-    // (An Offering that is produced carries the hours of all it produces (its delivery hours a unit, times its units produced) and its activities.)
-    const produced = Object.fromEntries(offeringIds.filter(id => (unitsProduced[id] ?? 0) > 0 && (deliveryOfSale[id] ?? 0) > 0).map(id => [id, {
-        units: unitsProduced[id], hours: (deliveryOfSale[id] ?? 0) * unitsProduced[id] + activityOf(id)
+    // (WHERE AN OFFERING IS PRODUCED, THE WEEK IS SPLIT AS THE OWNER DID (2026-12-28 22:16 UTC+2: "5 days (8 hours working per day) for throws and admin,
+    // and 1 day (2.5 hrs each) for the workshop"; Questions 20 s15.2): every other Offering carries its delivery hours alone (a class: its class hours);
+    // the produced Offerings carry their production and all the activities (the admin), shared between them by their production hours.)
+    const madeIds = offeringIds.filter(id => (unitsProduced[id] ?? 0) > 0 && (deliveryOfSale[id] ?? 0) > 0);
+    const production = (id: string) => (deliveryOfSale[id] ?? 0) * unitsProduced[id];
+    const allProduction = madeIds.reduce((sum, id) => sum + production(id), 0);
+    const allActivities = offeringIds.reduce((sum, id) => sum + activityOf(id), 0);
+    const produced = Object.fromEntries(madeIds.map(id => [id, {
+        units: unitsProduced[id], hours: production(id) + (allProduction > 0 ? allActivities * production(id) / allProduction : 0)
     }]));
-    return offeringEconomics(outlook, lines, founders + staffHours > 0 ? founders + staffHours : null, hoursPerSale, produced);
+    const deliveryHours = madeIds.length === 0 ? {} : Object.fromEntries(offeringIds.filter(id => !madeIds.includes(id)).map(id => [id, (deliveryOfSale[id] ?? 0) * salesOf[id]]));
+    return offeringEconomics(outlook, lines, founders + staffHours > 0 ? founders + staffHours : null, hoursPerSale, produced, deliveryHours);
 }
 
 /**
