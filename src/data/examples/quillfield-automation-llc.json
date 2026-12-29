@@ -5592,7 +5592,7 @@
         "commission": "1.4",
         "fixedFee": "0.10",
         "chargeback": "0.5",
-        "note": "In person. EEA cards. Checked 15/11/2026 on stripe.com.",
+        "note": "In person. EEA cards. Checked 29/12/2026 on stripe.com/ie/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -5647,7 +5647,7 @@
         "commission": "1.5",
         "fixedFee": "0.20",
         "chargeback": "0.5",
-        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EEA cards 2.5% + 20p. International cards 3.15% + 20p. Checked 15/11/2026 on stripe.com/gb/pricing.",
+        "note": "UK standard cards online. Premium UK cards 2.8% + 20p. EU cards 2.5% + 20p. Checked 29/12/2026 on stripe.com/gb/pricing.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -5658,7 +5658,7 @@
         "commission": "1.5",
         "fixedFee": "0.25",
         "chargeback": "0.5",
-        "note": "Standard EEA cards online. Checked 15/11/2026 on stripe.com.",
+        "note": "Standard EEA cards online. Checked 29/12/2026 on stripe.com/ie/pricing.",
         "country": "IE",
         "currency": "EUR",
         "status": "checked"
@@ -5746,7 +5746,7 @@
         "commission": "2.5",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person, credit cards. Debit cards 0.9%. Checked 15/11/2026 on sumup.com.",
+        "note": "In person, credit cards. Debit cards 0.9%. Checked 29/12/2026 on sumup.com/en-ca/payment-processing-pricing.",
         "country": "CA",
         "currency": "CAD",
         "status": "checked"
@@ -5757,7 +5757,7 @@
         "commission": "1.4",
         "fixedFee": "0",
         "chargeback": "0.5",
-        "note": "In person. Payment links 2.1%. Checked 15/11/2026 on sumup.com.",
+        "note": "In person. Payment links 2.1%. Checked 29/12/2026 on sumup.com/en-au/payment-processing-pricing.",
         "country": "AU",
         "currency": "AUD",
         "status": "checked"
@@ -5933,7 +5933,7 @@
         "commission": "2.9",
         "fixedFee": "0.30",
         "chargeback": "0.5",
-        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 15/11/2026 on shopify.com.",
+        "note": "Basic plan, online. In person 2.6% + $0.10. Checked 29/12/2026 on shopify.com/pricing.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6172,10 +6172,10 @@
       {
         "id": "fee-amazon-handmade-gb",
         "channel": "Amazon Handmade",
-        "commission": "12",
+        "commission": "12.24",
         "fixedFee": "0",
         "chargeback": "0",
-        "note": "Referral fee. Checked 15/11/2026 on services.amazon.co.uk/handmade.",
+        "note": "Referral fee. Checked 29/12/2026 on sell.amazon.co.uk/programmes/handmade.",
         "country": "GB",
         "currency": "GBP",
         "status": "checked"
@@ -6571,7 +6571,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 29/12/2026 on gumroad.com/help/article/66-gumroads-fees.",
         "country": "GB",
         "currency": "USD",
         "status": "checked"
@@ -6582,7 +6582,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 29/12/2026 on gumroad.com/help/article/66-gumroads-fees.",
         "country": "IE",
         "currency": "USD",
         "status": "checked"
@@ -6593,7 +6593,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. Checked 14/12/2026 on gumroad.com help 66.",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. Checked 29/12/2026 on gumroad.com/help/article/66-gumroads-fees.",
         "country": "US",
         "currency": "USD",
         "status": "checked"
@@ -6604,7 +6604,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 29/12/2026 on gumroad.com/help/article/66-gumroads-fees.",
         "country": "CA",
         "currency": "USD",
         "status": "checked"
@@ -6615,7 +6615,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 29/12/2026 on gumroad.com/help/article/66-gumroads-fees.",
         "country": "AU",
         "currency": "USD",
         "status": "checked"
@@ -6626,7 +6626,7 @@
         "commission": "10",
         "fixedFee": "0.50",
         "chargeback": "0",
-        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 14/12/2026 on gumroad.com help 66.",
+        "note": "10% + $0.50 a direct sale. Card processing 2.9% + $0.30 on top. Discover sales 30% in all. US dollar amounts are at HMRC's December 2026 rate. Checked 29/12/2026 on gumroad.com/help/article/66-gumroads-fees.",
         "country": "NZ",
         "currency": "USD",
         "status": "checked"

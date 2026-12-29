@@ -86,13 +86,13 @@ export function schemeNumbers(texts) {
     return found.filter((entry, index) => found.findIndex(other => other.number === entry.number && other.unit === entry.unit) === index);
 }
 
-/** A US state's amounts: each fee it files or pays, by name. */
+/** A US state's amounts: each fee it files or pays, by name; a fee the state's page gives as its parts ($35 filing + $35 agent), each part. */
 function stateAmounts(state) {
     const fees = [];
     for (const form of ["llc", "corporation"]) {
         const filings = state[form];
         for (const fee of [filings?.formation, filings?.report, filings?.publication?.fee, state.fixedTax?.[form]]) {
-            if (fee && Number(fee.amount) > 0) fees.push(Number(fee.amount));
+            if (fee && Number(fee.amount) > 0) fees.push(...(fee.parts ?? [fee.amount]).map(Number));
         }
     }
     return [...new Set(fees)].map(number => ({ number, unit: "" }));
@@ -113,7 +113,8 @@ export function sourceRows() {
     }
     for (const scheme of FUNDING_SCHEMES) {
         const source = SOURCES.get(scheme.source);
-        rows.push({ key: "funding|" + scheme.id, label: scheme.name, urls: [source.url], numbers: schemeNumbers([scheme.gives, ...scheme.rules.map(rule => rule.rule)]), checked: source.checked, kind: "funding" });
+        const urls = [source.url, ...(scheme.amountSource ? [SOURCES.get(scheme.amountSource).url] : [])];
+        rows.push({ key: "funding|" + scheme.id, label: scheme.name, urls, numbers: schemeNumbers([scheme.gives, ...scheme.rules.map(rule => rule.rule)]), checked: source.checked, kind: "funding" });
     }
     const pages = new Map();
     for (const country of ["GB", "IE", "US", "CA", "AU", "NZ"]) {
@@ -189,9 +190,13 @@ export async function readSources({ rows = sourceRows(), previous = {}, pages, t
             if (quote) quotes.push(quote);
             else absent.push(number + unit);
         }
+        // (A number on none of the pages read, while another of the row's pages could not be read, may be on that one: a person reads it.)
+        const unread = loaded.find(entry => entry.page.error);
         out.push(absent.length === 0
             ? { ...base, result: "found", quote: [...new Set(quotes)].join(" / "), fingerprint }
-            : { ...base, result: "missing", reason: "the page no longer shows " + absent.join(", "), fingerprint });
+            : unread
+                ? { ...base, url: unread.url, result: "person", now: true, reason: "the pages read show no " + absent.join(", ") + ", and this one could not be read (" + unread.page.error.replace(/^the site /, "") + ")" }
+                : { ...base, result: "missing", reason: "the page no longer shows " + absent.join(", "), fingerprint });
     }
     return out;
 }
@@ -201,7 +206,7 @@ export function issueOf(rows, readings, previous, day) {
     const byKey = new Map(rows.map(row => [row.key, row]));
     const lines = [];
     const changed = readings.filter(reading => reading.result === "missing");
-    const waiting = readings.filter(reading => reading.result === "person" && dueOf(byKey.get(reading.key), previous[reading.key]) <= day);
+    const waiting = readings.filter(reading => reading.result === "person" && (reading.now || dueOf(byKey.get(reading.key), previous[reading.key]) <= day));
     if (changed.length) {
         lines.push("**" + changed.length + " source" + (changed.length === 1 ? " shows" : "s show") + " something new** (read on " + day + ", Research 1 s2.1b). Read each page, update the figure and its checked day, and merge:", "");
         lines.push("| Source | Last checked | What the check found | Page |", "|---|---|---|---|");

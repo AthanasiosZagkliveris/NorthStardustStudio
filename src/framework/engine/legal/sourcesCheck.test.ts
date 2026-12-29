@@ -80,6 +80,28 @@ describe("the sources checked again each night", () => {
         expect(issueOf([row], readings, {}, "2027-03-22")).toContain("| Fiverr fees, GB | 2027-03-22 |");
     });
 
+    it("reads a fee the state's page gives as its parts, Florida's $35 filing and $35 agent, and Hawaii's $50 and $1 archives fee", () => {
+        const rows: Row[] = sourceRows();
+        const florida = rows.find(row => row.key === "us-state|FL")?.numbers.map(entry => entry.number) ?? [];
+        expect(florida).toContain(35);
+        expect(florida).not.toContain(70);
+        expect(rows.find(row => row.key === "us-state|HI")?.numbers.map(entry => entry.number)).toEqual(expect.arrayContaining([50, 1, 15]));
+    });
+
+    it("leaves a Savannah florist's Georgia fee to a person at once when one of the state's pages could not be read", async () => {
+        const fees = "https://sos.ga.gov/fees.pdf";
+        const portal = "https://georgia.gov/register-llc";
+        const row: Row = { key: "us-state|GA", label: "Georgia state fees", urls: [portal, fees], numbers: [{ number: 100, unit: "" }, { number: 60, unit: "" }], checked: "2026-11-19", kind: "us-state" };
+        const readings: Reading[] = await readSources({ rows: [row], texts: { [portal]: "Pay the $100 filing fee" } });
+        expect(readings[0]).toMatchObject({ result: "person", url: fees, reason: "the pages read show no 60, and this one could not be read (answered 403)" });
+        expect(issueOf([row], readings, {}, "2026-12-29")).toContain("| Georgia state fees | 2027-11-19 |");
+    });
+
+    it("reads Futurpreneur's $75,000 on its Startup Program page beside its eligibility page", () => {
+        const row = sourceRows().find((entry: Row) => entry.key === "funding|ca-futurpreneur");
+        expect(row?.urls.map(page)).toEqual(["futurpreneur.ca/eligibility/", "futurpreneur.ca/offering/core-startup/"]);
+    });
+
     it("keeps an entry for every reading in the evidence, a page address with each", () => {
         const evidence: Record<string, { url: string }> = JSON.parse(readFileSync(new URL("../../../../tools/scripts/figures/sources-evidence.json", import.meta.url), "utf8"));
         for (const [key, entry] of Object.entries(evidence)) {

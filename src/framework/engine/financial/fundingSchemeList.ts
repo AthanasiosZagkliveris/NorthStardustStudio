@@ -31,6 +31,8 @@ interface FundingScheme {
     gives: string;
     rules: SchemeRule[];
     source: SourceId;
+    /** The scheme's own page that gives its amount, where the eligibility page gives the rules alone. */
+    amountSource?: SourceId;
 }
 
 /** A company that issues shares: what SEIS and EIS invest in. */
@@ -98,6 +100,7 @@ export const FUNDING_SCHEMES: readonly FundingScheme[] = [
     {
         id: "ca-futurpreneur", country: "CA", name: "Futurpreneur", gives: "Loan up to $75,000 with a mentor",
         source: "futurpreneurEligibility",
+        amountSource: "futurpreneurStartup",
         rules: [
             { met: facts => facts.tradingMonths <= 24, rule: "Not open yet, or open full time for 24 months or less.", change: "Only for a business open 24 months or less" },
             check("Each founder is 18 to 39, a Canadian citizen or permanent resident living in Canada.", "Each founder 18 to 39, living in Canada"),

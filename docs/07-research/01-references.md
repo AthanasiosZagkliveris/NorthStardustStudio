@@ -71,6 +71,8 @@ Asked by the owner on 2026-12-28 (11:24 UTC+2, "C - Go on": "check fees and fund
 
 - A figure a page no longer shows, or a page that has changed, goes to the issue **Sources due for review** at once.
 - A row due that a machine cannot read goes there once it is due. That covers a site that refuses a machine and a fee row whose source names no page address.
+- A figure on none of the pages read, while another of the row's pages could not be read, goes there at once for a person, with the page that could not be read. The figure may be on that page.
+- A US state fee the state's page lists as its parts, and not as their sum, is read as its parts (`parts` in `UsStates.ts`): Florida's corporation $70 is $35 filing and $35 registered agent.
 - A row found as held moves its evidence on (`tools/scripts/figures/sources-evidence.json`): the page, the time, the lines that show each figure and the page's fingerprint.
 - When a row that was due is found as held, the night opens a pull request with the evidence alone. It merges by itself once its checks pass.
 - A changed figure always waits for a person. A person who reads a changed page sets the source's checked day, and the check takes the page as it is from then on.

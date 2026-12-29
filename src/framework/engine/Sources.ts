@@ -162,7 +162,7 @@ const ACCEPTED_DOMAINS = [
     "toronto.ca",         // City of Toronto, the city government (its backflow by-law; legal/MachineInstallation.ts)
     "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
     "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
-    "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
+    "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility and Startup Program pages only (funding you can apply for; Questions 20 s27)
     "epub.uni-regensburg.de",    // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
     "digitalcollection.zhaw.ch"  // the Zurich University of Applied Sciences' own repository (Zumstein, Oswald and Brauer, 2022)
 ];
@@ -1583,7 +1583,16 @@ export const SOURCES = {
         title: "Eligibility",
         publisher: "Futurpreneur Canada",
         url: "https://futurpreneur.ca/eligibility/",
-        checked: "2026-12-15"
+        checked: "2026-12-29"
+    },
+
+    futurpreneurStartup: {
+        authors: ["Futurpreneur Canada"],
+        year: "n.d.",
+        title: "Startup Program",
+        publisher: "Futurpreneur Canada",
+        url: "https://futurpreneur.ca/offering/core-startup/",
+        checked: "2026-12-29"
     },
 
     /* THE WORKS THE "Based on:" LINES OF THE "i" CITE, each as its Harvard in-text citation (owner, 2026-12-15: "References always follow Harvard's style. In the
