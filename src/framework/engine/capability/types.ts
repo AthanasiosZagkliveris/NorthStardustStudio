@@ -54,7 +54,11 @@ export const BUSINESS_EXTRAS = {
     "customs-duty": { label: "Customs duty", kind: "percent", frequency: "percent-cost" },
     "clearance-handling": { label: "Clearance & handling", kind: "money", frequency: "per-project" },
     "other-duties": { label: "Other duties", kind: "percent", frequency: "percent-cost" },
-    "sending-to-customers": { label: "Sending to customers", kind: "money", frequency: "per-unit" }
+    "sending-to-customers": { label: "Sending to customers", kind: "money", frequency: "per-unit" },
+    // (A SUPPLIER'S DELIVERY CHARGE (S2, owner's pick 2026-12-29 00:26 UTC+2): charged on each order the stock line places with it, unless the order's value
+    // reaches its Free over. Neither is a cost line of its own: materialOrders reads both.)
+    "delivery-charge": { label: "Delivery charge", kind: "money", frequency: "per-unit" },
+    "free-over": { label: "Free over", kind: "money", frequency: "one-time" }
 } as const;
 
 export type BusinessExtraKey = keyof typeof BUSINESS_EXTRAS;

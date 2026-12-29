@@ -2017,12 +2017,14 @@ export async function taskbookPlannerRows(page, ctx) {
     return found.map(item => ({ page: where, ...item }));
 }
 
-const TIME_GRID = "a Taskbook time grid: its side the XS step, its days sharing the card (no sideways scroll), its hours at a size of the Size picker (Fit: the box it is seen in), each block inside its day, its legend inside the card, one day on a phone";
+const TIME_GRID = "a Taskbook time grid: its side the XS step, its days sharing the card (no sideways scroll), its hours at a size of the Size picker (Fit: the box it is seen in), each block inside its day, no block's words clipped, its legend inside the card, one day on a phone";
 
 /**
  * The Taskbook Plan's time grid (Layout rules s4, "The time grid"; the organisation planner, section 8, 2026-12-19): the first section the example holds opened,
  * its grid's side is the XS step (80px), its days share the card's width (nothing to scroll sideways), its hours fit the box it scrolls in (owner, 2026-12-20:
- * "the time grid should fit properly in the screen, without the need of scrolling it"), every block inside its day, and a phone shows one day at a time.
+ * "the time grid should fit properly in the screen, without the need of scrolling it"), every block inside its day, no block's words clipped (its initials and Hrs
+ * wrap or are left out, its name keeps its ellipsis; 2026-12-28, "MC 04:30 H" cut where two people's lanes stand side by side), and a phone shows one day at a time.
+ * Weekly is opened first where the example has it: its seven days are the narrowest lanes.
  */
 export async function taskbookTimeGrid(page, ctx) {
     const where = "Workbook › Taskbook › Plan › grid";
@@ -2035,7 +2037,7 @@ export async function taskbookTimeGrid(page, ctx) {
     });
     await page.waitForTimeout(1200);
     let opened = false;
-    for (const name of ["Daily", "Weekly", "Monthly", "Quarterly", "Annually"]) {
+    for (const name of ["Weekly", "Daily", "Monthly", "Quarterly", "Annually"]) {
         const head = page.getByRole("button", { name: "Maximise " + name, exact: true });
         if (!(await head.count())) continue;
         opened = await head.first().click({ timeout: 3000 }).then(() => page.waitForTimeout(500)).then(() => true, () => false);
@@ -2092,6 +2094,16 @@ export async function taskbookTimeGrid(page, ctx) {
                 const rect = block.getBoundingClientRect();
                 if (rect.left < own.left - 1 || rect.right > own.right + 1) {
                     out.push({ rule, detail: (block.getAttribute("aria-label") || "a block") + ": " + Math.round(rect.left) + " to " + Math.round(rect.right) + ", its day " + Math.round(own.left) + " to " + Math.round(own.right) });
+                }
+                // (Its shown words: the initials and Hrs never wider than the block nor past its foot; the name, cut by its ellipsis, never past its foot.)
+                const inner = rect.top + block.clientTop + block.clientHeight;
+                for (const line of block.querySelectorAll(".time-grid-block-name, .time-grid-block-meta")) {
+                    if (getComputedStyle(line).display === "none") continue;
+                    const box = line.getBoundingClientRect();
+                    const wide = line.classList.contains("time-grid-block-meta") && line.scrollWidth > line.clientWidth + 1;
+                    if (wide || box.bottom > inner + 1) {
+                        out.push({ rule, detail: (block.getAttribute("aria-label") || "a block") + ": \"" + line.textContent + "\" is clipped (" + (wide ? line.scrollWidth + "px in " + line.clientWidth + "px" : "ends " + Math.round(box.bottom - inner) + "px past the block") + ")" });
+                    }
                 }
             }
         }

@@ -47,7 +47,7 @@ describe("where an extra is offered", () => {
 
     it("a producer has its duties; a landlord or lessor those of what is connected to it", () => {
         const none = { space: false, workshop: false, vehicle: false };
-        expect(partnerExtraKeys("producers-wholesalers", none)).toEqual(["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers"]);
+        expect(partnerExtraKeys("producers-wholesalers", none)).toEqual(["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers", "delivery-charge", "free-over"]);
         expect(partnerExtraKeys("property-vehicles-facilities", none)).toEqual([]);
         expect(partnerExtraKeys("property-vehicles-facilities", { ...none, space: true })).toEqual(["deposit", "service-charge", "property-tax"]);
         expect(partnerExtraKeys("landlords-leasing-warehouses", { space: true, workshop: true, vehicle: true })).toEqual(["deposit", "service-charge", "property-tax", "handling-pallet", "road-tax"]);
@@ -213,7 +213,7 @@ describe("the extras on the cards", () => {
         const value = base();
         render(<Harness initial={{ ...value, offering: { ...value.offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", { cost: cost("", "") })] } }} />);
         openTile("Partners & Suppliers", "Suppliers", "Wool Mill");
-        expect(labelsOf()).toEqual(["Minimum order", "Customs duty", "Clearance & handling", "Other duties"]);
+        expect(labelsOf()).toEqual(["Minimum order", "Customs duty", "Clearance & handling", "Other duties", "Delivery charge", "Free over"]);
         cleanup();
         render(<Harness initial={{ ...value, resources: { hr: [{ id: "admin-team", name: "", slots: [card("Bookkeeper", { status: "costs" })] }] } }} />);
         openTile("Human Resources");
