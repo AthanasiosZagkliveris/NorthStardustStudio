@@ -5257,7 +5257,7 @@
                 "year": "2027"
               },
               "end": {
-                "month": "12",
+                "month": "07",
                 "year": "2029"
               }
             },
@@ -5357,7 +5357,7 @@
                           "id": "metric-qf7mrev3",
                           "name": "Monthly revenue",
                           "baseline": "0",
-                          "target": "14250",
+                          "target": "12330",
                           "frequency": "Monthly",
                           "unit": "Currency",
                           "currency": "",
@@ -5438,7 +5438,7 @@
                           "year": "2027"
                         },
                         "end": {
-                          "month": "12",
+                          "month": "07",
                           "year": "2029"
                         }
                       },
@@ -5513,7 +5513,7 @@
                           "year": "2028"
                         },
                         "end": {
-                          "month": "12",
+                          "month": "07",
                           "year": "2029"
                         }
                       },
