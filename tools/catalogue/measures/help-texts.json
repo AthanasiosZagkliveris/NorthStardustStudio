@@ -1668,6 +1668,33 @@
    ]
   },
   {
+   "label": "SBA Microloan rules",
+   "place": "floating card",
+   "text": "The rules the scheme sets for every loan, held against this card's Loan Terms.\nWho may borrow is in Funding You Can Apply For.\nSource: (U.S. Small Business Administration, n.d.)",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The rules the scheme sets for every loan, held against this card's Loan Terms.",
+      "Who may borrow is in Funding You Can Apply For."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Source: (U.S. Small Business Administration, n.d.)"
+     ]
+    }
+   ],
+   "lines": 12,
+   "points": 3,
+   "w": 360,
+   "chars": 177,
+   "scenes": [
+    "Business System / Financials / tile financial-funding / card 1"
+   ]
+  },
+  {
    "label": "Lives",
    "place": "floating card",
    "text": "Who you live with. With a partner, the household's costs are shared and your half counts. With parents, family or in a shared home, type only your own share.",
