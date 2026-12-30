@@ -235,13 +235,13 @@
    "label": "Purpose",
    "placeholder": "What it supports",
    "w": 424,
-   "h": 125,
+   "h": 98,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 4,
-   "chars": 164,
+   "filledLines": 3,
+   "chars": 111,
    "where": "floating card",
    "scenes": [
     "Business System / Financials / tile Funding / card 1"
@@ -254,13 +254,13 @@
    "label": "Conditions",
    "placeholder": "",
    "w": 424,
-   "h": 179,
+   "h": 98,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 6,
-   "chars": 236,
+   "filledLines": 3,
+   "chars": 127,
    "where": "floating card",
    "scenes": [
     "Business System / Financials / tile Funding / card 1"

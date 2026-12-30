@@ -37,8 +37,8 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Brand System / main / tile Imprint | tile dialog | text area | First impression | Lasting impression | `interview-input` | 18, 614 x 152 | 2 | 5 | 264 |
 | Brand System / main / tile Typography &Text HierarchyManr / card 1 | floating card | text area | Notes | Primary usage | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 76 |
 | Brand System / main / tile Typography &Text HierarchyManr / card 2 | floating card | text area | Notes | Secondary usage | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 108 |
-| Business System / Financials / tile Funding / card 1 | floating card | text area | Purpose | SBA Microloan purpose | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 164 |
-| Business System / Financials / tile Funding / card 1 | floating card | text area | Conditions | SBA Microloan conditions | `interview-input.business-foundation-note` | 18, 424 x 179 | 2 | 6 | 236 |
+| Business System / Financials / tile Funding / card 1 | floating card | text area | Purpose | SBA Microloan purpose | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 111 |
+| Business System / Financials / tile Funding / card 1 | floating card | text area | Conditions | SBA Microloan conditions | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 127 |
 | Business System / Financials / tile Revenue Streams / card 1 | floating card | text area | Assumptions | Revenue Stream 1 assumptions | `interview-input.business-foundation-note` | 18, 424 x 152 | 2 | 5 | 216 |
 | Business System / Financials / tile Revenue Streams / card 2 | floating card | text area | Assumptions | Revenue Stream 2 assumptions | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 173 |
 | Business System / Foundation & Engagement / tile Channels &Journey / card 1 | floating card | text area | Notes | Subchannel 1 notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 38 |

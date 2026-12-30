@@ -1,0 +1,1 @@
+| 2026-12-30 | **Nightly issue 844 fixed.** The run's patch applied as printed (AI 3, the nightly Interface documents): Interface 1 and 8 follow PR 822: the loan card shows its scheme's rules, with one more help text, and its Purpose and Conditions texts are shorter. Issue 842 is gathered in a pull request of its own (docs/standard.md, section 3). |
