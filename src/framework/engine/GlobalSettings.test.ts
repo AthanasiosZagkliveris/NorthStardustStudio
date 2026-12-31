@@ -37,6 +37,8 @@ describe("the starting values", () => {
             ["Upwork", "15", "0", "0"],
             // (Checked 2026-12-22, the Offering cards plan: the booking sites and digital platforms that publish their share.)
             ["ClassBento", "20", "0", "0"],
+            // (Checked 2026-12-31, the owner's "Of course you should fix it": a booking through the founder's own ClassBento link.)
+            ["ClassBento Booking System", "3.9", "0.25", "0"],
             ["Airtasker", "20", "0", "0"],
             ["Bandcamp", "15", "0", "0"],
             ["Leanpub", "20", "0", "0"],
@@ -88,7 +90,7 @@ describe("the starting values", () => {
 describe("reading what was saved", () => {
 
     it("keeps exactly what was saved: a cleared figure stays cleared, a removed channel stays removed", () => {
-        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 7, usefulLife: {} });
+        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 8, usefulLife: {} });
         expect(settings.targetReserveMonths).toBe("");
         expect(settings.channelFees).toEqual([]);
         expect(settings.usefulLife).toEqual({});
@@ -96,15 +98,21 @@ describe("reading what was saved", () => {
 
     it("adds the app stores' rows once to a table of version 5, a removed row of another channel staying removed (2026-12-22)", () => {
         const settings = asGlobalSettings({ channelFees: [], channelFeeDataVersion: 5 });
-        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["Apple App Store", "Google Play", ...K1_NAMES]);
-        expect(settings.channelFees).toHaveLength(12 + 6 * K1_NAMES.length);
+        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["ClassBento Booking System", "Apple App Store", "Google Play", ...K1_NAMES]);
+        expect(settings.channelFees).toHaveLength(18 + 6 * K1_NAMES.length);
     });
 
     it("adds the new marketplaces' rows once to a table of version 6, one row for each country (K1, 2026-12-23)", () => {
         const settings = asGlobalSettings({ channelFees: [], channelFeeDataVersion: 6 });
-        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(K1_NAMES);
-        expect(settings.channelFees).toHaveLength(6 * K1_NAMES.length);
-        expect(settings.channelFeeDataVersion).toBe(7);
+        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["ClassBento Booking System", ...K1_NAMES]);
+        expect(settings.channelFees).toHaveLength(6 + 6 * K1_NAMES.length);
+        expect(settings.channelFeeDataVersion).toBe(8);
+    });
+
+    it("adds ClassBento's booking system once to a table of version 7, so a booking through the founder's own link takes its own rate (owner, 2026-12-31)", () => {
+        const settings = asGlobalSettings({ channelFees: [], channelFeeDataVersion: 7 });
+        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["ClassBento Booking System"]);
+        expect(settings.channelFees.filter(row => row.status === "checked").map(row => [row.country, row.commission, row.fixedFee, row.currency])).toEqual([["GB", "3.9", "0.25", "GBP"], ["US", "3.9", "0.30", "USD"], ["AU", "3.9", "0.30", "AUD"]]);
     });
 
     it("cleans a figure to digits and one point", () => {
