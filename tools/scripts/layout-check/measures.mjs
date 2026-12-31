@@ -3275,6 +3275,23 @@ export function measureRangeCellsAligned() {
         if (Math.abs(from.top - to.top) < 2 && Math.abs(from.width - to.width) > 1) {
             found.push({ rule: "a price's From cell starts where the Type list does, From and To one width", detail: "on one row, From " + Math.round(from.width) + "px, To " + Math.round(to.width) + "px" });
         }
+        // (Its Per, Unit Name and How Often under it: each cell beside its label, starting where From's does (Design 2 s11; 2026-12-31, they stood as labels over
+        // cells on a laptop).)
+        const per = range.parentElement?.querySelector(":scope > .business-demand-per");
+        for (const field of per ? [...per.querySelectorAll(":scope > .business-field-inline")].filter(shown) : []) {
+            const label = field.querySelector(":scope > .field-label");
+            const cell = [...field.children].find(child => child !== label && shown(child));
+            if (!label || !cell) {
+                continue;
+            }
+            const l = label.getBoundingClientRect(), c = cell.getBoundingClientRect();
+            const name = (label.textContent ?? "").trim();
+            if (c.top >= l.bottom - 1) {
+                found.push({ rule: "a price's From cell starts where the Type list does, From and To one width", detail: name + " stands over its cell, not beside it" });
+            } else if (Math.abs(c.left - from.left) > 1) {
+                found.push({ rule: "a price's From cell starts where the Type list does, From and To one width", detail: name + " cell " + Math.round(c.left - from.left) + "px from From's" });
+            }
+        }
     }
     return found;
 }
