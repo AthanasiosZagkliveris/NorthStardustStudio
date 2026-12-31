@@ -331,6 +331,18 @@ function weekNumber(date: string): number {
 }
 
 /**
+ * THE DATES A SESSION OFFERING'S SESSIONS RUN BETWEEN (a reported fault, 2026-12-31: Lumen's free opening workshop on 5 April 2025 stood beside a paid session
+ * on the same Saturday, though its Deliver card starts on 12 April): from `from` to `to`, held inside the Offering's routine Deliver card's Start and End
+ * dates where it has them. Null where nothing is left.
+ */
+export function sessionWindow(offeringId: string, activities: readonly { offeringActivity?: string; timing?: string; startDate?: string; endDate?: string }[], from: string, to: string): { from: string; to: string } | null {
+    const card = activities.find(activity => activity.offeringActivity === "deliver:" + offeringId && activity.timing === "routine");
+    const start = card?.startDate && /^\d{4}-\d{2}-\d{2}$/.test(card.startDate) && card.startDate > from ? card.startDate : from;
+    const end = card?.endDate && /^\d{4}-\d{2}-\d{2}$/.test(card.endDate) && card.endDate < to ? card.endDate : to;
+    return start <= end ? { from: start, to: end } : null;
+}
+
+/**
  * A session Offering's days (Workshops each Saturday): one session a week on its day from `from` to `to`, starting at the day's opening. Each person takes
  * their own hours of the Delivery card; by turn, one person a week takes them all, in the card's order. A closed holiday skips the session; leave skips that
  * person's hours.

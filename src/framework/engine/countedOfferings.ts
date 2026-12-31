@@ -6,7 +6,7 @@
     - countedFoundation: the Business System's Foundation with the switched-off Offerings left out of their Segments (the Foundation's own page reads it as saved).
     - countedAnswer: any other answer read as if those Offerings were not there. The fields are found by their NAME wherever they stand, as offeringRemoval.ts
       finds them: a list of Offering ids (`offeringIds`, `offerings`) loses them, a split (`offeringShares`) loses their shares, a row kept for an Offering
-      (`offeringId`) and a figure kept under an Offering's id (its demand) go. Following each Offering's chain of links (owner, 2026-12-27 04:15 UTC+2: "Follow how
+      (`offeringId`, or a Taskbook change to its session by `activityId`) and a figure kept under an Offering's id (its demand) go. Following each Offering's chain of links (owner, 2026-12-27 04:15 UTC+2: "Follow how
       each offering card is linked to other, gather them"): a card that served Offerings and serves none once they are left out is left out too -- a resource only
       the Offering uses, the activities its Status made, the cards the Offering made (they carry its id); a card shared with a counted Offering stays.
     - withSwitchedOffKept: THE SAVE GUARD. A page edits the answer it read without the switched-off Offerings; before it is saved, everything they held is put back
@@ -87,7 +87,8 @@ function leftOut(node: unknown, off: ReadonlySet<string>): boolean {
         return false;
     }
     const value = node as Record<string, unknown>;
-    return (typeof value.offeringId === "string" && off.has(value.offeringId)) || servesOnlyThese(value, off);
+    // (A Taskbook change to a switched-off Offering's session names it by `activityId`: changedSessions in taskbookPlan.ts.)
+    return (typeof value.offeringId === "string" && off.has(value.offeringId)) || (typeof value.activityId === "string" && off.has(value.activityId)) || servesOnlyThese(value, off);
 }
 
 function counted(node: Json, off: ReadonlySet<string>): Json {

@@ -15,16 +15,16 @@ function foundationOf(text: string) {
 const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
 
 describe("the opening stock at cost (the opening stock plan, C3)", () => {
-    test("Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,496.93 of materials and £832.70 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell", () => {
+    test("Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,496.93 of materials and £765.85 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
         expect(sum(inventory.purchased)).toBe(3496.93);
-        expect(sum(inventory.absorbed)).toBe(832.7);
-        expect(sum(inventory.released)).toBe(4329.63);
+        expect(sum(inventory.absorbed)).toBe(765.85);
+        expect(sum(inventory.released)).toBe(4262.78);
         // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, the 65 cones of yarn bought on 1 and 18 March, and the workshop yarn, frames and tea bought on 26 March; each month rounded to the penny.)
         expect(sum(inventory.covered)).toBe(3496.93);
         // (Moved on the opening month, April 2025.)
-        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(832.7);
+        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(765.85);
     });
     test("Lumen's studio deposit is an asset returned later, apart from the launch budget", () => {
         const f = foundationOf(lumenText);

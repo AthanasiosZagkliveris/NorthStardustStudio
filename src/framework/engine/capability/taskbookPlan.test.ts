@@ -5,7 +5,7 @@ import type { PlacingContext } from "./activityPlacement.ts";
 import { newOpeningHours } from "./openingHours.ts";
 import { breakRuleOf, leastBreak } from "../legal/BreakRules.ts";
 import { breakLimitsOf, newBreaks } from "./taskbookBreaks.ts";
-import { keyDayDate, lowerSlot, planPerson, slotsOf, withUnitLane, type PersonPlanInput, type PlacementSlot, type TaskbookChange } from "./taskbookPlan.ts";
+import { changedSessions, keyDayDate, lowerSlot, planPerson, slotsOf, withUnitLane, type PersonPlanInput, type PlacementSlot, type TaskbookChange } from "./taskbookPlan.ts";
 import type { BusinessActivityValue } from "./types.ts";
 
 /* THE ORGANISATION PLANNER (the Taskbook Plan v4): defaults by section, slots and Times, the time taken not taken twice, closing time, leave and holidays,
@@ -145,4 +145,16 @@ describe("the organisation planner", () => {
         expect(blocks.map(block => [block.activityId, block.start, block.end, !!block.clash, block.notPlaced ?? 0].join(" "))).toEqual(["shades 20:00 23:59 false 0", "shades   false 2", "vases   true 2"]);
     });
 
+
+    it("changes one person's session on one date from Events & one-time: \"0\" takes them off it, other Hrs replace theirs (owner, 2026-12-31)", () => {
+        const days = [
+            { date: "2027-03-06", activityId: "w", personId: "maya", hours: 5, start: "10:00", end: "15:00" },
+            { date: "2027-03-06", activityId: "w", personId: "oliver", hours: 5, start: "10:00", end: "15:00" },
+            { date: "2027-03-13", activityId: "w", personId: "oliver", hours: 5, start: "10:00", end: "15:00" }
+        ];
+        const change = (id: string, date: string, hours: string): TaskbookChange => ({ id, section: "events", activityId: "w", personId: "oliver", date, hours, start: "", basis: 5 });
+        expect(changedSessions(days, [change("off", "2027-03-06", "0"), change("short", "2027-03-13", "2")]).map(day => [day.date, day.personId, day.hours, day.end, day.removed ?? false])).toEqual([
+            ["2027-03-06", "maya", 5, "15:00", false], ["2027-03-06", "oliver", 0, "", true], ["2027-03-13", "oliver", 2, "12:00", false]
+        ]);
+    });
 });

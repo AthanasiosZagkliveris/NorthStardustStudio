@@ -17,10 +17,10 @@ import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
 import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
 import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
 import { workPlaceOf } from "../framework/engine/legal/PlaceOfWork.ts";
-import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
+import { addDays, dayHours, leaveDays, minutes, placeSessions, sessionWindow, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
 import { breakRuleOf, type BreakRule } from "../framework/engine/legal/BreakRules.ts";
 import { breakTaken, type TaskbookBreaksValue } from "../framework/engine/capability/taskbookBreaks.ts";
-import { planPerson, sectionBefore, sectionOf, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange, type TaskbookSectionId } from "../framework/engine/capability/taskbookPlan.ts";
+import { changedSessions, planPerson, sectionBefore, sectionOf, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange, type TaskbookSectionId } from "../framework/engine/capability/taskbookPlan.ts";
 import { PRODUCTION_UNIT_GROUPS, productionLanes } from "../framework/engine/capability/production.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
@@ -334,13 +334,15 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     const sessionsFrom = !typical && opening && opening > from ? opening : from;
     for (const offering of sessionOfferings(session, capability)) {
         const placement = capability.sessions?.[offering.id];
-        if (placement) {
-            sessions.push(...placeSessions(offering.id, placement, offering.hours, sessionsFrom, to, context, away).map(day => ({ ...day, section: "weekly" as const, slotId: "session", name: offering.name, kind: "session" as const })));
+        // (Inside the Deliver card's Start and End dates too: sessionWindow.)
+        const runs = typical ? { from: sessionsFrom, to } : sessionWindow(offering.id, capability.offering.activities, sessionsFrom, to);
+        if (placement && runs) {
+            sessions.push(...changedSessions(placeSessions(offering.id, placement, offering.hours, runs.from, runs.to, context, away), changes).map(day => ({ ...day, section: "weekly" as const, slotId: "session", name: offering.name, kind: "session" as const })));
         }
     }
     out.push(...sessions);
     const busy = new Map<string, Map<string, { start: string; end: string }[]>>();
-    for (const day of sessions.filter(entry => !entry.skipped)) {
+    for (const day of sessions.filter(entry => !entry.skipped && !entry.removed)) {
         const person = busy.get(day.personId) ?? new Map<string, { start: string; end: string }[]>();
         person.set(day.date, [...(person.get(day.date) ?? []), { start: day.start, end: day.end }]);
         busy.set(day.personId, person);

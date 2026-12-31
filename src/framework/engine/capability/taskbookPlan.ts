@@ -89,6 +89,24 @@ export interface TaskbookChange {
     basis: number;
 }
 
+/**
+ * A SESSION CHANGED ON ONE DATE (owner, 2026-12-31: both Lumen founders work the Saturday workshop, Maya usually teaching): a change in Events & one-time
+ * made to a session Offering's day replaces that person's session hours that date, as a later section's change replaces any work of an earlier one ("0"
+ * takes them off it: kept, marked removed, so the row can show it). On Lumen's Handmade Chelsea Saturday Maya teaches and Oliver runs the stand.
+ */
+export function changedSessions<T extends { date: string; activityId: string; personId: string; hours: number; start: string; end: string }>(days: readonly T[], changes: readonly TaskbookChange[]): (T & { removed?: boolean; changeId?: string })[] {
+    return days.map(day => {
+        const change = changes.find(entry => entry.section === "events" && entry.activityId === day.activityId && entry.personId === day.personId && entry.date === day.date);
+        if (!change) {
+            return day;
+        }
+        const hours = number(change.hours);
+        return hours > 0
+            ? { ...day, hours, start: change.start || day.start, end: day.start || change.start ? clock(minutes(change.start || day.start) + hours * 60) : "", changeId: change.id }
+            : { ...day, hours: 0, start: "", end: "", removed: true, changeId: change.id };
+    });
+}
+
 function number(text: string | undefined): number {
     const value = Number.parseFloat(text ?? "");
     return Number.isFinite(value) && value > 0 ? value : 0;

@@ -2060,7 +2060,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, the founders taking turns: on the Handmade Chelsea Saturday one teaches while the other runs the stand, and the Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and two cover a session's costs. The founders aim to fill all 8."
+                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, with both founders there for its 5 hours: Maya usually teaches, and Oliver films it for social media, serves the studio's shop and helps. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and four cover a session's costs. The founders aim to fill all 8."
               }
             },
             "channelResources": [
@@ -5281,7 +5281,7 @@
                   "id": "activity-lm-fair-2027",
                   "category": "marketing",
                   "name": "Run the Handmade Chelsea stand",
-                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and Oliver the Friday, each going by Tube. On the Saturday the founder whose turn it is teaches the workshop at the studio and the other runs the stand. The one who taught then clears the stand from 18:00, brings everything back by taxi and unpacks it (Handmade in Britain, 2024).",
+                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and Oliver the Friday, each going by Tube. On the Saturday Maya teaches the workshop at the studio and Oliver runs the stand. Maya then clears the stand from 18:00, brings everything back by taxi and unpacks it (Handmade in Britain, 2024).",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -5318,8 +5318,8 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "19",
-                    "founder-3aux8uyh": "15"
+                    "founder-z2jgpf8v": "22.5",
+                    "founder-3aux8uyh": "11.5"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
@@ -5341,10 +5341,10 @@
                           "month": "11"
                         },
                         {
-                          "id": "slot-lm-fair-clear",
-                          "hours": "4",
+                          "id": "slot-lm-fair-sat",
+                          "hours": "7.5",
                           "times": "1",
-                          "start": "17:30",
+                          "start": "10:30",
                           "on": "2-sat",
                           "month": "11"
                         }
@@ -5361,10 +5361,10 @@
                           "month": "11"
                         },
                         {
-                          "id": "slot-lm-fair-sat",
-                          "hours": "7.5",
+                          "id": "slot-lm-fair-clear",
+                          "hours": "4",
                           "times": "1",
-                          "start": "10:30",
+                          "start": "17:30",
                           "on": "2-sat",
                           "month": "11"
                         }
@@ -5452,7 +5452,7 @@
                   "id": "activity-lm-deliver",
                   "category": "production",
                   "name": "Deliver the session: Needle Weaving Workshops",
-                  "description": "Set out the frame looms, the yarn and the needles, teach the class with a break for tea and cake, then clear away and restock the kits.",
+                  "description": "Both founders work the 5 hours. Maya usually teaches: she sets out the frame looms, the yarn and the needles, teaches the class with a break for tea and cake, then clears away and restocks the kits. Oliver films and photographs the class and posts it on social media, serves the customers who buy throws in the studio, and helps where needed.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -5472,8 +5472,8 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-3aux8uyh": "2.5",
-                    "founder-z2jgpf8v": "2.5"
+                    "founder-3aux8uyh": "5",
+                    "founder-z2jgpf8v": "5"
                   },
                   "offeringActivity": "deliver:offering-8e935f0e"
                 },
@@ -5747,13 +5747,13 @@
               },
               "offering-8e935f0e": {
                 "hours": {
-                  "founder-3aux8uyh": "2.5",
-                  "founder-z2jgpf8v": "2.5"
+                  "founder-3aux8uyh": "5",
+                  "founder-z2jgpf8v": "5"
                 },
                 "duration": "1",
                 "constraints": "",
                 "perSession": "8",
-                "sessionLeast": "2",
+                "sessionLeast": "4",
                 "sessionHours": "4",
                 "needs": {
                   "resource-lm-frame": "1",
@@ -5767,9 +5767,9 @@
                 ],
                 "supplierId": "",
                 "holdUpsOther": [
-                  "One Saturday workshop a week: 4 hours of teaching and an hour of preparation, run by Maya or Oliver, who swap each week."
+                  "One Saturday workshop a week, 10:00 to 15:00, both founders for the 5 hours: Maya usually teaches the 4-hour class and sets it up in the hour around it. Oliver films and photographs it for social media, serves the customers who buy throws in the studio, and helps the class where needed."
                 ],
-                "effort": "5",
+                "effort": "10",
                 "deliverers": [],
                 "mode": "",
                 "period": ""
@@ -5871,7 +5871,7 @@
             "sessions": {
               "offering-8e935f0e": {
                 "day": "sat",
-                "byTurn": true
+                "byTurn": false
               }
             },
             "taskbookChanges": [
@@ -5922,7 +5922,7 @@
                 "id": "change-lm-fair-2025-sat",
                 "section": "events",
                 "activityId": "activity-lm-fair-2027",
-                "personId": "founder-3aux8uyh",
+                "personId": "founder-z2jgpf8v",
                 "hours": "",
                 "start": "",
                 "basis": 7.5,
@@ -5933,12 +5933,42 @@
                 "id": "change-lm-fair-2025-clear",
                 "section": "events",
                 "activityId": "activity-lm-fair-2027",
-                "personId": "founder-z2jgpf8v",
+                "personId": "founder-3aux8uyh",
                 "hours": "",
                 "start": "",
                 "basis": 4,
                 "date": "2025-11-15",
                 "moveTo": "2025-11-08"
+              },
+              {
+                "id": "change-lm-fair-2025-11-08-oliver-workshop",
+                "section": "events",
+                "activityId": "offering-8e935f0e",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 5,
+                "date": "2025-11-08"
+              },
+              {
+                "id": "change-lm-fair-2026-11-14-oliver-workshop",
+                "section": "events",
+                "activityId": "offering-8e935f0e",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 5,
+                "date": "2026-11-14"
+              },
+              {
+                "id": "change-lm-fair-2027-11-13-oliver-workshop",
+                "section": "events",
+                "activityId": "offering-8e935f0e",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 5,
+                "date": "2027-11-13"
               },
               {
                 "id": "change-lm-fair-2025-11-06-maya-weave",
@@ -6119,46 +6149,6 @@
                 "start": "",
                 "basis": 5,
                 "date": "2027-11-12"
-              },
-              {
-                "id": "change-lm-fair-2026-11-14-maya-clear",
-                "section": "events",
-                "activityId": "activity-lm-fair-2027",
-                "personId": "founder-3aux8uyh",
-                "hours": "4",
-                "start": "17:30",
-                "basis": 7.5,
-                "date": "2026-11-14"
-              },
-              {
-                "id": "change-lm-fair-2026-11-14-oliver-stand",
-                "section": "events",
-                "activityId": "activity-lm-fair-2027",
-                "personId": "founder-z2jgpf8v",
-                "hours": "7.5",
-                "start": "10:30",
-                "basis": 4,
-                "date": "2026-11-14"
-              },
-              {
-                "id": "change-lm-fair-2027-11-13-maya-clear",
-                "section": "events",
-                "activityId": "activity-lm-fair-2027",
-                "personId": "founder-3aux8uyh",
-                "hours": "4",
-                "start": "17:30",
-                "basis": 7.5,
-                "date": "2027-11-13"
-              },
-              {
-                "id": "change-lm-fair-2027-11-13-oliver-stand",
-                "section": "events",
-                "activityId": "activity-lm-fair-2027",
-                "personId": "founder-z2jgpf8v",
-                "hours": "7.5",
-                "start": "10:30",
-                "basis": 4,
-                "date": "2027-11-13"
               }
             ],
             "skillsNeeded": [
@@ -6382,7 +6372,7 @@
                 "offeringId": "offering-8e935f0e",
                 "model": "Service Fee",
                 "modelOther": "",
-                "price": "67.02",
+                "price": "69.31",
                 "unit": "Participant",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -6401,7 +6391,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "A 4-hour Saturday workshop for 5 to 8 people, with the frame loom theirs to take home. Five people cover a session's costs. London needle-weaving and tapestry classes cost £55 to £65 for 3 hours or an evening, without a loom to keep. About five people come to each of the 50 workshops a year."
+                "description": "A 4-hour Saturday workshop for up to 8 people, with the frame loom theirs to take home. The founders aim to fill all 8 seats. London needle-weaving and tapestry classes cost £55 to £65 for 3 hours or an evening, without a loom to keep."
               }
             ]
           }
@@ -6668,7 +6658,7 @@
                     {
                       "id": "theme-tx00wv50-objective-1",
                       "name": "Fill a workshop every Saturday",
-                      "description": "Every paid Saturday has at least the 2 people who cover its costs, and aims for all 8 seats.",
+                      "description": "Every paid Saturday has at least the 4 people who cover its costs, and aims for all 8 seats.",
                       "period": {
                         "start": {
                           "month": "04",
