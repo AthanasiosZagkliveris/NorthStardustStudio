@@ -1405,6 +1405,33 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - keeps the competitors of the same kind that meet the Offering's needs, each with the Offering it is closest to
   - places the price by the Offering's strengths against the competitors' ratings
 
+#### CompetitorTailoring.test.ts (20)
+
+- **where they sell (K2) orders how they reach customers (K5), never hides (the competitor cards proposal, C5)** (5)
+  - puts In Person and Print & Mail first for a competitor in a city or town
+  - puts the online channels first for a competitor anywhere online
+  - keeps today's order for any other area, or none
+  - orders inside each group, so the Segment's own channels stay first with their headings
+  - offers every channel whatever K2 says
+- **a need they leave becomes an opening (K16 into K10, the competitor cards proposal, C6)** (6)
+  - counts only the Profiles the competitor serves
+  - adds nothing while K16 is unanswered, or where every need of the Profiles served is met
+  - puts a need no other competitor answering K16 meets first
+  - keeps a need another competitor meets after the value openings
+  - gives the status quo and an internal solution none
+  - joins the Business Plan's competitor table once ticked
+- **the Type's "i" speaks to this business (the competitor cards proposal, C1)** (5)
+  - names the activity code, what is sold and where for a direct competitor
+  - names the Types the Offerings are not for an indirect competitor, and none where all three are sold or none is known
+  - reads an internal solution as DIY for people and as staff or spreadsheets for businesses
+  - calls the status quo the main competitor only in an open market
+  - points to each of the six countries' official business counts, and to none elsewhere (C4)
+- **the Competitors dialog names the Types worth a card (the competitor cards proposal, C2)** (4)
+  - asks a B2C product Segment for a direct and an indirect competitor or a substitute only
+  - adds the internal solution for a service, and both for business customers
+  - asks for the status quo in an open market, and a direct competitor only if there are any at crowded 1
+  - names nothing once every likely Type has a card
+
 #### Marketplaces.test.ts (13)
 
 - **the Segment's marketplaces (K1)** (12)
@@ -3353,9 +3380,9 @@ The documents built from the answers, the Review, and the export: every printed 
   - switched off, Automation Build is in no document
   - switched off, Automation Care Retainer is in no document
 
-#### ReviewItems.test.ts (25)
+#### ReviewItems.test.ts (26)
 
-- **the Review page's items** (21)
+- **the Review page's items** (22)
   - the stock runs out, so the second look says so (Lumen weaving nothing after the opening until September 2025); Lumen as typed makes more than its sales take, its weaving filling the opening hours (Questions 19 s4.35); Quillfield has none (Questions 19 s4.34)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
@@ -3363,6 +3390,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - a saved marketplace the rules no longer offer is one second look (K1, 2026-12-23)
   - a saved answer over its limit stays and is one second look, a name written under Other counting as one (I10, 2026-12-19)
   - a Positioning answer over the stage's limit stays and is one second look, at Positioning
+  - a direct competitor selling a Type none of the Segment's Offerings has is one second look, at its card
   - keeping in touch takes three ticks, and a fourth is one second look; Differentiation takes the stage's limit
   - a System not started is one item, with the way to it
   - a card with information missing is one item, naming the card and what it lacks

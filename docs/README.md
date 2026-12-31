@@ -57,6 +57,7 @@ How a founder uses the app, step by step, and its future features.
 |---|---|---|
 | [02-guide/01-user-guide.md](02-guide/01-user-guide.md) | playbook | The user guide: how a founder uses the app step by step: the Organisations screen, the Foundation with its Identity and Business Systems, and the tools (Workbook, Notes, Search, Settings, Focus, the reading modes, the Calendar). |
 | [02-guide/02-future-features.md](02-guide/02-future-features.md) | proposal | Every idea for after Version 1: an AI Assistant, Team working mode, Voice mode, more languages and countries, the other features ranked and scored, what the first version leaves out, the Business System ideas for later, and the other proposals kept for later. |
+| [02-guide/03-examples.md](02-guide/03-examples.md) | reference | The two examples shipped with the app, Lumen & Loom Studio and Quillfield Automation: what each is, where its answers are kept, and the ideas for them still to be examined (Lumen's free repairs for life). |
 
 ## 4. The specifications (`03-specifications/`)
 

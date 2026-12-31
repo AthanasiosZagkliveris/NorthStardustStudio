@@ -2,7 +2,7 @@
 
 Status: **specification**, written 2026-11-03; built. Every question of the Competitor card (Business System, page 1, tile "Competitors"), in the order it is asked. For each: its control, when it is asked, its options, what its "i" says and what it connects to. **Built (2026-11-04):** the Type, the text boxes kept as notes, and K1 to K10 (`CompetitorQuestions.ts`, the card in `foundation/CompetitorCard.tsx`). **Built (2026-11-08):** K14, the Differentiation, moved from Positioning (owner, "Move all three"), asked once per Segment after its Competitors and saved on the Segment. **Not built yet:** what reads the answers outside the card (the documents' strengths, weaknesses, opportunities and threats, the Review, Positioning and the Value Proposition).
 
-Related: Questions 12 (the Segment, whose answers give K2, K3 and K9 their options and rows), Questions 13 (the Profile, whose priorities order K8's rows), Questions 8 (Positioning, whose Differentiation moved here as K14 on 2026-11-08), Questions 15 (the Value Proposition, which reads K8 and will read K10, not built yet), Questions 16 (the Offering, whose Type list K1 shares; a Review check against the Offerings waits until one exists), Research 3 (the list L1 and the value crosswalk, 5.2a), Questions 2 (6.6, the design this refines), Research 1 (FUN-47, FUN-50 to FUN-58, the sources of the 2026-11-04 research), `src/framework/engine/answers/AnswerBusinessFoundation.ts` and `src/components/interview/editors/foundation/shared.tsx` (the card today).
+Related: Questions 12 (the Segment, whose answers give K2, K3 and K9 their options and rows), Questions 13 (the Profile, whose priorities order K8's rows), Questions 8 (Positioning, whose Differentiation moved here as K14 on 2026-11-08), Questions 15 (the Value Proposition, which reads K8 and will read K10, not built yet), Questions 16 (the Offering, whose Type list K1 shares, and whose Types the Review checks a direct competitor's K1 against), Research 3 (the list L1 and the value crosswalk, 5.2a), Questions 2 (6.6, the design this refines), Research 1 (FUN-47, FUN-50 to FUN-58, the sources of the 2026-11-04 research), `src/framework/engine/answers/AnswerBusinessFoundation.ts` and `src/components/interview/editors/foundation/shared.tsx` (the card today).
 
 **Contents**
 
@@ -26,6 +26,14 @@ The card has these parts, in order:
 - **The head:** the number, the name cell and the one x (built).
 - **The Type** (built): Direct competitor, Indirect competitor, Substitute, Internal solution, Status quo. Each type has its explanation in the "i" (`BUSINESS_COMPETITOR_TYPES`).
   - Direct: "Sells the same kind of offering to the same customers, for the same need." Indirect: "Sells a different kind of offering that meets the same need for the same customers." (owner, 2026-12-24). Substitute: "A different kind of product or activity that meets the same need, offered by many sellers." (owner's pick, 2026-12-24 17:20 UTC+2; was "Offers an alternative way to satisfy the exact same customer need."): a whole kind of alternative, so K3 and K5 are not asked of it. Porter defines a substitute as another product that meets the same underlying need another way (Harvard Business School, Institute for Strategy & Competitiveness (no date) *The five forces*. Available at: https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx (Accessed: 24 December 2026)). Sources: Open University (no date) *Know your competitors*. Available at: https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=146077; Monash Business School (no date) *Marketing Dictionary*, "Direct competition", "Indirect competition". Available at: https://www.monash.edu/business/marketing/marketing-dictionary (both accessed: 24 December 2026).
+- **The Type's "i" in this business's terms** (the competitor cards proposal, changes 1 and 4, owner's go 2026-12-31 19:04 UTC+2, built): under each definition, one line from the business's own answers (`competitorTypeLines`, read through `competitorBusinessOf`), a Type with nothing known to say having none:
+  - Direct competitor: "Here: other businesses with your activity code, SIC 13921 Manufacture of soft furnishings, selling a physical product or a service to customers in your city or town." The code with its scheme's initials and its title once the country's register has loaded, the Segment's Offerings' Types ("what you sell" with none), the Segment's reach in words.
+  - Indirect competitor: "Here: a digital product that meets the same need.", naming the Types none of the Segment's Offerings has, no line where they hold all three or none.
+  - Substitute: "Here: a product, an app or an activity that meets the same need as yours, from many sellers."
+  - Internal solution: "Here: your customers do it themselves." for people, "Here: your customers' own staff, tools or spreadsheets." for a Segment of businesses (Eisenmann, via Stanford CS147).
+  - Status quo, where the Segment rates its market 1 or 2 crowded: "In an open market, this is often your main competitor." (Blank, hosted by UC San Diego, MIT OCW 15.390, lecture 11.)
+  - Last, where to count direct competitors, as a reference: the country's official count of businesses by activity code and area (`businessCountSource`): ONS (GB), CSO (IE), Census Bureau County Business Patterns (US), Statistics Canada (CA), ABS (AU), Stats NZ (NZ), none elsewhere.
+- **The Types worth a card here** (change 2, built): the Competitors dialog's "i" keeps its first line and, while the Segment lacks them, adds "Worth a card here: …" naming the Types its answers make likely (`competitorTypesWorthACard`, `worthACardLine`): a Direct competitor always ("if there are any" at crowded 1), an Indirect competitor or Substitute always, named together, an Internal solution for a Segment of businesses or one with a service Offering, the Status quo at crowded 1 or 2 or for a Segment of businesses. A card with no Type counts as a direct one. No line once they are all there. Lumen & Loom's London Homemakers reads "Worth a card here: Internal solution."
 - **Description** (built): the boxes Offerings, Market, Customer Acquisition and Customer Experience. K1 to K7 are asked inside them (built).
 - **SWOT Analysis** (built): the bands Strengths, Weaknesses, Opportunities and Threats. K8 and K9 are asked inside them (built): K8 is one band across Strengths and Weaknesses, K9 one across Opportunities and Threats.
 - **Insights** (built; named "Insights & Differentiation" until 2026-11-09): a section of its own after the SWOT. K10 is asked above its text (built); the text stays the App User's own conclusion.
@@ -43,7 +51,7 @@ Each question is asked inside the band of its box, above the box's text, and the
 - **The questions run in the card's order** (2026-11-04), numbered K1 to K10 with no gaps. Withdrawn questions keep no number. The old numbers are in the table at the end.
 - **No "Not sure" option** (2026-11-02): a question the App User cannot answer yet is left unanswered.
 - **No "Other" option** unless an answer outside the list can really exist (2026-11-04).
-- **The card judges the competitor against the customers, not against the App User** (owner, 2026-11-04). The App User may be a start-up with no Offering, price or staff yet, so no question compares a competitor with the App User's own Offerings, prices, size or channels (The purpose, above). A Review check that reads the Offerings waits until an Offering exists.
+- **The card judges the competitor against the customers, not against the App User** (owner, 2026-11-04). The App User may be a start-up with no Offering, price or staff yet, so no question compares a competitor with the App User's own Offerings, prices, size or channels (The purpose, above). Once a Segment has an Offering, the Review checks a direct competitor's Type against it (K1).
 - **The Profiles' needs are not asked here** (2026-11-04): functional needs are answered by the Offerings (Questions 16), emotional and social needs by the Value Proposition (Questions 15).
 
 **The rules of the card** are the Segment's (Questions 12):
@@ -90,7 +98,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Business Plan's competitor table, its "What they offer" row (see K10), with K17 and K18 after it; K17's and K18's lists, which a change of K1 clears where they no longer fit; the price matching (K16): a direct competitor of another Type is not matched with an Offering, while an indirect competitor or a substitute is matched by its needs whatever its Type (2026-12-24, below). K1 filters nothing in K8: a product can be personalised too (bespoke work), so no value of L1 clearly fails for a kind of Offering, and a filter would hide a real answer (decided 2026-11-17).
 - **Connections:**
   - *Comes from:* nothing.
-  - *Read by (later, once an Offering exists):* the Review, beside the Offerings' Type.
+  - *Read by (built 2026-12-31, the competitor cards proposal, change 3):* the Review. A direct competitor whose K1 is a Type none of the Segment's Offerings has is one second look, its link opening the card: "Independent handweavers sells a digital product, and your Offerings for London Homemakers are a physical product and a service. Is it an indirect competitor?" ("your Offering … is" for one Offering, "are all services" where every Offering is one Type.) It only asks: the Type stays as chosen.
 
 ### K17. What kind is it? and K18. Which?
 
@@ -127,7 +135,7 @@ This follows the type rules already built for the text boxes: a substitute has n
   - Anywhere online
 - **The "i" says:**
   - The widest area they sell in. Write the places by name in the note. (It said "Write the industries they serve" until 2026-11-08: the card asks no industry.)
-- **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** K10's opening "Serve the customers beyond their reach", where the Segment's own reach (Box 2, 1) is wider than K2's (city, region, country, several countries, anywhere online, in that order); the Business Plan's competitor table. (The brief's wording "Serve customers they don't reach" is written affirmatively here.)
+- **Read by (built (owner, 2026-11-17, the open decisions and gaps, Group 4c)):** K5's order (change 5, built 2026-12-31, below), K10's opening "Serve the customers beyond their reach", where the Segment's own reach (Box 2, 1) is wider than K2's (city, region, country, several countries, anywhere online, in that order), the Business Plan's competitor table. (The brief's wording "Serve customers they don't reach" is written affirmatively here.)
 - **Connections:**
   - *Comes from:* the Segment's list of options, in its fixed order.
   - *Read by (not built yet):* the Review (a competitor selling wider than your Segment reaches).
@@ -182,6 +190,7 @@ This follows the type rules already built for the text boxes: a substitute has n
   - Write their account and shop names in the note. The list holds the channels that reach new customers.
 - **Kept as:** the channels under `k5`; the sub-channels under `k5-sub`, each "channel:sub" (`social-media:instagram`), kept while their channel is ticked. A channel's rating saved before 2026-11-04 (`k5-rating`) is dropped on the next answer and read by nothing.
 - **Follows the Profiles and K1 (the Competitor card plan, 1 and 3; owner's go 2026-12-24 13:37 UTC+2; built):** social media, communities and events list those the Segment's Profiles tick (C2 to C4) first, the most ticked first (`competitorSubchannelOrder`); a physical product is offered no app store among its marketplaces, a chosen one kept (`competitorMarketplaces`).
+- **Follows where they sell (K2, the competitor cards proposal, change 5, owner's go 2026-12-31 19:04 UTC+2, built):** inside each of the two groups below, "In my city / town" puts In Person and Print & Mail first, "Anywhere online" Social Media, Community, Website, Marketplace and Referral & Affiliates, as the Segment's "How do customers discover you?" leads for the same two reaches (Questions 12). Any other area orders nothing. An order only: nothing is hidden and no tick changes (`competitorChannelOptions`, `K5_LEAD_BY_REACH`).
 - **Not yet:** the sub-channels in the order of the App User's industry and country, as K6's platforms are: no source by industry was found for social media, communities or events; they stay in the Profile's order.
 - **The other lists follow what they offer and your customers (the Competitor drop-downs plan; owner's go 2026-12-24 17:18 UTC+2; built):** K1 is their main offer and K5 covers their whole business, so these only order a list and never hide an option (`competitorSubchannelOrder`, `channelLeads`). The Segment's answers read are the customers' own, never the founder's (The purpose): "How do you keep in touch after the sale?" orders nothing, so Email stays in its order.
   - *Website:* Online Store first for a product (Landing Page next for a digital one), Booking / Registration Page first for a service.
@@ -246,7 +255,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **The line beside the price** (Financials, each Revenue Stream): "Competitors meeting the same needs charge about £60 to £220 for a similar offer.", its "i" naming the competitors counted; while none ticks K16, "Your competitors charge about …", its "i" saying how to narrow it. No line where no competitor counted has a price. Said once (owner, 2026-12-15, "Already existing information should not be repeated"): the line stands under the price only while the stream has no price; with one, the range is the "Market" line of This Offering's Economics' Price, the competitors named in its "i".
 - **The "i":** the customer needs this competitor meets, from your Profiles; the price range beside each of your Offerings then counts only the competitors that meet the needs it meets (Questions 20, 15.3). Based on: Osterwalder et al. (2014), *Value Proposition Design*; Christensen et al. (2016), *Know your customers' jobs to be done* (last).
 - **Saved as:** `k16` [the need items' ids, as an Offering saves them].
-- **Read by:** the market price range beside each Revenue Stream's price (Questions 20, 15.3): the lowest From to the highest To (K15) of the competitors whose K16 meets at least one need the Offering ticks; while none ticks K16, every competitor of the Segment.
+- **Read by:** K10's openings for the needs they leave (change 6, above, built 2026-12-31), the market price range beside each Revenue Stream's price (Questions 20, 15.3): the lowest From to the highest To (K15) of the competitors whose K16 meets at least one need the Offering ticks, while none ticks K16, every competitor of the Segment.
 
 ### K7. How easy do they make each stage for customers?
 
@@ -356,6 +365,7 @@ A section of its own after the SWOT, as built: a title band that folds, as the D
   - If a platform is rated below 4 stars in K6: "Win over their unhappy customers".
   - If K4 is rated 1 or 2: "Win the customers they are losing".
   - For each change K9 rates 4 or 5: "Make the most of changes in [change]". For each change K9 rates 1 or 2: "Prepare for changes in [change]".
+  - Once K16 is answered, for each need of a Profile this competitor serves (one with a need K16 ticks) that K16 leaves unticked: "Meet a need they leave: [need]" (the competitor cards proposal, change 6, owner's go 2026-12-31 19:04 UTC+2, `needsLeft`, an unmet need is the clearest opening, CMU Swartz Center, 2022). After the K8 openings, a need that no other competitor of the Segment answering K16 meets either comes first, with the clear values. It starts no Differentiation.
   - By type: a Substitute's options say "this alternative" ("Win over this alternative's unhappy customers"). Internal solution: "Make it easier than doing it themselves". Status quo: from the values K8 rates 1 or 2, "Show what doing nothing costs them in [value]"; from the changes K9 rates 1 or 2, "Use changes in [change] as a reason to act now".
 - **The "i" says:**
   - Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.
@@ -363,7 +373,7 @@ A section of its own after the SWOT, as built: a title band that folds, as the D
   - For each value rated 5: "[name] is hard to beat on [value], so compete elsewhere."
 - **Built (owner, 2026-11-17; the open decisions and gaps, Group 4c):** the opening from K2 (above), after the growth's; at the Segment's crowded market (How crowded is your market? 4 or 5) the "i" adds "Your market is crowded: one opening, made clearly yours, stands out more than several." (`competitorK10Info`). **The Business Plan's competitor table** (`competitorTable`): under each Segment's Competitors, after the notes table, one column per competitor and one row per question answered by at least one: What they offer (K1), Where they sell (K2), How big they are (K3), Growing (K4), How they reach customers (K5), Where they are reviewed (K6, each platform's stars), Stages they make hard (K7 at 1 or 2), Strong on and Weak on (K8 at 4 or 5, and 1 or 2), Changes that help them and Changes that hurt them (K9 at 4 or 5, and 1 or 2), Your openings (K10's ticks).
 - **Connections:**
-  - *Comes from:* K4, K5, K6, K7, K8 and K9, and the Profiles' B1 (Questions 13).
+  - *Comes from:* K2, K4, K5, K6, K7, K8, K9 and K16, and the Profiles' B1 and functional needs (Questions 13).
   - *Read by (built 2026-11-09):* the Segment's Differentiation (K14, below): the ticks across the Segment's competitors start it and order its options, through the crosswalk (`openingDifferentiation`, `differentiationFromOpenings` in `CompetitorQuestions.ts`).
   - *Read by (not built yet):* the Value Proposition (Questions 15).
 
@@ -420,7 +430,8 @@ Each row keeps the current question and proposes another way to answer it, with 
 - A change of the type removes, on the next choice, the answers of the questions the new type does not ask. The text boxes keep their words: the type renames them and never empties them, as built.
 - A change of a Profile's B1 changes only the order of K8's rows and the weights of K10's options, never a rating.
 - Unticking a platform in K6 clears its rating; a change of the Organisation's country or first activity changes only the order of K6's rows.
-- A change of K4, K6, K7, K8 or K9 changes K10's options; a ticked option no longer offered is removed on the next choice.
+- A change of K4, K6, K7, K8, K9 or K16, or of a Profile's functional needs, changes K10's options. A ticked option no longer offered is removed on the next choice.
+- A change of K2 changes only the order of K5's channels.
 - A change of the Segment's `trends` changes only the order of K9's rows.
 
 ## Decided, and still to decide

@@ -53,6 +53,7 @@ Status: **index**, written 2026-12-27, written by `npm run docs:index` (the subj
 ## E
 
 - **End User questions**: [Research 5 section 9](07-research/05-positioning-categories.md); [Questions 8 section 4 (was Questions 2, 8.2)](05-questions/08-positioning-tile.md)
+- **Examples (Lumen & Loom, Quillfield) and their ideas to examine**: [Guide 3](02-guide/03-examples.md)
 ## F
 
 - **Fields, list**: [Design 9](08-design/09-fields-list.md)

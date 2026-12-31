@@ -11,7 +11,7 @@
           "value": {
             "description": "Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.",
             "mission": "To bring slow, handmade craft back into everyday homes: making beautiful, durable textiles from responsibly sourced materials, paying fair prices along our supply chain, and teaching people the skills to make and repair for themselves.",
-            "positioning": "For Londoners who want a throw with a story, Lumen & Loom is a two-person weaving studio that makes every throw by hand in Hackney from good quality, traceable wool. Each throw is woven in a small batch, carries a woven label with its fibre and the weaver's name, and can be repaired for life, and our studio is open: every Saturday people come to learn needle weaving with us.",
+            "positioning": "For Londoners who want a throw with a story, Lumen & Loom is a two-person weaving studio that makes every throw by hand in Hackney from good quality, traceable wool. Each throw is woven in a small batch, carries a woven label with its fibre and the weaver's name, and our studio is open: every Saturday people come to learn needle weaving with us.",
             "vision": "By 2030, to be one of London's best-loved small weaving studios: two weavers making a catalogue of throws people keep for decades, a Saturday workshop with a waiting list, and a supply chain traced from farm to cloth.",
             "missionWho": "people who want textiles that last, and people who want to learn to weave",
             "missionWhat": "handweave wool throws and teach a Saturday workshop",
@@ -26,7 +26,7 @@
           "value": {
             "philosophy": "We believe the things we live with shape how we live. A well-made textile, repaired and kept for decades, teaches us to care for what we own. Our work is a small, practical argument for slowness: fewer, better things, made close to home by people you can meet.",
             "values": "1. Craft over speed\n2. Honesty about materials and prices\n3. Care for people and planet\n4. Openness: share skills, not secrets\n5. Community before scale",
-            "principles": "1. Every yarn we use is traceable to its farm or mill.\n2. We pay everyone we hire to make for us at least the London Living Wage.\n3. We repair anything we have made, for life.\n4. We never discount to clear stock. We weave a small catalogue and make more when it sells.\n5. We decide together, as the two founders, on anything that affects people or materials.",
+            "principles": "1. Every yarn we use is traceable to its farm or mill.\n2. We pay everyone we hire to make for us at least the London Living Wage.\n3. We never discount to clear stock. We weave a small catalogue and make more when it sells.\n4. We decide together, as the two founders, on anything that affects people or materials.",
             "manifesto": "We stand for things made slowly and kept for a lifetime. We stand for knowing who made your throw and where the wool came from. We stand against throwaway homeware, hidden supply chains and craft reduced to a style. Come and see how it's made. Better still, come and make it with us.",
             "valueKinds": [
               "create",
@@ -877,7 +877,7 @@
                     }
                   }
                 ],
-                "valueProposition": "For Londoners who want a calm, personal home without the throwaway cycle, Lumen & Loom handweaves throws in Hackney from good quality, traceable wool. Each throw carries a woven label with its fibre and its weaver, is repaired for life, and on Saturdays we teach you to weave your own small piece. You know exactly who made it, where the wool came from, and that it will last.",
+                "valueProposition": "For Londoners who want a calm, personal home without the throwaway cycle, Lumen & Loom handweaves throws in Hackney from good quality, traceable wool. Each throw carries a woven label with its fibre and its weaver, and on Saturdays we teach you to weave your own small piece. You know exactly who made it, where the wool came from, and that it will last.",
                 "competitors": [
                   {
                     "id": "competitor-bojhioje",
@@ -893,7 +893,7 @@
                     "weaknesses": "",
                     "opportunities": "Opportunities: Few of them run workshops or sell to trade.\nThreats: Their larger throws cost less a square metre than ours, and marketplace search favours sellers with many sales.",
                     "threats": "",
-                    "insights": "Our throws cost about 1.7 times theirs a square metre, so we show what earns it: the wool and the farm named on every throw, repair for life, a studio to visit and the class that leads to a throw.",
+                    "insights": "Our throws cost about 1.7 times theirs a square metre, so we show what earns it: the wool and the farm named on every throw, a studio to visit and the class that leads to a throw.",
                     "questions": {
                       "k1": [
                         "Physical product"
@@ -1068,7 +1068,7 @@
                     "weaknesses": "",
                     "opportunities": "Opportunities: Customers moving on from their first flat look for “grown-up” pieces.\nThreats: Fast-changing trends make handmade look expensive by comparison.",
                     "threats": "",
-                    "insights": "We present a throw as a one-off investment, with its cost per year and repair for life.",
+                    "insights": "We present a throw as a one-off investment, with its cost per year.",
                     "questions": {
                       "k1": [
                         "Physical product"
@@ -1215,9 +1215,9 @@
                     "categoryOther": "",
                     "description": {
                       "function": "Throws handwoven from good quality wool on two floor looms, in a catalogue of set patterns.",
-                      "benefit": "A throw with full provenance that lasts for decades and can be repaired.",
+                      "benefit": "A throw with full provenance that lasts for decades.",
                       "scope": "Each throw comes in one of three sizes: a lap throw of 80 × 125 cm, a single of 80 × 180 cm, or a full throw of 130 × 180 cm made from two panels joined by hand. Every pattern in the catalogue is woven in a single colour, in stripes or in several colours. The throws are good quality wool, to be hand-washed cold or dry-cleaned.",
-                      "delivery": "Every throw carries a woven label with its fibre and the weaver's name, and every parcel holds a care card. We repair any throw we have made, free, for life."
+                      "delivery": "Every throw carries a woven label with its fibre and the weaver's name, and every parcel holds a care card."
                     },
                     "questions": {
                       "o4": [
@@ -1518,9 +1518,6 @@
                       ],
                       "delivery": [
                         "action-channel-lnstudio1-delivery-1"
-                      ],
-                      "support": [
-                        "action-channel-lnstudio1-support-1"
                       ]
                     },
                     "actions": {
@@ -1535,9 +1532,6 @@
                       ],
                       "delivery": [
                         "Saturday workshops held in the studio. Local collection of orders"
-                      ],
-                      "support": [
-                        "Mend a throw brought back to the studio, free for life"
                       ]
                     }
                   },
@@ -1689,7 +1683,7 @@
                     },
                     "actions": {
                       "support": [
-                        "Answer a repair, care or workshop question by email within one working day"
+                        "Answer a care or workshop question by email within one working day"
                       ],
                       "evaluation": [
                         "Answer questions about wool, sizes and care before they buy"
@@ -1798,11 +1792,7 @@
                   },
                   {
                     "id": "action-channel-lnemail01-support-1",
-                    "text": "Answer a repair, care or workshop question by email within one working day"
-                  },
-                  {
-                    "id": "action-channel-lnstudio1-support-1",
-                    "text": "Mend a throw brought back to the studio, free for life"
+                    "text": "Answer a care or workshop question by email within one working day"
                   },
                   {
                     "id": "action-channel-lnemail01-evaluation-1",
@@ -1869,7 +1859,7 @@
                     ],
                     "typeDetail": {
                       "personal-assistance": {
-                        "purpose": "Buyers of handmade textiles want to know the maker and trust the materials. Personal contact turns a first purchase into a lifelong relationship, and a customer for repairs.",
+                        "purpose": "Buyers of handmade textiles want to know the maker and trust the materials. Personal contact turns a first purchase into a lifelong relationship.",
                         "interactions": {
                           "offering-nvfuu2km|discovery": {
                             "approach": "We show the makers and studio life, and reply personally to every comment.",
@@ -1897,7 +1887,7 @@
                             ]
                           },
                           "offering-nvfuu2km|support": {
-                            "approach": "We repair every throw for life and invite repeat buyers to see new colourways first.",
+                            "approach": "We invite repeat buyers to see new colourways first.",
                             "goals": [
                               "keep",
                               "grow"
@@ -4602,36 +4592,6 @@
                   "channelActivity": "A1"
                 },
                 {
-                  "id": "activity-gaw5cbvf",
-                  "category": "sales",
-                  "name": "Set up repair service",
-                  "description": "Set up the lifetime repair service: the request form, what each repair covers and how long it takes.",
-                  "performerIds": [
-                    "founder-z2jgpf8v",
-                    "founder-3aux8uyh"
-                  ],
-                  "responsibleId": "founder-z2jgpf8v",
-                  "completed": true,
-                  "offeringIds": [
-                    "offering-nvfuu2km"
-                  ],
-                  "type": "",
-                  "madeBy": "",
-                  "timing": "one-off",
-                  "frequency": "",
-                  "startDate": "2025-05-02",
-                  "endDate": "2025-07-29",
-                  "offeringShares": {
-                    "offering-nvfuu2km": "50"
-                  },
-                  "resources": [],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-z2jgpf8v": "8",
-                    "founder-3aux8uyh": "4"
-                  }
-                },
-                {
                   "id": "activity-lm-patterns",
                   "category": "production",
                   "name": "New colourways on published drafts",
@@ -6493,8 +6453,7 @@
               "strengths": [
                 "Two founders who both weave, with Maya a trained head weaver",
                 "Handmade in London from good quality, traceable wool, with a woven fibre label",
-                "Two incomes: throws and Saturday workshops",
-                "Lifetime repair service no competitor offers"
+                "Two incomes: throws and Saturday workshops"
               ],
               "weaknesses": [
                 "Small capacity: two looms, about 22 throws a month",

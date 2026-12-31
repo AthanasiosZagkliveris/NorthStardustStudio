@@ -817,6 +817,15 @@ export function businessSegmentFunctionalItems(segment: BusinessCustomerSegmentV
     return items;
 }
 
+/** Each Profile's functional needs as the Segment's items (businessSegmentFunctionalItems), in the Profile's order: who needs what, for the needs a competitor leaves (Questions 14, K10). */
+export function businessProfileNeedItems(segment: BusinessCustomerSegmentValue): BusinessFunctionalItem[][] {
+    const items = businessSegmentFunctionalItems(segment);
+    return segment.profiles.map(profile => {
+        const ids = functionalNeedIds(profile.needs);
+        return items.filter(item => item.ids.some(id => ids.includes(id)));
+    });
+}
+
 /** The words of the functional items an Offering ticks, in the Segment's order (for the documents and the export). */
 export function businessOfferingNeedTexts(segment: BusinessCustomerSegmentValue, offering: BusinessOfferingValue): string[] {
     return businessSegmentFunctionalItems(segment)

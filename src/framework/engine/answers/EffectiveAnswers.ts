@@ -15,6 +15,7 @@ import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, Busine
 import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringOptions, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
+import type { CompetitorBusiness } from "../choices/CompetitorQuestions.ts";
 import { type CompetitorMarketplaceFor, SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, competitorMarketplaceList, segmentOptions, segmentSettle, sellsDirectly } from "../choices/SegmentQuestions.ts";
 import { sameTask } from "./sameTask.ts";
 
@@ -311,4 +312,22 @@ export function competitorKindOrder<T extends SegmentOption>(list: readonly T[],
     const first = offeringOptions(question, context, id === "o32" ? { o31: [...(answers.k17 ?? [])] } : {}).map(option => option.id);
     const at = (option: T) => first.includes(option.id) ? first.indexOf(option.id) : first.length;
     return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
+}
+
+/**
+ * WHAT THE COMPETITOR TYPES READ FROM THE BUSINESS (the competitor cards proposal, C1 and C2): the Organisation's country and first activity, the Segment's reach,
+ * whether its customers are businesses, its crowded rating and its Offerings' Types. The activity's title is the caller's, once its register has loaded.
+ */
+export function competitorBusinessOf(segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, activityTitle?: string): CompetitorBusiness {
+    const crowded = Number(segment.questions.competition?.[0] ?? 0);
+    return {
+        country: identity?.country ?? "",
+        activityCode: identity?.activityCode ?? "",
+        ...(activityTitle ? { activityTitle } : {}),
+        reach: segment.questions.reach?.[0] ?? "",
+        // (Who the Segment's customers are, as its questions are written: Positioning's relationships, then the Segment's own box.)
+        business: segmentContextFor(identity, segmentIsBusiness(segment)).frame === "business",
+        offerTypes: [...new Set(segment.offerings.map(offering => offering.category ?? "").filter(Boolean))],
+        ...(crowded > 0 ? { crowded } : {})
+    };
 }

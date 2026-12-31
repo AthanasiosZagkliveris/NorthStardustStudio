@@ -8,7 +8,7 @@ import { Fragment, ReactNode } from "react";
 import { BUSINESS_COMPETITOR_TYPES, BusinessCompetitorValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import CardBody, { type CardField, type CardNote } from "../../cards/CardBody.tsx";
 import { BusinessEmpty, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
-import { businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerBusinessFoundation.ts";
+import { businessProfileNeedItems, businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerBusinessFoundation.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import RatingScale, { type Rating } from "../../../controls/RatingScale.tsx";
 import { withRatingMeaning } from "../../../controls/RatingScaleEnds.tsx";
@@ -21,9 +21,11 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorWhichOptions, competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { competitorKindOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorWhichOptions, competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorTypeLines, businessCountSource, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorBusinessOf, competitorKindOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
+import { loadClassification, loadedClassification, pathOf, schemeKeyOf, shownTitle } from "../../../../framework/engine/ActivityClassification.ts";
+import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
@@ -141,7 +143,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     const reviewed = competitorReviewStarts(answers);
     // (Marketplace first where the Segment buys on one; the platforms K1 rules out not offered: competitorReviewRows, the Competitor card plan.)
     const platformRows = competitorReviewRows(platforms, answers, segment.questions.setting ?? []);
-    const context = { profiles: segment.profiles.map(profile => profile.questions ?? {}), others: segment.competitors.filter(other => other.id !== competitor.id).map(other => other.questions ?? {}), reach: segment.questions.reach?.[0] };
+    // (The Profiles' needs, for the needs this competitor leaves: the competitor cards proposal, C6.)
+    const context = { profiles: segment.profiles.map(profile => profile.questions ?? {}), others: segment.competitors.filter(other => other.id !== competitor.id).map(other => other.questions ?? {}), reach: segment.questions.reach?.[0], needs: businessProfileNeedItems(segment) };
     // K8 (Questions 14; owner, 2026-11-04): every value, the Profiles' highest rated first, each chosen value with a band of one colour, darker the more
     // Profiles chose it (bandTone: the count only).
     const valueRows = competitorValueRows(context).map(value => ({ ...value, tone: bandTone(valueProfiles(value.id, context)) }));
@@ -152,6 +155,23 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     // K10: the openings, from the answers above; a tick no longer offered goes.
     const openings = competitorOpenings(answers, competitor.type, context);
     const openingTicks = (answers.k10 ?? []).filter(id => openings.some(opening => opening.id === id));
+    // THE TYPE'S "i" FOR THIS BUSINESS (the competitor cards proposal, C1 and C4): each definition, then its line in the founder's terms, and where the country
+    // counts its direct competitors. The activity's title once its register has loaded (it loads with the Legal Entity, else here for the next draw).
+    const schemeKey = schemeKeyOf(identity?.country ?? "");
+    const scheme = loadedClassification(schemeKey);
+    if (!scheme && identity?.activityCode) {
+        void loadClassification(schemeKey).catch(() => undefined);
+    }
+    const activityItem = scheme && identity?.activityCode ? pathOf(scheme, identity.activityCode).slice(-1)[0] : undefined;
+    const typeLines = competitorTypeLines(competitorBusinessOf(segment, identity, activityItem ? shownTitle(activityItem.title) : undefined));
+    const countSource = businessCountSource(identity?.country ?? "");
+    const typeInfo: InfoPoint[] = [
+        ...SUBSECTIONS.competitors.type.flatMap((point, at) => {
+            const line = typeLines[BUSINESS_COMPETITOR_TYPES[at].id as keyof typeof typeLines];
+            return line ? [point, line] : [point];
+        }),
+        ...(countSource ? [{ title: "Count direct competitors", source: countSource }] : [])
+    ];
     const controls: Record<CompetitorQuestionId, () => ReactNode> = {
     // K17 and K18 (the plan "Competitor card: what they offer, described as your Offerings are"): the Offering's own lists, every option offered; for a direct
     // competitor, the kinds your activity code names first, as on your Offering (competitorKindOrder).
@@ -281,7 +301,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         // (The Segment's channel groups first, then the others: competitorChannelOptions; owner, 2026-11-17. Only those of the channels its answers make:
         // segmentChannelCategoryIds, owner, 2026-12-24.)
         const segmentCategories = segmentChannelCategoryIds(journeySuggestions(segment, identity));
-        const channelOptions = competitorChannelOptions(segmentCategories);
+        // (Where they sell (K2) leads inside each group: the competitor cards proposal, C5.)
+        const channelOptions = competitorChannelOptions(segmentCategories, answers.k2?.[0] ?? "");
         const subsOf = (channel: string) => (answers["k5-sub"] ?? []).filter(entry => entry.startsWith(channel + ":")).map(entry => entry.slice(channel.length + 1));
         const setSubs = (channel: string, list: readonly string[]) => write({ ...answers, "k5-sub": [...(answers["k5-sub"] ?? []).filter(entry => !entry.startsWith(channel + ":")), ...list.filter(Boolean).map(id => channel + ":" + id)] });
         return (
@@ -428,7 +449,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     )?.id ?? ""
                 })}
             />,
-            SUBSECTIONS.competitors.type
+            typeInfo
         ),
         actions: segment.competitors.length > 1 &&
             remove(
