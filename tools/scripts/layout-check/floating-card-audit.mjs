@@ -22,9 +22,9 @@ const PAGE = process.env.CARD_PAGE ?? "Foundation";
 const CARDS = [
     { open: "The Considered Nester", file: new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url) },
     // The Competitor and the Offering cards of the same Segment: the one band pattern holds on every card of the Foundation page.
-    { open: "Independent weavers on Etsy & at craft markets", file: new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url) },
+    { open: "Independent handweavers", file: new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url) },
     // (The Offering's two sections, owner, 2026-11-09.)
-    { open: "Handwoven Homeware Collection", file: new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), parts: ["Description", "Terms & Service"] },
+    { open: "Handwoven Throws", file: new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), parts: ["Description", "Terms & Service"] },
     { open: "The Worried Working Parent", file: new URL("./fixtures/proxy-tutoring.json", import.meta.url), parts: ["The buyer", "The end user"] }
 ];
 const chosen = process.env.CARD_OPEN || process.env.EXAMPLE
