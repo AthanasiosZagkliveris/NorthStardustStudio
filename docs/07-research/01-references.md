@@ -47,6 +47,8 @@ Each article accepted this way is listed by its address in `Sources.ts` (`ACCEPT
 
 A source that passes all six can carry a figure. A source that passes only some is shown as a guide, with the reason in its note. Old data can support a figure, but it is never a figure's only source.
 
+**How a trade's work is done (owner, 2026-12-31 19:02 UTC+2: "Proven professionals recording the workflow of their topic (so provide information for things that they know) could work as a source. Also, check for further sources to back up that information.").** For the steps of a craft, a service or a trade, such as how a throw is woven and finished or how an automation is built and handed over, a proven professional who records the workflow of their own work counts as a source: a working maker, practitioner or firm describing its own process, a guild's or school's teaching material, a trade body's guide. Each such step is backed by at least one further source, another professional's account or a source the rules above accept, and the step's research document names both. A professional's own page carries how the work is done, never a figure the law or a regulator sets.
+
 **The citation style (owner, 2026-11-04: "create a proper Harvard citation. This cite would be used in the i whenever it is necessary").** Every reference the app shows is written in the **Harvard style** as *Cite Them Right* sets it out (the guide most UK universities teach): in the text, the author and year, "(Gupta et al., 2006)", "(Companies House, 2025)"; in an "i" note and in the reference list, the full reference:
 
 - a web page: Author (Year) *Title*. Available at: URL (Accessed: day month year).
