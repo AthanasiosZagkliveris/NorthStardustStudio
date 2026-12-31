@@ -121,7 +121,7 @@ export const COMPETITOR_RATINGS = {
 /** What each question's "i" says (Questions 14). */
 export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = {
     k1: ["The kinds the app uses for Offerings. For a product and a service sold together, choose the main one."],
-    k2: ["The widest area they sell in. Write the places by name in the note."],
+    k2: ["The widest area they sell in. Write the places by name in the note.", "Where your customers are comes first."],
     k3: ["The EU's sizes, as on your Segment. A sole trader is Micro."],
     k4: ["From what you can see: more branches, staff, products or reviews, or fewer."],
     k5: [

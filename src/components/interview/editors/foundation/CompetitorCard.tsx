@@ -22,7 +22,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorWhichOptions, competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorTypeLines, businessCountSource, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { competitorBusinessOf, competitorKindOrder, competitorOfferOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { competitorBusinessOf, competitorKindOrder, competitorOfferOrder, competitorReachOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { loadClassification, loadedClassification, pathOf, schemeKeyOf, shownTitle } from "../../../../framework/engine/ActivityClassification.ts";
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
@@ -281,7 +281,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
             />
         );
     },
-    k2: () => radio("k2", COMPETITOR_REACH_OPTIONS),
+    // K2: the Segment's own reach first, as every type serves the same customers (Questions 2, 3.1; competitorReachOrder).
+    k2: () => radio("k2", competitorReachOrder(COMPETITOR_REACH_OPTIONS, segment)),
     k3: () => radio("k3", COMPETITOR_SIZE_OPTIONS),
     k4: () => (
         <RatingScale

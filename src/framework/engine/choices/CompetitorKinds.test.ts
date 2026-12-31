@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { asBusinessFoundationValue } from "../answers/AnswerBusinessFoundation";
-import { competitorKindOrder, competitorOfferOrder, offeringContextOf } from "../answers/EffectiveAnswers";
+import { competitorKindOrder, competitorOfferOrder, competitorReachOrder, offeringContextOf } from "../answers/EffectiveAnswers";
 import { segmentIdentityOf } from "../SegmentContext";
-import { COMPETITOR_OFFER_OPTIONS, competitorKindAsked, competitorKindOptions, competitorKindWording, competitorOfferText, competitorPriceUnits, competitorSettle, competitorWhichOptions,
+import { COMPETITOR_OFFER_OPTIONS, COMPETITOR_REACH_OPTIONS, competitorKindAsked, competitorKindOptions, competitorKindWording, competitorOfferText, competitorPriceUnits, competitorSettle, competitorWhichOptions,
     offeringCompetitors } from "./CompetitorQuestions";
 import { marketplacesFor } from "./Marketplaces";
 import { offeringOptions } from "./OfferingQuestions";
@@ -193,5 +193,10 @@ describe("Lumen & Loom", () => {
     it("puts your Offerings' Types first in What do they offer? for a direct competitor only", () => {
         expect(competitorOfferOrder(COMPETITOR_OFFER_OPTIONS, "direct", segment).map(option => option.id)).toEqual(["Physical product", "Service", "Digital product"]);
         expect(competitorOfferOrder(COMPETITOR_OFFER_OPTIONS, "indirect", segment)).toEqual([...COMPETITOR_OFFER_OPTIONS]);
+    });
+    it("puts your Segment's own reach first in Where do they sell?, every place kept", () => {
+        const order = competitorReachOrder(COMPETITOR_REACH_OPTIONS, segment).map(option => option.id);
+        expect(order[0]).toBe("city");
+        expect([...order].sort()).toEqual(COMPETITOR_REACH_OPTIONS.map(option => option.id).sort());
     });
 });

@@ -323,6 +323,13 @@ export function competitorKindOrder<T extends SegmentOption>(list: readonly T[],
     return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
 }
 
+/** K2's order: every type that asks it serves the same customers (the Types' definitions), so the Segment's own reach comes first. An order only. */
+export function competitorReachOrder<T extends SegmentOption>(list: readonly T[], segment: BusinessCustomerSegmentValue): T[] {
+    const reach = segment.questions.reach ?? [];
+    const at = (option: T) => reach.includes(option.id) ? 0 : 1;
+    return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
+}
+
 /** K1's order: a direct competitor sells the same kind of offering (the Type's definition), so the Types of the Segment's Offerings come first. An order only. */
 export function competitorOfferOrder<T extends SegmentOption>(list: readonly T[], type: string, segment: BusinessCustomerSegmentValue): T[] {
     if (type !== "" && type !== "direct") {
