@@ -5432,7 +5432,7 @@
                   "id": "activity-lm-finish",
                   "category": "production",
                   "name": "Press, inspect & label the throws: Handwoven Throws",
-                  "description": "While the Saturday class runs, press each throw from the week's wash through a pressing cloth while it is still slightly damp, check it for skipped threads, knots and even fringes and mend what needs it, then sew in its label. About 30 minutes a throw. Only throws finished this way are listed and posted.",
+                  "description": "While the Saturday class runs, press each throw from the week's wash through a pressing cloth while it is still slightly damp, check it for skipped threads, knots and even fringes and mend what needs it, then sew in its label. About 25 minutes a throw. Only throws finished this way are listed and posted.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -5460,16 +5460,16 @@
                     }
                   ],
                   "hours": {
-                    "founder-z2jgpf8v": "3"
+                    "founder-z2jgpf8v": "2.5"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
                       "slots": [
                         {
                           "id": "slot-lm-finish-sat",
-                          "hours": "3",
+                          "hours": "2.5",
                           "times": "1",
-                          "start": "10:30",
+                          "start": "12:00",
                           "day": "sat"
                         }
                       ]
@@ -5864,7 +5864,7 @@
                   "id": "activity-lm-deliver",
                   "category": "production",
                   "name": "Deliver the session: Needle Weaving Workshops",
-                  "description": "Both founders work the 5 hours. Maya usually teaches: she sets out the frame looms, the yarn and the needles, and each participant warps their own frame loom before weaving. She teaches the class with a break for tea and cake, then clears away and restocks the kits. Oliver spends about 2 of his hours on the class: he films and photographs it for social media, serves the customers who buy throws in the studio, and helps where needed. He presses, inspects and labels the week's throws in the rest.",
+                  "description": "Both founders work the 5 hours. Maya usually teaches: she sets out the frame looms, the yarn and the needles, and each participant warps their own frame loom before weaving. She teaches the class with a break for tea and cake, then clears away and restocks the kits. Oliver spends about 2 of his hours on the class: he films and photographs it for social media, serves the customers who buy throws in the studio, and helps where needed. He presses, inspects and labels the week's throws in the rest, around the break.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -6186,7 +6186,7 @@
                 "supplierId": "",
                 "holdUpsOther": [
                   "Two looms, one weaver at each: Maya at hers all day, Oliver at his when the business work allows.",
-                  "8 hours of work a square metre: about 11½ hours for a throw of 1.44 m². About 10¾ hours go on warping, weaving, hemstitching and the fringes. About ¾ hour goes on washing on Friday and on pressing, inspecting and labelling on Saturday."
+                  "8 hours of work a square metre: about 11½ hours for a throw of 1.44 m². About 10¾ hours go on warping, weaving, hemstitching and the fringes, and about ⅔ hour on washing on Friday and on pressing, inspecting and labelling on Saturday."
                 ],
                 "effort": "11.5",
                 "deliverers": [],
@@ -6495,7 +6495,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 3,
+                "basis": 2.5,
                 "date": "2025-11-08"
               },
               {
@@ -6575,7 +6575,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 3,
+                "basis": 2.5,
                 "date": "2026-11-14"
               },
               {
@@ -6655,7 +6655,7 @@
                 "personId": "founder-z2jgpf8v",
                 "hours": "0",
                 "start": "",
-                "basis": 3,
+                "basis": 2.5,
                 "date": "2027-11-13"
               }
             ],
