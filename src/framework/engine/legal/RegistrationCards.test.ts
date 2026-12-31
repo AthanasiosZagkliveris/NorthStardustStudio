@@ -42,6 +42,22 @@ describe("the Registrations & Compliance cards", () => {
         expect(cards.find(card => card.name === "Companies House")).toMatchObject({ nameFixed: true, startFixed: true, start: "2025-02-03", numberRequired: true });
     });
 
+    it("a legal rule's card shows its Type as a record and is dated by the registration; every card of the founder's own chooses its Type (owner, 2026-12-31)", () => {
+        const entity = legalOf(lumen);
+        const cards = registrationCards(entity, names);
+        // (His pictures: "PSC register" and "Annual accounts to Companies House" with an open Type and today's date, the trade mark with its Type locked.)
+        expect(cards.find(card => card.name === "PSC register")).toMatchObject({ rule: "GB4", typeFixed: true, type: "register", start: "2025-02-03" });
+        expect(cards.find(card => card.name === "Annual accounts to Companies House")).toMatchObject({ rule: "GB3", typeFixed: true, start: "2025-02-03" });
+        expect(cards.find(card => card.name === "PAYE Employer Reference")).toMatchObject({ rule: "GB10", typeFixed: true, start: "2025-02-03" });
+        expect(cards.find(card => card.name === "UK Trade Mark (LUMEN & LOOM)")).toMatchObject({ nameFixed: false, typeFixed: false, type: "registration" });
+        expect(cards.find(card => card.name === "Company Secretary")).toMatchObject({ typeFixed: false, start: "2025-02-03" });
+        // (A date the founder gave a rule's card stays theirs.)
+        expect(cards.find(card => card.name === "Confirmation statement")).toMatchObject({ typeFixed: true, start: "2026-02-17" });
+        // (Every card of both examples holds a Start date, but a tax not registered for: Quillfield's sales tax.)
+        expect(cards.filter(card => card.start === "").map(card => card.name)).toEqual([]);
+        expect(registrationCards(legalOf(quill), names).filter(card => card.start === "").map(card => card.name)).toEqual(["VAT"]);
+    });
+
     it("Quillfield: a sole proprietorship has no registry card; the Assumed Name card holds its fee; the Sales Tax card is not registered", () => {
         const cards = registrationCards(legalOf(quill), { registry: "New York Department of State", taxNumber: "EIN", consumptionTax: "Sales Tax" });
         expect(cards.map(card => card.name)).toEqual(["EIN", "Sales Tax", "Assumed Name", "Self-employment tax", "NYC Business Tax"]);

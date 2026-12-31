@@ -133,6 +133,41 @@ describe("a card a legal rule made, with no official fee (owner, 2026-12-29)", (
 
 });
 
+describe("which card chooses its Type, and its Start date (owner, 2026-12-31)", () => {
+
+    const Lumenlike = ({ onValue }: { onValue: (value: unknown) => void }) => {
+        const [value, setValue] = useState<unknown>(asLegalEntityValue({
+            organisation: { country: "GB", legalForm: "Private company limited by shares (Ltd)" },
+            formation: { status: "registered", registrationNumber: "12345678", date: "2025-02-03", additionalNumbers: [{ id: "tm", label: "UK Trade Mark", number: "UK00004012345" }] },
+            cards: { tm: { startDate: "2025-02-12", notes: "Two classes." } },
+            requirements: [{ id: "psc", type: "register", name: "PSC register", reference: "", notes: "", rule: "GB4" }]
+        }));
+        return <LegalEntityEditor value={value as never} onChange={(next) => { setValue(next); onValue(next); }} asTiles />;
+    };
+
+    it("a legal rule's card shows its Type as a record and its Start date as the registration's, not today", () => {
+        render(<Lumenlike onValue={() => undefined} />);
+        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
+        fireEvent.click(screen.getByRole("button", { name: /Card \d+: PSC register/ }));
+        expect(screen.getByRole("textbox", { name: "PSC register type: Register" }).getAttribute("aria-readonly")).toBe("true");
+        expect((screen.getByLabelText("PSC register start date") as HTMLInputElement).value).toBe("03/02/2025");
+        cleanup();
+    });
+
+    it("the founder's own further number chooses its Type: another Type makes it a card of that Type, keeping what it held", () => {
+        let saved: { formation: { additionalNumbers: unknown[] }; requirements: { id: string; type: string; name: string; reference: string; startDate?: string; notes: string }[] } | undefined;
+        render(<Lumenlike onValue={(next) => { saved = next as typeof saved; }} />);
+        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
+        fireEvent.click(screen.getByRole("button", { name: /Card \d+: UK Trade Mark/ }));
+        fireEvent.click(screen.getByRole("button", { name: "UK Trade Mark type: Registration" }));
+        fireEvent.click(screen.getByRole("option", { name: "Filing / Return" }));
+        expect(saved!.formation.additionalNumbers).toEqual([]);
+        expect(saved!.requirements.find(requirement => requirement.id === "tm")).toMatchObject({ type: "filing", name: "UK Trade Mark", reference: "UK00004012345", startDate: "2025-02-12", notes: "Two classes." });
+        cleanup();
+    });
+
+});
+
 describe("what cannot be in the Formation's date", () => {
     it("says a registered company's date is not in the future, nor after the Opening Date", async () => {
         const { formationIssues } = await import("../LegalEntityEditor.tsx");

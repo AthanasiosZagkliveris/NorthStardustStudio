@@ -217,8 +217,9 @@ export function withLegalStarts(entity: LegalEntityValue, starts: readonly Legal
     });
     for (const start of starts) {
         if (start.kind === "requirement") {
-            // (What the rule asks and its source are said in the card's Type "i", not in its Notes: the Notes are the founder's. The card's Start date is its fee's day.)
-            const requirement = { id: id("requirement"), type: start.type ?? "registration", name: start.name, reference: "", notes: "", offerInExpenses: !!start.fee, rule: start.rule, ...(start.fee && date ? { startDate: date } : {}) };
+            // (What the rule asks and its source are said in the card's Type "i", not in its Notes: the Notes are the founder's. The card's Start date is the
+            // registration's, else the Opening Date, with a fee or without: its fee is paid on it.)
+            const requirement = { id: id("requirement"), type: start.type ?? "registration", name: start.name, reference: "", notes: "", offerInExpenses: !!start.fee, rule: start.rule, ...(date ? { startDate: date } : {}) };
             next = { ...next, requirements: [...next.requirements, requirement], expenses: start.fee ? [...next.expenses, expense(start, requirement.id)] : next.expenses };
         } else if (start.kind === "tax-row") {
             next = { ...next, tax: { ...next.tax, additionalRegistrations: [...next.tax.additionalRegistrations, { id: id("number"), label: start.name, number: "", rule: start.rule }] } };

@@ -148,7 +148,8 @@
                 "name": "Company Secretary",
                 "reference": "Oliver Grant",
                 "notes": "",
-                "offerInExpenses": false
+                "offerInExpenses": false,
+                "startDate": "2025-02-03"
               },
               {
                 "id": "requirement-xag05b3o",
@@ -281,6 +282,9 @@
             "cards": {
               "formation-registration-number": {
                 "responsibility": "founder-z2jgpf8v"
+              },
+              "tax-identification-number": {
+                "startDate": "2025-02-03"
               },
               "number-1sm5nsnz": {
                 "startDate": "2025-02-12",
