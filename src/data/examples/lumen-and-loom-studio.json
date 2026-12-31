@@ -9,7 +9,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "description": "Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.",
+            "description": "Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns in one size, and every Saturday we teach a needle-weaving workshop in the studio.",
             "mission": "To bring slow, handmade craft back into everyday homes: making beautiful, durable textiles from responsibly sourced materials, paying fair prices along our supply chain, and teaching people the skills to make and repair for themselves.",
             "positioning": "For Londoners who want a throw with a story, Lumen & Loom is a two-person weaving studio that makes every throw by hand in Hackney from good quality, traceable wool. Each throw is woven in a small batch, carries a woven label with its fibre and the weaver's name, and our studio is open: every Saturday people come to learn needle weaving with us.",
             "vision": "By 2030, to be one of London's best-loved small weaving studios: two weavers making a catalogue of throws people keep for decades, a Saturday workshop with a waiting list, and a supply chain traced from farm to cloth.",
@@ -982,7 +982,7 @@
                     },
                     "strengths": "Strengths: Distinctive house styles, many stockists and mill prices.\nWeaknesses: Their throws come off a mill loom, so few can show the maker at work.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Customers ask more about who made a piece and where.\nThreats: Their sales anchor customers to lower prices, as when a £260 throw sells at £130.",
+                    "opportunities": "Opportunities: Customers ask more about who made a piece and where.\nThreats: Their sales anchor customers to lower prices, as when a throw sells at half its price.",
                     "threats": "",
                     "insights": "We weave every throw by hand in our studio, in small batches a mill cannot match, and people can watch it being made.",
                     "questions": {
@@ -1216,7 +1216,7 @@
                     "description": {
                       "function": "Throws handwoven from good quality wool on two floor looms, in a catalogue of set patterns.",
                       "benefit": "A throw with full provenance that lasts for decades.",
-                      "scope": "Each throw comes in one of three sizes: a lap throw of 80 × 125 cm, a single of 80 × 180 cm, or a full throw of 130 × 180 cm made from two panels joined by hand. Every pattern in the catalogue is woven in a single colour, in stripes or in several colours. The throws are good quality wool, to be hand-washed cold or dry-cleaned.",
+                      "scope": "Each throw is a single of 80 × 180 cm, woven in one piece. Every pattern in the catalogue is woven in a single colour, in stripes or in several colours. The throws are good quality wool, to be hand-washed cold or dry-cleaned.",
                       "delivery": "Every throw carries a woven label with its fibre and the weaver's name, and every parcel holds a care card."
                     },
                     "questions": {
@@ -3560,7 +3560,7 @@
                   "name": "Yarn",
                   "quantity": "32.5",
                   "hoursAvailable": "",
-                  "description": "Good quality wool in 500 g cones, at £85 a kg, in 8 core colours, for the throws only (the workshops use a simpler wool). A square metre of throw takes about 0.5 kg, so an average throw of 1.49 m² takes about 0.75 kg, one and a half cones.\nThe first order goes to the supplier chosen in February on 1 March and arrives by 7 March: 40 cones, 4 of each colour for about 22 throws and a spare of each, so a late delivery never stops the looms. After that the yarn is ordered and paid on the third Tuesday of each month and arrives within 5 working days: 25 cones on 18 March, then about 33 cones a month, the cones woven since the last order. Every order is over £100, so delivery costs £8.50.\nThe throws woven before the opening dress the studio, fill the online shop and stock the shelves, so the studio never looks empty.",
+                  "description": "Good quality wool in 500 g cones, at £85 a kg, in 8 core colours, for the throws only (the workshops use a simpler wool). A square metre of throw takes about 0.5 kg, so a throw of 1.44 m² takes about 0.72 kg, almost one and a half cones.\nThe first order goes to the supplier chosen in February on 1 March and arrives by 7 March: 40 cones, 4 of each colour for about 22 throws and a spare of each, so a late delivery never stops the looms. After that the yarn is ordered and paid on the third Tuesday of each month and arrives within 5 working days: 25 cones on 18 March, then about 33 cones a month, the cones woven since the last order. Every order is over £100, so delivery costs £8.50.\nThe throws woven before the opening dress the studio, fill the online shop and stock the shelves, so the studio never looks empty.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -4017,7 +4017,7 @@
                     "rates": {
                       "offering-nvfuu2km": {
                         "units": "1",
-                        "time": "12",
+                        "time": "10.75",
                         "per": "hrs"
                       }
                     },
@@ -4095,6 +4095,314 @@
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-winder",
+                  "name": "Bobbin winder",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "A hand bobbin winder fills the shuttles' bobbins and quills with weft, about £95 with VAT (The Handweavers Studio, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "79.17",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "item",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "equipment",
+                  "group": "devices-tools",
+                  "startDate": "2025-03-10",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-twister",
+                  "name": "Fringe twister",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "A hand fringe twister plies the fringe at each end of a throw, about £41 with VAT (Weftblown, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "34.17",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "item",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "equipment",
+                  "group": "devices-tools",
+                  "startDate": "2025-03-10",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-washtub",
+                  "name": "Wash tubs",
+                  "quantity": "3",
+                  "hoursAvailable": "",
+                  "description": "Three 75-litre flexible tubs, 58 cm across, that stack inside each other when put away. Each one holds a folded throw under water with room to squeeze it gently. Each throw soaks in its own tub, and Oliver rinses them in turn. £22.98 each with VAT (B&Q, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "19.15",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "item",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "equipment",
+                  "group": "devices-tools",
+                  "startDate": "2025-03-10",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-airers",
+                  "name": "Clothes airers",
+                  "quantity": "2",
+                  "hoursAvailable": "",
+                  "description": "Two folding 3-tier airers to lay the washed throws flat on, with the worktables, £12 each with VAT (Dunelm, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "10",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "item",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "equipment",
+                  "group": "devices-tools",
+                  "startDate": "2025-03-10",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-iron",
+                  "name": "Steam iron",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "A steam iron for pressing the throws on the finishing table, £24 with VAT (Argos, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "20",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "item",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "equipment",
+                  "group": "devices-tools",
+                  "startDate": "2025-03-10",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-sewing",
+                  "name": "Sewing kit",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Tapestry and sewing needles, linen thread, sharp scissors and a tape measure for hemstitching, mending and sewing in the labels, about £15 by the founders' estimate.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "12.50",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "set",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "equipment",
+                  "group": "devices-tools",
+                  "startDate": "2025-03-10",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "3",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-woolwash",
+                  "name": "Wool wash",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "A no-rinse wool wash (Eucalan, 100 ml at £5.50 with VAT, about 20 hand washes), so about 5 bottles a year at Lumen's pace (Knit Nottingham, 2026).",
+                  "status": "costs",
+                  "cost": {
+                    "price": "4.58",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "bottle",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-03-14",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
                   "rateOverride": "",
@@ -4638,7 +4946,7 @@
                   "id": "activity-lm-weaving-opening",
                   "category": "production",
                   "name": "Make the opening stock: Handwoven Throws",
-                  "description": "Weave the throws for the opening, from 10 to 31 March 2025: wind long warps on the warping mill, dress the looms, weave the catalogue's patterns, then twist the fringes, wash, press and label each throw.",
+                  "description": "Weave the throws for the opening, from 10 to 31 March 2025: wind long warps on the warping mill, dress the looms and weave the catalogue's patterns with hemstitched ends, then twist the fringes. The throws woven by Friday are washed that Friday and finished on the Saturday.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4669,7 +4977,7 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "40",
-                    "founder-z2jgpf8v": "34"
+                    "founder-z2jgpf8v": "32.5"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -4744,7 +5052,7 @@
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "8",
+                          "hours": "6.5",
                           "times": "1",
                           "start": ""
                         }
@@ -4755,7 +5063,7 @@
                     "unitId": "resource-m3zilp7e",
                     "hours": "",
                     "rateUnits": "1",
-                    "rateHours": "12",
+                    "rateHours": "10.75",
                     "inputs": [
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
@@ -4799,7 +5107,7 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "38.5",
-                    "founder-z2jgpf8v": "29.5"
+                    "founder-z2jgpf8v": "28"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -4874,7 +5182,7 @@
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "5",
+                          "hours": "3.5",
                           "times": "1",
                           "start": ""
                         }
@@ -4885,7 +5193,7 @@
                     "unitId": "resource-m3zilp7e",
                     "hours": "",
                     "rateUnits": "1",
-                    "rateHours": "12",
+                    "rateHours": "10.75",
                     "inputs": [
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
@@ -4898,7 +5206,7 @@
                   "id": "activity-lm-weaving",
                   "category": "production",
                   "name": "Make the products: Handwoven Throws",
-                  "description": "Wind long warps of several throws on the warping mill, dress the looms and weave the catalogue's patterns, then twist the fringes, wash, press and label each throw.",
+                  "description": "Wind long warps of several throws on the warping mill, dress the looms and weave the catalogue's patterns with hemstitched ends, then twist the fringes, ready for Friday's wash.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4928,7 +5236,7 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "38.5",
-                    "founder-z2jgpf8v": "29.5"
+                    "founder-z2jgpf8v": "28"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -5003,7 +5311,7 @@
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "5",
+                          "hours": "3.5",
                           "times": "1",
                           "start": ""
                         }
@@ -5015,7 +5323,7 @@
                     "unitId": "resource-m3zilp7e",
                     "hours": "",
                     "rateUnits": "1",
-                    "rateHours": "12",
+                    "rateHours": "10.75",
                     "inputs": [
                       "resource-c1ehnp3b",
                       "resource-lm-labels",
@@ -5025,10 +5333,110 @@
                   }
                 },
                 {
+                  "id": "activity-lm-wash",
+                  "category": "production",
+                  "name": "Wash the throws: Handwoven Throws",
+                  "description": "Wet finish the week's throws by hand: soak each one in lukewarm water with wool wash, squeeze it gently and rinse it at the same temperature, about 15 minutes of work a throw while the others soak. Throws of one colourway share a tub once a sample of its yarn has shown its dye does not run, and the others soak on their own, so no colour runs onto another throw (van der Hoogt, 2016). Roll each throw in a towel to press the water out and lay it flat to dry overnight, ready for pressing on Saturday (van der Hoogt, 2010 and 2023).",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "performerPeople": {},
+                  "startDate": "2025-03-14",
+                  "resources": [
+                    {
+                      "id": "resource-lm-washtub",
+                      "units": "3"
+                    },
+                    {
+                      "id": "resource-lm-airers",
+                      "units": "2"
+                    },
+                    {
+                      "id": "resource-lm-woolwash",
+                      "units": "1"
+                    }
+                  ],
+                  "hours": {
+                    "founder-z2jgpf8v": "1.5"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-wash-fri",
+                          "hours": "1.5",
+                          "times": "1",
+                          "start": "10:30",
+                          "day": "fri"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "activity-lm-finish",
+                  "category": "production",
+                  "name": "Press, inspect & label the throws: Handwoven Throws",
+                  "description": "While the Saturday class runs, press each throw from the week's wash through a pressing cloth while it is still slightly damp, check it for skipped threads, knots and even fringes and mend what needs it, then sew in its label. About 30 minutes a throw. Only throws finished this way are listed and posted.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "performerPeople": {},
+                  "startDate": "2025-03-15",
+                  "resources": [
+                    {
+                      "id": "resource-lm-iron",
+                      "units": "1"
+                    },
+                    {
+                      "id": "resource-lm-sewing",
+                      "units": "1"
+                    }
+                  ],
+                  "hours": {
+                    "founder-z2jgpf8v": "3"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-finish-sat",
+                          "hours": "3",
+                          "times": "1",
+                          "start": "10:30",
+                          "day": "sat"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "id": "activity-lm-shop",
                   "category": "sales",
                   "name": "Pack and send orders",
-                  "description": "Pack each throw sold online in tissue with its care card, box it and take the parcels to the Post Office before the midday cut-off, about 30 minutes a parcel with the walk, the founders' estimate.",
+                  "description": "Pack each throw sold online in tissue with its care card, box it and take the parcels to the Post Office before the branch's last collection, about 30 minutes a parcel with the walk, the founders' estimate. Only throws already washed, pressed, inspected and labelled are posted.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -5241,7 +5649,7 @@
                   "id": "activity-lm-fair-2027",
                   "category": "marketing",
                   "name": "Run the Handmade Chelsea stand",
-                  "description": "Handmade Chelsea opens with an evening preview on the second Wednesday of November, 18:00 to 20:30, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and Oliver the Friday, each going by Tube. On the Saturday Maya teaches the workshop at the studio and Oliver runs the stand. Maya then clears the stand from 18:00, brings everything back by taxi and unpacks it (Handmade in Britain, 2024).",
+                  "description": "Handmade Chelsea opens with an evening preview on the Wednesday before the show, 18:00 to 20:30 by the founders' estimate, then Thursday to Saturday, 11:00 to 18:00 (5 to 8 November in 2025). Oliver packs the throws and the frame loom at the studio on the Wednesday, takes them by taxi, sets up the stand and runs the preview. Maya runs the Thursday and Oliver the Friday, each going by Tube. On the Saturday Maya teaches the workshop at the studio and Oliver runs the stand. Maya then clears the stand from 18:00, brings everything back by taxi and unpacks it (Handmade in Britain, 2024).",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -5412,7 +5820,7 @@
                   "id": "activity-lm-deliver",
                   "category": "production",
                   "name": "Deliver the session: Needle Weaving Workshops",
-                  "description": "Both founders work the 5 hours. Maya usually teaches: she sets out the frame looms, the yarn and the needles, teaches the class with a break for tea and cake, then clears away and restocks the kits. Oliver films and photographs the class and posts it on social media, serves the customers who buy throws in the studio, and helps where needed.",
+                  "description": "Both founders work the 5 hours. Maya usually teaches: she sets out the frame looms, the yarn and the needles, and each participant warps their own frame loom before weaving. She teaches the class with a break for tea and cake, then clears away and restocks the kits. Oliver spends about 2 of his hours on the class: he films and photographs it for social media, serves the customers who buy throws in the studio, and helps where needed. He presses, inspects and labels the week's throws in the rest.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -5433,7 +5841,7 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "5",
-                    "founder-z2jgpf8v": "5"
+                    "founder-z2jgpf8v": "2"
                   },
                   "offeringActivity": "deliver:offering-8e935f0e"
                 },
@@ -5674,8 +6082,8 @@
             "delivery": {
               "offering-nvfuu2km": {
                 "hours": {
-                  "founder-3aux8uyh": "6.7941",
-                  "founder-z2jgpf8v": "5.2059"
+                  "founder-3aux8uyh": "6.6579",
+                  "founder-z2jgpf8v": "4.8421"
                 },
                 "duration": "0.4",
                 "constraints": "",
@@ -5683,12 +6091,13 @@
                 "sessionLeast": "",
                 "sessionHours": "",
                 "needs": {
-                  "resource-c1ehnp3b": "0.75",
+                  "resource-c1ehnp3b": "0.72",
                   "resource-lm-labels": "1",
                   "resource-lm-tissue": "4",
                   "resource-lm-carecard": "1",
                   "resource-lm-postbox": "1",
-                  "resource-lm-carrierbag": "1"
+                  "resource-lm-carrierbag": "1",
+                  "resource-lm-woolwash": "0.05"
                 },
                 "batchSetup": "",
                 "batchUnits": "",
@@ -5698,9 +6107,9 @@
                 "supplierId": "",
                 "holdUpsOther": [
                   "Two looms, one weaver at each: Maya at hers all day, Oliver at his when the business work allows.",
-                  "8 hours of work a square metre (warping, weaving and finishing): about 12 hours for an average throw of 1.49 m²."
+                  "8 hours of work a square metre: about 11½ hours for a throw of 1.44 m². About 10¾ hours go on warping, weaving, hemstitching and the fringes. About ¾ hour goes on washing on Friday and on pressing, inspecting and labelling on Saturday."
                 ],
-                "effort": "12",
+                "effort": "11.5",
                 "deliverers": [],
                 "mode": "",
                 "period": ""
@@ -5708,7 +6117,7 @@
               "offering-8e935f0e": {
                 "hours": {
                   "founder-3aux8uyh": "5",
-                  "founder-z2jgpf8v": "5"
+                  "founder-z2jgpf8v": "2"
                 },
                 "duration": "1",
                 "constraints": "",
@@ -5727,9 +6136,9 @@
                 ],
                 "supplierId": "",
                 "holdUpsOther": [
-                  "One Saturday workshop a week, 10:00 to 15:00, both founders for the 5 hours: Maya usually teaches the 4-hour class and sets it up in the hour around it. Oliver films and photographs it for social media, serves the customers who buy throws in the studio, and helps the class where needed."
+                  "One Saturday workshop a week, 10:00 to 15:00: Maya usually teaches the 4-hour class and sets it up in the hour around it. Oliver gives the class about 2 hours: he films and photographs it for social media, serves the customers who buy throws in the studio, and helps the class where needed."
                 ],
-                "effort": "10",
+                "effort": "7",
                 "deliverers": [],
                 "mode": "",
                 "period": ""
@@ -5991,6 +6400,26 @@
                 "date": "2025-11-07"
               },
               {
+                "id": "change-lm-fair-2025-11-07-oliver-wash",
+                "section": "events",
+                "activityId": "activity-lm-wash",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2025-11-07"
+              },
+              {
+                "id": "change-lm-fair-2025-11-08-oliver-finish",
+                "section": "events",
+                "activityId": "activity-lm-finish",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3,
+                "date": "2025-11-08"
+              },
+              {
                 "id": "change-lm-fair-2026-11-12-maya-weave",
                 "section": "events",
                 "activityId": "activity-lm-weaving",
@@ -6051,6 +6480,26 @@
                 "date": "2026-11-13"
               },
               {
+                "id": "change-lm-fair-2026-11-13-oliver-wash",
+                "section": "events",
+                "activityId": "activity-lm-wash",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2026-11-13"
+              },
+              {
+                "id": "change-lm-fair-2026-11-14-oliver-finish",
+                "section": "events",
+                "activityId": "activity-lm-finish",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3,
+                "date": "2026-11-14"
+              },
+              {
                 "id": "change-lm-fair-2027-11-11-maya-weave",
                 "section": "events",
                 "activityId": "activity-lm-weaving",
@@ -6109,6 +6558,26 @@
                 "start": "",
                 "basis": 5,
                 "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-12-oliver-wash",
+                "section": "events",
+                "activityId": "activity-lm-wash",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 1.5,
+                "date": "2027-11-12"
+              },
+              {
+                "id": "change-lm-fair-2027-11-13-oliver-finish",
+                "section": "events",
+                "activityId": "activity-lm-finish",
+                "personId": "founder-z2jgpf8v",
+                "hours": "0",
+                "start": "",
+                "basis": 3,
+                "date": "2027-11-13"
               }
             ],
             "skillsNeeded": [
@@ -6306,7 +6775,7 @@
                 "offeringId": "offering-nvfuu2km",
                 "model": "Product Sale",
                 "modelOther": "",
-                "price": "323.00",
+                "price": "312.50",
                 "unit": "Product",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -6325,7 +6794,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "The throws are priced by the square metre, at about £217 a m² before VAT and £260 with it. The price covers 8 hours of work a square metre, the yarn, the studio's running costs, the one-time costs spread over three years, the loan and Etsy's fees. With VAT a lap throw of 80 × 125 cm (1.00 m²) costs £260, a single of 80 × 180 cm (1.44 m²) £375 and a full throw of 130 × 180 cm (2.34 m²) £609. About 30% of the sales are lap throws, 50% singles and 20% full throws, so the average throw is 1.49 m². Throws woven by hand in the UK sell at about £153 to £158 a m² (Hearth Handwoven, Rhian Wymer, checked 28 December 2026). A throw sent by post pays £4.95 for delivery before VAT, £5.94 with it, and a throw bought in the studio or at the fair pays none."
+                "description": "The throws are priced by the square metre, at about £217 a m² before VAT and £260 with it. The price covers 8 hours of work a square metre, the yarn, the studio's running costs, the one-time costs spread over three years, the loan and Etsy's fees. Every throw is a single of 80 × 180 cm (1.44 m²), so it costs £312.50 before VAT and £375 with it. Throws woven by hand in the UK sell at about £153 to £158 a m² (Hearth Handwoven, Rhian Wymer, checked 28 December 2026). A throw sent by post pays £4.95 for delivery before VAT, £5.94 with it, and a throw bought in the studio or at the fair pays none."
               },
               {
                 "id": "stream-2bibg9vb",
@@ -6368,7 +6837,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in February 2025 by Maya Chen and Oliver Grant, a couple who weave together, took its Hackney Wick studio in March 2025, wove the first 17 throws there and opened in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November. We have no website of our own at first: the throws sell on Etsy, in the studio and at the fair, and the workshop places on ClassBento. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each. With the rent the studio costs about £4,700 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in November 2025, at Handmade Chelsea, once Etsy and the Saturday workshops have built the sales.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in February 2025 by Maya Chen and Oliver Grant, a couple who weave together, took its Hackney Wick studio in March 2025, wove the first 17 throws there and opened in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns in one size, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November. We have no website of our own at first: the throws sell on Etsy, in the studio and at the fair, and the workshop places on ClassBento. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each. With the rent the studio costs about £4,700 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in November 2025, at Handmade Chelsea, once Etsy and the Saturday workshops have built the sales.",
             "situationSource": "",
             "swot": {
               "strengths": [
@@ -6401,7 +6870,7 @@
               "opportunities",
               "threats"
             ],
-            "compass": "From April 2025 to March 2028, Lumen & Loom moves from its first throws to a studio that lives from its throws and workshops. Direction: win our first customers at launch, then sell more to the London homemakers we already reach, reaching break even and three months of reserves. Focus: London Homemakers, a small catalogue of throws in set patterns and three sizes, and a full workshop every Saturday, standing out for high quality. What we will not do: discount to clear stock, use yarn we cannot trace to its farm or mill, or grow beyond two looms and two weavers in this period.",
+            "compass": "From April 2025 to March 2028, Lumen & Loom moves from its first throws to a studio that lives from its throws and workshops. Direction: win our first customers at launch, then sell more to the London homemakers we already reach, reaching break even and three months of reserves. Focus: London Homemakers, a small catalogue of throws in set patterns in one size, and a full workshop every Saturday, standing out for high quality. What we will not do: discount to clear stock, use yarn we cannot trace to its farm or mill, or grow beyond two looms and two weavers in this period.",
             "period": {
               "start": {
                 "month": "04",
@@ -6421,7 +6890,7 @@
               {
                 "id": "theme-p8f8o5y7",
                 "name": "Throws people keep",
-                "description": "A small catalogue of throws in set patterns and three sizes, sold online, in the studio and at Handmade Chelsea."
+                "description": "A small catalogue of throws in set patterns in one size, sold online, in the studio and at Handmade Chelsea."
               },
               {
                 "id": "theme-tx00wv50",
@@ -6543,7 +7012,7 @@
                     {
                       "id": "theme-p8f8o5y7-objective-1",
                       "name": "Launch the catalogue",
-                      "description": "Set patterns in three sizes, photographed and online, before Handmade Chelsea.",
+                      "description": "Set patterns in one size, photographed and online, before Handmade Chelsea.",
                       "period": {
                         "start": {
                           "month": "04",

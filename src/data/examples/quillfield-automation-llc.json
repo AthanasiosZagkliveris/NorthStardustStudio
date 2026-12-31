@@ -4071,7 +4071,7 @@
                   "id": "activity-qf-deliver-audit",
                   "category": "production",
                   "name": "Deliver the service: AI Workflow Audit",
-                  "description": "Run the two interviews, review the workflows and the software, check privacy and risk, then write and present the roadmap.",
+                  "description": "Run the two interviews, review the workflows and the software, check privacy and risk, and send the client a short update by email each week. Then write the roadmap, record a walkthrough of it with the report, present it, and hold the follow-up call 30 days later.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4148,7 +4148,7 @@
                   "id": "activity-qf-deliver-build",
                   "category": "production",
                   "name": "Deliver the service: Automation Build",
-                  "description": "Design, build and test the automations with real cases, run the privacy review, train the staff and hand over the documentation.",
+                  "description": "Design, build and test the automations with real cases, hold the weekly progress call with the client, run the privacy review, train the staff and hand over the documentation. Fix what goes wrong in the 30 days after handover.",
                   "performerIds": [
                     "founder-q7m2x4ke",
                     "partner-d8f3v6ls"
@@ -4170,7 +4170,7 @@
                   "performerPeople": {},
                   "offeringActivity": "deliver:offering-b7w3m5qx",
                   "hours": {
-                    "founder-q7m2x4ke": "5.5",
+                    "founder-q7m2x4ke": "6.1875",
                     "partner-d8f3v6ls": "2.75"
                   },
                   "placements": {
@@ -4185,7 +4185,7 @@
                         },
                         {
                           "id": "slot-qf-deliver-build-thu",
-                          "hours": "1.25",
+                          "hours": "1.9375",
                           "times": "1",
                           "start": "14:00",
                           "day": "thu"
@@ -4232,7 +4232,7 @@
                   "id": "activity-qf-deliver-care",
                   "category": "production",
                   "name": "Deliver the service: Automation Care Retainer",
-                  "description": "Watch the alerts, fix failed automations, update the AI models and prompts, make the month's small improvement and send the usage report.",
+                  "description": "Watch the alerts, answer the client in the shared support channel, fix failed automations, update the AI models and prompts, make the month's small improvement, send the usage report and hold the monthly review call.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4765,7 +4765,7 @@
             "delivery": {
               "offering-a4k9r2td": {
                 "hours": {
-                  "founder-q7m2x4ke": "15"
+                  "founder-q7m2x4ke": "17"
                 },
                 "duration": "3",
                 "constraints": "",
@@ -4780,16 +4780,16 @@
                 ],
                 "supplierId": "",
                 "holdUpsOther": [
-                  "Needs two workshop sessions with the client team. Booked around their calendar."
+                  "Needs two workshop sessions with the client team, booked around their calendar. About 15 hours for the interviews, the review and the roadmap, and 2 for the weekly emails, the recorded walkthrough and the 30-day call."
                 ],
-                "effort": "15",
+                "effort": "17",
                 "deliverers": [],
                 "mode": "unit",
                 "period": ""
               },
               "offering-b7w3m5qx": {
                 "hours": {
-                  "founder-q7m2x4ke": "40",
+                  "founder-q7m2x4ke": "45",
                   "partner-d8f3v6ls": "20"
                 },
                 "duration": "6",
@@ -4805,9 +4805,9 @@
                 ],
                 "supplierId": "",
                 "holdUpsOther": [
-                  "The external developer takes the custom-code part (about 20 hours). Jordan designs, configures and hands over (about 40 hours)."
+                  "The external developer takes the custom-code part (about 20 hours). Jordan designs, configures and hands over (about 40 hours), and holds the weekly progress calls and the 30 days of fixes after handover (about 5 hours)."
                 ],
-                "effort": "60",
+                "effort": "65",
                 "deliverers": [],
                 "mode": "unit",
                 "period": ""
