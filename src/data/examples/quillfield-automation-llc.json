@@ -122,7 +122,8 @@
                 "name": "Self-employment tax",
                 "reference": "First estimated payment due 2027-04-15",
                 "notes": "As a sole proprietor, Jordan pays income tax and self-employment tax (Social Security and Medicare, 15.3% of net earnings, the Social Security part up to the wage base, $192,300 in 2027) personally, in quarterly estimated payments. The first income comes in 2027, so the first payment is the one due on 15 April 2027. The business itself pays no income tax. To be confirmed with the accountant.\nEstimated payments: IRS Schedule SE, Form 1040-ES.",
-                "offerInExpenses": false
+                "offerInExpenses": false,
+                "startDate": "2026-08-17"
               },
               {
                 "id": "requirement-u5b8t2rz",
@@ -130,7 +131,8 @@
                 "name": "NYC Business Tax",
                 "reference": "Files once gross business income passes $95,000",
                 "notes": "A sole proprietor doing business in New York City files the Unincorporated Business Tax return (NYC-202) for each year its gross business income passes $95,000. The tax is 4% of business income after a $5,000 exemption and an allowance for the owner's own services (20%, up to $10,000). A business tax credit cancels it in full while it is $3,400 or less. To be confirmed with the accountant each year.\nUnincorporated Business Tax (UBT), NYC-202 instructions.",
-                "offerInExpenses": false
+                "offerInExpenses": false,
+                "startDate": "2026-08-17"
               }
             ],
             "expenses": [
@@ -150,6 +152,9 @@
             ],
             "dismissedStarts": [],
             "cards": {
+              "tax-identification-number": {
+                "startDate": "2026-08-17"
+              },
               "tax-consumption-number": {
                 "notes": "Consulting and automations built to a client's own specification are not subject to New York sales tax, so no Certificate of Authority is held. Reselling software licenses or pre-written software, or giving access to it, would change this. To be confirmed with the accountant.\nNY Tax Bulletin TB-ST-128, Computer Software."
               }

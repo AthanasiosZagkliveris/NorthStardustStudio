@@ -143,7 +143,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 ### src/components/interview/editors/legal/
 
-#### LegalExpenseCard.test.tsx (12)
+#### LegalExpenseCard.test.tsx (14)
 
 - **the Legal Entity expense in the value** (3)
   - has a Date, read as an ISO date
@@ -158,6 +158,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **a card a legal rule made, with no official fee (owner, 2026-12-29)** (2)
   - does not open its Fees: no empty Price and Frequency
   - opens the Fees of a card the founder adds of a Type that has them
+- **which card chooses its Type, and its Start date (owner, 2026-12-31)** (2)
+  - a legal rule's card shows its Type as a record and its Start date as the registration's, not today
+  - the founder's own further number chooses its Type: another Type makes it a card of that Type, keeping what it held
 - **what cannot be in the Formation's date** (1)
   - says a registered company's date is not in the future, nor after the Opening Date
 - **what a registration number may hold** (1)
@@ -471,10 +474,11 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - gives nothing outside the six countries
   - lays each holiday on the Calendar from last year to three years on, the substitute days named
 
-#### RegistrationCards.test.ts (6)
+#### RegistrationCards.test.ts (7)
 
-- **the Registrations & Compliance cards** (6)
+- **the Registrations & Compliance cards** (7)
   - Lumen & Loom: the app's three cards first, a fee on each card that has one, nothing required left empty
+  - a legal rule's card shows its Type as a record and is dated by the registration; every card of the founder's own chooses its Type (owner, 2026-12-31)
   - Quillfield: a sole proprietorship has no registry card; the Assumed Name card holds its fee; the Sales Tax card is not registered
   - splits a card with two fees in two: the second becomes a card of its own, named by it, the first left as it was
   - reads today's Types into the six

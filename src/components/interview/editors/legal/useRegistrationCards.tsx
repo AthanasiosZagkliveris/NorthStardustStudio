@@ -81,6 +81,30 @@ export function useRegistrationCards(earlier: Earlier) {
             default: update({ requirements: entity.requirements.map(requirement => requirement.id === card.id ? { ...requirement, reference: typed } : requirement) });
         }
     }
+    /**
+     * The Type of a card of the founder's own. A further number they added is a Registration until they choose another Type: it then becomes a requirement
+     * card under the same id, keeping its name, number, Start date, fee, Responsible and Notes (one layout for every card; owner, 2026-12-31).
+     */
+    function setType(card: RegistrationCard, type: string) {
+        if (card.kind !== "number") {
+            update({ requirements: entity.requirements.map(requirement => requirement.id === card.id ? { ...requirement, type } : requirement) });
+            return;
+        }
+        if (type === card.type) {
+            return;
+        }
+        const own = entity.cards[card.id] ?? {};
+        update({
+            formation: { ...entity.formation, additionalNumbers: entity.formation.additionalNumbers.filter(number => number.id !== card.id) },
+            requirements: [...entity.requirements, {
+                ...createLegalEntityRequirement(), id: card.id, type, name: card.name, reference: card.number, notes: own.notes ?? "", offerInExpenses: !!card.fee,
+                ...(own.startDate ? { startDate: own.startDate } : {}), ...(own.responsibility ? { responsibility: own.responsibility } : {}),
+                ...(own.responsibleOff !== undefined ? { responsibleOff: own.responsibleOff } : {})
+            }],
+            expenses: entity.expenses.map(expense => expense.links[0] === card.id ? { ...expense, fromRequirement: card.id } : expense),
+            cards: Object.fromEntries(Object.entries(entity.cards).filter(([id]) => id !== card.id))
+        });
+    }
     /** The Start date, and the fee's day with it: the fee is paid on the Start date. */
     function setStart(card: RegistrationCard, date: string) {
         setDetails(card, { startDate: date }, { date, ...(card.fee?.endDate && date !== "" && card.fee.endDate < date ? { endDate: date } : {}) });
@@ -172,9 +196,11 @@ export function useRegistrationCards(earlier: Earlier) {
                     { section: "dates", parts: [
                         // (The Start date: the registry's is the Organisation's Registration Date, a plain record.)
                         // (A value the app places is the cell it stands in: a picker of one option, read as a record; Design 2 s4, "One option is a record".)
+                        // (A card the app made keeps an empty Start date empty: today is the day a card the founder adds is made (Design 2 s15), not the day
+                        // an app-made card was opened, which said a date nobody gave; owner, 2026-12-31, "Start date of 31/12/2026".)
                         { field: "Start date", side: true, by: "business", control: card.startFixed
                             ? <OptionPicker label={what + " start date"} options={card.start ? [shownDay(card.start)] : []} placeholder="" disabled={disabled} value={card.start ? shownDay(card.start) : ""} onChange={() => undefined} />
-                            : <DateCellInput ariaLabel={what + " start date"} max={yearsAhead(10)} disabled={disabled} value={card.start} onChange={(next) => setStart(card, next)} /> },
+                            : <DateCellInput ariaLabel={what + " start date"} max={yearsAhead(10)} disabled={disabled} keepEmpty={card.made} value={card.start} onChange={(next) => setStart(card, next)} /> },
                         // (The End date, only where a fee comes round again: it stops the fee from that day.)
                         !!fee && repeatingFrequency(fee.frequency) && { field: "End date", side: true, by: "business", info: ["Tick when this stops. Its fee stops from that day."], tick: {
                             on: (fee.endDate ?? "") !== "",
@@ -194,7 +220,7 @@ export function useRegistrationCards(earlier: Earlier) {
                                 options={LEGAL_REQUIREMENT_TYPES.map(type => type.label)}
                                 disabled={disabled}
                                 value={LEGAL_REQUIREMENT_TYPES.find(type => type.id === card.type)?.label ?? ""}
-                                onChange={(next) => update({ requirements: entity.requirements.map(requirement => requirement.id === card.id ? { ...requirement, type: LEGAL_REQUIREMENT_TYPES.find(type => type.label === next)?.id ?? "" } : requirement) })}
+                                onChange={(next) => setType(card, LEGAL_REQUIREMENT_TYPES.find(type => type.label === next)?.id ?? "")}
                             />
                         ) }] },
                     { section: "status", parts: [
