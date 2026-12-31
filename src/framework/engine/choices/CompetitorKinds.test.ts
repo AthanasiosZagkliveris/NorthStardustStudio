@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { asBusinessFoundationValue } from "../answers/AnswerBusinessFoundation";
-import { competitorKindOrder, offeringContextOf } from "../answers/EffectiveAnswers";
+import { competitorKindOrder, competitorOfferOrder, offeringContextOf } from "../answers/EffectiveAnswers";
 import { segmentIdentityOf } from "../SegmentContext";
-import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorOfferText, competitorPriceUnits, competitorSettle, competitorWhichOptions,
+import { COMPETITOR_OFFER_OPTIONS, competitorKindAsked, competitorKindOptions, competitorKindWording, competitorOfferText, competitorPriceUnits, competitorSettle, competitorWhichOptions,
     offeringCompetitors } from "./CompetitorQuestions";
 import { marketplacesFor } from "./Marketplaces";
 import { offeringOptions } from "./OfferingQuestions";
@@ -159,17 +159,17 @@ describe("Lumen & Loom", () => {
     const identity = segmentIdentityOf((json.systems["1"].responses[2].value as { organisation: Parameters<typeof segmentIdentityOf>[0] }).organisation);
     const byName = (name: string) => segment.competitors.find(entry => entry.name === name)!;
 
-    it("matches the handweavers with the Throws and the weaving classes with the Workshops", () => {
+    it("matches the hand weaver with the Throws and the weaving studio with the Workshops", () => {
         const throws = segment.offerings.find(entry => entry.name === "Handwoven Throws")!;
         const workshops = segment.offerings.find(entry => entry.name === "Needle Weaving Workshops")!;
         const names = (id: string) => offeringCompetitors(segment.competitors, segment.offerings, id).competitors.map(entry => entry.name);
-        expect(names(throws.id)).toContain("Independent handweavers");
-        expect(names(workshops.id)).toContain("London weaving classes");
-        expect(names(throws.id)).not.toContain("London weaving classes");
-        expect(competitorOfferText(byName("London weaving classes").questions ?? {})).toBe("Service, a skill they learn");
+        expect(names(throws.id)).toContain("Hearth Handwoven");
+        expect(names(workshops.id)).toContain("Greater Love Studio");
+        expect(names(throws.id)).not.toContain("Greater Love Studio");
+        expect(competitorOfferText(byName("Greater Love Studio").questions ?? {})).toBe("Service, a skill they learn");
     });
 
-    it("puts the kinds your activity code names first for a direct competitor, every kind kept; another type keeps the list's order", () => {
+    it("puts the kinds your activity code names first for a direct competitor, every kind kept", () => {
         const answers = { k1: ["Physical product"] };
         const list = competitorKindOptions(answers);
         const context = offeringContextOf({ id: "x", name: "", needsAddressed: [], category: "Physical product", categoryOther: "", description: {} }, segment, identity);
@@ -177,6 +177,21 @@ describe("Lumen & Loom", () => {
         const direct = competitorKindOrder(list, "direct", answers, segment, identity, "o31");
         expect(direct[0].id).toBe(first);
         expect(direct.map(option => option.id).sort()).toEqual(list.map(option => option.id).sort());
-        expect(competitorKindOrder(list, "indirect", answers, segment, identity, "o31")).toEqual([...list]);
+    });
+
+    it("puts the kind and which of your Offerings first for an indirect competitor and a substitute too (owner, 2026-12-31)", () => {
+        const kinds = competitorKindOrder(competitorKindOptions({ k1: ["Physical product"] }), "indirect", { k1: ["Physical product"] }, segment, identity, "o31");
+        expect(kinds[0].id).toBe("home");
+        const answers = { k1: ["Physical product"], k17: ["home"] };
+        expect(competitorKindOrder(competitorWhichOptions(answers), "substitutes", answers, segment, identity, "o32")[0].id).toBe("soft");
+        const service = competitorKindOrder(competitorKindOptions({ k1: ["Service"] }), "indirect", { k1: ["Service"] }, segment, identity, "o31");
+        expect(service[0].id).toBe("skill");
+        expect(competitorKindOrder(competitorKindOptions({ k1: ["Digital product"] }), "indirect", { k1: ["Digital product"] }, segment, identity, "o31"))
+            .toEqual([...competitorKindOptions({ k1: ["Digital product"] })]);
+    });
+
+    it("puts your Offerings' Types first in What do they offer? for a direct competitor only", () => {
+        expect(competitorOfferOrder(COMPETITOR_OFFER_OPTIONS, "direct", segment).map(option => option.id)).toEqual(["Physical product", "Service", "Digital product"]);
+        expect(competitorOfferOrder(COMPETITOR_OFFER_OPTIONS, "indirect", segment)).toEqual([...COMPETITOR_OFFER_OPTIONS]);
     });
 });

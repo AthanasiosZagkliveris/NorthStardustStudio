@@ -22,7 +22,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorWhichOptions, competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorTypeLines, businessCountSource, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { competitorBusinessOf, competitorKindOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { competitorBusinessOf, competitorKindOrder, competitorOfferOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { loadClassification, loadedClassification, pathOf, schemeKeyOf, shownTitle } from "../../../../framework/engine/ActivityClassification.ts";
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
@@ -173,11 +173,12 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         ...(countSource ? [{ title: "Count direct competitors", source: countSource }] : [])
     ];
     const controls: Record<CompetitorQuestionId, () => ReactNode> = {
-    // K17 and K18 (the plan "Competitor card: what they offer, described as your Offerings are"): the Offering's own lists, every option offered; for a direct
-    // competitor, the kinds your activity code names first, as on your Offering (competitorKindOrder).
+    // K17 and K18 (the plan "Competitor card: what they offer, described as your Offerings are"): the Offering's own lists, every option offered, the kinds your
+    // Offerings of that Type chose first, then for a direct competitor the kinds your activity code names (competitorKindOrder). K1: your Offerings' Types first
+    // for a direct competitor (competitorOfferOrder).
     k17: () => radio("k17", competitorKindOrder(competitorKindOptions(answers), competitor.type, answers, segment, identity, "o31")),
     k18: () => radio("k18", competitorKindOrder(competitorWhichOptions(answers), competitor.type, answers, segment, identity, "o32")),
-    k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={COMPETITOR_OFFER_OPTIONS} />,
+    k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={competitorOfferOrder(COMPETITOR_OFFER_OPTIONS, competitor.type, segment)} />,
     // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency (no "Not known yet" box: owner, 2026-12-09,
     // round 3), and Per (owner, 2026-12-15, superseding round 3's "no per line": a range per order beside a price per piece misled).
     // The competitor's own facts: never compared with the founder's price.

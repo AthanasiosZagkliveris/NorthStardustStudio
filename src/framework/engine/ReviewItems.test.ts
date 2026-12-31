@@ -122,7 +122,7 @@ describe("the Review page's items", () => {
         expect(asked()).toEqual([]);
         const first = segment.competitors[0];
         business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, competitors: [{ ...first, questions: { ...first.questions, k1: ["Digital product"] } }, ...segment.competitors.slice(1)] }, ...foundation.segments.slice(1)] });
-        expect(asked().map(item => item.text)).toEqual(["3. Business System → " + page.number + ". " + page.title + ": Independent handweavers sells a digital product, and your Offerings for London Homemakers are a physical product and a service. Is it an indirect competitor?"]);
+        expect(asked().map(item => item.text)).toEqual(["3. Business System → " + page.number + ". " + page.title + ": Hearth Handwoven sells a digital product, and your Offerings for London Homemakers are a physical product and a service. Is it an indirect competitor?"]);
         expect(asked()[0].place).toMatchObject({ systemNumber: 3, sectionNumber: page.number, anchors: [first.id] });
         // An indirect competitor of that Type is as it should be.
         business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, competitors: [{ ...first, type: "indirect", questions: { ...first.questions, k1: ["Digital product"] } }, ...segment.competitors.slice(1)] }, ...foundation.segments.slice(1)] });

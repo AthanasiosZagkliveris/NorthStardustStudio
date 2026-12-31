@@ -1327,12 +1327,12 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 3. Perth mobile bike repair (B2C) against a bike shop: a concession first, every shop kept
   - 4. Ottawa translation for small firms (B2B) against translation software: the reseller and a free trial first
   - 5. Limerick craft spirits for bars (B2B) against another distillery: wholesale and a free sample first, trade magazines as newspapers and magazines
-- **Lumen & Loom: Mill-woven designer throws, an indirect competitor** (3)
+- **Lumen & Loom: Wallace Sowerby, an indirect competitor** (3)
   - as a physical product, puts the product marketplaces first and the class bookings last
   - as a digital product, is offered the download marketplaces your codes would not bring, first
   - keeps the Segment's own list for a direct competitor
 
-#### CompetitorKinds.test.ts (18)
+#### CompetitorKinds.test.ts (20)
 
 - **K17 and K18 ask the Offering's own lists (Questions 14, K17 and K18)** (4)
   - asks the kinds of what they offer, and Which? for a product only
@@ -1355,9 +1355,11 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 3. Brisbane mobile dog grooming (B2C) against a grooming salon (direct, an experience): per session, classes and services first
   - 4. Hamilton NZ payroll app (B2B) against a bookkeeper (indirect, advice): kept by the needs it meets, though a service
   - 5. Calgary Spanish lessons (B2C) against a language app (substitute, software) and a language school (direct, a skill): per participant for the school
-- **Lumen & Loom** (2)
-  - matches the handweavers with the Throws and the weaving classes with the Workshops
-  - puts the kinds your activity code names first for a direct competitor, every kind kept; another type keeps the list's order
+- **Lumen & Loom** (4)
+  - matches the hand weaver with the Throws and the weaving studio with the Workshops
+  - puts the kinds your activity code names first for a direct competitor, every kind kept
+  - puts the kind and which of your Offerings first for an indirect competitor and a substitute too (owner, 2026-12-31)
+  - puts your Offerings' Types first in What do they offer? for a direct competitor only
 
 #### CompetitorPlan.test.ts (5)
 
