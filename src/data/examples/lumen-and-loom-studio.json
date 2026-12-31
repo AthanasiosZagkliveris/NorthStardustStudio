@@ -3279,12 +3279,11 @@
                     "id": "activity-lm-tidy",
                     "category": "operational",
                     "name": "Operating a studio or shop",
-                    "description": "Tidy and clean the studio before Saturday's workshop. Each weaver keeps their own loom tensioned, cleaned and oiled, and the warping mill is checked. A throw bought in the studio is wrapped in tissue with its care card and handed over in a paper carrier bag, within the time the studio is open.",
+                    "description": "Each morning Maya opens the studio, tidies the benches and checks both looms' tension, cleaning and oiling them when they need it, and the warping mill. A visitor who buys a throw in the week has it wrapped in tissue with its care card and handed over in a paper carrier bag. The workshop is set up and cleared within its own 5 hours on Saturday.",
                     "performerIds": [
-                      "founder-3aux8uyh",
-                      "founder-z2jgpf8v"
+                      "founder-3aux8uyh"
                     ],
-                    "responsibleId": "founder-z2jgpf8v",
+                    "responsibleId": "founder-3aux8uyh",
                     "completed": false,
                     "offeringIds": [],
                     "type": "",
@@ -3302,32 +3301,47 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-z2jgpf8v": "1.5",
-                      "founder-3aux8uyh": "1.5"
+                      "founder-3aux8uyh": "1.6667"
                     },
                     "startTimes": {
-                      "founder-3aux8uyh": "16:30",
-                      "founder-z2jgpf8v": "16:30"
+                      "founder-3aux8uyh": "09:00"
                     },
                     "placements": {
-                      "founder-z2jgpf8v": {
-                        "slots": [
-                          {
-                            "id": "slot-lm-tidy-o",
-                            "hours": "1.5",
-                            "times": "1",
-                            "start": "15:30",
-                            "day": "fri"
-                          }
-                        ]
-                      },
                       "founder-3aux8uyh": {
                         "slots": [
                           {
-                            "id": "slot-lm-tidy-m",
-                            "hours": "1.5",
+                            "id": "slot-lm-tidy-mon",
+                            "hours": "0.3333",
                             "times": "1",
-                            "start": "15:30",
+                            "start": "09:00",
+                            "day": "mon"
+                          },
+                          {
+                            "id": "slot-lm-tidy-tue",
+                            "hours": "0.3333",
+                            "times": "1",
+                            "start": "09:00",
+                            "day": "tue"
+                          },
+                          {
+                            "id": "slot-lm-tidy-wed",
+                            "hours": "0.3333",
+                            "times": "1",
+                            "start": "09:00",
+                            "day": "wed"
+                          },
+                          {
+                            "id": "slot-lm-tidy-thu",
+                            "hours": "0.3333",
+                            "times": "1",
+                            "start": "09:00",
+                            "day": "thu"
+                          },
+                          {
+                            "id": "slot-lm-tidy-fri",
+                            "hours": "0.3333",
+                            "times": "1",
+                            "start": "09:00",
                             "day": "fri"
                           }
                         ]
@@ -5150,8 +5164,8 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-3aux8uyh": "38.5",
-                    "founder-z2jgpf8v": "28"
+                    "founder-3aux8uyh": "38.33",
+                    "founder-z2jgpf8v": "29.5"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -5159,35 +5173,35 @@
                         {
                           "id": "fill-mon",
                           "day": "mon",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-tue",
                           "day": "tue",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-wed",
                           "day": "wed",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-thu",
                           "day": "thu",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "6.5",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         }
@@ -5226,7 +5240,7 @@
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "3.5",
+                          "hours": "5",
                           "times": "1",
                           "start": ""
                         }
@@ -5279,8 +5293,8 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-3aux8uyh": "38.5",
-                    "founder-z2jgpf8v": "28"
+                    "founder-3aux8uyh": "38.33",
+                    "founder-z2jgpf8v": "29.5"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -5288,35 +5302,35 @@
                         {
                           "id": "fill-mon",
                           "day": "mon",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-tue",
                           "day": "tue",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-wed",
                           "day": "wed",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-thu",
                           "day": "thu",
-                          "hours": "8",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         },
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "6.5",
+                          "hours": "7.6667",
                           "times": "1",
                           "start": ""
                         }
@@ -5355,7 +5369,7 @@
                         {
                           "id": "fill-fri",
                           "day": "fri",
-                          "hours": "3.5",
+                          "hours": "5",
                           "times": "1",
                           "start": ""
                         }
@@ -6161,8 +6175,8 @@
             "delivery": {
               "offering-nvfuu2km": {
                 "hours": {
-                  "founder-3aux8uyh": "6.6579",
-                  "founder-z2jgpf8v": "4.8421"
+                  "founder-3aux8uyh": "6.4985",
+                  "founder-z2jgpf8v": "5.0015"
                 },
                 "duration": "0.4",
                 "constraints": "",

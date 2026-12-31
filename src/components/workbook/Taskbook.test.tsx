@@ -234,16 +234,15 @@ describe("the Taskbook", () => {
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
         const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant"));
         // (Oliver weaves from late morning to 13:30 (from 11:00 on Thursday) and from 14:00 to closing: the weaving fills the opening hours his other work and the
-        // break leave (Questions 19 s4.35; owner, 2026-12-28: "Total opening hours - admin (breaks including) = production hours"), so no weekday has a gap;
-        // on Friday it goes round the studio tidy, 15:30 to 17:00.)
+        // break leave (Questions 19 s4.35; owner, 2026-12-28: "Total opening hours - admin (breaks including) = production hours"), so no weekday has a gap.
+        // Maya alone opens and tidies the studio, 20 minutes each morning (owner, 2026-12-31).)
         expect(weaving).toContain("Make the products: Handwoven Throws, Oliver Grant, 11:00 to 13:30, 02:30 Hrs");
         expect(weaving.filter(label => /Oliver Grant, (14|17):00 to /.test(label))).toEqual([
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 15:30, 01:30 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 17:00 to 17:30, 00:30 Hrs"
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs"
         ]);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
@@ -384,9 +383,9 @@ describe("the Taskbook", () => {
     it("opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
-        const row = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-activity='activity-lm-tidy']")!;
-        act(() => { fireEvent.click(within(row()).getByRole("button", { name: "Maximise Operating a studio or shop" })); });
-        expect(within(row()).getByRole("button", { name: "Minimise Operating a studio or shop" })).toBeTruthy();
+        const row = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-activity='activity-lm-weaving']")!;
+        act(() => { fireEvent.click(within(row()).getByRole("button", { name: "Maximise Make the products: Handwoven Throws" })); });
+        expect(within(row()).getByRole("button", { name: "Minimise Make the products: Handwoven Throws" })).toBeTruthy();
         expect(row().querySelector(".taskbook-crew")?.children.length).toBe(2);
         expect(row().querySelector(".taskbook-responsible")?.textContent).toMatch(/^Responsible: .+, overseeing \(no Hrs placed\)$/);
     });
