@@ -304,13 +304,32 @@ export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue,
 export function competitorKindOrder<T extends SegmentOption>(list: readonly T[], type: string, answers: Readonly<Record<string, readonly string[] | undefined>>,
     segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, id: "o31" | "o32"): T[] {
     const offer = (answers.k1 ?? [])[0] ?? "";
-    if ((type !== "" && type !== "direct") || list.length === 0 || offer === "") {
+    if (list.length === 0 || offer === "") {
         return [...list];
     }
-    const context = offeringContextOf({ id: "competitor-kind", name: "", needsAddressed: [], category: offer, categoryOther: "", description: {} }, segment, identity);
+    // (YOUR OFFERINGS' OWN KINDS FIRST (owner, 2026-12-31 20:39 UTC+2, "the offer, kind and which cannot be tailored?"): a direct or indirect competitor or a
+    // substitute meets the same need of the same customers, so the kind and which the Segment's Offerings of that Type chose lead, for every type.)
     const question = offer === "Service" ? "o34" : id;
-    const first = offeringOptions(question, context, id === "o32" ? { o31: [...(answers.k17 ?? [])] } : {}).map(option => option.id);
+    const kind = (answers.k17 ?? [])[0] ?? "";
+    const own = segment.offerings.filter(offering => offering.category === offer && (id === "o31" || (offering.questions?.o31 ?? [])[0] === kind))
+        .map(offering => (offering.questions?.[question] ?? [])[0] ?? "").filter(Boolean);
+    // (A direct competitor sells what you sell: the kinds your activity code and Segment put first on an Offering of that Type follow.)
+    const coded = type === "" || type === "direct"
+        ? offeringOptions(question, offeringContextOf({ id: "competitor-kind", name: "", needsAddressed: [], category: offer, categoryOther: "", description: {} }, segment, identity),
+            id === "o32" ? { o31: [kind] } : {}).map(option => option.id)
+        : [];
+    const first = [...new Set([...own, ...coded])];
     const at = (option: T) => first.includes(option.id) ? first.indexOf(option.id) : first.length;
+    return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
+}
+
+/** K1's order: a direct competitor sells the same kind of offering (the Type's definition), so the Types of the Segment's Offerings come first. An order only. */
+export function competitorOfferOrder<T extends SegmentOption>(list: readonly T[], type: string, segment: BusinessCustomerSegmentValue): T[] {
+    if (type !== "" && type !== "direct") {
+        return [...list];
+    }
+    const own = segment.offerings.map(offering => offering.category ?? "").filter(Boolean);
+    const at = (option: T) => own.includes(option.id) ? 0 : 1;
     return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
 }
 

@@ -141,8 +141,9 @@ export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = 
     k10: ["Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.", "Your ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match."],
     k15: ["The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.", "Based on: competitors and pricing {startUpLoansPricing}. {mitPricing}."],
     k17: ["The same kinds as an Offering's. For a service, what their customers have once it is done.",
-        "For a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it."],
-    k18: ["The closest one. The details go in the note."],
+        "Your Offerings' own kind comes first.", "For a direct competitor, the kinds your activity code names follow.",
+        "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it."],
+    k18: ["The closest one. Your Offerings' own choice comes first. The details go in the note."],
     k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: {valuePropositionDesign}. Jobs to be done {jobsToBeDone}."]
 };
 
