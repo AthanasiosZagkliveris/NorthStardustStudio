@@ -426,6 +426,7 @@ None.
   - "i":
     - Where most of their purchases happen. The devices they buy on are asked on each Profile.
     - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.
+    - The places offered follow where your customers are and how at ease they are online.
     - Choose up to three.
     - Directly from you: by phone, message, email or in person
 - **Box 4, 7a. Which marketplaces do your customers shop on?**
@@ -822,6 +823,7 @@ None.
   - Options: In my city / town; In my state / region; Across my country; In several countries; Anywhere online.
   - "i":
     - The widest area they sell in. Write the places by name in the note.
+    - Where your customers are comes first.
 - **K3. How big is their organisation?**
   - Options: Micro, 1–9 employees; Small, 10–49 employees; Medium-sized, 50–249 employees; Large, 250+ employees.
   - "i":

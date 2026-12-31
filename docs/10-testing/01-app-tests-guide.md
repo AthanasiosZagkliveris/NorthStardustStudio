@@ -1332,7 +1332,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - as a digital product, is offered the download marketplaces your codes would not bring, first
   - keeps the Segment's own list for a direct competitor
 
-#### CompetitorKinds.test.ts (20)
+#### CompetitorKinds.test.ts (21)
 
 - **K17 and K18 ask the Offering's own lists (Questions 14, K17 and K18)** (4)
   - asks the kinds of what they offer, and Which? for a product only
@@ -1355,11 +1355,12 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 3. Brisbane mobile dog grooming (B2C) against a grooming salon (direct, an experience): per session, classes and services first
   - 4. Hamilton NZ payroll app (B2B) against a bookkeeper (indirect, advice): kept by the needs it meets, though a service
   - 5. Calgary Spanish lessons (B2C) against a language app (substitute, software) and a language school (direct, a skill): per participant for the school
-- **Lumen & Loom** (4)
+- **Lumen & Loom** (5)
   - matches the hand weaver with the Throws and the weaving studio with the Workshops
   - puts the kinds your activity code names first for a direct competitor, every kind kept
   - puts the kind and which of your Offerings first for an indirect competitor and a substitute too (owner, 2026-12-31)
   - puts your Offerings' Types first in What do they offer? for a direct competitor only
+  - puts your Segment's own reach first in Where do they sell?, every place kept
 
 #### CompetitorPlan.test.ts (5)
 
@@ -1715,7 +1716,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - orders the discovery ways: online first for 1 or 2, in person first for 4 or 5, nothing for 3; nothing hidden
 - every option the orders name is a real option of its question
 
-#### SegmentQuestions.test.ts (52)
+#### SegmentQuestions.test.ts (54)
 
 - **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
@@ -1782,6 +1783,9 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it
 - **a rating's "i"** (1)
   - names its points as ratings, never as numbered steps
+- **where they buy, by the one tailoring rule (Questions 2, 3.1; owner, 2026-12-31)** (2)
+  - hides In a shop and Markets, fairs & events for a Segment reached anywhere online, a saved tick kept
+  - puts the shop, the markets and buying directly first for a city or customers not at ease online, online first for anywhere online
 
 #### ShopPlan.test.ts (10)
 

@@ -134,8 +134,10 @@ This follows the type rules already built for the text boxes: a substitute has n
   - Across my country
   - In several countries
   - Anywhere online
+- **Order** (the one tailoring rule, Questions 2, 3.1; owner, 2026-12-31 22:52 UTC+2): the Segment's own answer to Where are your customers? (Box 2, 1) comes first, as every type that asks K2 serves the same customers (`competitorReachOrder`). An order only.
 - **The "i" says:**
   - The widest area they sell in. Write the places by name in the note. (It said "Write the industries they serve" until 2026-11-08: the card asks no industry.)
+  - Where your customers are comes first.
 - **Read by (built (owner, 2026-11-17, the open decisions and gaps, Group 4c)):** K5's order (change 5, built 2026-12-31, below), K10's opening "Serve the customers beyond their reach", where the Segment's own reach (Box 2, 1) is wider than K2's (city, region, country, several countries, anywhere online, in that order), the Business Plan's competitor table. (The brief's wording "Serve customers they don't reach" is written affirmatively here.)
 - **Connections:**
   - *Comes from:* the Segment's list of options, in its fixed order.

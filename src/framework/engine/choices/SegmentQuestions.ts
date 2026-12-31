@@ -517,6 +517,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         info: [
             "Where most of their purchases happen. The devices they buy on are asked on each Profile.",
             "A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.",
+            "The places offered follow where your customers are and how at ease they are online.",
             "Choose up to three."
         ]
     },
@@ -933,8 +934,17 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // (K1b: "On a marketplace" names the first marketplaces kept, with "or app store" where one is; not offered where none fits.)
             const label = marketplaceSettingLabel(segmentMarketplaces(answers, context).map(item => item.entry));
             // (The shop option: "From a shop or supplier" for a business Segment, whose customers buy through trade suppliers too; owner, 2026-12-24.)
-            return question.options.flatMap(option => option.id === "shop" && context.frame === "business" ? [{ ...option, label: "From a shop or supplier" }]
+            // (TAILORED BY THE ONE RULE (Questions 2, 3.1; owner, 2026-12-31 22:52 UTC+2, "pass it through the cards"): a Segment reached anywhere online never
+            // comes to a shop or a market, as discover hides passing by (owner, 2026-12-23 23:12 UTC+2), so both are hidden, a saved tick kept. The rest are ordered
+            // as discover is: not at ease online (1 or 2) or a city's Segment, the shop and the markets first; anywhere online, online and the marketplaces first.)
+            const remote = has(answers, "reach", "online");
+            const offered = question.options.flatMap(option => (option.id === "shop" || option.id === "markets") && !keep(option, !remote) ? []
+                : option.id === "shop" && context.frame === "business" ? [{ ...option, label: "From a shop or supplier" }]
                 : option.id !== "marketplace" ? [option] : label ? [{ ...option, label }] : keep(option, false) ? [option] : []);
+            const comfort = Number((answers.comfort ?? [])[0] ?? 0);
+            const first = (comfort >= 1 && comfort <= 2) || has(answers, "reach", "city") ? ["shop", "markets", "direct"] : remote ? ["online", "marketplace"] : [];
+            const rank = (id: string) => first.includes(id) ? first.indexOf(id) : first.length;
+            return [...offered].sort((a, b) => rank(a.id) - rank(b.id));
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)

@@ -524,3 +524,21 @@ describe("a rating's \"i\"", () => {
         }
     });
 });
+
+describe("where they buy, by the one tailoring rule (Questions 2, 3.1; owner, 2026-12-31)", () => {
+    const people = { ...OPEN, frame: "people" as const };
+    const order = (answers: Record<string, string[]>, keepChosen = false) => ids(segmentOptions(question("setting"), answers, people, keepChosen));
+    it("hides In a shop and Markets, fairs & events for a Segment reached anywhere online, a saved tick kept", () => {
+        expect(order({ reach: ["online"] })).not.toContain("shop");
+        expect(order({ reach: ["online"] })).not.toContain("markets");
+        expect(order({ reach: ["online"], setting: ["shop"] }, true)).toContain("shop");
+        expect(segmentSettle({ reach: ["online"], setting: ["shop", "online"] }, people).setting).toEqual(["online"]);
+        expect(order({ reach: ["country"] })).toContain("markets");
+    });
+    it("puts the shop, the markets and buying directly first for a city or customers not at ease online, online first for anywhere online", () => {
+        expect(order({ reach: ["city"] }).slice(0, 3)).toEqual(["shop", "markets", "direct"]);
+        expect(order({ comfort: ["1"] }).slice(0, 3)).toEqual(["shop", "markets", "direct"]);
+        expect(order({ reach: ["online"] })[0]).toBe("online");
+        expect([...order({ comfort: ["2"] })].sort()).toEqual([...order({})].sort());
+    });
+});
