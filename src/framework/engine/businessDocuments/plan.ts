@@ -13,7 +13,7 @@ import { effectiveOfferingAnswers, effectiveProfileAnswers, offeringContextOf } 
 import { profilePersona } from "../choices/ProfileQuestions.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
 import { WEEKS_PER_MONTH, demandResult, founderMonthlySalary, hasDemand } from "../DemandCapacity.ts";
-import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, BUSINESS_COMPETITOR_TYPES, relationshipTypeLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_RESOURCE_STATUSES, BUSINESS_WORKSPACE_KINDS, isCostingStatus, type BusinessPartnerValue, type ExportBlock, type LegalEntityValue, type StrategyMonthValue, asFoundersProfileValue, type StrategyMetricValue, founderProfileHasText, founderProfileOf, founderProfiles, founderSkillLines, strategyObjectiveOwnerId, workspaceCardName } from "../answers/AnswerUtils.ts";
+import { addressCity, businessProfileNeedItems, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, BUSINESS_COMPETITOR_TYPES, relationshipTypeLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_RESOURCE_STATUSES, BUSINESS_WORKSPACE_KINDS, isCostingStatus, type BusinessPartnerValue, type ExportBlock, type LegalEntityValue, type StrategyMonthValue, asFoundersProfileValue, type StrategyMetricValue, founderProfileHasText, founderProfileOf, founderProfiles, founderSkillLines, strategyObjectiveOwnerId, workspaceCardName } from "../answers/AnswerUtils.ts";
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
@@ -238,7 +238,7 @@ function marketBlocks(f: Foundation): ExportBlock[] {
                 ])),
                 // (K1 to K10 side by side, a column per competitor, the openings chosen last: competitorTable; owner, 2026-11-17.)
                 ...(() => {
-                    const compared = competitorTable(segment.competitors, { profiles: segment.profiles.map(profile => profile.questions ?? {}), reach: segment.questions.reach?.[0], currencySymbol: currencyMark(f.currency) });
+                    const compared = competitorTable(segment.competitors, { profiles: segment.profiles.map(profile => profile.questions ?? {}), reach: segment.questions.reach?.[0], needs: businessProfileNeedItems(segment), currencySymbol: currencyMark(f.currency) });
                     return compared.rows.length > 0 ? table(compared.head, compared.rows) : [];
                 })()
             ])

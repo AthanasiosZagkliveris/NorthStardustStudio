@@ -469,6 +469,61 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    // Where each of the six countries counts its businesses by activity code and area: the direct competitor's "i" (Questions 14, the Type; the competitor cards proposal, C4).
+    gbOnsBusinessCounts: {
+        authors: ["Office for National Statistics"],
+        year: "2026",
+        title: "UK business: activity, size and location",
+        publisher: "Office for National Statistics",
+        url: "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/ukbusinessactivitysizeandlocation/latest",
+        checked: "2026-12-31"
+    },
+
+    ieCsoBusinessDemography: {
+        authors: ["Central Statistics Office"],
+        year: "n.d.",
+        title: "Business Demography: background notes",
+        publisher: "Central Statistics Office",
+        url: "https://www.cso.ie/en/methods/enterprisestatistics/businessdemography",
+        checked: "2026-12-31"
+    },
+
+    usCensusCbp: {
+        authors: ["U.S. Census Bureau"],
+        year: "n.d.",
+        title: "County Business Patterns: about this program",
+        publisher: "U.S. Census Bureau",
+        url: "https://www.census.gov/programs-surveys/cbp/about.html",
+        checked: "2026-12-31"
+    },
+
+    caStatcanBusinessCounts: {
+        authors: ["Statistics Canada"],
+        year: "2024",
+        title: "Canadian Business Counts, with employees, census metropolitan areas and census subdivisions, June 2024",
+        publisher: "Government of Canada",
+        url: "https://open.canada.ca/data/en/dataset/6ff30f27-7827-491f-9f3e-e385d54a22ab",
+        checked: "2026-12-31"
+    },
+
+    auAbsBusinessCounts: {
+        authors: ["Australian Bureau of Statistics"],
+        year: "2025",
+        title: "Counts of Australian Businesses, including Entries and Exits, Jul 2020 – Jun 2024",
+        publisher: "Australian Bureau of Statistics",
+        url: "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2020-jun2024",
+        checked: "2026-12-31"
+    },
+
+    nzStatsBusinessDemography: {
+        authors: ["Stats NZ"],
+        year: "2026",
+        title: "New Zealand business demography statistics: At February 2026",
+        publisher: "Stats NZ",
+        url: "https://www.stats.govt.nz/information-releases/new-zealand-business-demography-statistics-at-february-2026/",
+        checked: "2026-12-31"
+    },
+
     // The activity-code editions the app's lists are built from (src/data/classifications; LegalFigures.ts "activity-codes", Research 25 L1 to L5).
     ieCsoNace: {
         authors: ["Central Statistics Office"],

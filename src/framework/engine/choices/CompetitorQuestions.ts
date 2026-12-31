@@ -6,7 +6,8 @@
  */
 
 import { BUSINESS_JOURNEY_STAGES } from "../answers/AnswerBusinessFoundation.ts";
-import { schemeKeyOf } from "../ActivityClassification.ts";
+import { SCHEME_CODE_LABEL, schemeKeyOf } from "../ActivityClassification.ts";
+import { SOURCES, type Source } from "../Sources.ts";
 import { PROFILE_QUESTIONS } from "./ProfileQuestions.ts";
 import { SEGMENT_QUESTIONS, type SegmentOption } from "./SegmentQuestions.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
@@ -203,15 +204,32 @@ export function segmentChannelCategoryIds(suggestions: readonly { category: stri
 }
 
 /**
+ * K5'S LEAD BY WHERE THEY SELL (the competitor cards proposal, C5; owner's go 2026-12-31 19:04 UTC+2): a competitor selling in a city or town reaches its customers
+ * in person and on paper first, one selling anywhere online through the online channels first, as the Segment's "How do customers discover you?" leads for the
+ * same two reaches (Questions 12, owner, 2026-11-17). Any other area orders nothing.
+ */
+const K5_LEAD_BY_REACH: Readonly<Record<string, readonly string[]>> = {
+    city: ["in-person", "print-mail"],
+    online: ["social-media", "community", "website", "marketplace", "referral-affiliates"]
+};
+
+/** A list of K5's channels with the ones K2 leads with first, the rest in their order (an order only). */
+function byReach(list: readonly SegmentOption[], reach: string): SegmentOption[] {
+    const lead = K5_LEAD_BY_REACH[reach] ?? [];
+    const rank = (id: string) => lead.includes(id) ? lead.indexOf(id) : lead.length;
+    return list.map((option, at) => ({ option, at })).sort((a, b) => rank(a.option.id) - rank(b.option.id) || a.at - b.at).map(entry => entry.option);
+}
+
+/**
  * K5'S OPTIONS FOR A SEGMENT (owner, 2026-11-17): the channel groups the Segment's own answers use first, headed "Your customers' channels" (only the channels
  * its answers make, as its Channels & Journey cards: owner, 2026-12-24, heading kept), then the others,
- * headed "Others"; with none known, the list as it stands.
+ * headed "Others"; with none known, the list as it stands. Inside each group, the channels where they sell (K2) leads with come first (K5_LEAD_BY_REACH).
  */
-export function competitorChannelOptions(segmentCategoryIds: readonly string[]): SegmentOption[] {
-    const own = COMPETITOR_CHANNEL_OPTIONS.filter(option => segmentCategoryIds.includes(option.id));
-    const others = COMPETITOR_CHANNEL_OPTIONS.filter(option => !segmentCategoryIds.includes(option.id));
+export function competitorChannelOptions(segmentCategoryIds: readonly string[], reach = ""): SegmentOption[] {
+    const own = byReach(COMPETITOR_CHANNEL_OPTIONS.filter(option => segmentCategoryIds.includes(option.id)), reach);
+    const others = byReach(COMPETITOR_CHANNEL_OPTIONS.filter(option => !segmentCategoryIds.includes(option.id)), reach);
     if (own.length === 0) {
-        return [...COMPETITOR_CHANNEL_OPTIONS];
+        return others;
     }
     return [
         ...own.map((option, at) => at === 0 ? { ...option, heading: "Your customers' channels" } : option),
@@ -916,6 +934,102 @@ export function competitorSettle(answers: CompetitorAnswers, type: string): Comp
     return settled;
 }
 
+/* ---- The Type, for this business (the competitor cards proposal, C1, C2 and C4; owner's go 2026-12-31 19:04 UTC+2) ---- */
+
+/** What the Type's lines read from the business: its activity, the Segment's answers and its Offerings' Types (O1). */
+export interface CompetitorBusiness {
+    /** The Organisation's country (ISO code). */
+    country?: string;
+    /** Its first activity's code, and the code's official title where the country's register is loaded. */
+    activityCode?: string;
+    activityTitle?: string;
+    /** The Segment's "Where are your customers?" (`reach`). */
+    reach?: string;
+    /** Whether the Segment's customers are businesses (segmentIsBusiness). */
+    business?: boolean;
+    /** The Types of the Segment's Offerings: Physical product, Digital product, Service. */
+    offerTypes?: readonly string[];
+    /** The Segment's "How crowded is your market?" (1 to 5). */
+    crowded?: number;
+}
+
+const OFFER_TYPES = ["Physical product", "Digital product", "Service"] as const;
+
+/** Offering Types in a sentence: "a physical or digital product or a service". */
+function typesInWords(types: readonly string[]): string {
+    const products = OFFER_TYPES.filter(type => type !== "Service" && types.includes(type)).map(type => type.split(" ")[0].toLowerCase());
+    const words = [products.length > 0 ? "a " + products.join(" or ") + " product" : "", types.includes("Service") ? "a service" : ""].filter(Boolean);
+    return words.join(" or ");
+}
+
+/** Where the Segment's customers are, in a sentence (Questions 12, `reach`). */
+const REACH_WORDS: Readonly<Record<string, string>> = {
+    city: "in your city or town", region: "in your state or region", country: "across your country", countries: "in several countries", online: "anywhere online"
+};
+
+/**
+ * EACH TYPE IN THIS BUSINESS'S TERMS (C1): one line under each Type's definition in its "i", so a founder knows what to look for. A direct competitor shares the
+ * activity code and the Offerings' Type (Open University, "Know your competitors"); an indirect one sells a Type the Offerings are not; for a business buyer,
+ * doing it themselves is its own staff or a spreadsheet (Eisenmann, via Stanford CS147); in an open market the status quo is often the main competitor (Blank;
+ * MIT OCW 15.390). A Type with nothing known to say has no line.
+ */
+export function competitorTypeLines(business: CompetitorBusiness): Partial<Record<TypeId, string>> {
+    const types = OFFER_TYPES.filter(type => (business.offerTypes ?? []).includes(type));
+    const code = business.activityCode
+        ? SCHEME_CODE_LABEL[schemeKeyOf(business.country ?? "")] + " " + business.activityCode + (business.activityTitle ? " " + business.activityTitle : "")
+        : "";
+    const sold = types.length > 0 ? typesInWords(types) : "what you sell";
+    const where = REACH_WORDS[business.reach ?? ""] ?? "";
+    const missing = OFFER_TYPES.filter(type => !types.includes(type));
+    const crowded = business.crowded ?? 0;
+    return {
+        direct: "Here: other businesses " + (code ? "with your activity code, " + code + ", " : "") + "selling " + sold + " to customers" + (where ? " " + where : "") + ".",
+        ...(types.length > 0 && missing.length > 0 ? { indirect: "Here: " + typesInWords(missing) + " that meets the same need." } : {}),
+        substitutes: "Here: a product, an app or an activity that meets the same need as yours, from many sellers.",
+        internal: business.business ? "Here: your customers' own staff, tools or spreadsheets." : "Here: your customers do it themselves.",
+        ...(crowded >= 1 && crowded <= 2 ? { "status-quo": "In an open market, this is often your main competitor." } : {})
+    };
+}
+
+/** Where each of the six countries counts its businesses by activity code and area (C4): the direct competitor's "i" ends with it. */
+const BUSINESS_COUNTS: Readonly<Record<string, Source>> = {
+    GB: SOURCES.gbOnsBusinessCounts, IE: SOURCES.ieCsoBusinessDemography, US: SOURCES.usCensusCbp,
+    CA: SOURCES.caStatcanBusinessCounts, AU: SOURCES.auAbsBusinessCounts, NZ: SOURCES.nzStatsBusinessDemography
+};
+
+/** The official count of businesses by activity code and area for the country; none outside the six. */
+export function businessCountSource(country: string): Source | undefined {
+    return BUSINESS_COUNTS[country];
+}
+
+/**
+ * THE TYPES WORTH A CARD HERE (C2): of those the Segment has no card of, the ones its answers make likely. A direct competitor always ("if there are any" in an
+ * open market); an indirect competitor or a substitute always, named together since one is enough; an internal solution for business customers or a service
+ * people can learn or do themselves; the status quo in an open market or for business customers (MIT OCW 15.390; Blank; Eisenmann). Their labels, in the
+ * Types' order.
+ */
+export function competitorTypesWorthACard(held: readonly string[], business: CompetitorBusiness, labels: Readonly<Record<string, string>>): string[] {
+    const crowded = business.crowded ?? 0;
+    const open = crowded >= 1 && crowded <= 2;
+    const types = business.offerTypes ?? [];
+    const has = (type: string) => held.includes(type);
+    return [
+        !has("direct") ? labels.direct + (crowded === 1 ? ", if there are any" : "") : "",
+        !has("indirect") && !has("substitutes") ? labels.indirect + " or " + labels.substitutes : "",
+        !has("internal") && (business.business || types.includes("Service")) ? labels.internal : "",
+        !has("status-quo") && (open || business.business) ? labels["status-quo"] : ""
+    ].filter(Boolean);
+}
+
+/** The Competitors dialog's line naming them: "Worth a card here: Internal solution and Status quo."; none once they are all there. */
+export function worthACardLine(types: readonly string[]): string {
+    if (types.length === 0) {
+        return "";
+    }
+    const list = types.length === 1 ? types[0] : types.slice(0, -1).join(", ") + " and " + types[types.length - 1];
+    return "Worth a card here: " + list + ".";
+}
+
 /* ---- K10: the openings, from the card's own answers ---- */
 
 /** What K10 reads besides the card itself: the Segment's Profiles' B1 and its other competitors. */
@@ -926,6 +1040,38 @@ interface OpeningContext {
     others: readonly CompetitorAnswers[];
     /** The Segment's "Where are your customers?" (`reach`): a competitor selling in a narrower area (K2) gets the opening "Serve the customers beyond their reach" (owner, 2026-11-17). */
     reach?: string;
+    /** Each Profile's functional needs, as the items K16 ticks (each with every id its words carry on the Segment): the needs a competitor leaves (C6). */
+    needs?: readonly (readonly NeedItem[])[];
+}
+
+/** A functional need as K16 offers it: its words and every id they carry on the Segment's Profiles. */
+interface NeedItem {
+    text: string;
+    ids: readonly string[];
+}
+
+/** K10's opening for a need a competitor leaves (the competitor cards proposal, C6). */
+export const NEED_OPENING = "Meet a need they leave: ";
+
+/**
+ * THE NEEDS A COMPETITOR LEAVES (the competitor cards proposal, C6; owner's go 2026-12-31 19:04 UTC+2): an unmet customer need is the clearest opening (CMU Swartz
+ * Center, 2022). Only the Profiles the competitor serves count, those with at least one need it meets (K16), so a weaving class does not "leave" a throw buyer's
+ * needs. Nothing while K16 is unanswered. Each need once, in the Profiles' order.
+ */
+export function needsLeft(answers: CompetitorAnswers, needs: readonly (readonly NeedItem[])[]): NeedItem[] {
+    const met = answers.k16 ?? [];
+    const meets = (item: NeedItem) => item.ids.some(id => met.includes(id));
+    const left: NeedItem[] = [];
+    for (const profile of needs) {
+        if (profile.some(meets)) {
+            for (const item of profile) {
+                if (!meets(item) && !left.some(other => other.ids[0] === item.ids[0])) {
+                    left.push(item);
+                }
+            }
+        }
+    }
+    return left;
 }
 
 /** The areas of `reach` (and K2), narrowest first; Anywhere online is the widest. */
@@ -1054,6 +1200,14 @@ export function competitorOpenings(answers: CompetitorAnswers, type: string, con
         openings.push({ id: "internal", label: "Make it easier than doing it themselves" });
     }
 
+    // (A need of a Profile they serve that they leave (K16; C6). One no other competitor of the Segment that answers K16 meets either comes first, below.)
+    const left = needsLeft(answers, context.needs ?? []);
+    const answering = context.others.filter(other => (other.k16 ?? []).length > 0);
+    const leftByAll = new Set(answering.length === 0 ? [] : left.filter(item => answering.every(other => !item.ids.some(id => (other.k16 ?? []).includes(id)))).map(item => "need:" + item.ids[0]));
+    for (const item of left) {
+        openings.push({ id: "need:" + item.ids[0], label: NEED_OPENING + item.text });
+    }
+
     // Where the Segment's customers are and this competitor is not (K5 answered): a social medium, a community or a kind of event a Profile ticks (C2 to C4)
     // that the competitor's sub-channels do not hold.
     if ((answers.k5 ?? []).length > 0) {
@@ -1098,7 +1252,8 @@ export function competitorOpenings(answers: CompetitorAnswers, type: string, con
     }
     // A value every Competitor of the Segment is weak on and a Profile rates Essential comes first (owner, 2026-11-06).
     const clear = clearOpenings(context.profiles, [answers, ...context.others]);
-    return [...openings.filter(opening => opening.value !== undefined && clear.includes(opening.value)), ...openings.filter(opening => opening.value === undefined || !clear.includes(opening.value))];
+    const first = (opening: Opening) => (opening.value !== undefined && clear.includes(opening.value)) || leftByAll.has(opening.id);
+    return [...openings.filter(first), ...openings.filter(opening => !first(opening))];
 }
 
 /**
@@ -1122,7 +1277,7 @@ export function competitorOfferText(answers: CompetitorAnswers): string {
  */
 export function competitorTable(
     competitors: readonly { name: string; type: string; questions?: CompetitorAnswers }[],
-    context: Pick<OpeningContext, "profiles" | "reach"> & { currencySymbol?: string }
+    context: Pick<OpeningContext, "profiles" | "reach" | "needs"> & { currencySymbol?: string }
 ): { head: string[]; rows: string[][] } {
     const label = (list: readonly SegmentOption[], id: string) => list.find(option => option.id === id)?.label ?? "";
     const rated = (answers: CompetitorAnswers, id: CompetitorQuestionId, list: readonly SegmentOption[], keep: (point: number) => boolean) =>
@@ -1130,7 +1285,7 @@ export function competitorTable(
     const cells = competitors.map((competitor, at) => {
         const answers = competitorSettle(competitor.questions ?? {}, competitor.type);
         const others = competitors.filter((_, other) => other !== at).map(other => other.questions ?? {});
-        const openings = competitorOpenings(answers, competitor.type, { profiles: context.profiles, others, reach: context.reach });
+        const openings = competitorOpenings(answers, competitor.type, { profiles: context.profiles, others, reach: context.reach, needs: context.needs });
         const growth = answers.k4?.[0];
         return [
             competitorOfferText(answers),

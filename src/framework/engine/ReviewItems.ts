@@ -459,6 +459,25 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
     const saved = asBusinessCapabilityValue(capabilityPage ? input.sessions[3]?.getResponse(capabilityPage.number) : undefined);
     const items: ReviewItem[] = [];
     for (const segment of f.segments) {
+        // (A DIRECT COMPETITOR OF ANOTHER TYPE (the competitor cards proposal, C3; owner's go 2026-12-31 19:04 UTC+2; Questions 14, K1): a direct competitor sells the
+        // same kind of offering, so one whose K1 is a Type none of the Segment's Offerings has reads as an indirect one. Asked only, the Type stays as chosen.)
+        const segmentName = segment.name.trim() || "Segment " + (f.segments.indexOf(segment) + 1);
+        const types = [...new Set(segment.offerings.map(offering => offering.category ?? "").filter(type => OFFER_TYPE_WORDS[type] !== undefined))];
+        segment.competitors.forEach((competitor, at) => {
+            const offer = competitor.questions?.k1?.[0] ?? "";
+            if ((competitor.type || "direct") !== "direct" || !OFFER_TYPE_WORDS[offer] || types.length === 0 || types.includes(offer)) {
+                return;
+            }
+            const name = competitor.name.trim() || "Competitor " + (at + 1);
+            const theirs = types.map(type => OFFER_TYPE_WORDS[type]);
+            const list = theirs.length === 1 ? theirs[0] : theirs.slice(0, -1).join(", ") + " and " + theirs[theirs.length - 1];
+            items.push({
+                group: "second-look", capability: "foundation",
+                place: { systemNumber: 3, sectionNumber: page.number, key: fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[1])] }), anchors: [competitor.id] },
+                text: where + name + " sells " + OFFER_TYPE_WORDS[offer] + ", and " + (segment.offerings.length === 1 ? "your Offering for " + segmentName + " is " + list
+                    : "your Offerings for " + segmentName + " are " + (theirs.length === 1 ? "all " + OFFER_TYPES_PLURAL[types[0]] : list)) + ". Is it an indirect competitor?"
+            });
+        });
         segment.offerings.forEach((offering, at) => {
             const name = offering.name.trim() || "Offering " + (at + 1);
             const place = { systemNumber: 3, sectionNumber: page.number, key: fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[2])] }), anchors: [offering.id] };
@@ -494,6 +513,10 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
     }
     return items;
 }
+
+/** An Offering's Type, or a competitor's K1, inside a sentence. */
+const OFFER_TYPE_WORDS: Readonly<Record<string, string>> = { "Physical product": "a physical product", "Digital product": "a digital product", Service: "a service" };
+const OFFER_TYPES_PLURAL: Readonly<Record<string, string>> = { "Physical product": "physical products", "Digital product": "digital products", Service: "services" };
 
 /**
  * ANSWERS OVER THEIR LIMIT (I10, the channels plan, 2026-12-19): a saved answer that holds more than its question now allows stays as it is until it is

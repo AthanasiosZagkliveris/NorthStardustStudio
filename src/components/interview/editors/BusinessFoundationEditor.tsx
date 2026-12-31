@@ -13,7 +13,9 @@ import { AddTile } from "../tiles/SectionView.tsx";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
 import MenuOption from "../../controls/MenuOption.tsx";
-import { BUSINESS_FOUNDATION_SUBSECTIONS, BusinessCustomerSegmentValue, createBusinessCompetitor, createBusinessCustomerProfile, createBusinessCustomerSegment, createBusinessOffering, segmentHue } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { competitorTypesWorthACard, worthACardLine } from "../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorBusinessOf } from "../../../framework/engine/answers/EffectiveAnswers.ts";
+import { BUSINESS_COMPETITOR_TYPES, BUSINESS_FOUNDATION_SUBSECTIONS, BusinessCustomerSegmentValue, createBusinessCompetitor, createBusinessCustomerProfile, createBusinessCustomerSegment, createBusinessOffering, segmentHue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import FoldAllToggle from "../fields/FoldAllToggle.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import { railId } from "../rails/railItems.ts";
@@ -123,7 +125,14 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
         const DESCRIPTION = ":description";
         const PROPOSITION = ":proposition";
         // (The Segment, the Competitors and the Offerings each hold questions that wait while Planning, owner 2026-11-08: their "i" says so; the Value Proposition's none.)
-        const info = (section: number): InfoPoint[] => [...heads[section].instructions, ...(section === 0 ? [SUBSECTIONS.segments.questionsNote] : []), ...(section < 3 ? [SUBSECTIONS.segments.questionsHeldNote] : [])];
+        // (THE COMPETITORS' SECOND LINE NAMES THE TYPES WORTH A CARD HERE (the competitor cards proposal, C2; owner's go 2026-12-31 19:04 UTC+2): only those the Segment has
+        // no card of and its answers make likely; none once they are all there.)
+        const competitorsLines = (segment: BusinessCustomerSegmentValue): InfoPoint[] => {
+            const labels = Object.fromEntries(BUSINESS_COMPETITOR_TYPES.map(type => [type.id, type.label]));
+            const worth = worthACardLine(competitorTypesWorthACard(segment.competitors.map(competitor => competitor.type || "direct"), competitorBusinessOf(segment, identity), labels));
+            return [SUBSECTIONS.competitors.instructions[0], ...(worth ? [worth] : [])];
+        };
+        const info = (section: number, segment?: BusinessCustomerSegmentValue): InfoPoint[] => [...(section === 1 && segment ? competitorsLines(segment) : heads[section].instructions), ...(section === 0 ? [SUBSECTIONS.segments.questionsNote] : []), ...(section < 3 ? [SUBSECTIONS.segments.questionsHeldNote] : [])];
         const written = (names: readonly string[], count = 6) => names.map(name => name.trim()).filter(name => name.length > 0).slice(0, count);
         /** A Segment's card tiles, numbered in the order they were made. An Offering switched off with its eye stands grey after the counted ones, its eye at the tile's lower right (offeringEye). */
         const boxesOf = (segment: BusinessCustomerSegmentValue, kind: Kind): CardBox[] => {
@@ -152,9 +161,9 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
             own: true,
             content: () => null
         }));
-        const dialog = (section: number, title: string, body: ReactNode) => (
+        const dialog = (section: number, title: string, body: ReactNode, segment?: BusinessCustomerSegmentValue) => (
             <div className="column-tile-content" data-rail={rail(section)}>
-                <DialogHeading title={title} info={info(section)} band />
+                <DialogHeading title={title} info={info(section, segment)} band />
                 {body}
             </div>
         );
@@ -176,7 +185,7 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
                     large: true,
                     view: true,
                     rail: rail(section),
-                    note: info(section),
+                    note: info(section, segment),
                     holds: listOf(segment, kind).map(entry => entry.id),
                     items: written(listOf(segment, kind).map(entry => entry.name)),
                     itemMarks: listOf(segment, kind).map(() => ({ bullet: true })),
@@ -201,7 +210,7 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
                                 {subsectionsFor(segment, index).support}
                             </DialogSectionBand>
                         </>
-                    ) : <CardBoxes items={boxesOf(segment, kind)} label={title} what={NOUN[kind]} add={add} autoStart={false} />)
+                    ) : <CardBoxes items={boxesOf(segment, kind)} label={title} what={NOUN[kind]} add={add} autoStart={false} />, segment)
                 };
             };
             const profileAdd = addOf(segment.id, "profiles");
