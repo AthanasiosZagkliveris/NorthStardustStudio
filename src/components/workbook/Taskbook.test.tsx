@@ -100,7 +100,7 @@ describe("the Taskbook", () => {
     });
 
 
-    it("places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn", () => {
+    it("places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday with both founders, 5 hours each (owner, 2026-12-31)", () => {
         vi.useFakeTimers({ toFake: ["Date"] });
         vi.setSystemTime(new Date("2026-12-18T12:00:00"));
         try {
@@ -124,8 +124,10 @@ describe("the Taskbook", () => {
         // packing and sending days"); a bank holiday or a closed week skips the day.)
         const opening = taskbookPlanDays(id, "2025-03-25", "2025-04-18").filter(day => day.activityId === "activity-lm-shop");
         expect(opening.map(day => [day.date, day.start, day.end, day.skipped ?? ""])).toEqual([["2025-04-01", "10:30", "11:20", ""], ["2025-04-04", "09:20", "10:00", ""], ["2025-04-08", "10:30", "11:20", ""], ["2025-04-11", "09:20", "10:00", ""], ["2025-04-15", "10:30", "11:20", ""], ["2025-04-18", "", "", "holiday"]]);
-        expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
+        expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-02", 5], ["2027-01-09", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
+        // (No paid session on the free opening workshop's Saturday: the sessions run from the Deliver card's Start, 12 April 2025.)
+        expect(taskbookPlanDays(id, "2025-04-05", "2025-04-12").filter(day => day.kind === "session").map(day => day.date)).toEqual(["2025-04-12", "2025-04-12"]);
     });
 
     it("opens without writing while it draws, so the header's saved signal is never updated mid-draw", () => {
@@ -264,12 +266,12 @@ describe("the Taskbook", () => {
         expect(within(maya.closest<HTMLElement>(".taskbook-leave-person") ?? maya).queryByRole("button", { name: /Request Leave/ })).toBeTruthy();
     });
 
-    it("lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)", () => {
+    it("lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday Maya teaches the workshop and then clears while Oliver runs the stand (the sales plan's fair days, 2026-12-28; owner, 2026-12-31)", () => {
         const fair = (from: string, to: string) => taskbookPlanBlocks(id, from, to).filter(block => !block.removed && block.name === "Run the Handmade Chelsea stand")
             .map(block => [block.date, block.personId, block.start + "-" + block.end].join(" "));
         const oliver = "founder-z2jgpf8v";
         const maya = "founder-3aux8uyh";
-        // (2026: the fair runs from Thursday 12 to Saturday 14 November, its preview on the Wednesday evening; Saturday 14 November is Maya's turn to teach.)
+        // (2026: the fair runs from Thursday 12 to Saturday 14 November, its preview on the Wednesday evening; Maya teaches on Saturday 14 November, Oliver's session that day taken off by a dated change.)
         expect(fair("2026-11-09", "2026-11-15")).toEqual([
             `2026-11-11 ${oliver} 13:00-13:30`, `2026-11-11 ${oliver} 14:00-21:00`,
             `2026-11-12 ${maya} 10:30-13:30`, `2026-11-12 ${maya} 14:00-18:30`,
@@ -279,8 +281,9 @@ describe("the Taskbook", () => {
         ]);
         const saturday = taskbookPlanBlocks(id, "2026-11-14", "2026-11-14").filter(block => !block.removed && block.kind === "session");
         expect(saturday.map(block => block.personId)).toEqual([maya]);
-        // (2025: Wednesday 5 to Saturday 8 November, the Saturday Oliver's turn.)
-        expect(fair("2025-11-08", "2025-11-08")).toEqual([`2025-11-08 ${maya} 10:30-13:30`, `2025-11-08 ${maya} 14:00-18:30`, `2025-11-08 ${oliver} 17:30-21:30`]);
+        // (2025: Wednesday 5 to Saturday 8 November, Maya teaching the Saturday too.)
+        expect(fair("2025-11-08", "2025-11-08")).toEqual([`2025-11-08 ${oliver} 10:30-13:30`, `2025-11-08 ${oliver} 14:00-18:30`, `2025-11-08 ${maya} 17:30-21:30`]);
+        expect(taskbookPlanBlocks(id, "2025-11-08", "2025-11-08").filter(block => !block.removed && block.kind === "session").map(block => block.personId)).toEqual([maya]);
     });
 
     it("lays nothing of Quillfield's past the 17:30 closing in its first two years: the monthly bookkeeping on the first Friday and the social media on the third, the lightest days (the sales plan's Taskbook check, 2026-12-28)", () => {

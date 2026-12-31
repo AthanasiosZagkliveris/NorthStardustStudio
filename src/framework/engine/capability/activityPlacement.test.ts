@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { asBusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { keyDayIn, oneOffDates, placeSessions, type PlacingContext } from "./activityPlacement.ts";
+import { keyDayIn, oneOffDates, placeSessions, sessionWindow, type PlacingContext } from "./activityPlacement.ts";
 import { newOpeningHours } from "./openingHours.ts";
 import type { BusinessActivityValue } from "./types.ts";
 
@@ -39,6 +39,14 @@ describe("placing an activity's hours", () => {
             ["2027-01-02", "oliver", 5, "10:00", "15:00"], ["2027-01-09", "maya", 5, "10:00", "15:00"], ["2027-01-16", "oliver", 5, "10:00", "15:00"]
         ]);
         expect(placeSessions("w", { day: "sat", byTurn: false }, { maya: "2.5", oliver: "2.5" }, "2027-01-01", "2027-01-02", context, () => new Set()).map(day => [day.personId, day.hours])).toEqual([["maya", 2.5], ["oliver", 2.5]]);
+    });
+
+    it("runs the sessions only between the Deliver card's Start and End dates (Lumen's free opening Saturday has no paid session)", () => {
+        const deliver = [{ offeringActivity: "deliver:w", timing: "routine", startDate: "2025-04-12", endDate: "" }];
+        expect(sessionWindow("w", deliver, "2025-04-01", "2025-04-30")).toEqual({ from: "2025-04-12", to: "2025-04-30" });
+        expect(sessionWindow("w", [{ ...deliver[0], endDate: "2025-04-20" }], "2025-04-01", "2025-04-30")).toEqual({ from: "2025-04-12", to: "2025-04-20" });
+        expect(sessionWindow("w", deliver, "2025-04-01", "2025-04-06")).toBeNull();
+        expect(sessionWindow("w", [], "2025-04-01", "2025-04-06")).toEqual({ from: "2025-04-01", to: "2025-04-06" });
     });
 
 });

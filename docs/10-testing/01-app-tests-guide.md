@@ -2256,12 +2256,13 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
 
-#### activityPlacement.test.ts (3)
+#### activityPlacement.test.ts (4)
 
-- **placing an activity's hours** (3)
+- **placing an activity's hours** (4)
   - puts a key day on a working day: the first after, the rest before
   - spreads a one-off's hours evenly over its open days (12 hours over 5 days, 2.4 each; 3 each with a holiday)
   - places a session each week on its day at the opening, by turn one person a week takes it all
+  - runs the sessions only between the Deliver card's Start and End dates (Lumen's free opening Saturday has no paid session)
 
 #### datesAway.test.ts (2)
 
@@ -3062,7 +3063,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,496.93 of materials and £832.70 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
+  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,496.93 of materials and £765.85 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3394,7 +3395,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,352 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,340 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,330; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,263; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3678,7 +3679,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - reads the people where their rows always were: the founders' own card values
   - shows the Opening Hours, folded at first, with the shop-hours law in its "i"
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
-  - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
+  - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday with both founders, 5 hours each (owner, 2026-12-31)
   - opens without writing while it draws, so the header's saved signal is never updated mid-draw
   - writes each passed day into the Log once, so a later change to the plan never rewrites it
   - shows the Log's records to edit, and each placed day on the Calendar
@@ -3686,7 +3687,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
-  - lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday the one whose turn it is teaches and then clears (the sales plan's fair days, 2026-12-28)
+  - lays Lumen's Handmade Chelsea on the fair's own days each year: set-up and the Wednesday preview, one founder a day, and on the Saturday Maya teaches the workshop and then clears while Oliver runs the stand (the sales plan's fair days, 2026-12-28; owner, 2026-12-31)
   - lays nothing of Quillfield's past the 17:30 closing in its first two years: the monthly bookkeeping on the first Friday and the social media on the third, the lightest days (the sales plan's Taskbook check, 2026-12-28)
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
@@ -3761,9 +3762,9 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/capability/
 
-#### taskbookPlan.test.ts (14)
+#### taskbookPlan.test.ts (15)
 
-- **the organisation planner** (14)
+- **the organisation planner** (15)
   - stands Daily work on every open day untimed, and keeps Weekly work waiting until arranged
   - reads a placing saved before the slots as slots, timed
   - splits a row's Hrs into its Times, spread over the day from its Start
@@ -3778,6 +3779,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - reads the law's break for each place and its least length for the day's Hrs (Research 27 s5)
   - puts the Hrs taken off a row in a row directly below
   - places a Production card's Unit in its own lane with the section's Hrs, any time of day, and flags a run another card pushes (P4, 2026-12-20)
+  - changes one person's session on one date from Events & one-time: "0" takes them off it, other Hrs replace theirs (owner, 2026-12-31)
 
 #### tasks.test.ts (2)
 
