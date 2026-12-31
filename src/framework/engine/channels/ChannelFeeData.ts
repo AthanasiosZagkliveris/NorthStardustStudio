@@ -59,6 +59,8 @@ const CHECKED_22 = "22/12/2026";
 const CHECKED_23 = "23/12/2026";
 /** Read again on the provider's own page after the first nightly check (Research 1 s2.1b). */
 const CHECKED_29 = "29/12/2026";
+/** ClassBento's booking system read on its own pricing pages (owner, 2026-12-31 20:15 UTC+2: "Of course you should fix it, and arrange the expenses according to the expected sales"). */
+const CHECKED_31 = "31/12/2026";
 const SIX = ["GB", "IE", "US", "CA", "AU", "NZ"] as const;
 /** HMRC's monthly exchange rates for December 2026 (trade-tariff.service.gov.uk, per £1: USD 1.3158, EUR 1.2003, CAD 1.8828, AUD 1.9556, NZD 2.3947): a fee a
  *  marketplace prices in US dollars is held in each country's own currency at these (owner, 2026-12-14 11:00 UTC+2: "Local amount at the official rate"). */
@@ -278,6 +280,11 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     // (The booking sites and digital platforms joined the marketplaces on 2026-12-22, the Offering cards plan; checked that day against each one's own page.)
     ...SIX.map(country => ["GB", "IE"].includes(country) ? notChecked("Treatwell", country, "A finder's fee on a new client's first booking, its rate not published. Repeat bookings free (treatwell.co.uk/partners)") : notAvailable("Treatwell", country)),
     ...SIX.map(country => ["AU", "GB", "US"].includes(country) ? checked("ClassBento", country, "20", "0", "0", ["20% of a booking made on the marketplace"], CHECKED_22, "classbento.co.uk/class-booking-system/pricing") : notAvailable("ClassBento", country)),
+    // (A BOOKING THROUGH THE FOUNDER'S OWN LINK (owner, 2026-12-31 20:15 UTC+2): ClassBento's booking system on the founder's own page or social profile, a row of its
+    // own, so a card named after it takes this rate and not the marketplace's 20% (the more particular name wins, channelFeeRowFor). Card payment and VAT or GST
+    // included; the fixed fee is in each country's own currency.)
+    ...([["GB", "0.25", "classbento.co.uk"], ["US", "0.30", "classbento.com"], ["AU", "0.30", "classbento.com.au"]] as const).map(([country, fixed, site]) => checked("ClassBento Booking System", country, "3.9", fixed, "0", ["3.9% and a fixed fee an order, on a booking made through the link on the founder's own page or social profile", "Card payment and " + (country === "AU" ? "GST" : country === "GB" ? "VAT" : "processing") + " included", "No monthly fee while the class is also on the marketplace"], CHECKED_31, site + "/class-booking-system/pricing")),
+    ...(["IE", "CA", "NZ"] as const).map(country => notAvailable("ClassBento Booking System", country)),
     ...SIX.map(country => country !== "CA" ? checked("Airtasker", country, "20", "0", "0", ["12.5% to 20% of the task price by the Tasker's tier", "Plus tax", "20% the rate to use"], CHECKED_22, "support.airtasker.com 200294499") : notAvailable("Airtasker", country)),
     ...SIX.map(country => country === "AU" ? notChecked("Mad Paws", country) : notAvailable("Mad Paws", country)),
     ...SIX.map(country => country === "GB" ? notChecked("MyTutor", country, "MyTutor sets the tutor's pay for each lesson. No share of a price is published") : notAvailable("MyTutor", country)),

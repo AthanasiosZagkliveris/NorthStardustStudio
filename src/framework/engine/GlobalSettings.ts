@@ -118,7 +118,7 @@ const TEXAS_USEFUL_LIFE: Readonly<Record<string, string>> = {
 };
 
 /** The version of the app's fee data (ChannelFeeData.ts): raised when rows are added or their figures change, so a saved table is given them once. */
-const CHANNEL_FEE_DATA_VERSION = 7;
+const CHANNEL_FEE_DATA_VERSION = 8;
 
 /**
  * THE FIGURES VERSION 3 GAVE THE ROWS VERSION 4 CHANGES (each marketplace checked again, owner 2026-12-14 10:27 UTC+2): a saved row that still holds them
@@ -287,19 +287,23 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
     // (FROM VERSION 3 (owner, 2026-12-14 10:27 UTC+2): each row the founder left as version 3 gave it takes version 4's figures, note and status.)
     if (version === 3) {
         const data = exampleChannelFees();
-        return withNewRows(rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row), [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP"]);
+        return withNewRows(rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row), [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP", ...NEW_IN_VERSION_8]);
     }
     // (FROM VERSION 4 (the Offering cards plan, 2026-12-22): the booking sites' and digital platforms' rows are added once; every saved row stays as it is.)
     if (version === 4) {
-        return withNewRows(rows, [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP"]);
+        return withNewRows(rows, [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP", ...NEW_IN_VERSION_8]);
     }
     // (FROM VERSION 5 (2026-12-22 22:43 UTC+2): the app stores' rows are added once.)
     if (version === 5) {
-        return withNewRows(rows, [...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP"]);
+        return withNewRows(rows, [...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP", ...NEW_IN_VERSION_8]);
     }
     // (FROM VERSION 6 (K1, owner's go 2026-12-23 20:37 UTC+2): the new marketplaces' rows are added once.)
     if (version === 6) {
-        return withNewRows(rows, [...K1_PROVIDERS, "Amazon KDP"]);
+        return withNewRows(rows, [...K1_PROVIDERS, "Amazon KDP", ...NEW_IN_VERSION_8]);
+    }
+    // (FROM VERSION 7 (owner, 2026-12-31 20:15 UTC+2): ClassBento's booking system, a booking through the founder's own link, is added once.)
+    if (version === 7) {
+        return withNewRows(rows, NEW_IN_VERSION_8);
     }
     const held = new Set(rows.map(row => row.channel.trim().toLowerCase() + "|" + row.country));
     return [...rows, ...exampleChannelFees().filter(row => !held.has(row.channel.trim().toLowerCase() + "|" + row.country))];
@@ -307,6 +311,9 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
 
 /** The providers new in version 5 (the Offering cards plan, 2026-12-22): the booking sites and digital platforms. */
 const NEW_IN_VERSION_5 = ["Treatwell", "ClassBento", "Airtasker", "Mad Paws", "MyTutor", "Bandcamp", "Leanpub", "Steam", "CGTrader"];
+
+/** The providers new in version 8 (owner, 2026-12-31 20:15 UTC+2): ClassBento's booking system, for a booking through the founder's own link. */
+const NEW_IN_VERSION_8 = ["ClassBento Booking System"];
 
 /** The providers new in version 6 (owner, 2026-12-22 22:16 UTC+2): the app stores. */
 const NEW_IN_VERSION_6 = ["Apple App Store", "Google Play"];

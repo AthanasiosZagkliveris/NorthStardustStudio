@@ -62,7 +62,7 @@ An app row's note is the app's: it is read from the fee data on every load, so a
 
 **Reset** (under the table) asks first, in the app's confirmation dialog, then gives the country's rows back as the fee data has them (a rate changed is restored, a row removed is back); the rows the user made and other countries' rows stay (`resetChannelFees`).
 
-**Who reads a row.** The match is by name, the longest name that matches winning wherever its row stands (Stripe Terminal before Stripe, Amazon KDP before Amazon, also in a table saved before the Amazon KDP row was added at its end; K1, 2026-12-23; `channelFeeRowFor`), in the Legal Entity's country; a row with no rate, or not available there, is never charged.
+**Who reads a row.** The match is by name, the longest name that matches winning wherever its row stands (Stripe Terminal before Stripe, Amazon KDP before Amazon, also in a table saved before the Amazon KDP row was added at its end; K1, 2026-12-23; ClassBento Booking System before ClassBento, so a booking through the founder's own ClassBento link pays 3.9% and a fixed fee, not the marketplace's 20%, owner 2026-12-31 20:15 UTC+2; `channelFeeRowFor`), in the Legal Entity's country; a row with no rate, or not available there, is never charged.
 
 - A paying subchannel's card on Customer Engagement shows its **Fees** (its own name, then its expense cards' names; Questions 17).
 - The forecast's channel fees ([Section 5, 30.4](../03-business-system/06-costs-funding-and-position.md#304-calculated-lines)): a "% of revenue" card is charged on each Offering's own revenue through the card's subchannels, at the full rate; a payment service's card with no price is charged from its row; never twice.

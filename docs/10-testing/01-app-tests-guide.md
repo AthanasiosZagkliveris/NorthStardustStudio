@@ -3831,15 +3831,16 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/
 
-#### GlobalSettings.test.ts (26)
+#### GlobalSettings.test.ts (27)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
   - an Organisation that never saved any has them
-- **reading what was saved** (6)
+- **reading what was saved** (7)
   - keeps exactly what was saved: a cleared figure stays cleared, a removed channel stays removed
   - adds the app stores' rows once to a table of version 5, a removed row of another channel staying removed (2026-12-22)
   - adds the new marketplaces' rows once to a table of version 6, one row for each country (K1, 2026-12-23)
+  - adds ClassBento's booking system once to a table of version 7, so a booking through the founder's own link takes its own rate (owner, 2026-12-31)
   - cleans a figure to digits and one point
   - is idempotent
   - keeps only the useful life of the known asset groups
