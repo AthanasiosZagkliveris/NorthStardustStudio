@@ -569,7 +569,7 @@ Each step: tests, the examples (`src/data/examples/`), the golden files, Questio
 - **B:** a third Customer Source, Online Store visitors who book without asking first (for example 200 visits, 2%: 4 places). It adds sales, so the forecast and every figure after it move.
 - **[decision 7]** A or B; and whether the bookings go through the Shopify store or the Workshop booking app (£23 a month), in which case the subchannel is Website › Booking / Registration Page and the booking app is its expense.
 - **Then:** the example JSON, its golden files and the Inventory's shares are rewritten and checked on the page.
-- **Since 2026-12-23** (owner, 12:17 UTC: "It should not have a website at least at the beginning, so no domain expenses etc."): Lumen has no Online Store and no Shopify; the Workshops are booked and paid on ClassBento (20% a marketplace booking), its funnel's subchannel, and the throws sell on Etsy. This section is kept as the record of decision 7.
+- **Since 2026-12-23** (owner, 12:17 UTC: "It should not have a website at least at the beginning, so no domain expenses etc."): Lumen has no Online Store and no Shopify; the Workshops are booked and paid on ClassBento (20% a marketplace booking), its funnel's subchannel, and the throws sell on Etsy. Since 2026-12-31 (owner, 20:15 UTC+2) a place booked through the workshop's own ClassBento link pays 3.9% plus 25p (Website › Booking / Registration Page, the card "Booking fees – ClassBento Booking System"), and a place booked in the studio is paid by card there (Square, 1.75%): the funnel's sales are shared equally among the three, and the friends past participants bring book through the link. This section is kept as the record of decision 7.
 
 ## 8. Decisions for Thanos
 

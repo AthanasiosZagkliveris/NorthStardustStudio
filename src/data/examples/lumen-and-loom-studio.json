@@ -1291,7 +1291,7 @@
                       "function": "A needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio.",
                       "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on its own frame loom.",
                       "scope": "Each place includes the yarn, a frame loom to keep, and tea or coffee with cake. Groups of friends are welcome.",
-                      "delivery": "Places and gift cards are booked and paid on ClassBento, from its listing or the link in the Instagram bio, and ClassBento sends the receipt. Before the class each participant receives directions and a note of what to bring, and afterwards the pattern and a discount on a throw.\nThe class is for ages 16 and over and needs 7 days' notice to cancel. The studio is step-free."
+                      "delivery": "Places and gift cards are booked and paid on ClassBento, from its listing, the link in the Instagram bio or the link the founders send to anyone who asks by message or by email, and ClassBento sends the receipt. A place booked in the studio is paid there by card. Before the class each participant receives directions and a note of what to bring, and afterwards the pattern and a discount on a throw.\nThe class is for ages 16 and over and needs 7 days' notice to cancel. The studio is step-free."
                     },
                     "questions": {
                       "o4": [
@@ -1463,7 +1463,31 @@
                         "Photos, reviews and FAQs for nervous beginners on the class page"
                       ],
                       "purchase": [
-                        "Places and gift cards booked and paid on ClassBento. Its booking link in the Instagram bio"
+                        "Places and gift cards booked and paid on ClassBento by the people its marketplace brings"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "channel-lnbooking01",
+                    "category": "Website",
+                    "name": "Booking / Registration Page",
+                    "notes": "ClassBento's booking page for the workshop, through its own link",
+                    "offerings": [
+                      "offering-8e935f0e"
+                    ],
+                    "stages": [
+                      "purchase"
+                    ],
+                    "actionIds": {
+                      "purchase": [
+                        "action-channel-lnbooking01-purchase-1",
+                        "action-channel-lnbooking01-purchase-2"
+                      ]
+                    },
+                    "actions": {
+                      "purchase": [
+                        "The booking link in the Instagram bio, for the people who find the class on Instagram",
+                        "The same link sent to everyone who asks by message or by email, and to past participants' friends"
                       ]
                     }
                   },
@@ -1826,7 +1850,15 @@
                   },
                   {
                     "id": "action-channel-lnclassb01-purchase-1",
-                    "text": "Places and gift cards booked and paid on ClassBento. Its booking link in the Instagram bio"
+                    "text": "Places and gift cards booked and paid on ClassBento by the people its marketplace brings"
+                  },
+                  {
+                    "id": "action-channel-lnbooking01-purchase-1",
+                    "text": "The booking link in the Instagram bio, for the people who find the class on Instagram"
+                  },
+                  {
+                    "id": "action-channel-lnbooking01-purchase-2",
+                    "text": "The same link sent to everyone who asks by message or by email, and to past participants' friends"
                   }
                 ],
                 "offerings": [
@@ -1846,7 +1878,7 @@
                             ]
                           },
                           "offering-nvfuu2km|evaluation": {
-                            "approach": "We answer questions about sizes, wool and care one to one, by message, by email or in the studio.",
+                            "approach": "We answer questions about sizes, wool and care one to one, by message or by email.",
                             "goals": [
                               "get"
                             ]
@@ -2028,15 +2060,16 @@
                       "qualified": "25",
                       "buy": "30"
                     },
-                    "basis": "People find the class on Instagram or on ClassBento, open its dates on ClassBento and book there.",
+                    "basis": "People find the class on ClassBento and book there, on Instagram and book through the link in its bio, or in the studio and pay by card there: about a third each.",
                     "channelId": "",
                     "group": "Sales funnel",
                     "channelIds": [
                       "channel-lnclassb01",
                       "segment-8lu427u5-channel",
-                      "channel-lnstudio1",
+                      "channel-lnbooking01",
                       "channel-segment-8lu427u5-online-reviews-review-sites",
-                      "channel-segment-8lu427u5-referral-affiliates-customer-referral"
+                      "channel-segment-8lu427u5-referral-affiliates-customer-referral",
+                      "channel-lnstudio1"
                     ]
                   },
                   {
@@ -2048,19 +2081,20 @@
                       "recommend": "30",
                       "buy": "50"
                     },
-                    "basis": "Past participants bring their friends to a later Saturday.",
+                    "basis": "Past participants bring their friends to a later Saturday, who book through the workshop's own link.",
                     "channelId": "",
                     "fromAnswers": true,
                     "group": "Recommended by customers",
                     "channelIds": [
-                      "channel-segment-8lu427u5-referral-affiliates-customer-referral"
+                      "channel-segment-8lu427u5-referral-affiliates-customer-referral",
+                      "channel-lnbooking01"
                     ]
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, with both founders there for its 5 hours: Maya usually teaches, and Oliver films it for social media, serves the studio's shop and helps. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and four cover a session's costs. The founders aim to fill all 8."
+                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, with both founders there for its 5 hours: Maya usually teaches, and Oliver films it for social media, serves the studio's shop and helps. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and four cover a session's costs. The founders aim to fill all 8. Places are booked on ClassBento: on its marketplace, which keeps 20%, or through the workshop's own link, which costs 3.9% plus 25p. Everyone who asks by message or by email is sent the link, and a place booked in the studio is paid by card there."
               }
             },
             "channelResources": [
@@ -2109,6 +2143,16 @@
                 "resourceId": "partner-lm-classbento",
                 "actionIds": [
                   "action-channel-lnclassb01-purchase-1"
+                ]
+              },
+              {
+                "id": "channel-resource-partner-lm-classbento-link",
+                "segmentId": "segment-8lu427u5",
+                "channelId": "channel-lnbooking01",
+                "resourceId": "partner-lm-classbento-link",
+                "actionIds": [
+                  "action-channel-lnbooking01-purchase-1",
+                  "action-channel-lnbooking01-purchase-2"
                 ]
               },
               {
@@ -5628,7 +5672,7 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Card fees – Square",
-                  "description": "Square's Tap to Pay on the phone takes card payments in the studio, at Handmade Chelsea and at the Christmas open studio, with no monthly fee and no card reader (squareup.com/gb/en/payments/our-fees).",
+                  "description": "Square's Tap to Pay on the phone takes card payments in the studio, for throws and for workshop places booked there, at Handmade Chelsea and at the Christmas open studio, with no monthly fee and no card reader (squareup.com/gb/en/payments/our-fees).",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "1.75",
@@ -5638,7 +5682,8 @@
                     "currency": ""
                   },
                   "offeringIds": [
-                    "offering-nvfuu2km"
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
                   ]
                 },
                 {
@@ -5696,10 +5741,44 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Booking fees – ClassBento",
-                  "description": "ClassBento keeps 20% of each booking made on its marketplace, card payment and VAT included, and 3.9% plus 25p of a booking made through its link on Instagram. It charges no monthly fee while the class is listed (classbento.co.uk/class-booking-system/pricing). The forecast counts the marketplace's 20% on every place, to be safe.",
+                  "description": "ClassBento keeps 20% of each booking its marketplace brings, card payment and VAT included, and charges no monthly fee while the class is listed (classbento.co.uk/class-booking-system/pricing). The forecast counts it on the places booked on ClassBento's marketplace, a third of the sales funnel's.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "20",
+                    "frequency": "percent-revenue",
+                    "frequencyOther": "",
+                    "unit": "",
+                    "currency": ""
+                  },
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ]
+                },
+                {
+                  "id": "partner-lm-classbento-link",
+                  "category": "suppliers",
+                  "group": "platforms-payments",
+                  "rateOverride": "",
+                  "costOption": "marketplace-platform",
+                  "quantity": "",
+                  "hoursAvailable": "",
+                  "leadWeeks": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "madeBy": "",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "name": "Booking fees – ClassBento Booking System",
+                  "description": "ClassBento keeps 3.9% plus 25p of each booking made through the workshop's own link, card payment and VAT included: the link in the Instagram bio and the one sent to people who ask by message or by email (classbento.co.uk/class-booking-system/pricing). The forecast counts it on the places Instagram and past participants bring.",
+                  "responsibleId": "founder-z2jgpf8v",
+                  "cost": {
+                    "price": "3.9",
                     "frequency": "percent-revenue",
                     "frequencyOther": "",
                     "unit": "",
