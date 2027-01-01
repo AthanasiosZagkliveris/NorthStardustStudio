@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { seedExample, openPage, pagesOf, ALL_SYSTEMS, EXAMPLES } from "../layout-check/run.mjs";
 
 const LAYERS = ".section-tile-overlay, .floating-card-host";
-const agreed = () => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch { /* none */ } };
+const agreed = () => { try { localStorage.setItem("northstardust-terms-agreed", "2027-01-01"); } catch { /* none */ } };
 
 /** In the page: every colour drawn in the open layer (or the page), by kind, with the part's class and a sample of words. */
 function readColours() {
