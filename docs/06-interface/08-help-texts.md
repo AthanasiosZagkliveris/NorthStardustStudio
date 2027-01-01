@@ -12,7 +12,7 @@ What was covered: every page of the four systems, every master tile opened, ever
 |---|---|---|---|
 | Brand System / main page | 41 | 2 to 61 | 23 to 1766 |
 | Business System / Financials | 61 | 2 to 37 | 22 to 800 |
-| Business System / Foundation & Engagement | 153 | 2 to 37 | 24 to 727 |
+| Business System / Foundation & Engagement | 153 | 2 to 42 | 24 to 864 |
 | Business System / Infrastructure | 79 | 2 to 44 | 25 to 976 |
 | Global Settings | 23 | 2 to 44 | 17 to 1026 |
 | Identity System / main page | 37 | 2 to 38 | 36 to 761 |
@@ -33,11 +33,11 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 
 | Kind | Count |
 |---|---|
-| a point over 160 characters | 79 |
-| an internal word (tile, card, locked, frozen, driver) | 26 |
-| an industry code in the text | 2 |
+| a point over 160 characters | 75 |
+| an internal word (tile, card, locked, frozen, driver) | 27 |
+| an industry code in the text | 3 |
 | the same text under several labels | 50 |
-| a jargon acronym | 2 |
+| a jargon acronym | 3 |
 
 | Kind | Label | Where | Found |
 |---|---|---|---|
@@ -60,13 +60,11 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | a point over 160 characters (241) | Expected Sales | Business System / Financials / sustainability-revenue-streams | From this Offering's Sales Forecast on Foundation & Engagement: Sales funnel: 24 prospects |
 | an internal word (tile, card, locked, frozen, driver) | Left from one sale | Business System / Financials / sustainability-revenue-streams | tile |
 | an internal word (tile, card, locked, frozen, driver) | Price | Business System / Financials / sustainability-revenue-streams | card |
-| a point over 160 characters (169) | Price | Business System / Financials / sustainability-revenue-streams | Market: what the competitors meeting the same needs charge for a similar offer (AI consult |
 | a point over 160 characters (220) | Price | Business System / Financials / sustainability-revenue-streams | Earns a delivery hour: what is left of one sale after its own costs, for each founders' ho |
 | a point over 160 characters (172) | Sales needed | Business System / Financials / sustainability-revenue-streams | The sales a month at this price that carry this Offering's own costs and its share of the |
 | a point over 160 characters (215) | Sales needed | Business System / Financials / sustainability-revenue-streams | The time allows: the Opening Hours less the break, closed days and each person's Dates Awa |
 | a point over 160 characters (211) | Suggested price | Business System / Financials / sustainability-revenue-streams | Never under the full cost, $1,323, nor under the sustainable price: what one sale must bri |
 | a point over 160 characters (211) | Suggested price | Business System / Financials / sustainability-revenue-streams | Never under the full cost, $4,606, nor under the sustainable price: what one sale must bri |
-| a point over 160 characters (162) | Suggested price | Business System / Financials / sustainability-revenue-streams | Then the upper third of what its competitors charge (Freelance specialists, Automation age |
 | a point over 160 characters (209) | Suggested price | Business System / Financials / sustainability-revenue-streams | Never under the full cost, $445, nor under the sustainable price: what one sale must bring |
 | an internal word (tile, card, locked, frozen, driver) | This Offering's Economics | Business System / Financials / sustainability-revenue-streams | tile |
 | the same text under 2 labels | Channel | Business System / Foundation & Engagement / segment-qf3n8d2w:channels | Channel, Social Media |
@@ -85,6 +83,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | the same text under 2 labels | Samples & Trials | Business System / Foundation & Engagement / segment-qf3n8d2w:channels | Channel, Samples & Trials |
 | the same text under 2 labels | Social Media | Business System / Foundation & Engagement / segment-qf3n8d2w:channels | Channel, Social Media |
 | the same text under 2 labels | Alternative Solution | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | Alternative Solution, Offerings |
+| an internal word (tile, card, locked, frozen, driver) | Competitors | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | card |
 | the same text under 3 labels | How could each change affect customers who do nothing? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | How could each change affect customers who do nothing?, How could each change affect them? |
 | the same text under 3 labels | How could each change affect them? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | How could each change affect customers who do nothing?, How could each change affect them? |
 | the same text under 3 labels | How could each change affect this alternative? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | How could each change affect customers who do nothing?, How could each change affect them? |
@@ -96,7 +95,8 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | the same text under 2 labels | Is their business growing? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | Is their business growing?, Is this alternative growing? |
 | the same text under 2 labels | Is this alternative growing? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | Is their business growing?, Is this alternative growing? |
 | the same text under 2 labels | Offerings | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | Alternative Solution, Offerings |
-| a point over 160 characters (183) | What do customers have at the end? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | For a direct competitor, the kinds your activity code names come first. The price beside e |
+| an industry code in the text | Type | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | NAICS 541512 |
+| a jargon acronym | Type | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | NAICS |
 | the same text under 2 labels | What do customers have at the end? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | What do customers have at the end?, What kind of alternative is it? |
 | a point over 160 characters (351) | What do they charge for a similar offer? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | The price range customers see today, From and To in your currency, with VAT as customers p |
 | the same text under 2 labels | What do they charge for a similar offer? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | What do they charge for a similar offer?, What does this alternative cost? |
@@ -104,7 +104,6 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | a point over 160 characters (351) | What does this alternative cost? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | The price range customers see today, From and To in your currency, with VAT as customers p |
 | the same text under 2 labels | What does this alternative cost? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | What do they charge for a similar offer?, What does this alternative cost? |
 | the same text under 2 labels | What form does this alternative take? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | What do they offer?, What form does this alternative take? |
-| a point over 160 characters (183) | What kind of alternative is it? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | For a direct competitor, the kinds your activity code names come first. The price beside e |
 | the same text under 2 labels | What kind of alternative is it? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | What do customers have at the end?, What kind of alternative is it? |
 | the same text under 2 labels | Where are they reviewed, and how are they rated? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | Where are they reviewed, and how are they rated?, Where is this alternative reviewed, and |
 | the same text under 2 labels | Where can customers get this alternative? | Business System / Foundation & Engagement / segment-qf3n8d2w:competitors | Where can customers get this alternative?, Where do they sell? |
@@ -358,7 +357,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Left from one sale | floating card | 6 | 1 | 149 | The price less the full cost of one sale: its variable costs and its share of the fixed costs, as the Costs tile counts them (Cost of each Offering). |
 | Months to Normal | floating card | 3 | 1 | 60 | How many months it takes to grow evenly to the normal level. |
 | Price | floating card | 21 | 4 | 430 | Check it covers the costs of each sale and leaves enough towards the running costs: the card shows what is left from each sale. Allow for discounts: launch offe... |
-| Price | floating card | 21 | 3 | 513 | Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale. Market: what the competitors meeting ... |
+| Price | floating card | 19 | 3 | 434 | Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale. Market: what the competitors charge f... |
 | Price ($) | floating card | 5 | 1 | 105 | Never under its full cost, $1,323: a price typed under it is raised to it, and it rises when a cost does. |
 | Price ($) | floating card | 5 | 1 | 105 | Never under its full cost, $4,606: a price typed under it is raised to it, and it rises when a cost does. |
 | Price ($) | floating card | 5 | 1 | 103 | Never under its full cost, $445: a price typed under it is raised to it, and it rises when a cost does. |
@@ -368,8 +367,8 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Revenue Streams | tile dialog | 17 | 4 | 302 | Each Offering has its revenue stream below. Revenue: Money generated through the organisation's Offerings. Funding, loans, founder capital, grants and investmen... |
 | Sales needed | floating card | 26 | 4 | 559 | The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-eve... |
 | Sales Volume | floating card | 15 | 3 | 294 | Few organisations sell at the normal level from the first month: a gradual build-up over 6 to 12 months is usual. Allow for refunds and returns: a share of sale... |
-| Suggested price | floating card | 34 | 6 | 723 | Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its s... |
-| Suggested price | floating card | 34 | 6 | 744 | Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its s... |
+| Suggested price | floating card | 34 | 6 | 716 | Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its s... |
+| Suggested price | floating card | 34 | 6 | 721 | Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its s... |
 | Suggested price | floating card | 37 | 7 | 800 | Never under the full cost, $445, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its sha... |
 | This Offering's Economics | floating card | 11 | 2 | 245 | One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left. Based on: ti... |
 | Upfront (%) | floating card | 5 | 1 | 101 | The share of the price paid when the sale is made. The rest arrives the months after given beside it. |
@@ -412,7 +411,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Alternative Solution | floating card | 2 | 1 | 29 | What do they sell or provide? |
-| Competitors | tile dialog | 11 | 3 | 207 | Focus on a relevant product line, pricing tier, or geography. Some questions wait until you launch. An answer given to one of them is kept. Select 3–5 competito... |
+| Competitors | tile dialog | 11 | 3 | 183 | Worth a card here: Internal solution. Some questions wait until you launch. An answer given to one of them is kept. Select 3–5 competitors and analyse them for ... |
 | Compliance, Risk & Security | tile dialog | 5 | 1 | 96 | Compliance, Risk & Security: targets the blind spot of uncertified or questionable alternatives. |
 | Convenience-driven | tile dialog | 5 | 1 | 89 | Convenience-driven (speed and ease): targets the blind spot of complex or slow solutions. |
 | Cost-driven | tile dialog | 6 | 1 | 115 | Cost-driven (saving resources): targets the blind spot of expensive competitors with a budget-friendly alternative. |
@@ -441,23 +440,23 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Performance & Innovation | tile dialog | 7 | 1 | 147 | Performance & Innovation (product superiority): targets the blind spot of dated or underpowered alternatives with better results and newer methods. |
 | Personal Service & Relationship | tile dialog | 7 | 1 | 143 | Personal Service & Relationship (customer intimacy): targets the blind spot of impersonal providers with a service shaped around each customer. |
 | Status & Premium | tile dialog | 6 | 1 | 124 | Status & Premium (exclusivity): targets the blind spot of mass-market or cheap products with top quality and custom service. |
-| Type | floating card | 23 | 5 | 449 | Direct competitor: Sells the same kind of offering to the same customers, for the same need. Indirect competitor: Sells a different kind of offering that meets ... |
-| What could you do differently? | floating card | 17 | 3 | 343 | Freelance specialists is hard to beat on affordability, so compete elsewhere. Openings drawn from what you answered above. Tick the ones you will act on, then w... |
+| Type | floating card | 42 | 10 | 864 | Direct competitor: Sells the same kind of offering to the same customers, for the same need. Here: other businesses with your activity code, NAICS 541512 Comput... |
+| What could you do differently? | floating card | 15 | 3 | 338 | Christina Savell LLC is hard to beat on expertise, so compete elsewhere. Openings drawn from what you answered above. Tick the ones you will act on, then write ... |
 | What could you do differently? | floating card | 12 | 2 | 264 | Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text. Your ticks here start the Segment's Differentiation, und... |
-| What could you do differently? | floating card | 21 | 5 | 471 | AI consultancies is hard to beat on quality, so compete elsewhere. AI consultancies is hard to beat on reputation, so compete elsewhere. AI consultancies is har... |
-| What do customers have at the end? | floating card | 12 | 2 | 275 | The same kinds as an Offering's. For a service, what their customers have once it is done. For a direct competitor, the kinds your activity code names come firs... |
+| What could you do differently? | floating card | 21 | 5 | 462 | Door5 Digital is hard to beat on quality, so compete elsewhere. Door5 Digital is hard to beat on reputation, so compete elsewhere. Door5 Digital is hard to beat... |
+| What do customers have at the end? | floating card | 15 | 4 | 303 | The same kinds as an Offering's. For a service, what their customers have once it is done. Your Offerings' own kind comes first. For a direct competitor, the ki... |
 | What do they charge for a similar offer? | floating card | 17 | 2 | 426 | The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what on... |
 | What do they offer? | floating card | 5 | 1 | 101 | The kinds the app uses for Offerings. For a product and a service sold together, choose the main one. |
 | What does this alternative cost? | floating card | 17 | 2 | 426 | The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what on... |
 | What form does this alternative take? | floating card | 5 | 1 | 101 | The kinds the app uses for Offerings. For a product and a service sold together, choose the main one. |
-| What kind of alternative is it? | floating card | 12 | 2 | 275 | The same kinds as an Offering's. For a service, what their customers have once it is done. For a direct competitor, the kinds your activity code names come firs... |
+| What kind of alternative is it? | floating card | 15 | 4 | 303 | The same kinds as an Offering's. For a service, what their customers have once it is done. Your Offerings' own kind comes first. For a direct competitor, the ki... |
 | Where are they reviewed, and how are they rated? | floating card | 29 | 7 | 614 | Marketplace: where they sell, such as Etsy, Amazon or eBay. App store: Apple's App Store or Google Play. Trade directory: Checkatrade or TrustATrader in the UK,... |
-| Where can customers get this alternative? | floating card | 3 | 1 | 67 | The widest area they sell in. Write the places by name in the note. |
-| Where do they sell? | floating card | 3 | 1 | 67 | The widest area they sell in. Write the places by name in the note. |
+| Where can customers get this alternative? | floating card | 6 | 2 | 105 | The widest area they sell in. Write the places by name in the note. Where your customers are comes first. |
+| Where do they sell? | floating card | 6 | 2 | 105 | The widest area they sell in. Write the places by name in the note. Where your customers are comes first. |
 | Where is this alternative reviewed, and how is it rated? | floating card | 29 | 7 | 614 | Marketplace: where they sell, such as Etsy, Amazon or eBay. App store: Apple's App Store or Google Play. Trade directory: Checkatrade or TrustATrader in the UK,... |
 | Which of the Profile's needs do they meet? | floating card | 13 | 2 | 269 | The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet t... |
 | Which of the Profile's needs does this alternative meet? | floating card | 13 | 2 | 269 | The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet t... |
-| Which? | floating card | 3 | 1 | 44 | The closest one. The details go in the note. |
+| Which? | floating card | 5 | 1 | 84 | The closest one. Your Offerings' own choice comes first. The details go in the note. |
 
 **segment-qf3n8d2w:customers**
 
@@ -497,7 +496,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | What matters most to this person? | floating card | 30 | 11 | 528 | What they weigh when choosing between offers. Tick up to five, then rate how much each matters. For example, a busy parent may weigh Speed and Convenience. A co... |
 | What might hold this person back? | floating card | 33 | 12 | 617 | Their doubts about buying from you. Today's frustrations have their own question. Choose up to three, then rate each. For example, whether a beginner can keep u... |
 | Where are your customers? | tile dialog | 6 | 1 | 124 | The widest area most of your customers are spread over, now or as you plan it. If it is more than one, make another Segment. |
-| Where do your customers buy? | tile dialog | 14 | 4 | 241 | Where most of their purchases happen. The devices they buy on are asked on each Profile. A marketplace is a site where many sellers sell, such as Fiverr or Upwo... |
+| Where do your customers buy? | tile dialog | 18 | 5 | 325 | Where most of their purchases happen. The devices they buy on are asked on each Profile. A marketplace is a site where many sellers sell, such as Fiverr or Upwo... |
 | Where do your customers discover new products? | tile dialog | 24 | 6 | 466 | Examples: communities such as Reddit, Discord and Facebook Groups. Creators on TikTok, Instagram, YouTube and LinkedIn. Partner businesses: a shop, venue or fir... |
 | Where do your customers live or work? | tile dialog | 7 | 2 | 131 | Rated 1, countryside or remote places. Rated 3, the suburbs and towns around a city. Rated 5, a city centre. 1 = Rural, 5 = Urban. |
 | Which communities does this person belong to? | floating card | 10 | 3 | 139 | Where they ask, read and recommend. Write the names of the groups in the note. Choose up to two. A name written under Other counts as one. |
