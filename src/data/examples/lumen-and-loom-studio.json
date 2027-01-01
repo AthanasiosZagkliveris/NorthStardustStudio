@@ -884,14 +884,14 @@
                     "name": "Hearth Handwoven",
                     "type": "direct",
                     "description": {
-                      "offerings": "A UK maker weaving lambswool throws by hand, checked on 28 December 2026. The North Sea throw, 135 × 185 cm, is £395, about £158 a square metre with VAT.",
-                      "market": "It sells to craft-market shoppers and Folksy buyers, customers whose values are much like ours.",
-                      "acquisition": "It sells through Folksy, craft guild galleries and its own website.",
-                      "experience": "Buying feels personal, with the maker named on each piece. Some throws are woven to order and take up to 8 weeks."
+                      "offerings": "A Peak District maker weaving lambswool throws by hand on custom-built looms, checked on 1 January 2027. The North Sea throw, 135 × 185 cm, is £395, about £158 a square metre with VAT.",
+                      "market": "It sells to craft-fair visitors, gallery shoppers and Folksy buyers, customers whose values are much like ours.",
+                      "acquisition": "It sells through Folksy, a craft gallery, a contemporary craft fair, Instagram and Facebook.",
+                      "experience": "Buying feels personal, with the maker named on each piece. A throw is posted within 3 days, and returns are taken within 14 days. Its 26 reviews on Folksy praise the weave, the colours and the packaging, and one notes skips in the weave."
                     },
-                    "strengths": "Strengths: A known name, a larger throw for the price and 26 reviews on Folksy.\nWeaknesses: No repairs, workshops or studio to visit.",
+                    "strengths": "Strengths: A name known in craft circles, a larger throw for the price, commissions and weaving workshops.\nWeaknesses: One maker working from home, with no studio or shop to visit.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: It runs no workshops and sells nothing to trade.\nThreats: Its larger throw costs less a square metre than ours, and marketplace search favours sellers with many sales.",
+                    "opportunities": "Opportunities: It sells online and at fairs, with no place where people can see a throw being made.\nThreats: Its larger throw costs less a square metre than ours, and it teaches weaving too.",
                     "threats": "",
                     "insights": "Our throws cost about 1.7 times theirs a square metre, so we show what earns it: the wool and the farm named on every throw, a studio to visit and the class that leads to a throw.",
                     "questions": {
@@ -900,66 +900,6 @@
                       ],
                       "k1": [
                         "Physical product"
-                      ],
-                      "k2": [
-                        "online"
-                      ],
-                      "k3": [
-                        "micro"
-                      ],
-                      "k4": [
-                        "3"
-                      ],
-                      "k5": [
-                        "marketplace",
-                        "social-media",
-                        "in-person"
-                      ],
-                      "k6": [
-                        "google",
-                        "facebook",
-                        "marketplace"
-                      ],
-                      "k6-rating": [
-                        "google:4",
-                        "facebook:4",
-                        "marketplace:5"
-                      ],
-                      "k7-rating": [
-                        "discovery:4",
-                        "evaluation:3",
-                        "purchase:4",
-                        "delivery:3",
-                        "support:2"
-                      ],
-                      "k8-rating": [
-                        "lower-price:4",
-                        "quality-and-results:3",
-                        "trust-and-reputation:3",
-                        "shared-values-or-identity:5",
-                        "expert-knowledge:3",
-                        "ease-and-convenience:3",
-                        "speed:2",
-                        "a-service-made-for-them:3",
-                        "good-support:2",
-                        "safety-and-low-risk:3"
-                      ],
-                      "k9-rating": [
-                        "technology:3",
-                        "economy:2",
-                        "society:4",
-                        "supply:3",
-                        "regulation:3",
-                        "environment:4"
-                      ],
-                      "k10": [
-                        "standout:quality-and-results",
-                        "stage:support"
-                      ],
-                      "k5-sub": [
-                        "social-media:instagram",
-                        "marketplace:folksy",
-                        "in-person:market"
                       ],
                       "k15": [
                         "395",
@@ -976,6 +916,57 @@
                       ],
                       "k18": [
                         "soft"
+                      ],
+                      "k2": [
+                        "online"
+                      ],
+                      "k3": [
+                        "micro"
+                      ],
+                      "k5": [
+                        "marketplace",
+                        "social-media",
+                        "retail-wholesale",
+                        "in-person"
+                      ],
+                      "k5-sub": [
+                        "marketplace:folksy",
+                        "social-media:instagram",
+                        "social-media:facebook",
+                        "retail-wholesale:retail-stockist",
+                        "in-person:fair"
+                      ],
+                      "k6": [
+                        "marketplace"
+                      ],
+                      "k6-rating": [
+                        "marketplace:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:3",
+                        "evaluation:3",
+                        "purchase:4",
+                        "delivery:4",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "lower-price:2",
+                        "quality-and-results:4",
+                        "trust-and-reputation:4",
+                        "shared-values-or-identity:5",
+                        "expert-knowledge:4",
+                        "ease-and-convenience:3",
+                        "speed:4",
+                        "a-service-made-for-them:4",
+                        "good-support:4",
+                        "safety-and-low-risk:3"
+                      ],
+                      "k9-rating": [
+                        "society:4",
+                        "economy:2"
+                      ],
+                      "k10": [
+                        "standout:ease-and-convenience"
                       ]
                     }
                   },
@@ -984,12 +975,12 @@
                     "name": "Wallace Sowerby",
                     "type": "direct",
                     "description": {
-                      "offerings": "A design studio whose merino lambswool throws are woven in UK mills, checked on 28 December 2026. Its throw closest to ours, 115 × 195 cm, is £280, about £125 a square metre.",
-                      "market": "It sells to design-minded UK households and gift buyers, and is strong in London.",
-                      "acquisition": "It sells through its own website, design shops, department stores and museum shops.",
-                      "experience": "Buying from it is polished, and its sales cut prices by up to half."
+                      "offerings": "A London and Dorset design studio whose merino lambswool throws are woven at a family mill in Lancashire, checked on 1 January 2027. Its small throw, 115 × 195 cm, is £260, about £116 a square metre.",
+                      "market": "It sells to design-minded households and gift buyers, in the UK and abroad.",
+                      "acquisition": "It sells through its own website, its London shop and stockists in 25 countries, among them a London department store and museum shops.",
+                      "experience": "Buying from it is polished. UK delivery is £9.95, returns are taken within 30 days, and its throws are dry clean only. Its sales cut prices by up to half."
                     },
-                    "strengths": "Strengths: A distinctive house style, many stockists and mill prices.\nWeaknesses: Its throws come off a mill loom, with no maker to watch at work.",
+                    "strengths": "Strengths: A distinctive house style since 1992, stockists in 25 countries and a team of 17.\nWeaknesses: Its throws come off a mill loom, from wool grown in Australia and South Africa, with no maker to watch at work.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: Customers ask more about who made a piece and where.\nThreats: Its sales anchor customers to lower prices, as when a £260 throw sells at £130.",
                     "threats": "",
@@ -1001,67 +992,9 @@
                       "k1": [
                         "Physical product"
                       ],
-                      "k2": [
-                        "countries"
-                      ],
-                      "k3": [
-                        "large"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "website",
-                        "social-media",
-                        "retail-wholesale"
-                      ],
-                      "k6": [
-                        "google",
-                        "trustpilot"
-                      ],
-                      "k6-rating": [
-                        "google:4",
-                        "trustpilot:4"
-                      ],
-                      "k7-rating": [
-                        "discovery:5",
-                        "evaluation:4",
-                        "purchase:5",
-                        "delivery:4",
-                        "support:3"
-                      ],
-                      "k8-rating": [
-                        "lower-price:1",
-                        "quality-and-results:4",
-                        "trust-and-reputation:4",
-                        "shared-values-or-identity:2",
-                        "expert-knowledge:3",
-                        "ease-and-convenience:5",
-                        "speed:4",
-                        "a-service-made-for-them:2",
-                        "good-support:4",
-                        "safety-and-low-risk:4"
-                      ],
-                      "k9-rating": [
-                        "economy:2",
-                        "society:3",
-                        "supply:2",
-                        "technology:3",
-                        "regulation:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "better:shared-values-or-identity"
-                      ],
-                      "k5-sub": [
-                        "social-media:instagram",
-                        "social-media:pinterest",
-                        "website:online-store",
-                        "retail-wholesale:retail-stockist"
-                      ],
                       "k15": [
-                        "280",
-                        "280",
+                        "260",
+                        "260",
                         "Product"
                       ],
                       "k16": [
@@ -1073,6 +1006,48 @@
                       ],
                       "k18": [
                         "soft"
+                      ],
+                      "k2": [
+                        "countries"
+                      ],
+                      "k3": [
+                        "small"
+                      ],
+                      "k5": [
+                        "website",
+                        "social-media",
+                        "retail-wholesale"
+                      ],
+                      "k5-sub": [
+                        "website:online-store",
+                        "social-media:instagram",
+                        "social-media:facebook",
+                        "social-media:pinterest",
+                        "retail-wholesale:retail-stockist"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:3",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "lower-price:3",
+                        "quality-and-results:4",
+                        "trust-and-reputation:4",
+                        "shared-values-or-identity:2",
+                        "expert-knowledge:4",
+                        "ease-and-convenience:4",
+                        "good-support:4",
+                        "safety-and-low-risk:4"
+                      ],
+                      "k9-rating": [
+                        "economy:2",
+                        "supply:2"
+                      ],
+                      "k10": [
+                        "better:shared-values-or-identity"
                       ]
                     }
                   },
@@ -1081,14 +1056,14 @@
                     "name": "Lewin & Co",
                     "type": "direct",
                     "description": {
-                      "offerings": "A department store selling factory-made throws, checked on 28 December 2026. Its Shetland lambswool throw, 140 × 185 cm, is £95. People replace throws like it every year or two.",
+                      "offerings": "A department store selling mill-made throws, checked on 1 January 2027. Its herringbone Shetland lambswool throw, 140 × 185 cm and woven in Yorkshire, is £95.",
                       "market": "Everyone, of all ages and incomes.",
                       "acquisition": "It sells through its shops across the country and its own website.",
-                      "experience": "Customers serve themselves, in its shops and online."
+                      "experience": "Customers serve themselves, in its shops and online. Delivery is free over £50 and takes 3 to 9 days, with 30 days to return. The store is rated 3.8 from 106,024 reviews on Trustpilot, where late deliveries and slow customer service are the main complaints."
                     },
-                    "strengths": "Strengths: A low price, shops across the country and many reviews, 4.8 from 42 for the lambswool throw.\nWeaknesses: Factory-made throws, with no maker named.",
+                    "strengths": "Strengths: A low price, shops across the country and many reviews, 4.8 from 42 for the lambswool throw.\nWeaknesses: A house-brand throw in set sizes and colours, sold beside thousands of other products.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Customers moving on from their first flat look for “grown-up” pieces.\nThreats: Fast-changing trends make handmade look expensive by comparison.",
+                    "opportunities": "Opportunities: Customers moving on from their first flat look for “grown-up” pieces.\nThreats: Its £95 wool throw sets the price many shoppers expect.",
                     "threats": "",
                     "insights": "We present a throw as a one-off investment, with its cost per year.",
                     "questions": {
@@ -1097,57 +1072,6 @@
                       ],
                       "k1": [
                         "Physical product"
-                      ],
-                      "k2": [
-                        "country"
-                      ],
-                      "k3": [
-                        "large"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "in-person",
-                        "website"
-                      ],
-                      "k6": [
-                        "google",
-                        "trustpilot"
-                      ],
-                      "k6-rating": [
-                        "google:4",
-                        "trustpilot:3"
-                      ],
-                      "k7-rating": [
-                        "discovery:5",
-                        "evaluation:4",
-                        "purchase:5",
-                        "delivery:4",
-                        "support:3"
-                      ],
-                      "k8-rating": [
-                        "lower-price:5",
-                        "ease-and-convenience:5",
-                        "quality-and-results:2",
-                        "shared-values-or-identity:1",
-                        "trust-and-reputation:3",
-                        "speed:5",
-                        "expert-knowledge:2",
-                        "a-service-made-for-them:1",
-                        "good-support:3",
-                        "safety-and-low-risk:4"
-                      ],
-                      "k9-rating": [
-                        "society:2",
-                        "economy:4",
-                        "technology:3",
-                        "regulation:3",
-                        "supply:2",
-                        "environment:2"
-                      ],
-                      "k10": [
-                        "better:quality-and-results"
                       ],
                       "k15": [
                         "95",
@@ -1159,6 +1083,49 @@
                       ],
                       "k18": [
                         "soft"
+                      ],
+                      "k2": [
+                        "country"
+                      ],
+                      "k3": [
+                        "large"
+                      ],
+                      "k5": [
+                        "in-person",
+                        "website"
+                      ],
+                      "k5-sub": [
+                        "website:online-store"
+                      ],
+                      "k6": [
+                        "trustpilot"
+                      ],
+                      "k6-rating": [
+                        "trustpilot:4"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:3"
+                      ],
+                      "k8-rating": [
+                        "lower-price:5",
+                        "ease-and-convenience:5",
+                        "quality-and-results:4",
+                        "shared-values-or-identity:2",
+                        "trust-and-reputation:4",
+                        "speed:4",
+                        "a-service-made-for-them:1",
+                        "good-support:3",
+                        "safety-and-low-risk:4"
+                      ],
+                      "k9-rating": [
+                        "economy:4"
+                      ],
+                      "k10": [
+                        "better:shared-values-or-identity"
                       ]
                     }
                   },
@@ -1170,9 +1137,9 @@
                       "offerings": "A UK brand of electric heated throws, checked on 1 January 2027. Its velvet heated throw, 160 × 120 cm, with 6 heat settings and a timer, is £79.99 at John Lewis and £89.99 before sales at Currys.",
                       "market": "Households who want a warm sofa in winter for less than heating the whole room, and gift buyers.",
                       "acquisition": "It sells through department stores, electrical retailers and its own website.",
-                      "experience": "Buying is quick and its throws are well rated, 4.8 from 828 reviews at Currys and 4.1 from 1,041 on Trustpilot. A throw needs a socket and is washed with care."
+                      "experience": "Buying is quick and its throws are well rated, 4.8 from 828 reviews at an electrical retailer and 4.1 from 1,042 on Trustpilot, where controls that stop working and refused warranty claims are the main complaints. A throw needs a socket."
                     },
-                    "strengths": "Strengths: A low price, warmth at the press of a button and many stockists.\nWeaknesses: Polyester velvet, a cable and a control, with no maker named.",
+                    "strengths": "Strengths: A low price, warmth at the press of a button, a 2-year guarantee and many stockists.\nWeaknesses: Polyester velvet, a cable and a control, with no maker named.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: Energy prices keep people looking for ways to stay warm at home.\nThreats: Its sales bring a warm throw down to under £50.",
                     "threats": "",
@@ -1183,33 +1150,6 @@
                       ],
                       "k1": [
                         "Physical product"
-                      ],
-                      "k2": [
-                        "country"
-                      ],
-                      "k5": [
-                        "retail-wholesale",
-                        "website"
-                      ],
-                      "k8-rating": [
-                        "lower-price:4",
-                        "ease-and-convenience:4",
-                        "trust-and-reputation:4",
-                        "shared-values-or-identity:1",
-                        "speed:5",
-                        "quality-and-results:3",
-                        "expert-knowledge:2",
-                        "a-service-made-for-them:1",
-                        "good-support:3",
-                        "safety-and-low-risk:3"
-                      ],
-                      "k9-rating": [
-                        "technology:4",
-                        "economy:4",
-                        "regulation:3",
-                        "society:3",
-                        "supply:3",
-                        "environment:2"
                       ],
                       "k15": [
                         "80",
@@ -1222,32 +1162,47 @@
                       "k18": [
                         "mains"
                       ],
-                      "k7-rating": [
-                        "discovery:5",
-                        "evaluation:4",
-                        "purchase:5",
-                        "delivery:4",
-                        "support:3"
+                      "k2": [
+                        "country"
+                      ],
+                      "k5": [
+                        "retail-wholesale",
+                        "website"
                       ],
                       "k5-sub": [
                         "retail-wholesale:retail-stockist",
                         "website:online-store"
-                      ],
-                      "k3": [
-                        "medium"
-                      ],
-                      "k4": [
-                        "3"
-                      ],
-                      "k10": [
-                        "better:shared-values-or-identity",
-                        "better:expert-knowledge"
                       ],
                       "k6": [
                         "trustpilot"
                       ],
                       "k6-rating": [
                         "trustpilot:4"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:2"
+                      ],
+                      "k8-rating": [
+                        "lower-price:5",
+                        "ease-and-convenience:5",
+                        "quality-and-results:3",
+                        "trust-and-reputation:4",
+                        "shared-values-or-identity:1",
+                        "speed:4",
+                        "a-service-made-for-them:1",
+                        "good-support:2",
+                        "safety-and-low-risk:4"
+                      ],
+                      "k9-rating": [
+                        "economy:4"
+                      ],
+                      "k10": [
+                        "better:shared-values-or-identity",
+                        "stage:support"
                       ]
                     }
                   },
@@ -1256,12 +1211,12 @@
                     "name": "Greater Love Studio",
                     "type": "direct",
                     "description": {
-                      "offerings": "A studio teaching a 3-hour beginner weaving class at Five Otter in Wood Green, checked on 28 December 2026. The class is £60, with a loom to take home.",
+                      "offerings": "A women-owned studio, 6 years in business, teaching a 3-hour beginner weaving class at Five Otter in Wood Green, checked on 1 January 2027. The class is £60, with a wooden loom, a shuttle and a comb to take home.",
                       "market": "Adults looking for a hands-on hobby or an experience gift, many of whom book through ClassBento.",
-                      "acquisition": "People find it on ClassBento, on Instagram and through gift searches.",
-                      "experience": "The classes are small and well rated, with only a few reviews so far."
+                      "acquisition": "People find and book it on ClassBento.",
+                      "experience": "Each class is for 1 to 8 people, a short walk from the tube, with every material included. It is rated 5.0 from 2 reviews, and a place can be moved or cancelled free up to 3 days before."
                     },
-                    "strengths": "Strengths: A low price, a loom to take home and a listing on ClassBento.\nWeaknesses: It stops at the class, with little to buy or join afterwards.",
+                    "strengths": "Strengths: A low price, a loom to take home and a money-back promise.\nWeaknesses: Only 2 reviews so far, and one class on offer.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: Experience gifts and craft classes keep growing (Mintel, Arts and Crafts, 2025).\nThreats: Platform fees push class prices up, and its shorter class costs less than ours.",
                     "threats": "",
@@ -1272,61 +1227,6 @@
                       ],
                       "k1": [
                         "Service"
-                      ],
-                      "k2": [
-                        "city"
-                      ],
-                      "k3": [
-                        "micro"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "marketplace",
-                        "social-media",
-                        "website"
-                      ],
-                      "k5-sub": [
-                        "marketplace:classbento",
-                        "social-media:instagram",
-                        "website:booking-registration-page"
-                      ],
-                      "k6": [
-                        "google"
-                      ],
-                      "k6-rating": [
-                        "google:5"
-                      ],
-                      "k7-rating": [
-                        "discovery:4",
-                        "evaluation:4",
-                        "purchase:5",
-                        "delivery:4",
-                        "support:2"
-                      ],
-                      "k8-rating": [
-                        "lower-price:3",
-                        "quality-and-results:4",
-                        "trust-and-reputation:4",
-                        "shared-values-or-identity:3",
-                        "expert-knowledge:4",
-                        "ease-and-convenience:4",
-                        "speed:4",
-                        "a-service-made-for-them:3",
-                        "good-support:2",
-                        "safety-and-low-risk:4"
-                      ],
-                      "k9-rating": [
-                        "economy:2",
-                        "society:4",
-                        "technology:3",
-                        "regulation:3",
-                        "supply:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "stage:support"
                       ],
                       "k15": [
                         "60",
@@ -1340,6 +1240,46 @@
                       ],
                       "k17": [
                         "skill"
+                      ],
+                      "k2": [
+                        "city"
+                      ],
+                      "k3": [
+                        "micro"
+                      ],
+                      "k5": [
+                        "marketplace"
+                      ],
+                      "k5-sub": [
+                        "marketplace:classbento"
+                      ],
+                      "k6": [
+                        "marketplace"
+                      ],
+                      "k6-rating": [
+                        "marketplace:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:4",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "lower-price:4",
+                        "quality-and-results:4",
+                        "trust-and-reputation:3",
+                        "ease-and-convenience:5",
+                        "good-support:4",
+                        "safety-and-low-risk:5"
+                      ],
+                      "k9-rating": [
+                        "society:4",
+                        "economy:2"
+                      ],
+                      "k10": [
+                        "standout:trust-and-reputation"
                       ]
                     }
                   },
@@ -1348,12 +1288,12 @@
                     "name": "Weft Works",
                     "type": "direct",
                     "description": {
-                      "offerings": "A Walthamstow studio teaching weaving on floor looms, checked on 28 December 2026. Its 6.5-hour taster day, the class closest to ours, is £115 to £125. A term of 10 classes is £250.",
+                      "offerings": "A Walthamstow studio teaching weaving on 8-shaft table looms, set up in August 2025 by a weaver with about 10 years of teaching, checked on 1 January 2027. Its 6.5-hour taster day, the class closest to ours, is £125, or £115 each for 2 or more. A term of 10 weekly classes is £250.",
                       "market": "Adults who want to learn weaving properly, over a day or a whole term.",
-                      "acquisition": "People find it on its own website, on Instagram and on booking platforms.",
-                      "experience": "The classes are small and hands-on, and the term builds real skill week by week."
+                      "acquisition": "People find it on ClassBento, Eventbrite and its own website.",
+                      "experience": "Each class is for 1 to 5 people, on looms set up before they arrive. It is rated 5.0 from 2 reviews, and a place can be moved or cancelled free up to 14 days before."
                     },
-                    "strengths": "Strengths: A full day on floor looms and a term that keeps learners coming back.\nWeaknesses: A high price for a first try.",
+                    "strengths": "Strengths: A teacher with about 10 years of experience, a full day at the loom and a term that keeps learners coming back.\nWeaknesses: A high price for a first try, and only 2 reviews so far.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: People who finish a term look for pieces and yarn to buy.\nThreats: Its term holds learners for months, and booking fees push its prices up.",
                     "threats": "",
@@ -1364,59 +1304,6 @@
                       ],
                       "k1": [
                         "Service"
-                      ],
-                      "k2": [
-                        "city"
-                      ],
-                      "k3": [
-                        "micro"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "website",
-                        "social-media"
-                      ],
-                      "k5-sub": [
-                        "social-media:instagram",
-                        "website:booking-registration-page"
-                      ],
-                      "k6": [
-                        "google"
-                      ],
-                      "k6-rating": [
-                        "google:5"
-                      ],
-                      "k7-rating": [
-                        "discovery:3",
-                        "evaluation:4",
-                        "purchase:4",
-                        "delivery:5",
-                        "support:3"
-                      ],
-                      "k8-rating": [
-                        "lower-price:2",
-                        "quality-and-results:5",
-                        "trust-and-reputation:4",
-                        "shared-values-or-identity:3",
-                        "expert-knowledge:5",
-                        "ease-and-convenience:3",
-                        "speed:3",
-                        "a-service-made-for-them:4",
-                        "good-support:4",
-                        "safety-and-low-risk:4"
-                      ],
-                      "k9-rating": [
-                        "economy:2",
-                        "society:4",
-                        "technology:3",
-                        "regulation:3",
-                        "supply:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "better:lower-price"
                       ],
                       "k15": [
                         "115",
@@ -1430,6 +1317,51 @@
                       ],
                       "k17": [
                         "skill"
+                      ],
+                      "k2": [
+                        "city"
+                      ],
+                      "k3": [
+                        "micro"
+                      ],
+                      "k5": [
+                        "marketplace",
+                        "website"
+                      ],
+                      "k5-sub": [
+                        "marketplace:classbento",
+                        "marketplace:eventbrite",
+                        "website:main-website"
+                      ],
+                      "k6": [
+                        "marketplace"
+                      ],
+                      "k6-rating": [
+                        "marketplace:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:3",
+                        "evaluation:4",
+                        "purchase:4",
+                        "delivery:5",
+                        "support:3"
+                      ],
+                      "k8-rating": [
+                        "lower-price:3",
+                        "quality-and-results:4",
+                        "trust-and-reputation:3",
+                        "expert-knowledge:5",
+                        "ease-and-convenience:3",
+                        "a-service-made-for-them:4",
+                        "good-support:3",
+                        "safety-and-low-risk:4"
+                      ],
+                      "k9-rating": [
+                        "society:4",
+                        "economy:2"
+                      ],
+                      "k10": [
+                        "standout:lower-price"
                       ]
                     }
                   }
