@@ -135,6 +135,7 @@ Status: **index**, written 2026-12-27, written by `npm run docs:index` (the subj
 - **Tooltips**: [Interface 7](06-interface/07-tooltips.md)
 ## U
 
+- **Usage counts (what the app counts, the report, the agreement)**: [Research 28](07-research/28-usage-counts.md); [marketing/plan section 6](12-marketing/01-marketing-plan.md)
 - **User guide (how to use the app)**: [guide/user-guide](02-guide/01-user-guide.md)
 ## V
 

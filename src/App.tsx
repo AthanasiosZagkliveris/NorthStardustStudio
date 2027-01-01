@@ -1,3 +1,4 @@
+import { USAGE_COUNTS_ON } from "./services/UsageCountService";
 import { createElement, lazy, Suspense, useState, type ComponentProps, type ComponentType } from "react";
 import { Routes, Route } from "react-router-dom";
 import TitleTooltips from "./components/controls/TitleTooltips";
@@ -56,6 +57,8 @@ export function loadPageFor(pathname: string): Promise<unknown> {
 /* THE FIRST VISIT AND THE BETA QUESTIONNAIRE (Interface 11; Research 8): only the web and store version has them, loaded after the first draw. */
 const FirstVisitTour = EDITION === "foundation" ? lazy(() => import("./components/shell/FirstVisitTour")) : null;
 const BetaPopups = BETA_QUESTIONNAIRE_ON ? lazy(() => import("./components/shell/BetaPopups")) : null;
+/* THE USAGE COUNTS' STEPS (Research 28, s3): first own Organisation, each System completed; only once the counts are on. */
+const UsageSteps = USAGE_COUNTS_ON ? lazy(() => import("./components/shell/UsageSteps")) : null;
 
 const Library = import.meta.env.DEV ? lazy(() => import("./pages/Library")) : null;
 const Inventory = import.meta.env.DEV ? lazy(() => import("./pages/Inventory")) : null;
@@ -77,6 +80,8 @@ export default function App() {
             {FirstVisitTour && <FirstVisitTour />}
 
             {BetaPopups && <BetaPopups />}
+
+            {UsageSteps && <UsageSteps />}
 
             <Routes>
 

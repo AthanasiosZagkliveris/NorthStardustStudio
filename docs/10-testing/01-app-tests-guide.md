@@ -4301,6 +4301,21 @@ Saving and loading an Organisation, bringing old answers up to date, undoing a r
   - **the record time of a card** (1)
     - is set the first time it is asked for, kept in the organisation's document, and does not change
 
+#### countReceiver.test.ts (3)
+
+- **the usage counts' receiver** (3)
+  - keeps only totals: two openings make one row with 2, and no address
+  - refuses other sites, unknown events, extra free text and identifiers
+  - deletes totals older than 24 months
+
+#### countReport.test.ts (4)
+
+- **the usage counts' report** (4)
+  - opens only with the key, and not at all before the key is set
+  - reads weeks from Monday to Sunday
+  - gives the share of a week's new devices back in week 2
+  - joins groups of fewer than 5 as Other
+
 #### ExampleOrganizations.test.ts (2)
 
 - **the example Organisations** (2)
@@ -4458,6 +4473,30 @@ Saving and loading an Organisation, bringing old answers up to date, undoing a r
   - offers the next Foundation System, in order, once this one is defined
   - shows nothing once every Foundation page is defined
   - shows nothing when nothing has been worked on, or the place is gone
+
+#### UsageCounts.device.test.ts (4)
+
+- **the usage counts on a device** (4)
+  - send only the listed fields, after the first press, with the store's source
+  - count a document exported in the founder's own Organisation, never in an example
+  - stop when the Settings switch is turned off
+  - ask first on an Irish time zone, and count only after Yes
+
+#### UsageCountService.test.ts (10)
+
+- **the five scenarios of the proposal** (5)
+  - Aoife, Galway: asked first; No counts nothing; Yes counts her phone opening and stops at Business
+  - Marcus, Leeds: installed on a laptop, opens weekly for 6 weeks: one install, 6 openings, back in week 5
+  - Priya, Ontario: a Microsoft Store start address carries its source
+  - Tama, Tauranga: the iPhone install counts at the first Home Screen opening; offline counts nothing
+  - Jess and Dan, Austin: each device counts once a day, so three devices, not two people
+- **what never counts** (4)
+  - the owner's device after ?owner, for good
+  - a page nobody acts on (bots, previews of links)
+  - preview copies, the full build and the desktop app
+  - the two examples
+- **the screen group sent** (1)
+  - follows Design 2, s4
 
 ## Shared screen parts: every test
 

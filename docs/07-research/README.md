@@ -1,4 +1,4 @@
-# The research and the sources (Research 1 to 27)
+# The research and the sources (Research 1 to 28)
 
 Status: **index**, written 2026-12-27. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
@@ -62,8 +62,9 @@ The standard for these documents is [the standard of the documents](../standard.
 | [13-organising-documents-and-code.md](13-organising-documents-and-code.md) | research | Organising the documents and the code: the practices most recommended (one purpose for each document, an entry point for each folder, one owner for each fact, current or deleted, nothing unused), the list of ideas they give, each checked against `docs/` and `src/`, and what was applied. |
 | [20-stopping-layout-regressions.md](20-stopping-layout-regressions.md) | research | Stopping layout regressions: why fixed faults come back although the tests pass, what the sources recommend (screenshot comparison, components in each state, few broad tests, cascade layers), how the tests and checks can be optimised or merged, and the plan. |
 
-## Beta
+## Beta & measuring
 
 | Document | Kind | What it holds |
 |---|---|---|
 | [08-beta-questionnaire.md](08-beta-questionnaire.md) | specification | The Beta questionnaire: the 27 questions in three moments (before, as each System is completed, at the first document), each with how it helps and its i; how the answers show what to improve; why these questions; how it is built. |
+| [28-usage-counts.md](28-usage-counts.md) | research | The usage counts: what the app counts (openings, active weeks, installs, first Organisation, Systems completed, documents exported), what never counts, the receiver and the report, the agreement by country (D1) and the steps to turn it on. |

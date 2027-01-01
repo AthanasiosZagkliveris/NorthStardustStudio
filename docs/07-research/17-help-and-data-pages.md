@@ -39,6 +39,7 @@ Related: Research 16 (the list and the batches), Research 11 (the Terms of Use),
 | Keeping a copy, moving to another device | App Guide (Export, Import) | Privacy Policy |
 | Deleting the data | The x on an Organisation, after a confirmation | Privacy Policy ("To delete your data") |
 | What the Beta questionnaire sends | Its first question (consent) | Privacy Policy, "The Beta questionnaire" |
+| What the usage counts send | The welcome's line, or the Yes or No on an Irish or EU time zone; the switch in Settings > Usage counts (Research 28) | Privacy Policy, "Usage counts" (written before the counts are turned on) |
 | Agreeing to the Terms | The one-time message, with Terms and Privacy links; the copyright line under the Organisations | Terms of Use |
 | Contact | The email in the Terms and the Privacy Policy | The Contact form on the home page |
 
