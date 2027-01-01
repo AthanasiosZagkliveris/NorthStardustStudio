@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { COMPETITOR_SUBCHANNELS, competitorMarketplaces, competitorPriceUnits, competitorReviewRows, competitorSubchannelOrder, reviewPlatformOrder } from "./CompetitorQuestions";
+import { COMPETITOR_INFO, COMPETITOR_SUBCHANNELS, competitorMarketplaces, competitorPriceUnits, competitorReviewRows, competitorSubchannelOrder, reviewPlatformOrder } from "./CompetitorQuestions";
+import { groupOf } from "../../../components/interview/fields/infoGroups";
 
 // The Competitor card plan (owner's go 2026-12-24 13:37 UTC+2; Questions 14): hide only what an earlier answer makes impossible, otherwise order.
 const ids = (rows: readonly { id: string }[]) => rows.map(row => row.id);
@@ -45,5 +46,13 @@ describe("the Competitor card plan", () => {
         expect(competitorPriceUnits("Physical product").slice(0, 2)).toEqual(["Product", "Order"]);
         expect(competitorPriceUnits("Digital product")[0]).toBe("User");
         expect(competitorPriceUnits("Service")).toHaveLength(competitorPriceUnits().length);
+    });
+});
+
+describe("the one tailoring rule on the Competitor card (Questions 2, 3.1)", () => {
+    it("every question that puts options first says so in its \"i\", in the group drawn from previous parts", () => {
+        for (const id of ["k1", "k2", "k5", "k6", "k8", "k9", "k15", "k17", "k18"] as const) {
+            expect(COMPETITOR_INFO[id].some(point => groupOf(point) === "before"), id).toBe(true);
+        }
     });
 });

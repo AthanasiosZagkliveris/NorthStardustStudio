@@ -120,30 +120,32 @@ export const COMPETITOR_RATINGS = {
 
 /** What each question's "i" says (Questions 14). */
 export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = {
-    k1: ["The kinds the app uses for Offerings. For a product and a service sold together, choose the main one."],
-    k2: ["The widest area they sell in. Write the places by name in the note.", "Where your customers are comes first."],
+    k1: ["The kinds the app uses for Offerings. For a product and a service sold together, choose the main one.", "For a direct competitor, the kinds offered follow your Offerings' own kinds."],
+    k2: ["The widest area they sell in. Write the places by name in the note.", "The areas offered follow your Segment's area."],
     k3: ["The EU's sizes, as on your Segment. A sole trader is Micro."],
     k4: ["From what you can see: more branches, staff, products or reviews, or fewer."],
     k5: [
         "Tick each channel they use to find customers, then which ones. The lists are your Profiles', so the openings below show the channels they leave free.",
-        "Write their account and shop names in the note. The list holds the channels that reach new customers."
+        "Write their account and shop names in the note. The list holds the channels that reach new customers.",
+        "The channels offered follow the area chosen above."
     ],
     k6: [
         "Tick each place they are reviewed and give their average there, to the nearest star. Most people only use a business with 4 stars or more.",
-        "For another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026)."
+        "For another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026).",
+        "The places offered follow your industry, your country and what they offer."
     ],
     k7: [
         "Where their customers are let down along the way, and where it goes smoothly. The values below say what falls short. This says where.",
         "To find out, look at their website and social media, sign up to their newsletter or buy from them once."
     ],
-    k8: ["Rate each from what their customers say and what you have seen."],
-    k9: ["How each change could help or hurt them. The changes and their examples are your Segment's."],
+    k8: ["Rate each from what their customers say and what you have seen.", "The values offered follow your Profiles' ratings, the most important first."],
+    k9: ["How each change could help or hurt them. The changes and their examples are your Segment's.", "The changes your Segment ticked come first."],
     k10: ["Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.", "Your ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match."],
-    k15: ["The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.", "Based on: competitors and pricing {startUpLoansPricing}. {mitPricing}."],
+    k15: ["The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.", "The units offered follow the kind of offer chosen above.", "Based on: competitors and pricing {startUpLoansPricing}. {mitPricing}."],
     k17: ["The same kinds as an Offering's. For a service, what their customers have once it is done.",
-        "Your Offerings' own kind comes first.", "For a direct competitor, the kinds your activity code names follow.",
+        "The kinds offered follow your Offerings' own kind.", "For a direct competitor, the kinds your activity code names follow.",
         "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it."],
-    k18: ["The closest one. Your Offerings' own choice comes first. The details go in the note."],
+    k18: ["The closest one. The details go in the note.", "The choices offered follow your Offerings' own choice."],
     k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: {valuePropositionDesign}. Jobs to be done {jobsToBeDone}."]
 };
 
