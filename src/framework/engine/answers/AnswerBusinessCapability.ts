@@ -28,7 +28,7 @@ export { asOfferingShares, OFFERING_UNITS_KEY, OFFERING_BASIS_KEY, SHARE_BASES, 
 export { businessResponsibleId, businessAutoResponsibleId, responsibleIsOff, strategyObjectiveOwnerId, businessPartnerResponsibleId, businessResponsibilitiesTally, RESPONSIBILITIES_OPEN_UP_TO, businessFounderResponsibilities, businessAllActivities } from "../capability/responsibilities.ts";
 export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LEAD_TIME_GROUPS, RESOURCE_SUPPLIER_GROUPS, supplierGroupsFor, resourceHasSupplierGroups, PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, partnerGroupHelp, partnerGroupInfo, PARTNER_KIND_RULE, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP } from "../capability/partnerGroups.ts";
 export { activityCategoryLabel, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, BUSINESS_DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
-export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, TIME_FREQUENCIES, costFrequencyLabel, COST_FREQUENCY_COLUMN, validCostOption, costOptionOf, costOptionsOf, allCostOptionLabels, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
+export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, quantityUnitWord, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, TIME_FREQUENCIES, costFrequencyLabel, COST_FREQUENCY_COLUMN, validCostOption, costOptionOf, costOptionsOf, allCostOptionLabels, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
 export { cappedUnits, cappedMeasure, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
 export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_ENDS, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, PAID_TERMS_GROUPS, paidDays, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 
@@ -140,6 +140,16 @@ export const RENT_SUPPLIER_GROUP: Record<"infrastructure" | "offering", string> 
 };
 
 /** The statuses a card of this group offers (a group of "" is any). */
+/**
+ * A SAVED RATE OVERRIDE IS THE CARD'S RATE (owner, 2027-01-01: the Supplier & Partner cards follow the design system; "remove duplicate or unused fields",
+ * 2026-12-14): a Percentage card's price is its rate, so the "Rate override" asked the same figure twice and is gone. One typed before takes the rate's place,
+ * as the forecast already read it first.
+ */
+function withRateOverride<T extends { price: string }>(cost: T, saved: unknown): T {
+    const rate = businessDecimalText(asText(saved));
+    return rate === "" ? cost : { ...cost, price: rate };
+}
+
 export function resourceStatusIds(groupId: string): readonly string[] {
     return isSpaceGroup(groupId)
         ? BUSINESS_SPACE_STATUS_IDS
@@ -792,7 +802,6 @@ export function createBusinessResourceSlot(): BusinessResourceSlotValue {
         usefulLife: "",
         warranty: false,
         warrantyUntil: "",
-        rateOverride: "",
         costOption: "",
         amortisationYears: "",
         extras: {},
@@ -831,7 +840,6 @@ export function createBusinessPartner(name = "", category = ""): BusinessPartner
         id: randomId("partner"),
         category,
         group: "",
-        rateOverride: "",
         costOption: "",
         quantity: "",
         hoursAvailable: "",
@@ -980,7 +988,7 @@ function asBusinessResourceSlot(
             ? ("Quantity: " + quantity.replace(/\.$/, "") + ". " + description).trim()
             : description, "frequency", earlierFrequency), "status", earlierStatus),
         status,
-        cost: normalCostOf(cost, context.place ?? "infrastructure", groupId),
+        cost: normalCostOf(withRateOverride(cost, slot.rateOverride), context.place ?? "infrastructure", groupId),
         providerId: asText(slot.providerId),
         offeringIds: offeringIdsOf(slot),
         workspaceKind: asText(slot.workspaceKind),
@@ -994,7 +1002,6 @@ function asBusinessResourceSlot(
         usefulLife: businessDecimalText(asText(slot.usefulLife)),
         warranty: slot.warranty === true,
         warrantyUntil: isoDateText(slot.warrantyUntil),
-        rateOverride: businessDecimalText(asText(slot.rateOverride)),
         costOption: validCostOption(context.place ?? "infrastructure", groupId, asText(slot.costOption)),
         amortisationYears: asText(slot.amortisationYears).replace(/\D/g, "").slice(0, 3),
         extras: asBusinessExtras(slot.extras),
@@ -1202,7 +1209,6 @@ function asBusinessPartner(
         id: asText(partner.id) || randomId("partner"),
         category,
         group,
-        rateOverride: businessDecimalText(asText(partner.rateOverride)),
         costOption: validCostOption(scope, group, asText(partner.costOption)),
         quantity: businessDecimalText(asText(partner.quantity)),
         hoursAvailable: businessDecimalText(asText(partner.hoursAvailable)),
@@ -1218,7 +1224,7 @@ function asBusinessPartner(
         description: withEarlier(withEarlier(description, "frequency", earlierFrequency), "category", earlierCategory),
         responsibleId: asText(partner.responsibleId),
         ...(partner.responsibleOff === true ? { responsibleOff: true } : {}),
-        cost: normalCostOf(cost, scope, group),
+        cost: normalCostOf(withRateOverride(cost, partner.rateOverride), scope, group),
         offeringIds: offeringIdsOf(partner)
     };
 

@@ -192,7 +192,7 @@ describe("the lower rows", () => {
         expect(latest!.resources.equipment[0].slots[0]).toMatchObject({ warranty: false, warrantyUntil: "" });
     });
 
-    it("a Rate override is a contract\x27s own percent, for a % of Rev price of Royalties and of a Revenue Partner", () => {
+    it("a Percentage price is a rate: its label says %, no cell holds a unit, and no second rate is asked (owner, 2027-01-01)", () => {
         const value = base();
         let latest: Value | undefined;
         render(<Harness
@@ -203,14 +203,17 @@ describe("the lower rows", () => {
         openBox("Documents & Rights");
         openBox("Royalties");
         openCard("Author royalty");
-        fireEvent.click(screen.getByLabelText("Rate override"));
-        fireEvent.change(screen.getByLabelText("Resource 1 rate override in percent"), { target: { value: "12.5" } });
-        expect(latest!.offering.resources[0].rateOverride).toBe("12.5");
+        expect(screen.getByText("Rate (%)")).toBeTruthy();
+        expect(screen.queryByText(/^Price/)).toBeNull();
+        expect(screen.queryByLabelText("Rate override")).toBeNull();
+        fireEvent.change(screen.getByLabelText("Resource 1 rate in percent"), { target: { value: "12.5" } });
+        expect(latest!.offering.resources[0].cost.price).toBe("12.5");
         cleanup();
         render(<Harness initial={{ ...value, offering: { ...value.offering, providers: [{ ...createBusinessPartner("Shop", "partners"), group: "revenue-partners", costOption: "affiliate-commission", cost: cost("10", "percent-revenue") }], professionals: [] } }} />);
         openTile("Partners & Suppliers", "Partners", "Shop");
-        fireEvent.click(screen.getByLabelText("Rate override"));
-        expect(screen.getByLabelText("Shop rate override in percent")).toBeTruthy();
+        expect(screen.getByText("Rate (%)")).toBeTruthy();
+        expect(screen.queryByLabelText("Rate override")).toBeNull();
+        document.querySelectorAll("input").forEach(input => expect(input.getAttribute("placeholder") ?? "").not.toMatch(/[%£$€]/));
     });
 
 });

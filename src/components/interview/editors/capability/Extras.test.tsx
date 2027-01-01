@@ -213,19 +213,31 @@ describe("the extras on the cards", () => {
         const value = base();
         render(<Harness initial={{ ...value, offering: { ...value.offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", { cost: cost("", "") })] } }} />);
         openTile("Partners & Suppliers", "Suppliers", "Wool Mill");
-        expect(labelsOf()).toEqual(["Minimum order", "Customs duty", "Clearance & handling", "Other duties", "Delivery charge", "Free over"]);
+        expect(labelsOf()).toEqual(["Minimum order (units)", "Customs duty (%)", "Clearance & handling", "Other duties (%)", "Delivery charge", "Free over"]);
         cleanup();
         render(<Harness initial={{ ...value, resources: { hr: [{ id: "admin-team", name: "", slots: [card("Bookkeeper", { status: "costs" })] }] } }} />);
         openTile("Human Resources");
         openCard("Bookkeeper");
-        expect(labelsOf()).toEqual(["Allowance", "Commission", "Bonus"]);
+        expect(labelsOf()).toEqual(["Allowance", "Commission (%)", "Bonus"]);
+    });
+
+    it("every extra's unit is in its label, a quantity in the price's own unit; after the cell only how it is counted (owner, 2027-01-01)", () => {
+        const value = base();
+        render(<Harness initial={{ ...value, offering: { ...value.offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", {
+            cost: { ...cost("12", "per-unit"), unit: "kg" }, extras: { "minimum-order": "50", "customs-duty": "4" }
+        })] } }} />);
+        openTile("Partners & Suppliers", "Suppliers", "Wool Mill");
+        expect(labelsOf()).toContain("Minimum order (kg)");
+        const after = [...document.querySelectorAll(".business-capability-deposit-currency")].map(node => node.textContent?.trim() ?? "");
+        expect(after).toContain("of cost");
+        after.forEach(word => expect(word).not.toMatch(/%|£|\$|€|units/));
     });
 
     it("a founder card offers Allowance, Commission and Bonus", () => {
         const value = base();
         render(<Harness initial={{ ...value, founders: [{ id: "f1", name: "Ann", roles: [], salary: "2000", hours: "160", deliveryHours: "100" }] }} />);
         openTile("Founders");
-        expect(labelsOf()).toEqual(["Allowance", "Commission", "Bonus"]);
+        expect(labelsOf()).toEqual(["Allowance", "Commission (%)", "Bonus"]);
     });
 
 });

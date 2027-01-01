@@ -6523,3 +6523,33 @@ export function measureEachPressArea() {
     }
     return found;
 }
+
+export function measureUnitInLabel() {
+    // (A FIGURE'S UNIT IS IN ITS LABEL (owner, 2027-01-01, the Supplier & Partner cards: "In some fields the information (%, £, etc.) is before the input cell
+    // (at the end of the label), in some others inside, and in some other after"): no cell of a floated card holds a unit in its hint, no words after a cell
+    // carry one (only how often or of what it is counted: "a month", "of cost"), and a price charged as a % of revenue is labelled a rate, "Rate (%)".)
+    const rule = "a figure's unit stands in its label";
+    const out = [];
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    const unit = /[%£$€]|\bunits?\b/;
+    const card = [...document.querySelectorAll(".floating-card-host")].filter(shown).pop();
+    if (!card) return out;
+    for (const cell of card.querySelectorAll("input:not([type=checkbox], [type=radio], [type=file])")) {
+        if (shown(cell) && unit.test(cell.getAttribute("placeholder") ?? "")) {
+            out.push({ rule, detail: (cell.getAttribute("aria-label") ?? "a cell") + ": \"" + cell.getAttribute("placeholder") + "\" inside the cell" });
+        }
+    }
+    for (const word of card.querySelectorAll(".business-capability-deposit-currency")) {
+        if (shown(word) && unit.test(word.textContent ?? "")) {
+            out.push({ rule, detail: "\"" + (word.textContent ?? "").trim() + "\" after a cell" });
+        }
+    }
+    for (const row of card.querySelectorAll(".business-capability-cost-row")) {
+        const charged = (row.querySelector(".business-capability-cost-frequency")?.textContent ?? "").replace(/\s+/g, " ");
+        const price = (row.querySelector(".field-label")?.textContent ?? "").replace(/\s+/g, " ").trim();
+        if (/%/.test(charged) && !/\(%\)/.test(price) && /Price/.test(price)) {
+            out.push({ rule, detail: "\"" + price + "\" is charged as a rate (" + charged.replace(/^\s*Charged\s*/, "").trim() + ")" });
+        }
+    }
+    return out;
+}
