@@ -96,6 +96,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Order (owner, 2026-12-31 20:39 UTC+2):** for a direct competitor, the Types of the Segment's Offerings come first (`competitorOfferOrder`): a direct competitor sells the same kind of offering. Another type keeps the list's order. An order only.
 - **The "i" says:**
   - For a product and a service sold together, choose the main one.
+  - For a direct competitor, the kinds offered follow your Offerings' own kinds.
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Business Plan's competitor table, its "What they offer" row (see K10), with K17 and K18 after it; K17's and K18's lists, which a change of K1 clears where they no longer fit; the price matching (K16): a direct competitor of another Type is not matched with an Offering, while an indirect competitor or a substitute is matched by its needs whatever its Type (2026-12-24, below). K1 filters nothing in K8: a product can be personalised too (bespoke work), so no value of L1 clearly fails for a kind of Offering, and a filter would hide a real answer (decided 2026-11-17).
 - **Connections:**
   - *Comes from:* nothing.
@@ -109,7 +110,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Control:** one choice (a radio) each; optional: unanswered, the matching works as before.
 - **Wording:** K17 "What kind is it?" (a substitute: "What kind of alternative is it?"); for a service "What do customers have at the end?" ("customers", since "they" on this card is the competitor, P10). K18 "Which?".
 - **Options:** the Offering's own lists (Questions 16, `OfferingKinds.ts`), so a competitor and an Offering compare by the same ids: a physical product O31's kinds and O32's which; a digital product O31's (Something to read, watch or listen to; Files they use in their own work; Software or an app) and O32's which; a service O34's ends (Work made for them, A task done for them, Advice or a plan, A skill they learn, An experience or treatment). Every option is offered. The kind and which the Segment's Offerings of that Type chose come first, for a direct or indirect competitor and a substitute alike: each meets the same need of the same customers (owner, 2026-12-31 20:39 UTC+2, "the offer, kind and which cannot be tailored?"). For a direct competitor, the kinds your activity code and Segment put first on an Offering of that Type follow (`competitorKindOrder`): it sells what you sell. An order only (the card's rule: hide only what an answer makes impossible).
-- **The "i":** K17 "The same kinds as an Offering's. For a service, what their customers have once it is done.", "Your Offerings' own kind comes first.", "For a direct competitor, the kinds your activity code names follow." and "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it." K18 "The closest one. Your Offerings' own choice comes first. The details go in the note."
+- **The "i":** K17 "The same kinds as an Offering's. For a service, what their customers have once it is done.", "The kinds offered follow your Offerings' own kind.", "For a direct competitor, the kinds your activity code names follow." and "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it." K18 "The closest one. The choices offered follow your Offerings' own choice. The details go in the note."
 - **Saved as:** `k17` [a kind's id], `k18` [a which id]; an id that no longer fits K1 (or K17) is removed when the card settles (`competitorSettle`).
 - **Read by:**
   - the price matching (`offeringCompetitors`, Questions 20, 12): a direct competitor whose K17 is the Offering's O31 (or O34) is closer to it, and closer still with K18 the Offering's O32, before the needs it shares and the strengths it is rated on;
@@ -137,7 +138,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Order** (the one tailoring rule, Questions 2, 3.1; owner, 2026-12-31 22:52 UTC+2): the Segment's own answer to Where are your customers? (Box 2, 1) comes first, as every type that asks K2 serves the same customers (`competitorReachOrder`). An order only.
 - **The "i" says:**
   - The widest area they sell in. Write the places by name in the note. (It said "Write the industries they serve" until 2026-11-08: the card asks no industry.)
-  - Where your customers are comes first.
+  - The areas offered follow your Segment's area.
 - **Read by (built (owner, 2026-11-17, the open decisions and gaps, Group 4c)):** K5's order (change 5, built 2026-12-31, below), K10's opening "Serve the customers beyond their reach", where the Segment's own reach (Box 2, 1) is wider than K2's (city, region, country, several countries, anywhere online, in that order), the Business Plan's competitor table. (The brief's wording "Serve customers they don't reach" is written affirmatively here.)
 - **Connections:**
   - *Comes from:* the Segment's list of options, in its fixed order.
@@ -191,6 +192,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **The "i" says:**
   - Tick each channel they use to find customers, then which ones. The lists are your Profiles', so the openings below show the channels they leave free.
   - Write their account and shop names in the note. The list holds the channels that reach new customers.
+  - The channels offered follow the area chosen above.
 - **Kept as:** the channels under `k5`; the sub-channels under `k5-sub`, each "channel:sub" (`social-media:instagram`), kept while their channel is ticked. A channel's rating saved before 2026-11-04 (`k5-rating`) is dropped on the next answer and read by nothing.
 - **Follows the Profiles and K1 (the Competitor card plan, 1 and 3; owner's go 2026-12-24 13:37 UTC+2; built):** social media, communities and events list those the Segment's Profiles tick (C2 to C4) first, the most ticked first (`competitorSubchannelOrder`); a physical product is offered no app store among its marketplaces, a chosen one kept (`competitorMarketplaces`).
 - **Follows where they sell (K2, the competitor cards proposal, change 5, owner's go 2026-12-31 19:04 UTC+2, built):** inside each of the two groups below, "In my city / town" puts In Person and Print & Mail first, "Anywhere online" Social Media, Community, Website, Marketplace and Referral & Affiliates, as the Segment's "How do customers discover you?" leads for the same two reaches (Questions 12). Any other area orders nothing. An order only: nothing is hidden and no tick changes (`competitorChannelOptions`, `K5_LEAD_BY_REACH`).
@@ -225,6 +227,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **The "i" says:**
   - Tick each place they are reviewed and give their average there, to the nearest star. Most people only use a business with 4 stars or more.
   - For another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026).
+  - The places offered follow your industry, your country and what they offer.
   - Then the examples behind the catch-all platforms (`REVIEW_PLATFORM_EXAMPLES`): "Marketplace: where they sell, such as Etsy, Amazon or eBay." "App store: Apple's App Store or Google Play." "Trade directory: Checkatrade or TrustATrader in the UK, Angi or HomeAdvisor in the US, HomeStars in Canada." "Food delivery app: Just Eat or Deliveroo in the UK, Grubhub in the US, SkipTheDishes in Canada, Menulog in Australia."
   - 1 = Poor, 5 = Excellent.
 - **Connections:**
@@ -242,7 +245,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 
 - **Where:** the Offerings part, under K1; asked of direct and indirect competitors and substitutes (a substitute: "What does this alternative cost?").
 - **Control:** From and To (`NumberCell`, the organisation's currency in the label), then **Per** under them (owner, 2026-12-15 08:33 UTC+2, superseding round 3's "no per line": Lumen's mills read £1,500 to £6,000, a whole order, beside a £68 piece): the units an Offering's price is per (`REVENUE_UNITS`, User and Order among them; `competitorPriceUnits`); for "Other", **Unit Name** (typed, as the stream card's); for a unit paid again and again (Client, User; an earlier Subscription or Licence reads as Client, 2026-12-16, U2 of the merged time & cost plan), **How Often**: Once, A month, A year (the price proposal's P1 and P3, owner's pick 2026-12-15 09:32 UTC+2). No "Not known yet" tick (owner, 2026-12-09, round 3: an empty range says it is not known).
-- **The "i":** the price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay: P6, a trade Offering's range is read from its own Segment's competitors, so no retail range is halved), what one price is for and how often, to help place your own price; Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method* (last).
+- **The "i":** the price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay: P6, a trade Offering's range is read from its own Segment's competitors, so no retail range is halved), what one price is for and how often, to help place your own price; then "The units offered follow the kind of offer chosen above." (the one tailoring rule, Questions 2, 3.1, owner 2027-01-01); Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method* (last).
 - **Per follows K1 (the Competitor card plan, 4; owner's go 2026-12-24 13:37 UTC+2; built):** the units that fit what they offer come first, every unit kept: a physical product Product, Order, then its measures in the country's units as an Offering's "What is one sale?" (O25): Kilogram, Metre, Square Metre, Litre, or in the US Pound, Yard, Square Foot, Gallon first; a service Hour, Session, Client, Participant (a class), Project, Day, Word, Page, Image (translation, writing, photography); a digital product User, Product, Client (a subscription per account) (`competitorPriceUnits`; owner, 2026-12-24 17:58 UTC+2, "Review, test it and fix it"). An order only: a service can be per square metre (painting, cleaning), a product per hour (hire). K17 puts its own units before these (2026-12-24, the plan above): a skill Participant, Session, Hour; an experience Session, Participant; a task Hour, Day, Project; work Project, Word, Page, Image; advice Hour, Session, Project; something to read and files Product, User; software User, Client; yarn, fabric & thread (K18) Metre, Kilogram, then Product (in the US Yard, Pound).
 - **The US units in the US only (owner, 2026-12-24 20:23 UTC+2, "Ok to both"):** Pound, Yard, Square Foot and Gallon are offered only where the organisation's country is the US, as an Offering's amount (O25), so a range compares like for like with your price; a unit already saved stays shown. Page and Image stay (no qualifying source; an assumption kept by the owner).
 - **Saved as:** `k15` [From, To, Per, How Often (`once`, `month`, `year`), Unit Name] as typed, the empty ones at the end left off (an old `k15-unknown` is dropped when the card settles).
@@ -308,6 +311,7 @@ For Internal solution and Status quo the box stays text only: it asks about the 
   - Values
 - **The "i" says:**
   - Rate each from what their customers say and what you have seen.
+  - The values offered follow your Profiles' ratings, the most important first.
   - Once a row has a band: "The darker the band, the more of your Profiles chose it."
   - 1 = Weak, 5 = Strong.
 - **Connections:**
@@ -337,6 +341,7 @@ For Internal solution and Status quo the box stays text only: it asks about the 
   - Environment & climate (added 2026-11-08 with the Segment's option)
 - **The "i" says:**
   - How each change could help or hurt them. The changes and their examples are your Segment's.
+  - The changes your Segment ticked come first.
   - 1 = Threat, 5 = Opportunity.
 - **Connections:**
   - *Comes from:* the owner's decision (2026-11-04): one rating replaces the two tick lists of changes that help and changes that hurt. The Segment's ticks set the order of the rows; no row starts rated. SWOT's external factors, favourable or unfavourable [FUN-53].
