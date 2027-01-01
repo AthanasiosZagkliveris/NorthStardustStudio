@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak, measureSourcePlaces, measureNumberGap } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureUnitInLabel, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak, measureSourcePlaces, measureNumberGap } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1783,6 +1783,13 @@ export async function tickRowFirstLine(_page, ctx) {
     const look = async (page, where) => (await page.evaluate(measureTickRowFirstLine)).map(found => ({ page: where, ...found }));
     // (An activity's Resources row too: its head as tall as its dropdown put the words 5px low; owner, 2026-12-12, "Why the alignment is broken?".)
     return [...await partnerCards(ctx, look), ...await partnerCards(ctx, look, "Activities")];
+}
+
+export const UNIT_IN_LABEL = "a figure's unit stands in its label";
+
+/** Every Partner's and Supplier's card, of Infrastructure and of the Offerings: each figure's unit in its label, none inside or after a cell (measureUnitInLabel). */
+export async function unitInLabel(_page, ctx) {
+    return partnerCards(ctx, async (page, where) => (await page.evaluate(measureUnitInLabel)).map(found => ({ page: where, ...found })));
 }
 
 export const CODE_CELL_ONE_LINE = "a code cell keeps one line";

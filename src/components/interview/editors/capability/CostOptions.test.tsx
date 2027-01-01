@@ -131,15 +131,15 @@ describe("the cost option on the card", () => {
         expect(screen.queryByLabelText("Resource 1 payment frequency")).toBeNull();
     });
 
-    it("a Percentage option shows the Rate override with the default rate of the Global Settings beside it", () => {
-        openRoyalties(withSlot(offeringSlot("royalties", "documents", { costOption: "royalty-on-sales", cost: cost("8", "percent-revenue") })));
-        fireEvent.click(screen.getByLabelText("Rate override"));
-        expect((screen.getByLabelText("Resource 1 rate override in percent") as HTMLInputElement).placeholder).toBe("10%");
+    it("a Percentage option's price is its Rate (%), the default rate of the Global Settings shown while it is empty; no Rate override", () => {
+        openRoyalties(withSlot(offeringSlot("royalties", "documents", { costOption: "royalty-on-sales", cost: cost("", "percent-revenue") })));
+        expect(screen.queryByLabelText("Rate override")).toBeNull();
+        expect((screen.getByLabelText("Resource 1 rate in percent") as HTMLInputElement).placeholder).toBe("10");
     });
 
-    it("a Fixed amount shows no Rate override and offers Monthly or Annually", () => {
+    it("a Fixed amount is a price, not a rate, and offers Monthly or Annually", () => {
         openRoyalties(withSlot(offeringSlot("royalties", "documents", { costOption: "fixed-royalty", cost: cost("8", "monthly") })));
-        expect(screen.queryByLabelText("Resource 1 rate override in percent")).toBeNull();
+        expect(screen.queryByLabelText("Resource 1 rate in percent")).toBeNull();
         fireEvent.click(screen.getByLabelText("Resource 1 payment frequency: Monthly"));
         expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Monthly", "Annually"]);
     });
@@ -156,11 +156,10 @@ describe("the cost option on the card", () => {
         render(<Harness initial={initial} />);
         openTile("Partners & Suppliers", "Suppliers", "Stripe");
         const option = screen.getByLabelText(/Stripe cost option/);
-        const price = screen.getByLabelText("Stripe price");
+        const price = screen.getByLabelText("Stripe rate in percent");
         expect(option.compareDocumentPosition(price) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(screen.getByText("Percentage")).toBeTruthy();
-        fireEvent.click(screen.getByLabelText("Rate override"));
-        expect((screen.getByLabelText("Stripe rate override in percent") as HTMLInputElement).placeholder).toBe("%");
+        expect(screen.queryByLabelText("Rate override")).toBeNull();
     });
 
 });

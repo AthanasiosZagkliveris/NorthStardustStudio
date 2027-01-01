@@ -315,3 +315,17 @@ export function normalCostOf(cost: BusinessCostValue, place: "infrastructure" | 
 export function offeringGroupsOf(categoryId: string): readonly BusinessResourceKind[] {
     return BUSINESS_OFFERING_RESOURCE_GROUPS.find(category => category.id === categoryId)?.kinds ?? [];
 }
+/**
+ * THE UNIT A QUANTITY IS COUNTED IN, for its label ("Minimum order (kg)"): the unit of the card's Per unit price, in the plural where it is a word ("pieces",
+ * "metres"), a symbol as it is ("kg", "kWh", "m³"); "units" where the price has no unit of its own (owner, 2027-01-01: a Minimum order said "units" on a
+ * card priced Per kg).
+ */
+export function quantityUnitWord(unit: string): string {
+    if (unit === "" || unit === "unit") {
+        return "units";
+    }
+    if (/^(kg|km|kWh|m³)$/.test(unit)) {
+        return unit;
+    }
+    return /(s|x|ch|sh)$/.test(unit) ? unit + "es" : unit + "s";
+}

@@ -2037,8 +2037,8 @@ What the business needs to deliver: activities and their hours, people, founders
   - a supplier or partner is asked for its option from the start
 - **the cost option on the card** (5)
   - shows the Cost option, then its Billing type as text, and the choice locks the Frequency
-  - a Percentage option shows the Rate override with the default rate of the Global Settings beside it
-  - a Fixed amount shows no Rate override and offers Monthly or Annually
+  - a Percentage option's price is its Rate (%), the default rate of the Global Settings shown while it is empty; no Rate override
+  - a Fixed amount is a price, not a rate, and offers Monthly or Annually
   - an upfront franchise fee is One-time (not shown) and asks for the amortisation period
   - a supplier's card has the Cost option above its price
 
@@ -2058,7 +2058,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the lower rows** (3)
   - Useful life is not asked on the card of an asset bought
   - a Warranty is a tick on equipment, with its date in a Calendar beside it once ticked
-  - a Rate override is a contract's own percent, for a % of Rev price of Royalties and of a Revenue Partner
+  - a Percentage price is a rate: its label says %, no cell holds a unit, and no second rate is asked (owner, 2027-01-01)
 
 #### delivery.test.tsx (10)
 
@@ -2087,7 +2087,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - shows the employer's own costs on the pay, by country (Questions 19 s4.28)
   - names New Zealand's ACC work levy by the main activity (Questions 19 s4.28)
 
-#### Extras.test.tsx (13)
+#### Extras.test.tsx (15)
 
 - **where an extra is offered** (3)
   - a bought space has its tax and charge, a bought vehicle its road tax, a person Allowance, Commission and Bonus
@@ -2100,11 +2100,13 @@ What the business needs to deliver: activities and their hours, people, founders
   - a bought space's tax is Annually and its charge Monthly; a person's Bonus is Annually and Allowance Monthly; a commission is a calculated line, a duty is the goods' own kind, a minimum is no line
   - a landlord's Deposit is an asset returned later, and counts only while a space is rented from it
   - a lessor connected to a rented vehicle prices it for the Qty
-- **the extras on the cards** (5)
+- **the extras on the cards** (7)
   - a bought space offers its tax and charge as ticks; a figure typed is kept; unticking clears it
   - a landlord's card shows the extras of what is connected; nothing connected, nothing
   - a lessor connected to a rented vehicle shows a Qty before its price, and Road tax
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
+  - every extra's unit is in its label, a quantity in the price's own unit; after the cell only how it is counted (owner, 2027-01-01)
+  - a producer priced Per order asks no Minimum order; one already typed stays (owner, 2027-01-01: "Too many extra options, try to tailor")
   - a founder card offers Allowance, Commission and Bonus
 
 #### founders.test.tsx (25)
@@ -2224,6 +2226,11 @@ What the business needs to deliver: activities and their hours, people, founders
   - does not ask about an activity the user made on their own
 - **a generated card replaced by another** (1)
   - keeps the screen as the data is while the question is asked: Cancel leaves the first activity chosen
+
+#### PartnerCardSweep.test.tsx (1)
+
+- **every Supplier & Partner card, every group, option and driver: a figure's unit in its label (owner, 2027-01-01)** (1)
+  - sweeps
 
 #### PaymentPlan.test.tsx (11)
 

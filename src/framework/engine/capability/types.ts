@@ -227,8 +227,6 @@ export interface BusinessResourceSlotValue {
     /** The equipment has a warranty (information only), and the day it lasts until (an ISO date). */
     warranty: boolean;
     warrantyUntil: string;
-    /** A contract's own rate (a percent) in place of the default one: royalties. Optional. */
-    rateOverride: string;
     /** The ready-made cost option of its group (costOptionsOf), which sets the billing type and locks the driver; "" until chosen. */
     costOption: string;
     /** Years an intangible asset (an upfront franchise fee) is amortised over; "" until given. */
@@ -492,8 +490,6 @@ export interface BusinessPartnerValue {
     description: string;
     /** Its group within the type (BUSINESS_PARTNER_GROUPS' id), "" while it is in "No group". */
     group: string;
-    /** A contract's own rate (a percent) in place of the default one: a Revenue Partner's. Optional. */
-    rateOverride: string;
     /** The ready-made cost option of its group (costOptionsOf), which sets the billing type and locks the driver; "" until chosen. */
     costOption: string;
     /** A supplier connected to a rented vehicle: how many vehicles its price is for ("" is one). */
