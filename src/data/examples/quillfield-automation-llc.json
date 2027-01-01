@@ -683,14 +683,14 @@
                     "name": "Christina Savell LLC",
                     "type": "direct",
                     "description": {
-                      "offerings": "A Zapier and Make partner in Denver, a team of 2 to 4, building automations for legal and professional-services firms, checked on 28 December 2026. Most of its build projects are $5,000 to $10,000, and small fixes start at $2,500.",
-                      "market": "It serves law firms and other professional-services firms across the United States, working remotely.",
-                      "acquisition": "Clients find it through the Zapier and Make partner directories, its website and referrals.",
-                      "experience": "Working with it is personal, with the founder on every project, and it knows how a law firm runs."
+                      "offerings": "A Zapier Gold partner and HubSpot partner in Denver, a team of 2 to 4, building automations for legal, professional-services, construction and real-estate firms, checked on 1 January 2027. Its listed budgets start at $5,000 to $10,000 a project, with a $2,500 minimum.",
+                      "market": "It serves firms of 11 to 250 people in the United States and Canada.",
+                      "acquisition": "Clients find it through the Zapier and HubSpot partner directories and book a free 30-minute consultation.",
+                      "experience": "Working with it is personal, with the principal consultant on most projects. It is rated 5.0 from 13 reviews on Zapier, which praise her listening, her testing before launch and her fair prices."
                     },
-                    "strengths": "Strengths: A focus on law firms, partner badges and a founder clients deal with directly.\nWeaknesses: A small team, remote only, with room for a few projects at a time.",
+                    "strengths": "Strengths: The founder on most projects, a Gold partner badge and 13 five-star reviews.\nWeaknesses: A small team, with room for a few projects at a time.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Its focus shows that law firms pay for a specialist.\nThreats: It already serves the same kind of firm, with a track record we lack.",
+                    "opportunities": "Opportunities: It spreads its work across four industries, so no kind of firm has its full focus.\nThreats: It already serves law firms, with a track record we lack.",
                     "threats": "",
                     "insights": "We compete on being in New York, meeting clients in person, and on a care retainer that keeps automations working after the build.",
                     "questions": {
@@ -699,55 +699,6 @@
                       ],
                       "k1": [
                         "Service"
-                      ],
-                      "k2": [
-                        "country"
-                      ],
-                      "k3": [
-                        "micro"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "website",
-                        "referral-affiliates"
-                      ],
-                      "k6": [
-                        "google"
-                      ],
-                      "k6-rating": [
-                        "google:5"
-                      ],
-                      "k7-rating": [
-                        "discovery:4",
-                        "evaluation:3",
-                        "purchase:4",
-                        "delivery:3",
-                        "support:2"
-                      ],
-                      "k8-rating": [
-                        "lower-price:3",
-                        "speed:3",
-                        "ease-and-convenience:4",
-                        "good-support:4",
-                        "quality-and-results:4",
-                        "trust-and-reputation:4",
-                        "expert-knowledge:5",
-                        "a-service-made-for-them:5",
-                        "safety-and-low-risk:4",
-                        "shared-values-or-identity:3"
-                      ],
-                      "k9-rating": [
-                        "technology:5",
-                        "economy:3",
-                        "regulation:3",
-                        "society:3",
-                        "supply:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "better:good-support"
                       ],
                       "k15": [
                         "5000",
@@ -762,9 +713,47 @@
                       "k17": [
                         "work"
                       ],
+                      "k2": [
+                        "countries"
+                      ],
+                      "k3": [
+                        "micro"
+                      ],
+                      "k5": [
+                        "referral-affiliates",
+                        "samples-trials"
+                      ],
                       "k5-sub": [
-                        "website:main-website",
-                        "referral-affiliates:referral-partner"
+                        "referral-affiliates:referral-partner",
+                        "samples-trials:demo"
+                      ],
+                      "k6-other": [
+                        "Zapier Partner Directory"
+                      ],
+                      "k6-rating": [
+                        "other-0:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:4",
+                        "evaluation:4",
+                        "purchase:3",
+                        "delivery:5",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "lower-price:3",
+                        "quality-and-results:5",
+                        "trust-and-reputation:5",
+                        "expert-knowledge:4",
+                        "a-service-made-for-them:5",
+                        "good-support:4",
+                        "ease-and-convenience:4"
+                      ],
+                      "k9-rating": [
+                        "technology:5"
+                      ],
+                      "k10": [
+                        "need:need-1bj6mz"
                       ]
                     }
                   },
@@ -773,12 +762,12 @@
                     "name": "Xenon Tech",
                     "type": "direct",
                     "description": {
-                      "offerings": "A New York automation agency, checked on 28 December 2026. It sells blocks of hours at $250 an hour, a $2,500 design sprint and maintenance from $2,500 a month.",
-                      "market": "It serves small and mid-size firms across the United States, mostly remotely.",
-                      "acquisition": "Clients find it through the Zapier partner directory, its website and referrals.",
-                      "experience": "Its work is capable and well documented, and clients rate it 5.0 from 111 reviews. It works as a project team for every kind of business."
+                      "offerings": "A New York automation agency, a Zapier Platinum partner since 2020 with a team of 16 to 50, checked on 1 January 2027. It sells hours at $250 each in blocks of 4 to 20, a $2,500 two-week design sprint, and maintenance from $2,500 a month.",
+                      "market": "It serves teams of 11 to over 250 people in the United States and Canada, among them nonprofits, healthcare, education and law firms.",
+                      "acquisition": "Clients find it through the Zapier, Airtable and Notion partner directories, its blog and free weekly live coaching.",
+                      "experience": "Its work is capable and well documented, rated 5.0 from 111 reviews on Zapier. It matches a client with an engineer within 48 hours, and works on recorded calls."
                     },
-                    "strengths": "Strengths: 111 reviews, a partner badge and a team that runs several builds at once.\nWeaknesses: General work for every industry, with little knowledge of the confidentiality rules of a law or accounting firm.",
+                    "strengths": "Strengths: 111 five-star reviews, a Platinum badge and a team that runs several builds at once.\nWeaknesses: Most work happens on calls, and its larger plan costs $15,000 a month.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: Its $2,500 design sprint shows that firms pay for planning before a build.\nThreats: It works from New York with many reviews, at a price close to ours.",
                     "threats": "",
@@ -789,57 +778,6 @@
                       ],
                       "k1": [
                         "Service"
-                      ],
-                      "k2": [
-                        "country"
-                      ],
-                      "k3": [
-                        "small"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "website",
-                        "referral-affiliates"
-                      ],
-                      "k6": [
-                        "google",
-                        "clutch"
-                      ],
-                      "k6-rating": [
-                        "google:5",
-                        "clutch:5"
-                      ],
-                      "k7-rating": [
-                        "discovery:4",
-                        "evaluation:4",
-                        "purchase:4",
-                        "delivery:4",
-                        "support:3"
-                      ],
-                      "k8-rating": [
-                        "lower-price:2",
-                        "speed:4",
-                        "ease-and-convenience:3",
-                        "good-support:3",
-                        "quality-and-results:4",
-                        "trust-and-reputation:4",
-                        "expert-knowledge:4",
-                        "a-service-made-for-them:3",
-                        "safety-and-low-risk:4",
-                        "shared-values-or-identity:2"
-                      ],
-                      "k9-rating": [
-                        "technology:4",
-                        "economy:3",
-                        "regulation:3",
-                        "society:3",
-                        "supply:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "standout:ease-and-convenience"
                       ],
                       "k15": [
                         "2500",
@@ -854,9 +792,50 @@
                       "k17": [
                         "work"
                       ],
+                      "k2": [
+                        "countries"
+                      ],
+                      "k3": [
+                        "small"
+                      ],
+                      "k5": [
+                        "referral-affiliates",
+                        "website",
+                        "samples-trials"
+                      ],
                       "k5-sub": [
+                        "referral-affiliates:referral-partner",
                         "website:main-website",
-                        "referral-affiliates:referral-partner"
+                        "samples-trials:taster-session-free-class"
+                      ],
+                      "k6-other": [
+                        "Zapier Partner Directory"
+                      ],
+                      "k6-rating": [
+                        "other-0:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:5",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "lower-price:2",
+                        "speed:5",
+                        "quality-and-results:5",
+                        "trust-and-reputation:5",
+                        "expert-knowledge:5",
+                        "ease-and-convenience:4",
+                        "good-support:4",
+                        "safety-and-low-risk:4"
+                      ],
+                      "k9-rating": [
+                        "technology:5"
+                      ],
+                      "k10": [
+                        "need:need-j6raxw"
                       ]
                     }
                   },
@@ -865,12 +844,12 @@
                     "name": "Door5 Digital",
                     "type": "indirect",
                     "description": {
-                      "offerings": "A New York consultancy selling AI strategy and custom software, checked on 28 December 2026. Projects start at $25,000, billed at $100 to $149 an hour.",
-                      "market": "It serves mid-size and enterprise firms, many in finance and healthcare.",
-                      "acquisition": "Clients find it through Clutch, its website, referrals and talks.",
-                      "experience": "Its work is polished and thorough, rated 4.9 from 48 reviews on Clutch."
+                      "offerings": "A New York consultancy selling AI strategy and custom software since 2002, checked on 1 January 2027. Projects start at $25,000, billed at $100 to $149 an hour.",
+                      "market": "It serves enterprise and mid-size firms, 80% of its clients, across ten industries among them finance, healthcare and legal.",
+                      "acquisition": "Clients find it through Clutch and its website.",
+                      "experience": "Its work is polished and thorough, rated 4.9 from 48 reviews on Clutch, where timely delivery and clear communication are praised most."
                     },
-                    "strengths": "Strengths: Deep expertise, a team of 50 to 249 and strong references.\nWeaknesses: A $25,000 minimum, with little interest in a 10-person firm.",
+                    "strengths": "Strengths: Deep expertise since 2002, a team of 50 to 249 and strong references.\nWeaknesses: A $25,000 minimum, with most projects $50,000 to $199,999.",
                     "weaknesses": "",
                     "opportunities": "Opportunities: It could launch packaged offers for small firms.\nThreats: Its thought leadership raises expectations of what AI can do.",
                     "threats": "",
@@ -881,64 +860,6 @@
                       ],
                       "k1": [
                         "Service"
-                      ],
-                      "k2": [
-                        "country"
-                      ],
-                      "k3": [
-                        "medium"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "website",
-                        "referral-affiliates",
-                        "in-person"
-                      ],
-                      "k6": [
-                        "google",
-                        "clutch"
-                      ],
-                      "k6-rating": [
-                        "google:4",
-                        "clutch:5"
-                      ],
-                      "k7-rating": [
-                        "evaluation:4",
-                        "purchase:2",
-                        "delivery:4",
-                        "support:4",
-                        "discovery:4"
-                      ],
-                      "k8-rating": [
-                        "speed:2",
-                        "lower-price:1",
-                        "quality-and-results:5",
-                        "trust-and-reputation:5",
-                        "ease-and-convenience:2",
-                        "expert-knowledge:5",
-                        "a-service-made-for-them:4",
-                        "good-support:4",
-                        "safety-and-low-risk:5",
-                        "shared-values-or-identity:2"
-                      ],
-                      "k9-rating": [
-                        "technology:4",
-                        "economy:2",
-                        "regulation:4",
-                        "society:3",
-                        "supply:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "better:speed",
-                        "stage:purchase"
-                      ],
-                      "k5-sub": [
-                        "in-person:talk",
-                        "website:main-website",
-                        "referral-affiliates:referral-partner"
                       ],
                       "k15": [
                         "100",
@@ -951,6 +872,47 @@
                       ],
                       "k17": [
                         "advice"
+                      ],
+                      "k2": [
+                        "country"
+                      ],
+                      "k3": [
+                        "medium"
+                      ],
+                      "k5": [
+                        "website",
+                        "referral-affiliates"
+                      ],
+                      "k5-sub": [
+                        "website:main-website",
+                        "referral-affiliates:referral-partner"
+                      ],
+                      "k6": [
+                        "clutch"
+                      ],
+                      "k6-rating": [
+                        "clutch:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:4",
+                        "evaluation:4",
+                        "purchase:2",
+                        "delivery:5"
+                      ],
+                      "k8-rating": [
+                        "speed:5",
+                        "lower-price:1",
+                        "quality-and-results:5",
+                        "trust-and-reputation:5",
+                        "expert-knowledge:5",
+                        "a-service-made-for-them:4"
+                      ],
+                      "k9-rating": [
+                        "technology:4"
+                      ],
+                      "k10": [
+                        "better:lower-price",
+                        "stage:purchase"
                       ]
                     }
                   },
@@ -976,53 +938,6 @@
                       "k1": [
                         "Digital product"
                       ],
-                      "k2": [
-                        "online"
-                      ],
-                      "k4": [
-                        "5"
-                      ],
-                      "k6": [
-                        "g2",
-                        "capterra",
-                        "app-store"
-                      ],
-                      "k6-rating": [
-                        "g2:4",
-                        "capterra:4",
-                        "app-store:4"
-                      ],
-                      "k7-rating": [
-                        "discovery:5",
-                        "evaluation:4",
-                        "purchase:5",
-                        "delivery:3",
-                        "support:2"
-                      ],
-                      "k8-rating": [
-                        "lower-price:4",
-                        "speed:3",
-                        "ease-and-convenience:2",
-                        "good-support:1",
-                        "quality-and-results:2",
-                        "trust-and-reputation:3",
-                        "expert-knowledge:1",
-                        "a-service-made-for-them:1",
-                        "safety-and-low-risk:2",
-                        "shared-values-or-identity:2"
-                      ],
-                      "k9-rating": [
-                        "technology:5",
-                        "regulation:2",
-                        "economy:4",
-                        "society:3",
-                        "supply:3",
-                        "environment:3"
-                      ],
-                      "k10": [
-                        "better:good-support",
-                        "stage:support"
-                      ],
                       "k15": [
                         "828",
                         "828",
@@ -1038,6 +953,38 @@
                       ],
                       "k18": [
                         "business"
+                      ],
+                      "k2": [
+                        "online"
+                      ],
+                      "k6": [
+                        "g2",
+                        "capterra"
+                      ],
+                      "k6-rating": [
+                        "g2:5",
+                        "capterra:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:2"
+                      ],
+                      "k8-rating": [
+                        "lower-price:4",
+                        "speed:4",
+                        "ease-and-convenience:3",
+                        "good-support:2",
+                        "expert-knowledge:1"
+                      ],
+                      "k9-rating": [
+                        "technology:5"
+                      ],
+                      "k10": [
+                        "better:good-support",
+                        "stage:support"
                       ]
                     }
                   },
@@ -1060,22 +1007,14 @@
                       "k8-rating": [
                         "speed:1",
                         "ease-and-convenience:2",
-                        "trust-and-reputation:4",
-                        "lower-price:3",
-                        "safety-and-low-risk:4",
                         "quality-and-results:2",
-                        "expert-knowledge:3",
-                        "a-service-made-for-them:3",
-                        "good-support:3",
-                        "shared-values-or-identity:3"
+                        "lower-price:3",
+                        "trust-and-reputation:4",
+                        "safety-and-low-risk:4"
                       ],
                       "k9-rating": [
                         "economy:2",
-                        "technology:2",
-                        "regulation:2",
-                        "society:3",
-                        "supply:3",
-                        "environment:3"
+                        "technology:2"
                       ],
                       "k10": [
                         "cost:speed",
