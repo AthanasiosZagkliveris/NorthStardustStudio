@@ -50,6 +50,8 @@ import InfoNote, { type InfoPoint } from "../components/interview/fields/InfoNot
 import FieldLabel, { LabelWords } from "../components/controls/FieldLabel";
 import { USEFUL_LIFE_MEANING, defaultUsefulLife, usefulLifeGuide, usefulLifePoints, usefulLifeSources } from "../framework/engine/UsefulLifeReferences";
 import { SOURCES } from "../framework/engine/Sources";
+import TickBox from "../components/controls/TickBox.tsx";
+import { USAGE_COUNTS_ON, UsageCounts } from "../services/UsageCountService";
 
 /**
  * The business stages' durations, in the order the screen lists them: what each is and the unit it is counted in (months, the Growing stage's in years). The Opening Date is where Planning ends and
@@ -74,7 +76,13 @@ const AMORTISATION_POINTS = [
 const AMORTISATION_SOURCES = [SOURCES.frs102Intangibles, SOURCES.ias38Examples, SOURCES.section197Amortisation, SOURCES.smallCompanyIntangibleLives];
 
 /** The Settings' sections in the page's order, each found by its `data-rail` id (Research 22, S5). */
-const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Assets", "Reserve"];
+const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Assets", "Reserve", ...(USAGE_COUNTS_ON ? ["Usage counts"] : [])];
+/** The usage counts' switch and what its "i" says (Research 28, s5): for this device, in every Organisation. */
+const USAGE_COUNTS_POINTS = [
+    "TILES counts openings, installs and finished steps, with the screen size, the country and the app version.",
+    "Each count adds 1 to a daily total. Your answers stay on this device.",
+    "The switch is for this device, in every Organisation."
+];
 /** The section last viewed, kept on this device so Settings reopens there (Research 22, S5; Apple: "Restore the most recently viewed pane"). */
 const LAST_SECTION_KEY = "northstardust-settings-section";
 
@@ -98,6 +106,7 @@ export default function GlobalSettings() {
 
     const navigate = useNavigate();
     const location = useLocation();
+    const [countsOn, setCountsOn] = useState(() => UsageCounts.isOn());
     const [organizationId] = useState(() => OrganizationService.getSelected());
     const [settings, setSettings] = useState<GlobalSettingsValue>(() =>
         asGlobalSettings(organizationId ? OrganizationService.getGlobalSettings(organizationId) : undefined)
@@ -722,6 +731,21 @@ export default function GlobalSettings() {
                     {figureField("Operational Contingency Fund", "A share of a month's OpEx, 3 to 5%, set aside each month after the launch until the target is reached. A cash set-aside, held as savings.", settings.operationalContingencyRate, (next) => change({ operationalContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Target operating reserve", "Months of OpEx the Operational Contingency Fund builds up to. 3 by default. An investor may ask for 6.", settings.targetReserveMonths, (next) => change({ targetReserveMonths: next }), NUMBER_LIMITS.months, "months")}
                 </section>
+
+                {/* THE USAGE COUNTS (Research 28, s5): on unless turned off here, or answered No where it is asked first. */}
+                {UsageCounts.shown() && (
+                    <section className="settings-section" aria-label="Usage counts" data-rail={railId("Usage counts")}>
+                        {sectionTitle("Usage counts")}
+                        <div className="settings-field" data-band={band()} data-anchor={settingAnchor("Count my use anonymously")}>
+                            <FieldLabel className="settings-label">
+                                <LabelWords text="Count my use anonymously"><InfoNote label="Count my use anonymously" points={USAGE_COUNTS_POINTS} /></LabelWords>
+                            </FieldLabel>
+                            <span className="settings-control">
+                                <TickBox aria-label="Count my use anonymously" checked={countsOn} onChange={(event) => { UsageCounts.setOn(event.currentTarget.checked); setCountsOn(UsageCounts.isOn()); }} />
+                            </span>
+                        </div>
+                    </section>
+                )}
 
             </main>
 

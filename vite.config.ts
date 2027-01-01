@@ -20,6 +20,9 @@ const insideTauri = Boolean(process.env.TAURI_ENV_PLATFORM);
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
+  // The build's commit, which the usage counts name as the app's version (UsageCountService.ts; Cloudflare Pages sets CF_PAGES_COMMIT_SHA).
+  // @ts-expect-error process is a nodejs global
+  define: { __APP_BUILD__: JSON.stringify(String(process.env.CF_PAGES_COMMIT_SHA ?? "dev").slice(0, 7)) },
   plugins: [
     react(),
     VitePWA({
@@ -55,6 +58,8 @@ export default defineConfig(async () => ({
         globIgnores: [INDUSTRY_CODE_LISTS],
         runtimeCaching: [{ urlPattern: INDUSTRY_CODE_LIST_URL, handler: "CacheFirst", options: { cacheName: "industry-code-lists", expiration: { maxEntries: 14 } } }],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        // (The receivers and the usage counts' report (functions/api) always go to Cloudflare: an opened /api/report is never answered with the app's page.)
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

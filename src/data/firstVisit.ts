@@ -33,6 +33,17 @@ export const WELCOME = {
     says: ["TILES is a guided framework for building your business’s foundation. Its questions connect to one another and light up the path that suits your business best, from your first decision to your business plan."] as CardSays
 };
 
+/** THE USAGE COUNTS' WORDS (Research 28, s5; Questions 2 and Interface 9): the welcome's line, and the Yes or No asked first on an Irish or EU time zone (D1). */
+export const USAGE_COUNTS = {
+    notice: "TILES counts openings, installs and finished steps anonymously, to learn what helps founders. Settings turns it off.",
+    ask: {
+        title: "Help improve TILES?",
+        says: ["TILES can count openings, installs and finished steps anonymously, to learn what helps founders. Your answers stay on your device. Settings changes your choice at any time."] as CardSays
+    },
+    yes: "Yes, count",
+    no: "No, thanks"
+};
+
 export const INVITATION: StopWords = {
     title: "Let’s take a short tour",
     says: ["TILES will guide you through the tools, documents and interface, so you can explore them and warm up before your first answer."],

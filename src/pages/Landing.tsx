@@ -24,7 +24,8 @@ import { AppInstallService } from "../services/AppInstallService.ts";
 import { TermsService, TERMS_URL, PRIVACY_URL } from "../services/TermsService.ts";
 import { BetaQuestionnaireService } from "../services/BetaQuestionnaireService.ts";
 import { BETA_QUESTIONNAIRE_ON, EDITION } from "../data/edition.ts";
-import { WELCOME } from "../data/firstVisit.ts";
+import { USAGE_COUNTS, WELCOME } from "../data/firstVisit.ts";
+import { UsageCounts } from "../services/UsageCountService.ts";
 import { openExternal } from "../components/references/HarvardReference.tsx";
 
 /** The user's name box's words, its placeholder and its accessible name: a plain message (owner, 2026-11-22 18:58 UTC+2: "The App User's name - should be a simple
@@ -163,14 +164,31 @@ export default function Landing() {
     const [termsOpen, setTermsOpen] = useState(() => TermsService.mustAsk());
     const [termsTicked, setTermsTicked] = useState(false);
 
-    /** Continue: the agreement, then the beginning questionnaire (the Beta) and the invitation to the tour. */
+    // THE USAGE COUNTS' YES OR NO (Research 28, s5; the owner's pick D1, 2027-01-01): asked first on an Irish or EU time zone, once the welcome is agreed.
+    const [countsAsk, setCountsAsk] = useState(() => UsageCounts.mustAsk());
+    const [tourWaits, setTourWaits] = useState(false);
+
+    /** Continue: the agreement, then the beginning questionnaire (the Beta) and the invitation to the tour (after the counts' Yes or No, where it is asked). */
     function agreeAndContinue() {
         TermsService.agree();
         setTermsOpen(false);
         if (BETA_QUESTIONNAIRE_ON) {
             BetaQuestionnaireService.reach("beginning");
         }
+        if (countsAsk) {
+            setTourWaits(true);
+            return;
+        }
         window.dispatchEvent(new Event(FIRST_VISIT_NEXT_EVENT));
+    }
+
+    function answerCounts(yes: boolean) {
+        UsageCounts.answer(yes);
+        setCountsAsk(false);
+        if (tourWaits) {
+            setTourWaits(false);
+            window.dispatchEvent(new Event(FIRST_VISIT_NEXT_EVENT));
+        }
     }
 
     // Install and a new version (AppInstallService; the user guide, section 2, items 6 and 7).
@@ -563,7 +581,7 @@ export default function Landing() {
                 <FirstVisitTitle id="terms-title">{WELCOME.title}</FirstVisitTitle>
 
                 <div id="terms-question">
-                    <FirstVisitBody says={WELCOME.says} />
+                    <FirstVisitBody says={UsageCounts.noticeShown() ? [...WELCOME.says, USAGE_COUNTS.notice] : WELCOME.says} />
                 </div>
 
                 <div className="first-visit-agreement">
@@ -583,6 +601,37 @@ export default function Landing() {
                         disabled={!termsTicked}
                         onClick={agreeAndContinue}>
                         Continue
+                    </AddButton>
+
+                </div>
+
+            </div>
+
+        </div>
+
+      )}
+
+      {/* THE USAGE COUNTS' YES OR NO (Research 28, s5): the welcome's card parts, No and Yes alike in look, so either is as easy to give. */}
+      {countsAsk && !termsOpen && (
+
+        <div className="confirmation-overlay">
+
+            <div className="confirmation-dialog first-visit-card first-visit-message" role="alertdialog" aria-modal="true" aria-labelledby="counts-title" aria-describedby="counts-question">
+
+                <FirstVisitTitle id="counts-title">{USAGE_COUNTS.ask.title}</FirstVisitTitle>
+
+                <div id="counts-question">
+                    <FirstVisitBody says={USAGE_COUNTS.ask.says} />
+                </div>
+
+                <div className="confirmation-actions first-visit-actions">
+
+                    <AddButton look="confirmation-button secondary" onClick={() => answerCounts(false)}>
+                        {USAGE_COUNTS.no}
+                    </AddButton>
+
+                    <AddButton look="confirmation-button secondary" onClick={() => answerCounts(true)}>
+                        {USAGE_COUNTS.yes}
                     </AddButton>
 
                 </div>

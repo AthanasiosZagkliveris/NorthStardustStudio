@@ -1,3 +1,4 @@
+import { UsageCounts } from "../../services/UsageCountService.ts";
 import TabList from "../controls/TabList.tsx";
 import { useEffect, useMemo, useRef, useState, Fragment } from "react";
 import AddButton from "../controls/AddButton.tsx";
@@ -44,6 +45,8 @@ const reviewManager = new ReviewManager();
 const FOUNDATION = systems.filter(system => system.capability === "foundation");
 
 type DocumentId = "plan" | "canvas" | "summary" | "forecast" | "funding" | "financial-plan";
+/** Each document's name in the usage counts (functions/api/count.js, DETAILS). */
+const COUNTED_DOCUMENT: Record<DocumentId, string> = { plan: "business-plan", canvas: "canvas", summary: "summary", forecast: "forecast", funding: "funding-request", "financial-plan": "financial-plan" };
 
 /** THE TWO KINDS OF DOCUMENT (Questions 20, section 14; owner, 2026-11-20 20:46 UTC+2): the Business Documents and the Financial Documents, each its tabs. */
 type DocumentGroup = "business" | "financial";
@@ -176,6 +179,8 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
     const whenOpen = (run: () => void) => () => {
         if (BetaQuestionnaireService.downloadsOpen()) {
             run();
+            // (A document exported counts, by its name, in the founder's own Organisation: Research 28, s3.)
+            UsageCounts.step("document-exported", OrganizationService.getSummary(organizationId), COUNTED_DOCUMENT[documentId]);
             return;
         }
         if (!BetaQuestionnaireService.reach("end")) {
