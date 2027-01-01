@@ -1362,7 +1362,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - puts your Offerings' Types first in What do they offer? for a direct competitor only
   - puts your Segment's own reach first in Where do they sell?, every place kept
 
-#### CompetitorPlan.test.ts (5)
+#### CompetitorPlan.test.ts (6)
 
 - **the Competitor card plan** (5)
   - 1: what they offer rules out review platforms: no app store for a physical product; no food delivery, table booking or stays for a digital product
@@ -1370,6 +1370,8 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 2: Marketplace is the first review row where the Segment buys on a marketplace
   - 3: the social media the Profiles tick come first, the most ticked first, and none is lost
   - 4: the price units that fit what they offer come first, every unit kept
+- **the one tailoring rule on the Competitor card (Questions 2, 3.1)** (1)
+  - every question that puts options first says so in its "i", in the group drawn from previous parts
 
 #### CompetitorQuestions.test.ts (25)
 
