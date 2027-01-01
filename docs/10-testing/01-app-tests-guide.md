@@ -1362,7 +1362,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - puts your Offerings' Types first in What do they offer? for a direct competitor only
   - puts your Segment's own reach first in Where do they sell?, every place kept
 
-#### CompetitorPlan.test.ts (6)
+#### CompetitorPlan.test.ts (9)
 
 - **the Competitor card plan** (5)
   - 1: what they offer rules out review platforms: no app store for a physical product; no food delivery, table booking or stays for a digital product
@@ -1372,6 +1372,10 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 4: the price units that fit what they offer come first, every unit kept
 - **the one tailoring rule on the Competitor card (Questions 2, 3.1)** (1)
   - every question that puts options first says so in its "i", in the group drawn from previous parts
+- **questions, options & limits per type (the plan of 2027-01-01, P1 to P4)** (3)
+  - P1 and P2: a direct competitor takes its Type, kind and which from the Offering it names, and the only Offering is chosen for it
+  - P3: an indirect competitor or a substitute is not offered the Offering's own kind at its finest level
+  - P4: a competitor that names an Offering is counted with that Offering alone on Financials
 
 #### CompetitorQuestions.test.ts (25)
 

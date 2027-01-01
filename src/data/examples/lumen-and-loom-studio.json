@@ -895,6 +895,9 @@
                     "threats": "",
                     "insights": "Our throws cost about 1.7 times theirs a square metre, so we show what earns it: the wool and the farm named on every throw, a studio to visit and the class that leads to a throw.",
                     "questions": {
+                      "k19": [
+                        "offering-nvfuu2km"
+                      ],
                       "k1": [
                         "Physical product"
                       ],
@@ -973,7 +976,7 @@
                   {
                     "id": "competitor-90fq81ag",
                     "name": "Wallace Sowerby",
-                    "type": "indirect",
+                    "type": "direct",
                     "description": {
                       "offerings": "A design studio whose merino lambswool throws are woven in UK mills, checked on 28 December 2026. They cost £280 at 115 × 195 cm and £510 at 195 × 210 cm, about £125 a square metre.",
                       "market": "It sells to design-minded UK households and gift buyers, and is strong in London.",
@@ -986,6 +989,9 @@
                     "threats": "",
                     "insights": "We weave every throw by hand in our studio, in small batches a mill cannot match, and people can watch it being made.",
                     "questions": {
+                      "k19": [
+                        "offering-nvfuu2km"
+                      ],
                       "k1": [
                         "Physical product"
                       ],
@@ -1058,10 +1064,11 @@
                   {
                     "id": "competitor-nmtnvlut",
                     "name": "Lewin & Co",
-                    "type": "substitutes",
+                    "type": "direct",
                     "description": {
                       "offerings": "A department store selling factory-made throws, checked on 28 December 2026. Its Shetland lambswool throw, 140 × 185 cm, is £95. People replace throws like it every year or two.",
                       "market": "Everyone, of all ages and incomes.",
+                      "acquisition": "It sells through its shops across the country and its own website.",
                       "experience": "Customers serve themselves, in its shops and online."
                     },
                     "strengths": "Strengths: A low price, shops across the country and many reviews, 4.8 from 42 for the lambswool throw.\nWeaknesses: Factory-made throws, with no maker named.",
@@ -1070,14 +1077,24 @@
                     "threats": "",
                     "insights": "We present a throw as a one-off investment, with its cost per year.",
                     "questions": {
+                      "k19": [
+                        "offering-nvfuu2km"
+                      ],
                       "k1": [
                         "Physical product"
                       ],
                       "k2": [
                         "country"
                       ],
+                      "k3": [
+                        "large"
+                      ],
                       "k4": [
                         "4"
+                      ],
+                      "k5": [
+                        "in-person",
+                        "website"
                       ],
                       "k6": [
                         "google",
@@ -1122,6 +1139,58 @@
                     }
                   },
                   {
+                    "id": "competitor-warmwel1",
+                    "name": "Warmwell Home",
+                    "type": "indirect",
+                    "description": {
+                      "offerings": "A UK brand of electric heated throws, checked on 1 January 2027. Its velvet heated throw, 160 × 120 cm, with 6 heat settings and a timer, is £79.99 at John Lewis and £89.99 before sales at Currys.",
+                      "market": "Households who want a warm sofa in winter for less than heating the whole room, and gift buyers.",
+                      "acquisition": "It sells through department stores, electrical retailers and its own website.",
+                      "experience": "Buying is quick and its throws are well rated, 4.8 from 828 reviews at Currys. A throw needs a socket and is washed with care."
+                    },
+                    "strengths": "Strengths: A low price, warmth at the press of a button and many stockists.\nWeaknesses: Polyester velvet, a cable and a control, with no maker named.",
+                    "weaknesses": "",
+                    "opportunities": "Opportunities: Energy prices keep people looking for ways to stay warm at home.\nThreats: Its sales bring a warm throw down to under £50.",
+                    "threats": "",
+                    "insights": "Our throws keep people warm without a plug, last for years and are made of wool they can trace to the farm.",
+                    "questions": {
+                      "k19": [
+                        "offering-nvfuu2km"
+                      ],
+                      "k1": [
+                        "Physical product"
+                      ],
+                      "k2": [
+                        "country"
+                      ],
+                      "k5": [
+                        "retail-wholesale",
+                        "website"
+                      ],
+                      "k8-rating": [
+                        "lower-price:4",
+                        "ease-and-convenience:4",
+                        "trust-and-reputation:4",
+                        "shared-values-or-identity:1"
+                      ],
+                      "k9-rating": [
+                        "technology:4",
+                        "economy:4"
+                      ],
+                      "k15": [
+                        "80",
+                        "90",
+                        "Product"
+                      ],
+                      "k17": [
+                        "electronics"
+                      ],
+                      "k18": [
+                        "mains"
+                      ]
+                    }
+                  },
+                  {
                     "id": "competitor-lnclasses",
                     "name": "Greater Love Studio",
                     "type": "direct",
@@ -1137,6 +1206,9 @@
                     "threats": "",
                     "insights": "We offer the class as a first step: an alumni group, an open studio and a discount on a throw, with pieces to buy from the people who taught you.",
                     "questions": {
+                      "k19": [
+                        "offering-8e935f0e"
+                      ],
                       "k1": [
                         "Service"
                       ],
@@ -1217,6 +1289,9 @@
                     "threats": "",
                     "insights": "Our Saturday class costs less than its day taster, and leads on to a throw made in the studio where people learnt.",
                     "questions": {
+                      "k19": [
+                        "offering-8e935f0e"
+                      ],
                       "k1": [
                         "Service"
                       ],

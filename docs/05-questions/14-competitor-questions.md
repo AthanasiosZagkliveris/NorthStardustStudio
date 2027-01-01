@@ -83,10 +83,28 @@ This follows the type rules already built for the text boxes: a substitute has n
 
 ## Box. Offerings
 
+### K19. Which of your Offerings could customers choose it instead of?
+
+*Built 2027-01-01 (owner's pick 19:18 UTC+2, "The app's categories (A)": the plan "Competitor card: questions, options & limits per type", https://claude.ai/artifact/FiLk4fVATbncWTDLTfkvKq, P1 to P4).*
+
+- **Where:** the first question of the Offerings part, before K1.
+- **Asked when:** the type is Direct competitor, Indirect competitor or Substitute, and the Segment has at least one named Offering.
+- **Wording by type:** "Which of your Offerings could customers choose it instead of?" Substitute: "Which of your Offerings could customers choose this alternative instead of?"
+- **Control:** a dropdown of the Segment's Offerings by name (`OptionPicker`). One Offering is a record, chosen for you (Design 2, "One option is a record, not a dropdown"). Limit: one.
+- **What it sets (the one tailoring rule, Questions 2, 3.1, certain links from the types' definitions):**
+  - **Direct competitor (P2):** it sells the same kind of offering, so K1, K17 and K18 are that Offering's Type, kind (O31, or O34 for a service) and which (O32) (`competitorWithOffering`). K17 and K18 are not asked, and K1 stands as one record, "Physical product, Home & living, Soft furnishings & bedding", its "i" "Taken from the Offering chosen above, since a direct competitor sells the same kind."
+  - **Indirect competitor and Substitute (P3):** they sell "a product that is in a different category altogether" (Monash Business School, *Marketing Dictionary*, "Indirect competition", opened 1 January 2027). In the Offering's own Type, its own kind at the finest level is not offered: its which (K18) for a product, its kind (K17) for a service (`competitorOwnKind`). A saved answer stays shown.
+- **The "i" says:**
+  - The one of your Offerings that customers could buy from them instead.
+  - A direct competitor sells the same kind, so what they offer is taken from this Offering.
+  - An indirect competitor or a substitute sells another kind, so this Offering's own kind is left out below.
+- **Saved as:** `k19` [an Offering's id]. An id whose Offering has gone is removed when the card settles.
+- **Read by:** the price line beside each Offering on Financials (`offeringCompetitors`, Questions 20, 12): a competitor that names an Offering is counted with that Offering alone. The Business Plan's competitor table reads the offer it sets.
+
 ### K1. What do they offer?
 
 - **Control:** one choice (a radio), inside the Offerings band, above the Offerings text box, which is kept as the note.
-- **Asked when:** the type is Direct competitor, Indirect competitor or Substitute.
+- **Asked when:** the type is Direct competitor, Indirect competitor or Substitute. For a direct competitor with its Offering (K19), it is a record taken from that Offering.
 - **Wording by type:** Direct competitor, Indirect competitor: "What do they offer?" Substitute: "What form does this alternative take?"
 - **Options:** the Offering's Type list (`BUSINESS_OFFERING_CATEGORIES`, Questions 16), without Other:
   - Physical product
@@ -106,7 +124,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 
 *Built 2026-12-24 (owner, 20:23 UTC+2, "Ok to both": the plan "Competitor card: what they offer, described as your Offerings are", https://claude.ai/artifact/ANdkJFkPcn4HbLRcLFtNGp).*
 
-- **Where:** the Offerings part, after K1 and before K15; asked of direct and indirect competitors and substitutes once K1 is answered; K18 once K17 is answered, for a product only.
+- **Where:** the Offerings part, after K1 and before K15; asked of direct and indirect competitors and substitutes once K1 is answered; K18 once K17 is answered, for a product only. A direct competitor with its Offering (K19) is not asked them: they are taken from that Offering. An indirect competitor or a substitute is not offered that Offering's own kind (K19, P3).
 - **Control:** one choice (a radio) each; optional: unanswered, the matching works as before.
 - **Wording:** K17 "What kind is it?" (a substitute: "What kind of alternative is it?"); for a service "What do customers have at the end?" ("customers", since "they" on this card is the competitor, P10). K18 "Which?".
 - **Options:** the Offering's own lists (Questions 16, `OfferingKinds.ts`), so a competitor and an Offering compare by the same ids: a physical product O31's kinds and O32's which; a digital product O31's (Something to read, watch or listen to; Files they use in their own work; Software or an app) and O32's which; a service O34's ends (Work made for them, A task done for them, Advice or a plan, A skill they learn, An experience or treatment). Every option is offered. The kind and which the Segment's Offerings of that Type chose come first, for a direct or indirect competitor and a substitute alike: each meets the same need of the same customers (owner, 2026-12-31 20:39 UTC+2, "the offer, kind and which cannot be tailored?"). For a direct competitor, the kinds your activity code and Segment put first on an Offering of that Type follow (`competitorKindOrder`): it sells what you sell. An order only (the card's rule: hide only what an answer makes impossible).

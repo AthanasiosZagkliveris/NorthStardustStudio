@@ -19,7 +19,7 @@ import { offerKinds, offerWhich } from "./OfferingKinds.ts";
 /** One saved answer: question id to the ids chosen. */
 export type CompetitorAnswers = Record<string, string[]>;
 
-export type CompetitorQuestionId = "k1" | "k2" | "k3" | "k4" | "k5" | "k6" | "k7" | "k8" | "k9" | "k10" | "k15" | "k16" | "k17" | "k18";
+export type CompetitorQuestionId = "k1" | "k2" | "k3" | "k4" | "k5" | "k6" | "k7" | "k8" | "k9" | "k10" | "k15" | "k16" | "k17" | "k18" | "k19";
 
 /** The five types of competitor (BUSINESS_COMPETITOR_TYPES' ids); no type chosen is asked as a direct competitor. */
 type TypeId = "direct" | "indirect" | "substitutes" | "internal" | "status-quo";
@@ -30,7 +30,7 @@ const ALL: readonly TypeId[] = ["direct", "indirect", "substitutes", "internal",
 
 /** Which types are asked each question (Questions 14, "What the type asks"). */
 const ASKED: Record<CompetitorQuestionId, readonly TypeId[]> = {
-    k1: SOLD, k2: SOLD, k3: RIVALS, k4: SOLD, k5: RIVALS, k6: SOLD, k7: SOLD, k8: ALL, k9: ALL, k10: ALL, k15: SOLD, k16: SOLD, k17: SOLD, k18: SOLD
+    k1: SOLD, k2: SOLD, k3: RIVALS, k4: SOLD, k5: RIVALS, k6: SOLD, k7: SOLD, k8: ALL, k9: ALL, k10: ALL, k15: SOLD, k16: SOLD, k17: SOLD, k18: SOLD, k19: SOLD
 };
 
 const typeOf = (type: string): TypeId => (ALL as readonly string[]).includes(type) ? type as TypeId : "direct";
@@ -79,7 +79,10 @@ const WORDING: Record<CompetitorQuestionId, Partial<Record<TypeId, string>> & { 
     // (K17 and K18 (owner, 2026-12-24 20:23 UTC+2, "Ok to both"; the plan "Competitor card: what they offer, described as your Offerings are"): an Offering's O31
     // and O32, or O34 for a service, in the card's words: "they" is the competitor (P10), so a service's result is the customers'. competitorKindWording.)
     k17: { direct: "What kind is it?", substitutes: "What kind of alternative is it?" },
-    k18: { direct: "Which?" }
+    k18: { direct: "Which?" },
+    // (K19 (owner's pick 2027-01-01 19:18 UTC+2, "The app's categories (A)"; the plan "Competitor card: questions, options & limits per type", P1): the Offering the
+    // competitor is measured against, for every type that sells. A direct competitor sells its kind, an indirect one or a substitute another kind.)
+    k19: { direct: "Which of your Offerings could customers choose it instead of?", substitutes: "Which of your Offerings could customers choose this alternative instead of?" }
 };
 
 /** K17's words: a service asks what its customers have at the end (O34, said of the customers on this card: P10); a product, what kind it is. */
@@ -118,6 +121,9 @@ export const COMPETITOR_RATINGS = {
     k9: { low: "Threat", high: "Opportunity" }
 } as const;
 
+/** What a direct competitor's offer says once it is taken from its Offering (P2). */
+export const COMPETITOR_OFFER_TAKEN_INFO: readonly string[] = ["Taken from the Offering chosen above, since a direct competitor sells the same kind."];
+
 /** What each question's "i" says (Questions 14). */
 export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = {
     k1: ["The kinds the app uses for Offerings. For a product and a service sold together, choose the main one.", "For a direct competitor, the kinds offered follow your Offerings' own kinds."],
@@ -146,6 +152,8 @@ export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = 
         "The kinds offered follow your Offerings' own kind.", "For a direct competitor, the kinds your activity code names follow.",
         "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it."],
     k18: ["The closest one. The details go in the note.", "The choices offered follow your Offerings' own choice."],
+    k19: ["The one of your Offerings that customers could buy from them instead.", "A direct competitor sells the same kind, so what they offer is taken from this Offering.",
+        "An indirect competitor or a substitute sells another kind, so this Offering's own kind is left out below."],
     k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: {valuePropositionDesign}. Jobs to be done {jobsToBeDone}."]
 };
 
@@ -587,7 +595,67 @@ const RATED_ONLY: readonly CompetitorQuestionId[] = ["k7", "k8", "k9"];
 const ROWS: Partial<Record<CompetitorQuestionId, readonly string[]>> = {
     k6: IDS(REVIEW_PLATFORMS), k7: IDS(COMPETITOR_STAGES), k8: IDS(COMPETITOR_VALUES), k9: IDS(COMPETITOR_CHANGES)
 };
-const SINGLE: readonly CompetitorQuestionId[] = ["k1", "k2", "k3", "k4"];
+const SINGLE: readonly CompetitorQuestionId[] = ["k1", "k2", "k3", "k4", "k19"];
+
+/** An Offering as the Competitor card reads it: its id, name, Type and kinds (O31 or O34, O32). */
+export type CompetitorOffering = { id: string; name?: string; category?: string; questions?: Record<string, readonly string[] | undefined> };
+
+/** The Offering K19 names, or the Segment's only Offering while K19 is unanswered (Questions 2, 11: one option is a record). */
+function competitorOffering(answers: CompetitorAnswers, offerings: readonly CompetitorOffering[]): CompetitorOffering | undefined {
+    const named = offerings.find(offering => offering.id === (answers.k19 ?? [])[0]);
+    return named ?? (offerings.length === 1 ? offerings[0] : undefined);
+}
+
+const isDirect = (type: string) => type === "" || type === "direct";
+
+/**
+ * A DIRECT COMPETITOR SELLS THE KIND OF THE OFFERING IT COMPETES WITH (the plan "Competitor card: questions, options & limits per type", P2; the one tailoring rule,
+ * Questions 2, 3.1: a certain link may hide): K19 is set to the only Offering, and a direct competitor's K1, K17 and K18 are that Offering's Type, kind (O31, or O34
+ * for a service) and which (O32). Nothing else changes.
+ */
+export function competitorWithOffering(answers: CompetitorAnswers, type: string, offerings: readonly CompetitorOffering[]): CompetitorAnswers {
+    const offering = competitorOffering(answers, offerings);
+    if (!offering || !competitorAsks(type, "k19")) {
+        // (A K19 naming an Offering that has gone is cleared.)
+        if ((answers.k19 ?? []).length > 0 && !offering) {
+            const { k19: _gone, ...rest } = answers;
+            return rest;
+        }
+        return answers;
+    }
+    const next: CompetitorAnswers = { ...answers, k19: [offering.id] };
+    if (isDirect(type) && offering.category) {
+        const q = offering.questions ?? {};
+        const kind = (offering.category === "Service" ? q.o34 : q.o31)?.[0];
+        const which = offering.category === "Service" ? undefined : q.o32?.[0];
+        next.k1 = [offering.category];
+        if (kind) { next.k17 = [kind]; } else { delete next.k17; }
+        if (which) { next.k18 = [which]; } else { delete next.k18; }
+    }
+    return next;
+}
+
+/** Whether a direct competitor's K1, K17 and K18 are taken from its Offering (P2), so the card shows them as one record. */
+export function competitorOfferTaken(answers: CompetitorAnswers, type: string, offerings: readonly CompetitorOffering[]): boolean {
+    return isDirect(type) && !!competitorOffering(answers, offerings)?.category;
+}
+
+/**
+ * AN INDIRECT COMPETITOR OR A SUBSTITUTE SELLS ANOTHER KIND (the plan's P3; Monash Business School, Marketing Dictionary, "Indirect competition": "a product that is
+ * in a different category altogether"): in the Offering's own Type, its own kind at the finest level is not offered: its which (K18) for a product, its kind (K17)
+ * for a service. The option to leave out, by question; a saved answer stays shown (the card).
+ */
+export function competitorOwnKind(answers: CompetitorAnswers, type: string, offerings: readonly CompetitorOffering[]): { k17?: string; k18?: string } {
+    const offering = competitorOffering(answers, offerings);
+    if (!offering || isDirect(type) || !competitorAsks(type, "k19") || !offering.category || (answers.k1 ?? [])[0] !== offering.category) {
+        return {};
+    }
+    const q = offering.questions ?? {};
+    if (offering.category === "Service") {
+        return q.o34?.[0] ? { k17: q.o34[0] } : {};
+    }
+    return q.o31?.[0] && q.o32?.[0] && (answers.k17 ?? [])[0] === q.o31[0] ? { k18: q.o32[0] } : {};
+}
 
 /**
  * A Competitor's answers settled against its type: a question the type no longer asks loses its answer (Questions 14: removed on the next choice), as does an option
@@ -867,7 +935,10 @@ export function competitorsPriceRange(competitors: readonly { type: string; name
     return amounts.length > 0 ? { low: Math.min(...amounts), high: Math.max(...amounts), names: ranges.map(entry => entry.name).filter(Boolean), byNeeds, left, turned } : null;
 }
 
-export function competitorSettle(answers: CompetitorAnswers, type: string): CompetitorAnswers {
+export function competitorSettle(answers: CompetitorAnswers, type: string, offerings?: readonly CompetitorOffering[]): CompetitorAnswers {
+    if (offerings) {
+        answers = competitorWithOffering(answers, type, offerings);
+    }
     const settled: CompetitorAnswers = {};
     for (const id of Object.keys(ASKED) as CompetitorQuestionId[]) {
         if (!competitorAsks(type, id)) {
@@ -1280,13 +1351,13 @@ export function competitorOfferText(answers: CompetitorAnswers): string {
  */
 export function competitorTable(
     competitors: readonly { name: string; type: string; questions?: CompetitorAnswers }[],
-    context: Pick<OpeningContext, "profiles" | "reach" | "needs"> & { currencySymbol?: string }
+    context: Pick<OpeningContext, "profiles" | "reach" | "needs"> & { currencySymbol?: string; offerings?: readonly CompetitorOffering[] }
 ): { head: string[]; rows: string[][] } {
     const label = (list: readonly SegmentOption[], id: string) => list.find(option => option.id === id)?.label ?? "";
     const rated = (answers: CompetitorAnswers, id: CompetitorQuestionId, list: readonly SegmentOption[], keep: (point: number) => boolean) =>
         Object.entries(competitorRatings(answers, id)).filter(([, point]) => point !== undefined && keep(point)).map(([option]) => label(list, option)).filter(Boolean).join(", ");
     const cells = competitors.map((competitor, at) => {
-        const answers = competitorSettle(competitor.questions ?? {}, competitor.type);
+        const answers = competitorSettle(competitor.questions ?? {}, competitor.type, context.offerings);
         const others = competitors.filter((_, other) => other !== at).map(other => other.questions ?? {});
         const openings = competitorOpenings(answers, competitor.type, { profiles: context.profiles, others, reach: context.reach, needs: context.needs });
         const growth = answers.k4?.[0];
@@ -1448,6 +1519,12 @@ export function offeringCompetitors<C extends MatchedCompetitor>(competitors: re
         const which = (competitor.questions?.k18 ?? [])[0];
         return which && which === (of.questions?.o32 ?? [])[0] ? 2 : 1;
     };
+    // (THE OFFERING K19 NAMES (the plan "Competitor card: questions, options & limits per type", P4): a competitor that names one of the Segment's Offerings is
+    // counted with that Offering alone, whatever its kind.)
+    const named = (competitor: C) => {
+        const id = (competitor.questions?.k19 ?? [])[0];
+        return id && offerings.some(entry => entry.id === id) ? id : "";
+    };
     const priced = competitors.filter(competitor => competitorAsks(competitor.type, "k15"));
     const ticking = priced.some(competitor => (competitor.questions?.k16 ?? []).length > 0);
     const shared = (competitor: C, of: MatchedOffering) => (competitor.questions?.k16 ?? []).filter(id => (of.needsAddressed ?? []).includes(id)).length;
@@ -1459,6 +1536,9 @@ export function offeringCompetitors<C extends MatchedCompetitor>(competitors: re
     const fits = (competitor: C, of: MatchedOffering) => kindFits(competitor, of) && (!byNeeds || shared(competitor, of) > 0);
     const closeness = (competitor: C, of: MatchedOffering) => [sameKind(competitor, of), byNeeds ? shared(competitor, of) : 0, rated(competitor, of)];
     const kept = priced.filter(competitor => {
+        if (named(competitor)) {
+            return named(competitor) === offering.id;
+        }
         if (!fits(competitor, offering)) {
             return false;
         }
