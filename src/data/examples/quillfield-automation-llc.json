@@ -764,7 +764,7 @@
                     "description": {
                       "offerings": "A New York automation agency, a Zapier Platinum partner since 2020 with a team of 16 to 50, checked on 1 January 2027. It sells hours at $250 each in blocks of 4 to 20, a $2,500 two-week design sprint, and maintenance from $2,500 a month.",
                       "market": "It serves teams of 11 to over 250 people in the United States and Canada, among them nonprofits, healthcare, education and law firms.",
-                      "acquisition": "Clients find it through the Zapier, Airtable and Notion partner directories, its blog and free weekly live coaching.",
+                      "acquisition": "Clients find it through the Zapier, Airtable and Notion partner directories and its blog, and book a free call or join its free weekly live coaching.",
                       "experience": "Its work is capable and well documented, rated 5.0 from 111 reviews on Zapier. It matches a client with an engineer within 48 hours, and works on recorded calls."
                     },
                     "strengths": "Strengths: 111 five-star reviews, a Platinum badge and a team that runs several builds at once.\nWeaknesses: Most work happens on calls, and its larger plan costs $15,000 a month.",
@@ -806,7 +806,7 @@
                       "k5-sub": [
                         "referral-affiliates:referral-partner",
                         "website:main-website",
-                        "samples-trials:taster-session-free-class"
+                        "samples-trials:demo"
                       ],
                       "k6-other": [
                         "Zapier Partner Directory"

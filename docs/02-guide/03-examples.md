@@ -86,7 +86,7 @@ Each example competitor card is one real business under a changed name (owner, 2
 
 **Xenon Tech** is XRAY, a Zapier Platinum partner in New York since 2020 (Zapier, n.d.b, XRAY, n.d.a, n.d.b).
 - Offer and price: $250 an hour in blocks of 4, 10 or 20 hours, a $2,500 design sprint, maintenance from $2,500 a month. A team of 16 to 50 (Small), the United States and Canada.
-- Channels and reviews: the Zapier, Airtable and Notion partner directories, its blog, free weekly live coaching. 5.0 from 111 on the Zapier Partner Directory.
+- Channels and reviews: the Zapier, Airtable and Notion partner directories, its blog, a free call and free weekly live coaching. 5.0 from 111 on the Zapier Partner Directory.
 - Ratings: Affordability 2, Speed 5 (an engineer within 48 hours), Quality 5, Reputation 5, Expertise 5 (Platinum, over 200 teams), Convenience 4 (published prices, recorded calls), Support 4 (maintenance plans), Safety 4 (a first session refunded if it makes no progress). Stages: Discover 5, Evaluation 5, Purchase 5, Delivery 4, Support 4. Changes: Technology 5.
 
 **Door5 Digital** is DOOR3, a New York consultancy founded in 2002 (Clutch, n.d.).
