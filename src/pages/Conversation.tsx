@@ -158,6 +158,27 @@ export default function Conversation() {
         idle(() => preloadBusinessEditors());
     }, []);
 
+    // (The fewest participants each class or event runs with (SessionMinimumService.ts) read the whole Business System as the documents do, the Taskbook's
+    // plan of every founder included: worked out once the browser is idle after a change, never inside the tap or key that made it -- read in the draw, it held
+    // each tick and rating on the Foundation & Engagement page for a third of a second (app speed, 2027-01-01; Research 12, s4). Only while the page shows the
+    // Business Foundation: set as its answer is drawn, below.)
+    const [sessionMinimums, setSessionMinimums] = useState<Readonly<Record<string, number>>>({});
+    const foundationShown = useRef(false);
+    foundationShown.current = false;
+    useEffect(() => {
+        if (!foundationShown.current || !session) {
+            return;
+        }
+        const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 1));
+        const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+        const handle = idle(() => {
+            const next = organisationSessionMinimums(organizationId, session);
+            // (The same figures draw nothing again.)
+            setSessionMinimums(now => Object.keys(now).length === Object.keys(next).length && Object.entries(next).every(([id, least]) => now[id] === least) ? now : next);
+        }, { timeout: 1000 });
+        return () => cancel(handle);
+    });
+
     useEffect(() => {
         function onKey(event: KeyboardEvent) {
             const direction = pageKey(event);
@@ -1295,7 +1316,7 @@ export default function Conversation() {
                                 legalEntity={legalEntity}
                                 businessCapability={businessCapabilityValue}
                                 consumptionTaxLine={consumptionTaxLine}
-                                sessionMinimums={(answerDefinition ?? section.answer)?.type === AnswerType.BusinessFoundation ? organisationSessionMinimums(organizationId, session) : undefined}
+                                sessionMinimums={(answerDefinition ?? section.answer)?.type === AnswerType.BusinessFoundation ? (foundationShown.current = true, sessionMinimums) : undefined}
                                 financialFoundation={financialFoundationValue}
                                 openingDate={openingDate}
                                 onChangeOpeningDate={changeOpeningDate}

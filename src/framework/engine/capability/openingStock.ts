@@ -22,6 +22,24 @@ export interface OpeningPlace {
  * after it (the plan's longest reach), so the making after the opening is laid as the Taskbook lays it too (the sales plan's D2).
  */
 export function openingPlaceOf(organisation: { country: string; subdivision: string; addressLine1: string }, openingDate: string): OpeningPlace {
+    // (The same place and date answer the same OpeningPlace, read again at every answer: its seven years of public holidays are worked out once (app speed,
+    // 2027-01-01). Shared: read it, never change it.)
+    const key = [organisation.country, organisation.subdivision, organisation.addressLine1, openingDate].join("|");
+    const known = placesKnown.get(key);
+    if (known) {
+        return known;
+    }
+    const made = openingPlaceNow(organisation, openingDate);
+    if (placesKnown.size >= 8) {
+        placesKnown.clear();
+    }
+    placesKnown.set(key, made);
+    return made;
+}
+
+const placesKnown = new Map<string, OpeningPlace>();
+
+function openingPlaceNow(organisation: { country: string; subdivision: string; addressLine1: string }, openingDate: string): OpeningPlace {
     const place = holidayPlaceOfOrganisation(organisation);
     const holidays = place && /^\d{4}-\d{2}-\d{2}$/.test(openingDate) ? publicHolidaysBetween(place.lists, addDays(openingDate, -731), addDays(openingDate, 1827)) : [];
     return { holidays: new Set(holidays.map(holiday => holiday.date)), rule: breakRuleOf(organisation.country, organisation.subdivision) };
@@ -45,6 +63,31 @@ const positive = (text: string): number | null => {
 };
 
 /**
+ * ONE PERSON'S PLAN LAID ONCE FOR THE SAME ANSWERS (app speed, 2027-01-01; Research 12, s4): a person's plan does not depend on the card read from it, yet each
+ * making card, before the opening and in each month, planned its people's days again -- Lumen & Loom's two founders 22 times a read for 6 different plans,
+ * nine tenths of the documents' whole read -- and every page that reads the documents (the Identity page's cross-System facts, the Foundation's class
+ * minimums) read them again at each tick, rating and key, though the plan's answers had not moved. A plan is now kept by what it is laid from, word for
+ * word (the person, the activities, the changes, the place's hours and holidays, leave, breaks, the two dates): the same answers hand back the same plan,
+ * a changed one is laid anew. The last few are kept. The blocks handed back are shared: read them, never change them.
+ */
+const plansKnown = new Map<string, ReturnType<typeof planPerson>>();
+const PLANS_KEPT = 24;
+
+function plannedOnce(input: Parameters<typeof planPerson>[0], from: string, to: string): ReturnType<typeof planPerson> {
+    const key = JSON.stringify([input, from, to], (_name, value: unknown) => value instanceof Set ? [...value].sort() : value instanceof Map ? [...value.entries()] : value);
+    const known = plansKnown.get(key);
+    if (known) {
+        return known;
+    }
+    const plan = planPerson(input, from, to);
+    if (plansKnown.size >= PLANS_KEPT) {
+        plansKnown.delete(plansKnown.keys().next().value!);
+    }
+    plansKnown.set(key, plan);
+    return plan;
+}
+
+/**
  * THE HOURS THE TASKBOOK LAYS FOR ONE CARD (H1): each day's hours of the card's people -- the founders and the staff, never a partner or a Unit's lane --
  * from `from` to `to`, both included, as the Taskbook plans them: after leave, public holidays, closed days, the other work of the same days and the changes.
  */
@@ -61,7 +104,7 @@ function laidDays(capability: StockCapability, card: BusinessActivityValue, from
     const context: PlacingContext = { openingHours: capability.openingHours, holidays: place?.holidays ?? new Set<string>() };
     const shared = breakTaken(capability.breaks, staffIds.size > 0) ? capability.breaks : undefined;
     const awayOf = (id: string) => leaveDays(founders.find(founder => founder.id === id)?.datesAway ?? staff.find(slot => slot.id === id)?.datesAway);
-    return people.flatMap(personId => planPerson({
+    return people.flatMap(personId => plannedOnce({
         personId, activities, changes: capability.taskbookChanges ?? [], context, away: awayOf(personId),
         usualStart: capability.usualStarts?.[personId] ?? "", breaks: staffIds.has(personId) ? place?.rule ?? null : null,
         ...(shared ? { sharedBreak: shared } : {}), ...(staffIds.has(personId) ? { staffBreak: capability.breaks?.staff[personId] } : {})

@@ -3,6 +3,7 @@
  *
  *   npm run build && npx vite preview          (the built app on http://localhost:4173; the dev server's React is slower and draws twice)
  *   npm run check:speed                        (or: node tools/scripts/layout-check/speed.mjs --base http://localhost:4173)
+ *   npm run check:speed -- --example lumen-and-loom-studio     (the other example: its made products plan the Taskbook for the stock figures)
  *
  * For each of three pages (Foundation & Engagement, Identity, Strategy) it taps the first tile, which opens its dialog, then types 15 letters into the
  * dialog's first text box and takes them back. It reports:
@@ -10,6 +11,7 @@
  *   openMs        how long the tap took to answer (the browser's Event Timing: from the tap to the next frame drawn)
  *   renders       how many times React drew the page while the dialog opened
  *   restyles      how many times the browser worked out the page's styles again while it opened (each a layout of the page forced by a measure)
+ *   tickMs        the longer of two taps on the dialog's first tick box (ticked, then back)
  *   keyMedianMs   the middle of the times a key took to show, keyWorstMs the longest
  *
  * A BUDGET (owner, 2026-12-02 07:58 UTC+2: "the app is lagging; when opening a tile, many parts flicker ... make it easy to spot errors and bugs"): a tile that
@@ -45,7 +47,7 @@ await page.addInitScript(() => {
     new PerformanceObserver(list => { for (const entry of list.getEntries()) window.__speed.events.push({ name: entry.name, duration: entry.duration }); })
         .observe({ type: "event", durationThreshold: 16, buffered: true });
 });
-await seedExample(page, base, readFileSync(new URL("../../../src/data/examples/quillfield-automation-llc.json", import.meta.url), "utf8"));
+await seedExample(page, base, readFileSync(new URL("../../../src/data/examples/" + (arg("example") ?? "quillfield-automation-llc") + ".json", import.meta.url), "utf8"));
 const cdp = await context.newCDPSession(page);
 await cdp.send("Performance.enable");
 const restyles = async () => (await cdp.send("Performance.getMetrics")).metrics.find(metric => metric.name === "RecalcStyleCount").value;
@@ -65,6 +67,18 @@ for (const [system, name, tileName] of PAGES) {
     await page.waitForTimeout(2500);
     const opened = await page.evaluate(() => ({ commits: window.__speed.commits, taps: window.__speed.events.filter(event => /pointer|click/.test(event.name)).map(event => event.duration) }));
     const restyled = (await restyles()) - before;
+    // (A tick in the dialog, then back: an answer changed by a tap, as the founder answers most questions (app speed, 2027-01-01: a tick on the Foundation &
+    // Engagement page waited for the Taskbook's plan of every founder, read for the stock figures in the same draw).)
+    const tick = page.locator(".section-tile-overlay input[type=checkbox]").filter({ visible: true }).first();
+    let ticks = [];
+    if (await tick.count()) {
+        await page.evaluate(() => { window.__speed.events = []; });
+        for (let i = 0; i < 2; i++) {
+            await tick.tap({ force: true });
+            await page.waitForTimeout(1200);
+        }
+        ticks = await page.evaluate(() => window.__speed.events.filter(event => /pointer|click/.test(event.name)).map(event => event.duration));
+    }
     // (The dialog's first text box; where its first tile holds cards, the first card's.)
     const textBox = () => page.locator(".section-tile-overlay :is(textarea, input:not([type]), input[type=text])").filter({ visible: true }).first();
     let box = textBox();
@@ -85,7 +99,7 @@ for (const [system, name, tileName] of PAGES) {
         keys = await page.evaluate(() => window.__speed.events.filter(event => /key|input/.test(event.name)).map(event => event.duration));
     }
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
-    rows.push({ page: name + (tileName ? ", " + tileName : ""), openMs: at(opened.taps, 1), renders: opened.commits, restyles: restyled, keyMedianMs: at(keys, 0.5), keyWorstMs: at(keys, 1) });
+    rows.push({ page: name + (tileName ? ", " + tileName : ""), openMs: at(opened.taps, 1), renders: opened.commits, restyles: restyled, tickMs: at(ticks, 1), keyMedianMs: at(keys, 0.5), keyWorstMs: at(keys, 1) });
 }
 await browser.close();
 console.table(rows);

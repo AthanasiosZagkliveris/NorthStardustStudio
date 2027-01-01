@@ -2343,6 +2343,13 @@ What the business needs to deliver: activities and their hours, people, founders
   - never counts more under way at once than the Units: three people on one loom weave no faster than its busiest weaver
   - lays a card with no rows of its own in the opening hours too: two founders, 20 days of 8 hours each, 32 bags
 
+#### openingStockSpeed.test.ts (3)
+
+- **the opening stock plans each person once a read** (3)
+  - lays each person's days for each stretch of the plan once
+  - lays no plan again when the plan's answers have not moved
+  - answers the same place and Opening Date with the same holidays
+
 #### partnerGroups.test.ts (4)
 
 - **partnerGroupInfo** (4)

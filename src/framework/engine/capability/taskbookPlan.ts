@@ -405,6 +405,9 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
     const missed = new Map<string, PlanBlock[]>();
     const out: PlanBlock[] = [];
     for (let date = from, guard = 0; date <= to && guard < 4000; date = addDays(date, 1), guard++) {
+        // (Where this day's blocks begin in `out`: every block laid below is the day's own, so a look at the day reads from here, never the whole plan
+        // again -- read from the start, a plan of three years read its earlier days at every day (app speed, 2027-01-01; Research 12, s4).)
+        const today = out.length;
         // (Work moved on to a later date waits for it; to a date already planned, it is kept for the second pass; before `from`, it is outside the plan.)
         const moveTo = (day: string, block: PlanBlock) => {
             const into = day > date ? spill : day >= from && !early.has(day) ? missed : undefined;
@@ -559,7 +562,8 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
             }
         }
         // (The shared break stands on a day whose work goes on after it: a morning's work alone takes none.)
-        if (breaks.shared && out.some(block => block.date === date && !block.isBreak && block.start && minutes(block.start) >= minutes(breaks.shared!.end) - 0.01)) {
+        const sharedEnd = breaks.shared ? minutes(breaks.shared.end) - 0.01 : 0;
+        if (breaks.shared && out.slice(today).some(block => block.date === date && !block.isBreak && block.start && minutes(block.start) >= sharedEnd)) {
             out.push(breaks.shared);
         }
     }
