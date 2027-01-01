@@ -22,7 +22,7 @@ import * as actsModule from "./acts.mjs";
 
 const ACTS = new Set(Object.values(actsModule));
 
-const agreed = () => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} };
+const agreed = () => { try { localStorage.setItem("northstardust-terms-agreed", "2027-01-01"); } catch {} };
 const LAYERS = ".section-tile-overlay, .floating-card-host";
 
 /** Runs each distinct measure or act of `rows` once on what is open, and keeps the findings of the rows that apply. */

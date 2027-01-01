@@ -1,5 +1,5 @@
 import { railId } from "../interview/rails/railItems";
-import { USAGE_COUNTS_ON } from "../../services/UsageCountService";
+import { UsageCounts } from "../../services/UsageCountService";
 
 /**
  * WHAT SEARCH FINDS IN SETTINGS (Research 22, S6; Android: a search result shows "the title ... and the breadcrumb location of the setting"): each setting's
@@ -27,5 +27,6 @@ export const SETTINGS_INDEX: readonly SettingEntry[] = [
     ...rows("Royalties & commissions", ["Royalty on sales", "Affiliate network or influencer commission", "Sales agent or B2B broker commission"]),
     ...whole("Assets", ["Capitalisation limit", "Useful life", "Intangible assets"]),
     ...rows("Reserve", ["Startup Contingency Fund", "Operational Contingency Fund", "Target operating reserve"]),
-    ...(USAGE_COUNTS_ON ? rows("Usage counts", ["Count my use anonymously"]) : [])
+    // (Only where the page shows the switch: the web and store version at its own address, Research 28, s5.)
+    ...(typeof window !== "undefined" && UsageCounts.shown() ? rows("Usage counts", ["Count my use anonymously"]) : [])
 ];

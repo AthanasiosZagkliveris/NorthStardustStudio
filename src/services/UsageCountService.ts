@@ -3,7 +3,8 @@
     Decides which counts a device sends, and sends them to the app's own /api/count (functions/api/count.js), which adds 1 to a daily
     total. It keeps no identifier: only the week of the device's first opening, the last day it counted, whether it was marked as the
     owner's (?owner), whether an install was counted, the Yes or No where one is asked, and the Settings switch.
-    Nothing is sent, and nothing is shown, until USAGE_COUNTS_ON: the Privacy Policy says what is counted first (Research 28, s6).
+    Turned on with the Privacy Policy of 1 January 2027, which says what is counted (Research 28, s6). Only the store and web version at
+    app.northstardust.studio counts, shows the welcome's line, asks the Yes or No or shows the Settings switch.
 */
 import { EDITION } from "../data/edition";
 import { isExampleOrganization } from "./ExampleOrganizations";
@@ -60,12 +61,17 @@ const weekOf = (d: Date) => Math.floor((d.getTime() + 3 * DAY) / (7 * DAY));
 
 /** Whether this device must be asked before anything is counted (and has not answered). */
 export function mustAsk(ctx: Context, rec: DeviceRecord): boolean {
-    return ASK_FIRST_ZONES.has(ctx.timeZone) && rec.answer === undefined && !rec.owner;
+    return countsHere(ctx) && ASK_FIRST_ZONES.has(ctx.timeZone) && rec.answer === undefined && !rec.owner;
+}
+
+/** Whether this copy of the app counts at all: the store and web version at its own address (never a preview copy, the full build or Tauri). */
+function countsHere(ctx: Context): boolean {
+    return ctx.host === LIVE_HOST && ctx.edition === "foundation" && !ctx.tauri;
 }
 
 /** Whether anything may be counted on this device now. */
 export function mayCount(ctx: Context, rec: DeviceRecord): boolean {
-    if (ctx.host !== LIVE_HOST || ctx.edition !== "foundation" || ctx.tauri || !ctx.online) return false;
+    if (!countsHere(ctx) || !ctx.online) return false;
     if (rec.owner || rec.off) return false;
     if (ASK_FIRST_ZONES.has(ctx.timeZone) && rec.answer !== "yes") return false;
     return true;
@@ -110,9 +116,9 @@ export function stepCount(ctx: Context, rec: DeviceRecord, event: Exclude<UsageE
 
 /* ---------------------------------------------------------------- on the device ---------------------------------------------------------------- */
 
-/** Off until the Privacy Policy names the counts (Research 28, s6); `VITE_COUNTS=on` turns it on for a local check. */
+/** On since the Privacy Policy of 1 January 2027 names the counts (Research 28, s6). `VITE_COUNTS=off` turns it off for a local check. */
 // (import.meta.env exists in the Vite build and the tests; the Node scripts that read the data files have none.)
-export const USAGE_COUNTS_ON: boolean = import.meta.env?.VITE_COUNTS === "on";
+export const USAGE_COUNTS_ON: boolean = import.meta.env?.VITE_COUNTS !== "off";
 
 const KEY = "northstardust-usage-counts";
 const COUNT_URL = "/api/count";
@@ -228,7 +234,8 @@ export const UsageCounts = {
 
     /** Whether the welcome says that TILES counts (shown where nothing is asked first). */
     noticeShown(): boolean {
-        return USAGE_COUNTS_ON && !ASK_FIRST_ZONES.has(context().timeZone);
+        const ctx = context();
+        return USAGE_COUNTS_ON && countsHere(ctx) && !ASK_FIRST_ZONES.has(ctx.timeZone);
     },
 
     /** The Settings switch: on unless turned off, or answered No where asked. */
@@ -245,6 +252,6 @@ export const UsageCounts = {
 
     /** Whether Settings shows the switch. */
     shown(): boolean {
-        return USAGE_COUNTS_ON && !read().owner;
+        return USAGE_COUNTS_ON && countsHere(context()) && !read().owner;
     }
 };

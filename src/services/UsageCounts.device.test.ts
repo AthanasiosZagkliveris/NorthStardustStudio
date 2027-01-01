@@ -7,7 +7,6 @@ let sent: Record<string, unknown>[] = [];
 
 async function load(timeZone = "Europe/London") {
     vi.resetModules();
-    vi.stubEnv("VITE_COUNTS", "on");
     vi.doMock("../data/edition", async (original) => ({ ...await original<typeof import("../data/edition")>(), EDITION: "foundation" }));
     vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
     return (await import("./UsageCountService")).UsageCounts;

@@ -1,6 +1,6 @@
 # 28. The usage counts
 
-Status: **research**, written 2027-01-01. Built, and off until the Privacy Policy names it (s6). The owner asked on 2027-01-01 (19:36 UTC+2) for a proposal on counting visits, installs and openings, picked D1 at 20:08 UTC+2 (ask Yes or No first in Ireland and the EU only), and gave the go at 21:27 UTC+2: "start building the counter". Totals are kept 24 months (D2). The proposal, with the five scenarios, the law in six countries and the traffic check, is the Claude Doc "Counting visits, installs & openings of Tiles".
+Status: **research**, written 2027-01-01. Built, and on since the Privacy Policy of 1 January 2027 (s6). The owner asked on 2027-01-01 (19:36 UTC+2) for a proposal on counting visits, installs and openings, picked D1 at 20:08 UTC+2 (ask Yes or No first in Ireland and the EU only), and gave the go at 21:27 UTC+2: "start building the counter". Totals are kept 24 months (D2). The proposal, with the five scenarios, the law in six countries and the traffic check, is the Claude Doc "Counting visits, installs & openings of Tiles".
 
 Related: Research 8 (the Beta questionnaire, which shares the D1 database), Research 17 (the data table), the marketing plan s6 (the four key numbers).
 
@@ -56,11 +56,11 @@ Settings > Usage counts holds the switch "Count my use anonymously", for the dev
 
 ## 6. Turning it on
 
-`USAGE_COUNTS_ON` (UsageCountService.ts) is off: nothing is sent and nothing is shown. `VITE_COUNTS=on` turns it on for a local check. Before it is turned on, in this order:
+`USAGE_COUNTS_ON` (UsageCountService.ts) is on. `VITE_COUNTS=off` turns it off for a local check. Only the store and web version at app.northstardust.studio counts, shows the welcome's line, asks the Yes or No or shows the Settings switch, so a preview copy, `npm run dev` and the layout checks show none of them. It was turned on in this order:
 
-1. The Privacy Policy (northstardust.studio/privacy) gains "Usage counts": what is counted, why, that nothing identifies anyone, the 24 months, the Yes or No in Ireland and the EU, and the Settings switch. Google Play's data safety form and Apple's privacy labels say the same at their listings.
-2. `USAGE_COUNTS_ON` becomes true, and `TERMS_VERSION` (TermsService.ts) moves to the Privacy Policy's new date, so every device sees the welcome, and its line, once.
-3. REPORT_KEY is set in the Cloudflare Pages project (a long random key, kept in a password manager).
+1. The Privacy Policy (northstardust.studio/privacy, "Last updated 1 January 2027") gained "Usage counts": what is counted, why, that nothing identifies anyone, the 24 months, the Yes or No in Ireland, the EU and the EEA, and the Settings switch. Google Play's data safety form and Apple's privacy labels say the same at their listings.
+2. `TERMS_VERSION` (TermsService.ts) moved to 2027-01-01, the Privacy Policy's date, so every device sees the welcome, and its line, once.
+3. REPORT_KEY is set by the owner in the Cloudflare Pages project (a long random key, kept in a password manager).
 
 ## 7. Sources
 

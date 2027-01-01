@@ -51,7 +51,7 @@ import FieldLabel, { LabelWords } from "../components/controls/FieldLabel";
 import { USEFUL_LIFE_MEANING, defaultUsefulLife, usefulLifeGuide, usefulLifePoints, usefulLifeSources } from "../framework/engine/UsefulLifeReferences";
 import { SOURCES } from "../framework/engine/Sources";
 import TickBox from "../components/controls/TickBox.tsx";
-import { USAGE_COUNTS_ON, UsageCounts } from "../services/UsageCountService";
+import { UsageCounts } from "../services/UsageCountService";
 
 /**
  * The business stages' durations, in the order the screen lists them: what each is and the unit it is counted in (months, the Growing stage's in years). The Opening Date is where Planning ends and
@@ -76,7 +76,7 @@ const AMORTISATION_POINTS = [
 const AMORTISATION_SOURCES = [SOURCES.frs102Intangibles, SOURCES.ias38Examples, SOURCES.section197Amortisation, SOURCES.smallCompanyIntangibleLives];
 
 /** The Settings' sections in the page's order, each found by its `data-rail` id (Research 22, S5). */
-const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Assets", "Reserve", ...(USAGE_COUNTS_ON ? ["Usage counts"] : [])];
+const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Assets", "Reserve"];
 /** The usage counts' switch and what its "i" says (Research 28, s5): for this device, in every Organisation. */
 const USAGE_COUNTS_POINTS = [
     "TILES counts openings, installs and finished steps, with the screen size, the country and the app version.",
@@ -148,7 +148,7 @@ export default function GlobalSettings() {
     }, [landOn]);
     // SETTINGS REOPENS WHERE IT WAS LEFT (Research 22, S5; Apple: "Restore the most recently viewed pane"): the section at the top of the window is kept on this
     // device as the page scrolls, and the page opens at it next time, unless a link names a part of it.
-    const sectionIds = useMemo(() => SETTINGS_SECTIONS.map(title => railId(title)), []);
+    const sectionIds = useMemo(() => [...SETTINGS_SECTIONS, ...(UsageCounts.shown() ? ["Usage counts"] : [])].map(title => railId(title)), []);
     useEffect(() => {
         let frame = 0;
         const keep = () => {
