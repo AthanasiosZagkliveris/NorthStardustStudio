@@ -2271,21 +2271,21 @@
   {
    "label": "Price",
    "place": "floating card",
-   "text": "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.\nMarket: what the competitors meeting the same needs charge for a similar offer (AI consultancies), from their prices on Competitors: a guide, never a price the app sets.\nEarns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings.",
+   "text": "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.\nMarket: what the competitors charge for a like offering, from their prices on Competitors.\nEarns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.",
-      "Market: what the competitors meeting the same needs charge for a similar offer (AI consultancies), from their prices on Competitors: a guide, never a price the app sets.",
+      "Market: what the competitors charge for a like offering, from their prices on Competitors.",
       "Earns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings."
      ]
     }
    ],
-   "lines": 21,
+   "lines": 19,
    "points": 3,
    "w": 360,
-   "chars": 513,
+   "chars": 434,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -2317,13 +2317,13 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
       "Never under the full cost, $1,323, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "Then the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well.",
+      "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
       "A guide for the price you type, never a price the app sets."
@@ -2339,7 +2339,7 @@
    "lines": 34,
    "points": 6,
    "w": 360,
-   "chars": 723,
+   "chars": 716,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1"
    ]
@@ -2459,13 +2459,13 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5).\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Christina Savell LLC, Xenon Tech): it is rated much as they are on what it does well.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.). The breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
       "Never under the full cost, $4,606, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "Then the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5).",
+      "Then the middle third of what its competitors charge (Christina Savell LLC, Xenon Tech): it is rated much as they are on what it does well.",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "A guide for the price you type, never a price the app sets."
@@ -2481,7 +2481,7 @@
    "lines": 34,
    "points": 6,
    "w": 360,
-   "chars": 744,
+   "chars": 721,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
@@ -3310,12 +3310,12 @@
   {
    "label": "Competitors",
    "place": "tile dialog",
-   "text": "Focus on a relevant product line, pricing tier, or geography.\nSome questions wait until you launch. An answer given to one of them is kept.\n\nSelect 3–5 competitors and analyse them for each Customer Segment.",
+   "text": "Worth a card here: Internal solution.\nSome questions wait until you launch. An answer given to one of them is kept.\n\nSelect 3–5 competitors and analyse them for each Customer Segment.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Focus on a relevant product line, pricing tier, or geography.",
+      "Worth a card here: Internal solution.",
       "Some questions wait until you launch. An answer given to one of them is kept."
      ]
     },
@@ -3329,7 +3329,7 @@
    "lines": 11,
    "points": 3,
    "w": 360,
-   "chars": 207,
+   "chars": 183,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
@@ -3557,23 +3557,33 @@
   {
    "label": "Type",
    "place": "floating card",
-   "text": "Direct competitor: Sells the same kind of offering to the same customers, for the same need.\nIndirect competitor: Sells a different kind of offering that meets the same need for the same customers.\nSubstitute: A different kind of product or activity that meets the same need, offered by many sellers.\nInternal solution: The customer meets the need without outside help.\nStatus quo: The customer does nothing and continues with the current situation.",
+   "text": "Direct competitor: Sells the same kind of offering to the same customers, for the same need.\nHere: other businesses with your activity code, NAICS 541512 Computer Systems Design Services, selling a service to customers in your state or region.\nIndirect competitor: Sells a different kind of offering that meets the same need for the same customers.\nHere: a physical or digital product that meets the same need.\nSubstitute: A different kind of product or activity that meets the same need, offered by many sellers.\nHere: a product, an app or an activity that meets the same need as yours, from many sellers.\nInternal solution: The customer meets the need without outside help.\nHere: your customers' own staff, tools or spreadsheets.\nStatus quo: The customer does nothing and continues with the current situation.\nCount direct competitors: (U.S. Census Bureau, n.d.)",
    "groups": [
     {
      "group": "app",
      "points": [
       "Direct competitor: Sells the same kind of offering to the same customers, for the same need.",
+      "Here: other businesses with your activity code, NAICS 541512 Computer Systems Design Services, selling a service to customers in your state or region.",
       "Indirect competitor: Sells a different kind of offering that meets the same need for the same customers.",
+      "Here: a physical or digital product that meets the same need.",
       "Substitute: A different kind of product or activity that meets the same need, offered by many sellers.",
+      "Here: a product, an app or an activity that meets the same need as yours, from many sellers.",
       "Internal solution: The customer meets the need without outside help.",
+      "Here: your customers' own staff, tools or spreadsheets.",
       "Status quo: The customer does nothing and continues with the current situation."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Count direct competitors: (U.S. Census Bureau, n.d.)"
      ]
     }
    ],
-   "lines": 23,
-   "points": 5,
+   "lines": 42,
+   "points": 10,
    "w": 360,
-   "chars": 449,
+   "chars": 864,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
@@ -3629,25 +3639,22 @@
   {
    "label": "What do customers have at the end?",
    "place": "floating card",
-   "text": "The same kinds as an Offering's. For a service, what their customers have once it is done.\n\nFor a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it.",
+   "text": "The same kinds as an Offering's. For a service, what their customers have once it is done.\nYour Offerings' own kind comes first.\nFor a direct competitor, the kinds your activity code names follow.\nThe price beside each of your Offerings on Financials counts a direct competitor of the same kind with it.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The same kinds as an Offering's. For a service, what their customers have once it is done."
-     ]
-    },
-    {
-     "group": "after",
-     "points": [
-      "For a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it."
+      "The same kinds as an Offering's. For a service, what their customers have once it is done.",
+      "Your Offerings' own kind comes first.",
+      "For a direct competitor, the kinds your activity code names follow.",
+      "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it."
      ]
     }
    ],
-   "lines": 12,
-   "points": 2,
+   "lines": 15,
+   "points": 4,
    "w": 360,
-   "chars": 275,
+   "chars": 303,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
@@ -3737,19 +3744,20 @@
   {
    "label": "Where do they sell?",
    "place": "floating card",
-   "text": "The widest area they sell in. Write the places by name in the note.",
+   "text": "The widest area they sell in. Write the places by name in the note.\nWhere your customers are comes first.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The widest area they sell in. Write the places by name in the note."
+      "The widest area they sell in. Write the places by name in the note.",
+      "Where your customers are comes first."
      ]
     }
    ],
-   "lines": 3,
-   "points": 1,
+   "lines": 6,
+   "points": 2,
    "w": 360,
-   "chars": 67,
+   "chars": 105,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
@@ -3983,12 +3991,12 @@
   {
    "label": "What could you do differently?",
    "place": "floating card",
-   "text": "Freelance specialists is hard to beat on affordability, so compete elsewhere.\n\nOpenings drawn from what you answered above. Tick the ones you will act on, then write how in the text.\n\nYour ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match.",
+   "text": "Christina Savell LLC is hard to beat on expertise, so compete elsewhere.\n\nOpenings drawn from what you answered above. Tick the ones you will act on, then write how in the text.\n\nYour ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Freelance specialists is hard to beat on affordability, so compete elsewhere."
+      "Christina Savell LLC is hard to beat on expertise, so compete elsewhere."
      ]
     },
     {
@@ -4004,10 +4012,10 @@
      ]
     }
    ],
-   "lines": 17,
+   "lines": 15,
    "points": 3,
    "w": 360,
-   "chars": 343,
+   "chars": 338,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1"
    ]
@@ -4043,14 +4051,14 @@
   {
    "label": "What could you do differently?",
    "place": "floating card",
-   "text": "AI consultancies is hard to beat on quality, so compete elsewhere.\nAI consultancies is hard to beat on reputation, so compete elsewhere.\nAI consultancies is hard to beat on expertise, so compete elsewhere.\n\nOpenings drawn from what you answered above. Tick the ones you will act on, then write how in the text.\n\nYour ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match.",
+   "text": "Door5 Digital is hard to beat on quality, so compete elsewhere.\nDoor5 Digital is hard to beat on reputation, so compete elsewhere.\nDoor5 Digital is hard to beat on expertise, so compete elsewhere.\n\nOpenings drawn from what you answered above. Tick the ones you will act on, then write how in the text.\n\nYour ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "AI consultancies is hard to beat on quality, so compete elsewhere.",
-      "AI consultancies is hard to beat on reputation, so compete elsewhere.",
-      "AI consultancies is hard to beat on expertise, so compete elsewhere."
+      "Door5 Digital is hard to beat on quality, so compete elsewhere.",
+      "Door5 Digital is hard to beat on reputation, so compete elsewhere.",
+      "Door5 Digital is hard to beat on expertise, so compete elsewhere."
      ]
     },
     {
@@ -4069,7 +4077,7 @@
    "lines": 21,
    "points": 5,
    "w": 360,
-   "chars": 471,
+   "chars": 462,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
@@ -4117,25 +4125,22 @@
   {
    "label": "What kind of alternative is it?",
    "place": "floating card",
-   "text": "The same kinds as an Offering's. For a service, what their customers have once it is done.\n\nFor a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it.",
+   "text": "The same kinds as an Offering's. For a service, what their customers have once it is done.\nYour Offerings' own kind comes first.\nFor a direct competitor, the kinds your activity code names follow.\nThe price beside each of your Offerings on Financials counts a direct competitor of the same kind with it.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The same kinds as an Offering's. For a service, what their customers have once it is done."
-     ]
-    },
-    {
-     "group": "after",
-     "points": [
-      "For a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it."
+      "The same kinds as an Offering's. For a service, what their customers have once it is done.",
+      "Your Offerings' own kind comes first.",
+      "For a direct competitor, the kinds your activity code names follow.",
+      "The price beside each of your Offerings on Financials counts a direct competitor of the same kind with it."
      ]
     }
    ],
-   "lines": 12,
-   "points": 2,
+   "lines": 15,
+   "points": 4,
    "w": 360,
-   "chars": 275,
+   "chars": 303,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
@@ -4143,19 +4148,19 @@
   {
    "label": "Which?",
    "place": "floating card",
-   "text": "The closest one. The details go in the note.",
+   "text": "The closest one. Your Offerings' own choice comes first. The details go in the note.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The closest one. The details go in the note."
+      "The closest one. Your Offerings' own choice comes first. The details go in the note."
      ]
     }
    ],
-   "lines": 3,
+   "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 44,
+   "chars": 84,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
@@ -4215,19 +4220,20 @@
   {
    "label": "Where can customers get this alternative?",
    "place": "floating card",
-   "text": "The widest area they sell in. Write the places by name in the note.",
+   "text": "The widest area they sell in. Write the places by name in the note.\nWhere your customers are comes first.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The widest area they sell in. Write the places by name in the note."
+      "The widest area they sell in. Write the places by name in the note.",
+      "Where your customers are comes first."
      ]
     }
    ],
-   "lines": 3,
-   "points": 1,
+   "lines": 6,
+   "points": 2,
    "w": 360,
-   "chars": 67,
+   "chars": 105,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
@@ -4805,13 +4811,14 @@
   {
    "label": "Where do your customers buy?",
    "place": "tile dialog",
-   "text": "Where most of their purchases happen. The devices they buy on are asked on each Profile.\nA marketplace is a site where many sellers sell, such as Fiverr or Upwork.\nDirectly from you: by phone, message, email or in person\n\nChoose up to three.",
+   "text": "Where most of their purchases happen. The devices they buy on are asked on each Profile.\nA marketplace is a site where many sellers sell, such as Fiverr or Upwork.\nThe places offered follow where your customers are and how at ease they are online.\nDirectly from you: by phone, message, email or in person\n\nChoose up to three.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Where most of their purchases happen. The devices they buy on are asked on each Profile.",
       "A marketplace is a site where many sellers sell, such as Fiverr or Upwork.",
+      "The places offered follow where your customers are and how at ease they are online.",
       "Directly from you: by phone, message, email or in person"
      ]
     },
@@ -4822,10 +4829,10 @@
      ]
     }
    ],
-   "lines": 14,
-   "points": 4,
+   "lines": 18,
+   "points": 5,
    "w": 360,
-   "chars": 241,
+   "chars": 325,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
