@@ -238,7 +238,7 @@ function marketBlocks(f: Foundation): ExportBlock[] {
                 ])),
                 // (K1 to K10 side by side, a column per competitor, the openings chosen last: competitorTable; owner, 2026-11-17.)
                 ...(() => {
-                    const compared = competitorTable(segment.competitors, { profiles: segment.profiles.map(profile => profile.questions ?? {}), reach: segment.questions.reach?.[0], needs: businessProfileNeedItems(segment), currencySymbol: currencyMark(f.currency) });
+                    const compared = competitorTable(segment.competitors, { profiles: segment.profiles.map(profile => profile.questions ?? {}), reach: segment.questions.reach?.[0], needs: businessProfileNeedItems(segment), currencySymbol: currencyMark(f.currency), offerings: segment.offerings });
                     return compared.rows.length > 0 ? table(compared.head, compared.rows) : [];
                 })()
             ])

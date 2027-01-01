@@ -287,7 +287,8 @@ const RESERVED = [
     ["SW2", "Which of these fit you?", "Strategy, the quadrant's list, `strategyFoundation.swot`", "Questions 21, 10", "built 2026-11-20 (approved 22:08 UTC+2)"],
     ["K16", "Which of the Profile's needs do they meet?", "Business, a Competitor card, `k16`", "Questions 14, K16; Questions 20, 15.3", "built 2026-11-21 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`)"],
     ["K17", "What kind is it? (a service: What do customers have at the end?)", "Business, a Competitor card, `k17`", "Questions 14, K17; Questions 20, 12", "built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner)"],
-    ["K18", "Which?", "Business, a Competitor card, `k18`", "Questions 14, K18; Questions 20, 12", "built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner)"]
+    ["K18", "Which?", "Business, a Competitor card, `k18`", "Questions 14, K18; Questions 20, 12", "built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner)"],
+    ["K19", "Which of your Offerings could customers choose it instead of?", "Business, a Competitor card, `k19`", "Questions 14, K19; Questions 20, 12", "built 2027-01-01 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`, owner's pick A)"]
 ];
 /** Codes withdrawn before they were ever registered: kept so they are never reused. [code, what it asked, why]. */
 const RESERVED_WITHDRAWN = [

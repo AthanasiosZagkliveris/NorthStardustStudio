@@ -1234,6 +1234,7 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | K16 | Which of the Profile's needs do they meet? | Business, a Competitor card, `k16` | built 2026-11-21 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`) | Questions 14, K16; Questions 20, 15.3 |
 | K17 | What kind is it? (a service: What do customers have at the end?) | Business, a Competitor card, `k17` | built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner) | Questions 14, K17; Questions 20, 12 |
 | K18 | Which? | Business, a Competitor card, `k18` | built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner) | Questions 14, K18; Questions 20, 12 |
+| K19 | Which of your Offerings could customers choose it instead of? | Business, a Competitor card, `k19` | built 2027-01-01 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`, owner's pick A) | Questions 14, K19; Questions 20, 12 |
 | BA5 | How close does the business stay to its customers? | – | withdrawn | withdrawn 2026-11-12 before registration: the relationship type (J3, Questions 17) answers it (Questions 11, 7) |
 | LF4 | What do you keep people's details for? | – | withdrawn | withdrawn 2026-11-19 21:44 UTC+2 before release: the ICO suggestion names the exemption itself, so the question added nothing (owner: "What is the point of the: What do you keep people's details for?"; Questions 10, 6) |
 
@@ -1248,5 +1249,5 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
 | Offering | 34 | 1 | 17 |
-| Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 30 | 6 | 2 |
-| **All** | **153** | **13** | **39** |
+| Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 31 | 6 | 2 |
+| **All** | **154** | **13** | **39** |
