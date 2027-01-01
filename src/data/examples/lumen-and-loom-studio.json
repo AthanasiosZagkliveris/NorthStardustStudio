@@ -938,13 +938,19 @@
                         "trust-and-reputation:3",
                         "shared-values-or-identity:5",
                         "expert-knowledge:3",
-                        "ease-and-convenience:3"
+                        "ease-and-convenience:3",
+                        "speed:2",
+                        "a-service-made-for-them:3",
+                        "good-support:2",
+                        "safety-and-low-risk:3"
                       ],
                       "k9-rating": [
                         "technology:3",
                         "economy:2",
                         "society:4",
-                        "supply:3"
+                        "supply:3",
+                        "regulation:3",
+                        "environment:4"
                       ],
                       "k10": [
                         "standout:quality-and-results",
@@ -978,7 +984,7 @@
                     "name": "Wallace Sowerby",
                     "type": "direct",
                     "description": {
-                      "offerings": "A design studio whose merino lambswool throws are woven in UK mills, checked on 28 December 2026. They cost £280 at 115 × 195 cm and £510 at 195 × 210 cm, about £125 a square metre.",
+                      "offerings": "A design studio whose merino lambswool throws are woven in UK mills, checked on 28 December 2026. Its throw closest to ours, 115 × 195 cm, is £280, about £125 a square metre.",
                       "market": "It sells to design-minded UK households and gift buyers, and is strong in London.",
                       "acquisition": "It sells through its own website, design shops, department stores and museum shops.",
                       "experience": "Buying from it is polished, and its sales cut prices by up to half."
@@ -1030,23 +1036,32 @@
                         "trust-and-reputation:4",
                         "shared-values-or-identity:2",
                         "expert-knowledge:3",
-                        "ease-and-convenience:5"
+                        "ease-and-convenience:5",
+                        "speed:4",
+                        "a-service-made-for-them:2",
+                        "good-support:4",
+                        "safety-and-low-risk:4"
                       ],
                       "k9-rating": [
                         "economy:2",
                         "society:3",
-                        "supply:2"
+                        "supply:2",
+                        "technology:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:shared-values-or-identity"
                       ],
                       "k5-sub": [
                         "social-media:instagram",
-                        "social-media:pinterest"
+                        "social-media:pinterest",
+                        "website:online-store",
+                        "retail-wholesale:retail-stockist"
                       ],
                       "k15": [
                         "280",
-                        "510",
+                        "280",
                         "Product"
                       ],
                       "k16": [
@@ -1116,11 +1131,20 @@
                         "ease-and-convenience:5",
                         "quality-and-results:2",
                         "shared-values-or-identity:1",
-                        "trust-and-reputation:3"
+                        "trust-and-reputation:3",
+                        "speed:5",
+                        "expert-knowledge:2",
+                        "a-service-made-for-them:1",
+                        "good-support:3",
+                        "safety-and-low-risk:4"
                       ],
                       "k9-rating": [
                         "society:2",
-                        "economy:4"
+                        "economy:4",
+                        "technology:3",
+                        "regulation:3",
+                        "supply:2",
+                        "environment:2"
                       ],
                       "k10": [
                         "better:quality-and-results"
@@ -1146,7 +1170,7 @@
                       "offerings": "A UK brand of electric heated throws, checked on 1 January 2027. Its velvet heated throw, 160 × 120 cm, with 6 heat settings and a timer, is £79.99 at John Lewis and £89.99 before sales at Currys.",
                       "market": "Households who want a warm sofa in winter for less than heating the whole room, and gift buyers.",
                       "acquisition": "It sells through department stores, electrical retailers and its own website.",
-                      "experience": "Buying is quick and its throws are well rated, 4.8 from 828 reviews at Currys. A throw needs a socket and is washed with care."
+                      "experience": "Buying is quick and its throws are well rated, 4.8 from 828 reviews at Currys and 4.1 from 1,041 on Trustpilot. A throw needs a socket and is washed with care."
                     },
                     "strengths": "Strengths: A low price, warmth at the press of a button and many stockists.\nWeaknesses: Polyester velvet, a cable and a control, with no maker named.",
                     "weaknesses": "",
@@ -1171,15 +1195,25 @@
                         "lower-price:4",
                         "ease-and-convenience:4",
                         "trust-and-reputation:4",
-                        "shared-values-or-identity:1"
+                        "shared-values-or-identity:1",
+                        "speed:5",
+                        "quality-and-results:3",
+                        "expert-knowledge:2",
+                        "a-service-made-for-them:1",
+                        "good-support:3",
+                        "safety-and-low-risk:3"
                       ],
                       "k9-rating": [
                         "technology:4",
-                        "economy:4"
+                        "economy:4",
+                        "regulation:3",
+                        "society:3",
+                        "supply:3",
+                        "environment:2"
                       ],
                       "k15": [
                         "80",
-                        "90",
+                        "80",
                         "Product"
                       ],
                       "k17": [
@@ -1187,6 +1221,33 @@
                       ],
                       "k18": [
                         "mains"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:3"
+                      ],
+                      "k5-sub": [
+                        "retail-wholesale:retail-stockist",
+                        "website:online-store"
+                      ],
+                      "k3": [
+                        "medium"
+                      ],
+                      "k4": [
+                        "3"
+                      ],
+                      "k10": [
+                        "better:shared-values-or-identity",
+                        "better:expert-knowledge"
+                      ],
+                      "k6": [
+                        "trustpilot"
+                      ],
+                      "k6-rating": [
+                        "trustpilot:4"
                       ]
                     }
                   },
@@ -1228,7 +1289,8 @@
                       ],
                       "k5-sub": [
                         "marketplace:classbento",
-                        "social-media:instagram"
+                        "social-media:instagram",
+                        "website:booking-registration-page"
                       ],
                       "k6": [
                         "google"
@@ -1249,11 +1311,19 @@
                         "trust-and-reputation:4",
                         "shared-values-or-identity:3",
                         "expert-knowledge:4",
-                        "ease-and-convenience:4"
+                        "ease-and-convenience:4",
+                        "speed:4",
+                        "a-service-made-for-them:3",
+                        "good-support:2",
+                        "safety-and-low-risk:4"
                       ],
                       "k9-rating": [
                         "economy:2",
-                        "society:4"
+                        "society:4",
+                        "technology:3",
+                        "regulation:3",
+                        "supply:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "stage:support"
@@ -1278,7 +1348,7 @@
                     "name": "Weft Works",
                     "type": "direct",
                     "description": {
-                      "offerings": "A Walthamstow studio teaching weaving on floor looms, checked on 28 December 2026. A 6.5-hour taster is £115 to £125, and a term of 10 classes is £250.",
+                      "offerings": "A Walthamstow studio teaching weaving on floor looms, checked on 28 December 2026. Its 6.5-hour taster day, the class closest to ours, is £115 to £125. A term of 10 classes is £250.",
                       "market": "Adults who want to learn weaving properly, over a day or a whole term.",
                       "acquisition": "People find it on its own website, on Instagram and on booking platforms.",
                       "experience": "The classes are small and hands-on, and the term builds real skill week by week."
@@ -1309,7 +1379,8 @@
                         "social-media"
                       ],
                       "k5-sub": [
-                        "social-media:instagram"
+                        "social-media:instagram",
+                        "website:booking-registration-page"
                       ],
                       "k6": [
                         "google"
@@ -1330,18 +1401,26 @@
                         "trust-and-reputation:4",
                         "shared-values-or-identity:3",
                         "expert-knowledge:5",
-                        "ease-and-convenience:3"
+                        "ease-and-convenience:3",
+                        "speed:3",
+                        "a-service-made-for-them:4",
+                        "good-support:4",
+                        "safety-and-low-risk:4"
                       ],
                       "k9-rating": [
                         "economy:2",
-                        "society:4"
+                        "society:4",
+                        "technology:3",
+                        "regulation:3",
+                        "supply:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:lower-price"
                       ],
                       "k15": [
                         "115",
-                        "250",
+                        "125",
                         "Participant"
                       ],
                       "k16": [

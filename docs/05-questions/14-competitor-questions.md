@@ -92,7 +92,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Wording by type:** "Which of your Offerings could customers choose it instead of?" Substitute: "Which of your Offerings could customers choose this alternative instead of?"
 - **Control:** a dropdown of the Segment's Offerings by name (`OptionPicker`). One Offering is a record, chosen for you (Design 2, "One option is a record, not a dropdown"). Limit: one.
 - **What it sets (the one tailoring rule, Questions 2, 3.1, certain links from the types' definitions):**
-  - **Direct competitor (P2):** it sells the same kind of offering, so K1, K17 and K18 are that Offering's Type, kind (O31, or O34 for a service) and which (O32) (`competitorWithOffering`). K17 and K18 are not asked, and K1 stands as one record, "Physical product, Home & living, Soft furnishings & bedding", its "i" "Taken from the Offering chosen above, since a direct competitor sells the same kind."
+  - **Direct competitor (P2):** it sells the same kind of offering, so K1, K17 and K18 are that Offering's Type, kind (O31, or O34 for a service) and which (O32) (`competitorWithOffering`). K1, K17 and K18 are not asked (owner, 2027-01-01 20:41 UTC+2: "For direct competitors, hide the What do they offer question"). Their saved answers still feed the Business Plan's "What they offer" row.
   - **Indirect competitor and Substitute (P3):** they sell "a product that is in a different category altogether" (Monash Business School, *Marketing Dictionary*, "Indirect competition", opened 1 January 2027). In the Offering's own Type, its own kind at the finest level is not offered: its which (K18) for a product, its kind (K17) for a service (`competitorOwnKind`). A saved answer stays shown.
 - **The "i" says:**
   - The one of your Offerings that customers could buy from them instead.
@@ -104,7 +104,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 ### K1. What do they offer?
 
 - **Control:** one choice (a radio), inside the Offerings band, above the Offerings text box, which is kept as the note.
-- **Asked when:** the type is Direct competitor, Indirect competitor or Substitute. For a direct competitor with its Offering (K19), it is a record taken from that Offering.
+- **Asked when:** the type is Direct competitor, Indirect competitor or Substitute. For a direct competitor with its Offering (K19), it is not asked: it is taken from that Offering.
 - **Wording by type:** Direct competitor, Indirect competitor: "What do they offer?" Substitute: "What form does this alternative take?"
 - **Options:** the Offering's Type list (`BUSINESS_OFFERING_CATEGORIES`, Questions 16), without Other:
   - Physical product

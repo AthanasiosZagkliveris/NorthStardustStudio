@@ -121,9 +121,6 @@ export const COMPETITOR_RATINGS = {
     k9: { low: "Threat", high: "Opportunity" }
 } as const;
 
-/** What a direct competitor's offer says once it is taken from its Offering (P2). */
-export const COMPETITOR_OFFER_TAKEN_INFO: readonly string[] = ["Taken from the Offering chosen above, since a direct competitor sells the same kind."];
-
 /** What each question's "i" says (Questions 14). */
 export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = {
     k1: ["The kinds the app uses for Offerings. For a product and a service sold together, choose the main one.", "For a direct competitor, the kinds offered follow your Offerings' own kinds."],
@@ -635,7 +632,7 @@ export function competitorWithOffering(answers: CompetitorAnswers, type: string,
     return next;
 }
 
-/** Whether a direct competitor's K1, K17 and K18 are taken from its Offering (P2), so the card shows them as one record. */
+/** Whether a direct competitor's K1, K17 and K18 are taken from its Offering (P2), so the card does not ask them (owner, 2027-01-01 20:41 UTC+2: "For direct competitors, hide the What do they offer question"). */
 export function competitorOfferTaken(answers: CompetitorAnswers, type: string, offerings: readonly CompetitorOffering[]): boolean {
     return isDirect(type) && !!competitorOffering(answers, offerings)?.category;
 }
