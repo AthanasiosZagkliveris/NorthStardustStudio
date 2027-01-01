@@ -233,6 +233,20 @@ describe("the extras on the cards", () => {
         after.forEach(word => expect(word).not.toMatch(/%|£|\$|€|units/));
     });
 
+    it("a producer priced Per order asks no Minimum order; one already typed stays (owner, 2027-01-01: \"Too many extra options, try to tailor\")", () => {
+        const value = base();
+        const perOrder = (extras: Record<string, string>) => ({ ...value, offering: { ...value.offering, providers: [supplier("prod", "Box Maker", "producers-wholesalers", {
+            cost: { ...cost("40", "per-unit"), unit: "order" }, extras
+        })] } });
+        render(<Harness initial={perOrder({})} />);
+        openTile("Partners & Suppliers", "Suppliers", "Box Maker");
+        expect(labelsOf().some(label => (label ?? "").startsWith("Minimum order"))).toBe(false);
+        cleanup();
+        render(<Harness initial={perOrder({ "minimum-order": "3" })} />);
+        openTile("Partners & Suppliers", "Suppliers", "Box Maker");
+        expect(labelsOf()).toContain("Minimum order (orders)");
+    });
+
     it("a founder card offers Allowance, Commission and Bonus", () => {
         const value = base();
         render(<Harness initial={{ ...value, founders: [{ id: "f1", name: "Ann", roles: [], salary: "2000", hours: "160", deliveryHours: "100" }] }} />);

@@ -2081,7 +2081,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - shows the employer's own costs on the pay, by country (Questions 19 s4.28)
   - names New Zealand's ACC work levy by the main activity (Questions 19 s4.28)
 
-#### Extras.test.tsx (14)
+#### Extras.test.tsx (15)
 
 - **where an extra is offered** (3)
   - a bought space has its tax and charge, a bought vehicle its road tax, a person Allowance, Commission and Bonus
@@ -2094,12 +2094,13 @@ What the business needs to deliver: activities and their hours, people, founders
   - a bought space's tax is Annually and its charge Monthly; a person's Bonus is Annually and Allowance Monthly; a commission is a calculated line, a duty is the goods' own kind, a minimum is no line
   - a landlord's Deposit is an asset returned later, and counts only while a space is rented from it
   - a lessor connected to a rented vehicle prices it for the Qty
-- **the extras on the cards** (6)
+- **the extras on the cards** (7)
   - a bought space offers its tax and charge as ticks; a figure typed is kept; unticking clears it
   - a landlord's card shows the extras of what is connected; nothing connected, nothing
   - a lessor connected to a rented vehicle shows a Qty before its price, and Road tax
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
   - every extra's unit is in its label, a quantity in the price's own unit; after the cell only how it is counted (owner, 2027-01-01)
+  - a producer priced Per order asks no Minimum order; one already typed stays (owner, 2027-01-01: "Too many extra options, try to tailor")
   - a founder card offers Allowance, Commission and Bonus
 
 #### founders.test.tsx (25)

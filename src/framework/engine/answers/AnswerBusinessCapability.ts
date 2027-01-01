@@ -366,6 +366,14 @@ export function sendingShown(partner: Pick<BusinessPartnerValue, "offeringIds" |
 }
 
 /**
+ * WHETHER A PRODUCER'S CARD SHOWS MINIMUM ORDER (owner, 2027-01-01: "Too many extra options, try to tailor"; Questions 2 s3.1, hide an option an earlier answer
+ * leaves with no reason): a minimum counts goods, so a price Per order has none ("Minimum order (orders)" means nothing); a figure already typed keeps it shown.
+ */
+export function minimumOrderShown(partner: Pick<BusinessPartnerValue, "cost" | "extras">): boolean {
+    return (partner.extras["minimum-order"] ?? "") !== "" || !(partner.cost.frequency === "per-unit" && partner.cost.unit === "order");
+}
+
+/**
  * The extras a PARTNER or SUPPLIER card SHOWS (the fields): the same as it costs, but a landlord's or lessor's card made by hand and filed in the group, with nothing yet
  * connected to it, shows the group's own (as the card a resource made does); what counts in the costs is still only what is connected.
  */
