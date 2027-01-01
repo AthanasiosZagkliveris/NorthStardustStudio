@@ -2220,6 +2220,11 @@ What the business needs to deliver: activities and their hours, people, founders
 - **a generated card replaced by another** (1)
   - keeps the screen as the data is while the question is asked: Cancel leaves the first activity chosen
 
+#### PartnerCardSweep.test.tsx (1)
+
+- **every Supplier & Partner card, every group, option and driver: a figure's unit in its label (owner, 2027-01-01)** (1)
+  - sweeps
+
 #### PaymentPlan.test.tsx (11)
 
 - **the rules of a payment plan** (6)
