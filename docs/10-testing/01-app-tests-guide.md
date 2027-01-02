@@ -490,9 +490,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
-#### sourcesCheck.test.ts (10)
+#### sourcesCheck.test.ts (11)
 
-- **the sources checked again each night** (10)
+- **the sources checked again each night** (11)
   - gives every checked channel fee its provider's own page
   - reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages
   - reads again each country's forms & guides page the Bookkeeping card offers (the bookkeeping proposal B7)
