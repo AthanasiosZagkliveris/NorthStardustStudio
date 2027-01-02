@@ -161,7 +161,7 @@ export default function FinancialFoundationEditor({
         openingDate,
         start,
         eventRuns(capability),
-        salesPlaceOf(legalEntity.organisation.country, engagementValue)
+        salesPlaceOf(legalEntity.organisation, engagementValue, capability)
     ), planStart: start, length: months, opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(asBusinessEngagementValue(engagementValue).demand) };
     const revenuePage = withSalesHeld(stockInput);
     // (Each produced Offering's units produced a month: its share of the fixed costs is shared over them, Questions 20 s15.2.)

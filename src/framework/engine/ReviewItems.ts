@@ -20,7 +20,8 @@ import { asFoundersProfileValue } from "./answers/AnswerFounders.ts";
 import { neededSkills } from "./capability/skills.ts";
 import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
 import { segmentIdentityOf } from "./SegmentContext.ts";
-import { effectiveOfferingAnswers, segmentMarketplaceOptions } from "./answers/EffectiveAnswers.ts";
+import { effectiveOfferingAnswers, effectiveSegmentAnswers, segmentMarketplaceOptions } from "./answers/EffectiveAnswers.ts";
+import { demandResult, directCompetitors, equalShare, marketShareOf } from "./DemandCapacity.ts";
 import { MARKETPLACES } from "./choices/Marketplaces.ts";
 import { offeringFormOf } from "./choices/OfferingQuestions.ts";
 import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
@@ -380,6 +381,31 @@ function stockItems(input: ReviewInput): ReviewItem[] {
 }
 
 /**
+ * MORE THAN AN EQUAL SHARE (the proposal "Busy & quiet periods in the forecast", B9; Mundy and Bullen, 2008): an Offering whose expected customers a year pass
+ * an equal share of its Segment's market with the direct competitors; each opens its Expected Sales. A check, never a cap.
+ */
+function shareItems(input: ReviewInput): ReviewItem[] {
+    const page = pageOf(input.sessions[3], AnswerType.BusinessEngagement);
+    if (!page) {
+        return [];
+    }
+    const f = readFoundation(foundationSessions(input));
+    const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
+    return f.segments.flatMap(segment => segment.offerings.flatMap(offering => {
+        const demand = f.engagement.demand[offering.id];
+        const share = demand ? marketShareOf(demandResult(demand, f.engagement.demand), effectiveSegmentAnswers(segment, identity).tam?.[0]) : null;
+        const direct = directCompetitors(segment.competitors);
+        return share !== null && share > equalShare(direct) ? [{
+            group: "second-look" as const,
+            capability: "foundation",
+            text: input.titles[3] + " → " + pageName(page) + " → Expected Sales: " + (offering.name.trim() || "An Offering") + ". Its expected customers are about "
+                + Math.round(share) + "% of the market, more than an equal share with " + (direct === 1 ? "the one direct competitor" : direct + " direct competitors") + " (about " + Math.round(equalShare(direct)) + "%).",
+            place: { systemNumber: 3, sectionNumber: page.number, anchors: ["demand-" + offering.id] }
+        }] : [];
+    }));
+}
+
+/**
  * DATES THAT CANNOT WORK (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C7): a Production card that starts before what it uses, or stock
  * that its supplier's lead time has arrive too late (productionDateFaults); each opens the card to change.
  */
@@ -609,7 +635,7 @@ function positioningLimitItems(input: ReviewInput, f: ReturnType<typeof readFoun
 
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...floorItems(input), ...stockItems(input), ...productionDateItems(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...floorItems(input), ...stockItems(input), ...shareItems(input), ...productionDateItems(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

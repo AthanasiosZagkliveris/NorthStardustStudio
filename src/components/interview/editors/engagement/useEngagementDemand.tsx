@@ -30,9 +30,12 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, EVENT_FIGURE, GIFT_FIGURE, GROWTH_FIGURE, GROWTH_HELP, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
-import { shoppingMonthsLine } from "../../../../framework/engine/financial/shoppingMonths.ts";
-import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { demandFieldShown, directCompetitors, marketShareLine, REPEAT_FREQUENCIES, placeKey, EVENT_FIGURE, GIFT_FIGURE, GROWTH_FIGURE, GROWTH_HELP, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
+import { salesWays, salesWaysLine } from "../../../../framework/engine/financial/salesWays.ts";
+import { monthsLine, offeringDemandPattern } from "../../../../framework/engine/financial/demandPattern.ts";
+import { yearPeriods } from "../../../../framework/engine/legal/YearPeriods.ts";
+import { closedMonths } from "../../../../framework/engine/capability/closedWeeks.ts";
+import { effectiveOfferingAnswers, effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
@@ -704,14 +707,41 @@ export function useEngagementDemand(earlier: Earlier) {
                                 </ul>
                                 {/* (THE MARKET-SIZE CHECK, against How many potential customers are there? -- a check, never a cap: marketShareLine; owner, 2026-11-17.) */}
                                 {(() => {
-                                    const line = marketShareLine(result, effectiveSegmentAnswers(segment, identity).tam?.[0]);
+                                    // (B9: an equal share with the Segment's direct competitors, and a crowded rating of 4 or 5, as the check's next sentences.)
+                                    const crowded = Number(segment.questions.competition?.[0] ?? 0);
+                                    const line = marketShareLine(result, effectiveSegmentAnswers(segment, identity).tam?.[0], { direct: directCompetitors(segment.competitors), crowded });
                                     return line ? <SourceNote>{line}</SourceNote> : null;
                                 })()}
-                                {/* (THE YEAR'S SHOPPING MONTHS (Questions 18 s3, M1): a Physical product sold to people, one line on how its months spread.) */}
+                                {/* (THE MONTHS LINE (Questions 18 s3, B4): how the Offering's sales spread over the year, from its demand pattern; its "i" names the periods,
+                                    the closed days and the last day to order for Christmas.) */}
                                 {(() => {
                                     const offering = segment.offerings.find(entry => entry.id === offeringId);
-                                    const line = !result.recurring && offering?.category === "Physical product" && !segmentIsBusiness(segment) ? shoppingMonthsLine(identity?.country ?? "") : null;
-                                    return line ? <SourceNote>{line}</SourceNote> : null;
+                                    if (!offering) {
+                                        return null;
+                                    }
+                                    const country = identity?.country ?? "";
+                                    const pattern = offeringDemandPattern(offering, segment, identity, country, result.recurring);
+                                    const answers = effectiveOfferingAnswers(offering, segment, identity);
+                                    const sent = offering.category === "Physical product" && (answers.o29 ?? []).includes("delivered");
+                                    const days = sent ? { week: 7, weeks: 28 }[answers.o15?.[0] ?? ""] : undefined;
+                                    const year = new Date().getFullYear();
+                                    // (CLOSED DAYS (B5): each month of this year with closed days, where walk-in sales are lost.)
+                                    const closed = offering.category === "Service" ? [] : Object.keys(closedMonths(capabilityValue)).filter(month => month.startsWith(String(year))).sort();
+                                    const { line, points } = monthsLine(pattern, yearPeriods(country, year, pattern.periods), { ...(days ? { days } : {}), closed });
+                                    // (WAYS THAT FIT (B11): the three strongest of eight ways, from the channels that serve this Offering; a read-only line.)
+                                    const ways = salesWaysLine(salesWays({ segment, offeringId, identity, demand, channels: servingChannels }));
+                                    return (
+                                        <>
+                                            <SourceNote>
+                                                <InfoText text={line}><InfoNote label="Busy & quiet months" points={points} lead fullList /></InfoText>
+                                            </SourceNote>
+                                            {ways && (
+                                                <SourceNote>
+                                                    <InfoText text={ways.line}><InfoNote label="Ways that fit" points={ways.points} lead fullList /></InfoText>
+                                                </SourceNote>
+                                            )}
+                                        </>
+                                    );
                                 })()}
                             </>
                         )}

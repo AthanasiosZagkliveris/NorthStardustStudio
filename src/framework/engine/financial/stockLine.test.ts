@@ -47,7 +47,8 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
         expect(throws.opening).toBe(19);
         const year = stockYear(throws);
         expect(wholeUnits(year.made)).toBe(297);
-        expect(wholeUnits(year.sold)).toBe(153);
+        // (B5 and B7: the studio is closed in the weeks both founders are on leave, and some repeat buyers now come to the studio.)
+        expect(wholeUnits(year.sold)).toBe(151);
         expect(year.firstShort).toBeNull();
         expect(stockWarning(year, f.financial!.planStart)).toBe("More are made than the expected sales take: make fewer, sell more or give some away.");
     });
@@ -185,9 +186,11 @@ describe("a supplier's delivery charge and when its orders are paid (supplier te
         // (The mill's orders paid when delivered, or a month after, the other stock cards' when placed, as before.)
         const due = (inventory: ReturnType<typeof lumenWith>["inventory"], month: number, after: number) => inventory.orders
             .filter(order => (order.supplierId === "mill" ? order.arrives + after : order.month) === month).reduce((sum, order) => sum + order.amount, 0);
+        // (Within a penny: the stock line keeps each month's stock bought rounded to the penny (CalculatedLines, inventory.bought), the orders moved by their terms are not.)
+        const withinAPenny = (paid: number, expected: number) => expect(Math.abs(paid - expected)).toBeLessThanOrEqual(0.0100001);
         [first.month, first.month + 1, first.month + 2].forEach(month => {
-            expect(bought(onDelivery.forecast)[month]).toBeCloseTo(-due(onDelivery.inventory, month, 0), 2);
-            expect(bought(later.forecast)[month]).toBeCloseTo(-due(later.inventory, month, 1), 2);
+            withinAPenny(bought(onDelivery.forecast)[month], -due(onDelivery.inventory, month, 0));
+            withinAPenny(bought(later.forecast)[month], -due(later.inventory, month, 1));
         });
         [onDelivery, later].forEach(({ forecast }) => {
             const assets = forecast.balanceSheet.rows.find(entry => entry.label === "Total assets")!.values;

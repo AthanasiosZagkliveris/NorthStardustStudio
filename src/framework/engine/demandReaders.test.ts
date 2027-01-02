@@ -25,8 +25,9 @@ describe("the typical ranges in a rate's i", () => {
     it("gives a shop's visitors none", () => {
         expect(demandFieldShown("marketplace", buy, [{ category: "In Person", name: "Studio / Shop" }])).toEqual({ help: [buy.help], placeholder: "e.g. 2" });
     });
-    it("gives the tenders won theirs, and a Bristol consultancy's funnel only its own help: no study supports a vendor's win rate or landing page rate", () => {
-        expect(demandFieldShown("funnel", { key: "buy", help: "h", placeholder: "e.g. 25" }, [])).toEqual({ help: ["h"], placeholder: "e.g. 25" });
+    it("gives the tenders won theirs, and a Bristol consultancy's funnel the textbook's whole-funnel line, its placeholder kept: no study supports a landing page rate", () => {
+        // (B8: the Buy (%) "i" names 1 or 2 customers from 20 prospects, OpenStax Entrepreneurship 8.6; the figure stays the founder's.)
+        expect(demandFieldShown("funnel", { key: "buy", help: "h", placeholder: "e.g. 25" }, [])).toEqual({ help: ["h", "Across the whole funnel, about 1 or 2 customers come from 20 prospects.", "Based on: {prospectsToCustomers}."], placeholder: "e.g. 25" });
         expect(demandFieldShown("funnel", { key: "prospects", help: "h", placeholder: "e.g. 40" }, [{ category: "Website", name: "Landing Page" }])).toEqual({ help: ["h"], placeholder: "e.g. 40" });
         expect(demandFieldShown("contracts", { key: "win", help: "h", placeholder: "e.g. 25" }, []).help[1]).toBe("Small firms win about 1 tender in 4.");
     });
@@ -38,6 +39,11 @@ describe("the market-size check", () => {
         expect(marketShareLine({ expected: 2, joining: null, recurring: false }, "mass")).toBe("Your expected customers are under 1% of the market you described.");
         expect(marketShareLine({ expected: 20, joining: 5, recurring: true }, "micro")).toBe("Your expected customers are 6% of the market you described.");
         expect(marketShareLine({ expected: 5, joining: null, recurring: false }, undefined)).toBeNull();
+        // (B9: past an equal share with the direct competitors, 100% / (direct + 1), the line names it; a crowded rating of 4 or 5 adds one sentence.)
+        expect(marketShareLine({ expected: 30, joining: null, recurring: false }, "micro", { direct: 2 })).toBe("Your expected customers are 36% of the market you described, above an equal share among 3 businesses (33%). A new business usually wins a smaller share.");
+        expect(marketShareLine({ expected: 20, joining: null, recurring: false }, "micro", { direct: 2 })).toBe("Your expected customers are 24% of the market you described.");
+        expect(marketShareLine({ expected: 30, joining: null, recurring: false }, "micro", { direct: 2, crowded: 4 })).toBe("Your expected customers are 36% of the market you described, above an equal share among 3 businesses (33%). In a crowded market a new business usually wins a smaller share.");
+        expect(marketShareLine({ expected: 2, joining: null, recurring: false }, "micro", { direct: 1, crowded: 5 })).toBe("Your expected customers are 2% of the market you described. In a crowded market a new business usually starts with less than an equal share.");
     });
 });
 
