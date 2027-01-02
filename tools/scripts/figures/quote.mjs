@@ -35,7 +35,21 @@ export function formsOf(number) {
         forms.add((whole || "") + FRACTIONS[part]);
         if (part === 0.5 && whole === 1) ["time and a half", "time and one-half", "one and one-half"].forEach(form => forms.add(form));
     }
+    // (A statute writes a fee in words, "one hundred ten dollars": the words with "dollars" after them, so "ten" is never found inside another word.)
+    if (Number.isInteger(number) && number > 0 && number < 1000) {
+        forms.add(wordsOf(number) + " dollars");
+    }
     return [...forms];
+}
+
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+/** A whole number under 1,000 in words, as US statutes write it: "one hundred ten", "twenty-five". */
+export function wordsOf(number) {
+    const hundreds = Math.floor(number / 100);
+    const rest = number % 100;
+    const small = rest <= 20 ? (rest ? WORDS[rest] : "") : TENS[Math.floor(rest / 10)] + (rest % 10 ? "-" + WORDS[rest % 10] : "");
+    return [hundreds ? WORDS[hundreds] + " hundred" : "", small].filter(Boolean).join(" ");
 }
 
 /** The forms a page may write a day (YYYY-MM-DD) in. */
@@ -91,7 +105,10 @@ const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function holds(line, forms) {
     return forms.some(form => /^\d/.test(form) || /\d$/.test(form)
         ? new RegExp("(?<![\\d.,])" + escape(form) + "(?![\\d]|[.,]\\d)", "i").test(line)
-        : line.toLowerCase().includes(form.toLowerCase()));
+        : / dollars$/.test(form)
+            // (A fee in words stands whole: "fifty dollars" is not found inside "one hundred fifty dollars".)
+            ? new RegExp("(?<![a-z-]|hundred |thousand )" + escape(form), "i").test(line)
+            : line.toLowerCase().includes(form.toLowerCase()));
 }
 
 /** How many lines after a place's name its figures are looked for (a state's heading, then its rates). */
