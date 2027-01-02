@@ -586,7 +586,7 @@ export default function CapabilityOverview({ rows, format = String, currency = "
                                         />
                                     ))}
                                 </div>
-                                <InfoNote label="Cost order" points={["The costs are ordered by how often they are paid -- one-time, yearly, quarterly, monthly, per unit, per project, a share of revenue --, then by their amount.", "From and To compare the amounts as entered."]} />
+                                <InfoNote label="Cost order" points={["The costs are ordered by how often they are paid (one-time, yearly, quarterly, monthly, per unit, per project, a share of revenue), then by their amount.", "From and To compare the amounts as entered."]} />
                                 </div>
                     )}
                 </div>
