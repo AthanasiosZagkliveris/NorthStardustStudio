@@ -20,3 +20,21 @@ describe("the layout workflow stops a hung job", () => {
         }
     });
 });
+
+// AI 9, 6.3 and AI 3, "The branch rule on main": the nightly figures pull request is opened by the run's own token, so GitHub starts no pull request checks
+// for it and the nightly job starts verify, layout and screens by hand (workflow_dispatch) on its branch. The two required result checks must report on
+// those runs too, or the pull request waits for ever (PRs 858 and 872, 2027-01-01 and 2027-01-02).
+describe("the required result checks report on a run started by hand", () => {
+    it.each([
+        [".github/workflows/layout.yml", "layout-result"],
+        [".github/workflows/screens.yml", "screens-result"],
+    ])("%s %s runs on workflow_dispatch", (file, name) => {
+        const text = readFileSync(file, "utf8");
+        expect(text).toMatch(/\n  workflow_dispatch:/);
+        const job = jobsOf(file).find(entry => entry.name === name);
+        expect(job, name).toBeDefined();
+        const when = job!.body.match(/\n    if: (.+)\n/);
+        expect(when, name).not.toBeNull();
+        expect(when![1]).not.toMatch(/event_name == 'pull_request'/);
+    });
+});
