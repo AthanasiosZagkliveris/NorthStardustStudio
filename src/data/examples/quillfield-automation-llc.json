@@ -3396,7 +3396,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -3427,7 +3427,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -3458,7 +3458,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -3489,7 +3489,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -4677,7 +4677,7 @@
                   "costOption": "affiliate-commission",
                   "quantity": "",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -4712,7 +4712,7 @@
                   "costOption": "",
                   "quantity": "20",
                   "hoursAvailable": "40",
-                  "leadWeeks": "2",
+                  "leadDays": "14",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -4745,7 +4745,7 @@
                   "costOption": "fee-on-sale",
                   "quantity": "",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -4785,7 +4785,7 @@
                 "hours": {
                   "founder-q7m2x4ke": "15"
                 },
-                "duration": "3",
+                "calendarDays": "21",
                 "constraints": "",
                 "perSession": "",
                 "sessionLeast": "",
@@ -4810,7 +4810,7 @@
                   "founder-q7m2x4ke": "40",
                   "partner-d8f3v6ls": "20"
                 },
-                "duration": "6",
+                "calendarDays": "42",
                 "constraints": "",
                 "perSession": "",
                 "sessionLeast": "",
@@ -4834,7 +4834,7 @@
                 "hours": {
                   "founder-q7m2x4ke": "6"
                 },
-                "duration": "",
+                "calendarDays": "",
                 "constraints": "",
                 "perSession": "",
                 "sessionLeast": "",

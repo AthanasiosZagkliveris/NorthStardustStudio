@@ -64,7 +64,7 @@ The one owner of this map: each row is one input a later page needs, where Secti
 | 2. Sales Forecast | Expected customers against the market size | Questions 12 Box 5 Q1 | Read: the market-size check under Expected Sales, a check, never a cap (2026-11-17; Questions 18, 2.6) |
 | 3. Delivery | The Offerings | Offering card | Read |
 | 3. Delivery | Delivered, per unit or every month (Questions 2, 10.1) | Questions 16 O3 | Starts from |
-| 3. Delivery | Calendar Time (weeks) | Questions 16 O15 | Starts from |
+| 3. Delivery | Calendar Time (days) | Questions 16 O15 | Starts from |
 | 3. Delivery | Constraints (what the customer provides) | Questions 16 O10 | Asked, not read: the Constraints box (DV5) retired on 2026-11-17 for What can hold up delivery? (DV12), which O10 does not start (W3's ticks, Questions 2, 10.1, are not built) |
 | 3. Capacity and resources | Every card linked to an Offering | Offering card (ids) | Read |
 | 3. Capacity and resources | Every resource category and partner group shown, whatever the Offerings (owner, 2026-12-27 11:57 UTC+2: "Do not do changes that I have not requested! bring them back.") | Offering Type; Questions 16 O1 | Read (below) |

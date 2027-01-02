@@ -13,6 +13,7 @@ import {
     paidDays,
     paidTermsFor,
     partnerExtraFieldKeys,
+    partnerGroupChange,
     BUSINESS_PARTNER_GROUPS
 } from "../../../../framework/engine/answers/AnswerUtils";
 
@@ -49,8 +50,8 @@ describe("change 1: Paid by country, with a Custom number of days", () => {
     });
 
     it("a Custom term is paid its days after delivery, at most 120; a saved term the country does not list reads as Custom with its days", () => {
-        expect(paidDays({ paid: "custom", paidCustom: "45", leadWeeks: "" })).toBe(45);
-        expect(paidDays({ paid: "custom", paidCustom: "400", leadWeeks: "" })).toBe(120);
+        expect(paidDays({ paid: "custom", paidCustom: "45", leadDays: "" })).toBe(45);
+        expect(paidDays({ paid: "custom", paidCustom: "400", leadDays: "" })).toBe(120);
         expect(paidAsCustomDays({ paid: "after-21" }, "GB")).toBe("21");
         expect(paidAsCustomDays({ paid: "after-30" }, "GB")).toBeNull();
         expect(paidAsCustomDays({ paid: "custom", paidCustom: "45" }, "NZ")).toBe("45");
@@ -82,10 +83,10 @@ describe("change 1: Paid by country, with a Custom number of days", () => {
 
 describe("change 2: a contractor asked by how they charge", () => {
 
-    it("Per project asks the Weeks and the Payment plan, no Hours and no Paid; Per hour asks the Hours and Paid, no Weeks", () => {
+    it("Per project asks the Days to deliver and the Payment plan, no Hours and no Paid; Per hour asks the Hours and Paid, no Days", () => {
         render(<Harness initial={withSupplier(supplier("Dye works", "contractors-advisers", { cost: cost("900", "per-project") }))} />);
         openTile("Partners & Suppliers", "Suppliers", "Dye works");
-        expect(screen.getByLabelText(/Dye works weeks to deliver/i)).toBeTruthy();
+        expect(screen.getByLabelText(/Dye works days to deliver/i)).toBeTruthy();
         expect(screen.queryByLabelText(/Dye works hours a month/i)).toBeNull();
         expect(screen.queryByLabelText(/Dye works paid/)).toBeNull();
         cleanup();
@@ -93,7 +94,7 @@ describe("change 2: a contractor asked by how they charge", () => {
         openTile("Partners & Suppliers", "Suppliers", "Dye works");
         expect(screen.getByLabelText(/Dye works hours a month/i)).toBeTruthy();
         expect(screen.getByLabelText(/Dye works paid/)).toBeTruthy();
-        expect(screen.queryByLabelText(/Dye works weeks to deliver/i)).toBeNull();
+        expect(screen.queryByLabelText(/Dye works days to deliver/i)).toBeNull();
     });
 
     it("an answer already typed stays shown", () => {
@@ -177,4 +178,21 @@ describe("change 9: the Group list in the Offerings' order", () => {
         expect(groupsInOfferingOrder(suppliers, ["service"]).map(entry => entry.id)).toEqual(suppliers.map(entry => entry.id));
     });
 
+
+    it("a card moved to another group drops the Paid, Imported and Days to deliver the new group does not ask (Questions 2 s3.1, behaviour 6)", () => {
+        const producer = { ...createBusinessPartner("Yarn mill", "suppliers"), group: "producers-wholesalers", paid: "custom", paidCustom: "45", imported: true, leadDays: "14" };
+        expect(partnerGroupChange(producer, "platforms-payments")).toEqual({ group: "platforms-payments", paid: "", paidCustom: "", imported: false, leadDays: "" });
+        expect(partnerGroupChange(producer, "contractors-advisers")).toEqual({ group: "contractors-advisers", imported: false });
+        expect(partnerGroupChange(producer, "producers-wholesalers")).toEqual({ group: "producers-wholesalers" });
+    });
+
+    it("delivery times are typed in days: a lead time and a Calendar Time saved in weeks read as their days, and On order pays the days ahead", () => {
+        const saved = asBusinessCapabilityValue({
+            offering: { providers: [{ id: "mill", name: "Yarn mill", category: "suppliers", group: "producers-wholesalers", leadWeeks: "2", paid: "order" }] },
+            delivery: { o1: { duration: "0.4" } }
+        });
+        expect(saved.offering.providers[0].leadDays).toBe("14");
+        expect(saved.delivery.o1.calendarDays).toBe("3");
+        expect(paidDays(saved.offering.providers[0])).toBe(-14);
+    });
 });

@@ -215,7 +215,7 @@ export function readHours(text: string | undefined): number | null {
 export function deliveryIsEmpty(delivery: DeliveryValue): boolean {
     return Object.keys(delivery.hours).length === 0 &&
         delivery.effort.trim() === "" &&
-        delivery.duration.trim() === "" &&
+        delivery.calendarDays.trim() === "" &&
         delivery.constraints.trim() === "" &&
         [delivery.perSession, delivery.sessionLeast, delivery.sessionHours, delivery.batchSetup, delivery.batchUnits, delivery.supplierId].every(text => text.trim() === "") &&
         Object.keys(delivery.needs).length === 0 &&

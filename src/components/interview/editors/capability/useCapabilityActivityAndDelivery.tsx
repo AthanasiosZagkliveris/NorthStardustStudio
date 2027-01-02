@@ -41,8 +41,9 @@ import { offeringStartsById } from "../../../../framework/engine/answers/Effecti
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
-import { HOLD_UPS, needQuantity, sessionFactsLine, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
+import { HOLD_UPS, calendarDaysOf, calendarWeeksOf, needQuantity, sessionFactsLine, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
 import { PLANNING_CEILING, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
+import { leadDaysOf, leadWeeksOf } from "../../../../framework/engine/capability/types.ts";
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
@@ -1108,7 +1109,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         return {
             ...createDelivery(),
             ...(starts.deliveryMode ? { mode: starts.deliveryMode } : {}),
-            ...(starts.duration ? { duration: starts.duration } : {}),
+            ...(starts.calendarDays ? { calendarDays: starts.calendarDays } : {}),
             ...holdUpStarts(offeringId),
             ...perSessionStart(offeringId)
         };
@@ -1130,7 +1131,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         return places.length === 1 && offeringStartsById(businessFoundationSegments(foundation), offeringId).sessions ? { perSession: String(Number.parseFloat(places[0].quantity)) } : {};
     }
     function holdUpStarts(offeringId: string): Partial<DeliveryValue> {
-        const suppliers = capability.offering.providers.filter(card => card.offeringIds.includes(offeringId) && card.leadWeeks.trim() !== "");
+        const suppliers = capability.offering.providers.filter(card => card.offeringIds.includes(offeringId) && card.leadDays.trim() !== "");
         return suppliers.length === 0 ? {} : {
             holdUps: ["materials"],
             ...(suppliers.length === 1 ? { supplierId: suppliers[0].id } : {})
@@ -1155,7 +1156,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             }
             const mode = deliveryModeOf(offeringId, segments);
             if (mode && next.mode !== mode && !(mode === "unit" && next.mode === "")) {
-                next = { ...next, mode, ...(mode === "monthly" ? { duration: "" } : {}) };
+                next = { ...next, mode, ...(mode === "monthly" ? { calendarDays: "" } : {}) };
             }
             if (next !== entry) {
                 delivery[offeringId] = next;
@@ -1249,8 +1250,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         // (A sole card is the answer, as a one-option picker's record is.)
         const soleOr = <T extends { id: string; offeringIds: string[] }>(cards: T[], id: string) => cards.find(card => card.id === id) ?? (() => { const linked = cards.filter(card => card.offeringIds.includes(offeringId)); return linked.length === 1 ? linked[0] : undefined; })();
         const supplier = delivery && delivery.holdUps.includes("materials") ? soleOr(capability.offering.providers, delivery.supplierId) : undefined;
-        const lead = readHours(supplier?.leadWeeks) ?? 0;
-        const weeks = (readHours(delivery?.duration) ?? 0) + lead;
+        // (Typed in days, counted here in weeks as the pace and the months are: owner, 2027-01-02 19:50 UTC+2.)
+        const leadDays = leadDaysOf(supplier);
+        const days = calendarDaysOf(delivery) + leadDays;
+        const weeks = days / 7;
         // (The people a session: the places sold over the sessions the Taskbook dates, else the average; Questions 19 s4.33.)
         const dated = datedSessions(capability, offeringId);
         const perSession = peopleASession(capability, offeringId, expected?.volume ?? 0);
@@ -1319,7 +1322,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                 {!recurring && weeks > 0 && (
                     <>
-                        <p><span className="delivery-pace-label">{"While one runs, for " + formatHours(weeks) + (weeks === 1 ? " week:" : " weeks:")}</span></p>
+                        <p><span className="delivery-pace-label">{"While one runs, for " + formatHours(days) + (days === 1 ? " day:" : " days:")}</span></p>
                         <ul className="financial-list">{perPerson.map(row => <li key={row.id}>{row.label + " " + hoursText(row.hours / weeks) + " a week"}</li>)}</ul>
                     </>
                 )}
@@ -1423,9 +1426,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
 
                 {/* (DV13: the supplier's lead time, added to the calendar time.) */}
-                {supplier && lead > 0 && (
+                {supplier && leadDays > 0 && (
                     <p className="delivery-muted">
-                        {(supplier.name.trim() || "The supplier's order") + " takes " + formatHours(lead) + (lead === 1 ? " week" : " weeks") + " to arrive: order " + formatHours(lead) + (lead === 1 ? " week" : " weeks") + " ahead of the busy months."}
+                        {(supplier.name.trim() || "The supplier's order") + " takes " + formatHours(leadDays) + (leadDays === 1 ? " day" : " days") + " to arrive: order " + formatHours(leadDays) + (leadDays === 1 ? " day" : " days") + " ahead of the busy months."}
                     </p>
                 )}
 
@@ -1534,7 +1537,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         disabled={disabled}
                         value={recurring ? "Every month" : "Per unit"}
                         onChange={(next) => changeDelivery(offering.id, next === "Every month"
-                            ? { mode: "monthly", duration: "" }
+                            ? { mode: "monthly", calendarDays: "" }
                             : { mode: "unit" })}
                     />
                 </> }]} />
@@ -1597,16 +1600,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 )}
 </Fragment>,
                             !recurring && (
-                    <CardBody parts={[{ field: "Calendar Time (weeks)", info: DELIVERY_HELP.duration, side: true, by: "business", control: <>
+                    <CardBody parts={[{ field: "Calendar Time (days)", info: DELIVERY_HELP.duration, side: true, by: "business", control: <>
                         <NumberCell
-                            limits={NUMBER_LIMITS.weeks}
+                            limits={NUMBER_LIMITS.days}
                             className="delivery-number"
-                            aria-label={offering.label + " calendar time, weeks"}
-                            placeholder="e.g. 2"
+                            aria-label={offering.label + " calendar time, days"}
+                            placeholder="e.g. 14"
                             disabled={disabled}
-                            value={delivery.duration}
+                            value={delivery.calendarDays}
                             onChange={(event) => changeDelivery(offering.id, {
-                                duration: limitedNumberText(event.target.value, delivery.duration, NUMBER_LIMITS.weeks)
+                                calendarDays: limitedNumberText(event.target.value, delivery.calendarDays, NUMBER_LIMITS.days)
                             })}
                         />
                     </> }]} />
@@ -1617,7 +1620,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     const band = LEAD_TIME_WEEKS[answers.o15?.[0] ?? ""];
                     const supplier = delivery.holdUps.includes("materials") ? capability.offering.providers.find(card => card.id === delivery.supplierId) : undefined;
                     const sending = Math.max(0, ...(answers.o20 ?? []).map(way => SENDING_WEEKS[way] ?? 0));
-                    const takes = (readHours(delivery.duration) ?? 0) + (readHours(supplier?.leadWeeks) ?? 0) + sending;
+                    const takes = calendarWeeksOf(delivery) + leadWeeksOf(supplier) + sending;
                     // (Said once the card is the founder's own -- saved -- never on its starts alone: B1, owner, 2026-11-17 08:38.)
                     if (!band || takes <= band.weeks || takes <= 0 || !capability.delivery[offering.id]) {
                         return null;

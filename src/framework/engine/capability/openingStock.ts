@@ -10,6 +10,7 @@ import { breakTaken } from "./taskbookBreaks.ts";
 import { planPerson, withUnitLane } from "./taskbookPlan.ts";
 import { madeBeforeOpening, productionAllowed, productionRate, unitCount, unitHasHours, holdsTheWholePeriod } from "./production.ts";
 import type { BusinessActivityValue, BusinessCapabilityValue, BusinessResourceSlotValue } from "./types.ts";
+import { calendarWeeksOf } from "../DemandCapacity.ts";
 
 /** Where the Taskbook plans: the public holidays of the Organisation's place and the break rule its staff work under. */
 export interface OpeningPlace {
@@ -234,7 +235,7 @@ export function madeEachMonth(
  * Production card uses are never stock of their own: their cost goes into the units made. Offerings with none are left out.
  */
 export function openingStockReady(
-    capability: StockCapability & { delivery: Readonly<Record<string, { duration?: string; needs?: Record<string, string> } | undefined>> },
+    capability: StockCapability & { delivery: Readonly<Record<string, { calendarDays?: string; needs?: Record<string, string> } | undefined>> },
     physical: ReadonlySet<string>,
     openingDate: string,
     place?: OpeningPlace
@@ -246,7 +247,7 @@ export function openingStockReady(
     const stock: Record<string, { made: boolean; ready: ReadyUnits[] }> = {};
     physical.forEach(offeringId => {
         const delivery = capability.delivery[offeringId];
-        const calendarWeeks = positive(delivery?.duration ?? "") ?? 0;
+        const calendarWeeks = calendarWeeksOf(delivery);
         const cards = capability.offering.activities.filter(activity => productionAllowed(activity) && activity.production?.unitId
             && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId);
         if (cards.length > 0) {

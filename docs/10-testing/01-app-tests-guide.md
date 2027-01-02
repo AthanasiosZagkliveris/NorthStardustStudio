@@ -2015,7 +2015,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **BusinessCapabilityEditor starts from Page 1 (phase 5f, 2026-11-09)** (3)
   - shows Delivered as O3's record, starts Calendar Time from O15, and asks what can hold up delivery (DV12) in place of Constraints
   - starts Every month for a retainer, and saves the start with the first thing written
-  - keeps the page's own Delivery over the starts
+  - keeps the page's own Delivery over the starts, a Calendar Time saved in weeks read as its days
 - **BusinessCapabilityEditor without a physical item (Questions 2, 11.7; phase 5f)** (1)
   - shows Vehicles and Materials & Inventory in the Offering's Resources whatever the Offerings, a service's too (owner, 2026-12-27)
 
@@ -2302,14 +2302,14 @@ What the business needs to deliver: activities and their hours, people, founders
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-#### TailoredPartnerCards.test.tsx (11)
+#### TailoredPartnerCards.test.tsx (13)
 
 - **change 1: Paid by country, with a Custom number of days** (3)
   - each country lists its own terms, and every list ends with Custom
   - a Custom term is paid its days after delivery, at most 120; a saved term the country does not list reads as Custom with its days
   - the card offers its country's terms; Custom opens Custom (days), and another term closes it
 - **change 2: a contractor asked by how they charge** (2)
-  - Per project asks the Weeks and the Payment plan, no Hours and no Paid; Per hour asks the Hours and Paid, no Weeks
+  - Per project asks the Days to deliver and the Payment plan, no Hours and no Paid; Per hour asks the Hours and Paid, no Days
   - an answer already typed stays shown
 - **change 3: a landlord by what it rents, its property tax by the country's name** (3)
   - the property tax is named as each country names it
@@ -2318,8 +2318,10 @@ What the business needs to deliver: activities and their hours, people, founders
 - **change 4: a producer in three ticks** (2)
   - Free over follows a Delivery charge typed; Imported reveals the duties and the clearance, and unticking it clears them
   - a duty saved before shows Imported ticked
-- **change 9: the Group list in the Offerings' order** (1)
+- **change 9: the Group list in the Offerings' order** (3)
   - the groups a form calls for come first; nothing is hidden
+  - a card moved to another group drops the Paid, Imported and Days to deliver the new group does not ask (Questions 2 s3.1, behaviour 6)
+  - delivery times are typed in days: a lead time and a Calendar Time saved in weeks read as their days, and On order pays the days ahead
 
 #### timeOff.test.tsx (3)
 

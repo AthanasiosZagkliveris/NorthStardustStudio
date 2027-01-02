@@ -168,12 +168,12 @@ describe("the later pages' starts follow the Offering's O25, O28, O30 and O15 (t
 
     it("starts Calendar Time from O15's band for an Offering delivered per unit only", () => {
         const project = { o34: ["work"], o25: ["project"], o28: ["once"] };
-        expect(offeringWith({ ...project, o15: ["week"] }).duration).toBe("1");
-        expect(offeringWith({ ...project, o15: ["weeks"] }).duration).toBe("4");
-        expect(offeringWith({ ...project, o15: ["months"] }).duration).toBe("13");
-        expect(offeringWith({ ...project, o15: ["now"] }).duration).toBeUndefined();
-        expect(offeringWith({ ...project, o15: ["longer"] }).duration).toBeUndefined();
-        expect(offeringWith({ o34: ["task"], o25: ["retainer"], o15: ["weeks"] }).duration).toBeUndefined();
+        expect(offeringWith({ ...project, o15: ["week"] }).calendarDays).toBe("7");
+        expect(offeringWith({ ...project, o15: ["weeks"] }).calendarDays).toBe("28");
+        expect(offeringWith({ ...project, o15: ["months"] }).calendarDays).toBe("91");
+        expect(offeringWith({ ...project, o15: ["now"] }).calendarDays).toBeUndefined();
+        expect(offeringWith({ ...project, o15: ["longer"] }).calendarDays).toBeUndefined();
+        expect(offeringWith({ o34: ["task"], o25: ["retainer"], o15: ["weeks"] }).calendarDays).toBeUndefined();
     });
 
     it("finds an Offering by its id in any Segment, and gives nothing for an id not on Page 1", () => {
@@ -254,8 +254,8 @@ describe("B1: Calendar Time starts from O15 less the sending", () => {
             { id: "kit", category: "Physical product", questions: { ...made, o15: ["weeks"] } },
             { id: "cushion", category: "Physical product", questions: { ...made, o15: ["week"] } }
         ]);
-        expect(offeringStartsById([segment], "kit", people).duration).toBe("3");
-        expect(offeringStartsById([segment], "cushion", people).duration).toBe("1");
+        expect(offeringStartsById([segment], "kit", people).calendarDays).toBe("21");
+        expect(offeringStartsById([segment], "cushion", people).calendarDays).toBe("7");
     });
 });
 
