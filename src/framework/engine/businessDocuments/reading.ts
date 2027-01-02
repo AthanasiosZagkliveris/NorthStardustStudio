@@ -286,7 +286,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate,
         financial.planStart,
         eventRuns(capability),
-        salesPlaceOf(legalEntity.organisation.country, engagement)
+        salesPlaceOf(legalEntity.organisation, engagement, capability)
     ), planStart: financial.planStart, length: planLength(financial), opening: openingStock, gifts: giftsOf(engagement.demand) });
     // Where the owners take drawings rather than a salary, as the
     // forecast counts them (see FinancialForecast.ts).

@@ -197,7 +197,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart, eventRuns(capability), salesPlaceOf(asLegalEntityValue(legalEntity).organisation.country, engagementValue));
+    const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart, eventRuns(capability), salesPlaceOf(asLegalEntityValue(legalEntity).organisation, engagementValue, capability));
     const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation));
     /** Each Physical product's stock line at the expected sales (S1): what Capacity & Delivery's Stock band shows. */
     const stock = stockLines({ capability, revenuePage: rampRevenue, planStart: rampPlan.planStart, length: planLength(rampPlan), opening: openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation), gifts: giftsOf(engagementValue.demand) });

@@ -189,8 +189,8 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
 
 /**
  * TYPICAL RANGES IN A RATE'S "i" (Questions 2, rule 6; owner, 2026-11-17 00:10): only where a checked source supports them, each with its reference last, and the
- * placeholder the typical figure. Online shop visitors (a Visitors source through a Website channel) and the tenders won. None for landing page enquiries,
- * the funnel's buy rate, cancellations, shop footfall, marketplaces, trials or buying again. One rate is filled in (`fill`): the online shop's, 2%, which the
+ * placeholder the typical figure. Online shop visitors (a Visitors source through a Website channel), the whole funnel (its Buy (%) "i") and the tenders won. None for landing page enquiries,
+ * cancellations, shop footfall, marketplaces, trials or buying again. One rate is filled in (`fill`): the online shop's, 2%, which the
  * founder changes when they know their own (owner, 2026-12-28 14:36 UTC+2, "Yes", for this field only). Every other figure stays empty.
  */
 export const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string; fill?: string }[] = [
@@ -205,6 +205,13 @@ export const TYPICAL: readonly { type: string; key: string; channel?: (channel: 
         source: "Based on: a survey of 369 online shops {onlineRetailerSurvey2022}, {mobileConversionGap}, {shopperIntentPrediction}, {inStoreMarketingConversion}.",
         placeholder: "e.g. 2",
         fill: "2"
+    },
+    {
+        // (THE FUNNEL'S START (the proposal "Busy & quiet periods in the forecast", B8): a textbook's rule of thumb for a new business's outreach, named in the
+        // "i" only; the placeholder and the figure stay the founder's.)
+        type: "funnel", key: "buy",
+        text: "Across the whole funnel, about 1 or 2 customers come from 20 prospects.",
+        source: "Based on: {prospectsToCustomers}."
     },
     {
         type: "contracts", key: "win",
@@ -278,15 +285,46 @@ const MARKET_SIZE: Readonly<Record<string, number>> = { micro: 1000, boutique: 5
  * new clients a month, times 12) as a share of the Segment's market (`tam`, at its band's upper end, so a large share is a real warning). A check, never a
  * cap: nothing is changed by it. Null where either is unknown.
  */
-export function marketShareLine(result: Pick<DemandResult, "expected" | "joining" | "recurring">, tam: string | undefined): string | null {
+export function marketShareOf(result: Pick<DemandResult, "expected" | "joining" | "recurring">, tam: string | undefined): number | null {
     const market = MARKET_SIZE[tam ?? ""];
     const monthly = result.recurring ? result.joining : result.expected;
-    if (!market || monthly === null || monthly <= 0) {
+    return !market || monthly === null || monthly <= 0 ? null : monthly * 12 / market * 100;
+}
+
+/**
+ * AN EQUAL SHARE (the proposal "Busy & quiet periods in the forecast", B9; Mundy and Bullen, 2008): the market split equally between the business and its
+ * direct competitors, 100% divided by their number plus one. A new business usually starts below it, as the others have their customers already.
+ */
+export function equalShare(direct: number): number {
+    return 100 / (Math.max(0, direct) + 1);
+}
+
+/** The direct competitors of a Segment: a competitor card with no type chosen counts as direct, as its questions are asked. */
+export function directCompetitors(competitors: readonly { type?: string }[] | undefined): number {
+    return (competitors ?? []).filter(competitor => (competitor.type ?? "") === "" || competitor.type === "direct").length;
+}
+
+const percentWords = (share: number) => share < 1 ? "under 1%" : Math.round(share) + "%";
+
+export function marketShareLine(result: Pick<DemandResult, "expected" | "joining" | "recurring">, tam: string | undefined,
+    rivals?: { direct: number; crowded?: number }): string | null {
+    const share = marketShareOf(result, tam);
+    if (share === null) {
         return null;
     }
-    const share = monthly * 12 / market * 100;
-    const words = share < 1 ? "under 1%" : Math.round(share) + "%";
-    return "Your expected customers are " + words + " of the market you described.";
+    const crowded = (rivals?.crowded ?? 0) >= 4;
+    const line: string[] = [];
+    if (rivals && share > equalShare(rivals.direct)) {
+        const businesses = rivals.direct + 1;
+        line.push("Your expected customers are " + percentWords(share) + " of the market you described, above an equal share among " + businesses + " businesses ("
+            + percentWords(equalShare(rivals.direct)) + ").", (crowded ? "In a crowded market a" : "A") + " new business usually wins a smaller share.");
+    } else {
+        line.push("Your expected customers are " + percentWords(share) + " of the market you described.");
+        if (crowded) {
+            line.push("In a crowded market a new business usually starts with less than an equal share.");
+        }
+    }
+    return line.join(" ");
 }
 
 /** One source of an Offering's customers, and how its sales are estimated. */
@@ -345,6 +383,7 @@ export const GROWTH_FIGURE = "growth";
 /** The "i" of Growth / Year (%): what it does, and that no study gives one shop's rate (Questions 18 s3, G1). */
 export const GROWTH_HELP: readonly string[] = [
     "How much this place's sales grow in a year, as more people find you: a steady social media presence, reviews, the shop known in its street. The sales grow by it month by month from the first sales.",
+    "A place people see keeps adding customers while the business is still little known: a shop window works as an advert where the brand is new.",
     "No study gives one shop's rate, so it is your own estimate. Leave it empty for sales that stay level."
 ];
 

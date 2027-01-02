@@ -7,6 +7,7 @@ import { Fragment, ReactNode } from "react";
 import AddButton from "../../../controls/AddButton.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_ENGAGEMENT_SECTIONS, BUSINESS_JOURNEY_STAGES, BusinessChannelValue, BusinessCustomerSegmentValue, businessChannelNamePlaceholder, channelCategoryHelp, channelOptionHelp, createBusinessChannel } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessStep, BusinessTicks, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { platformSalePoints } from "../../../../framework/engine/legal/YearPeriods.ts";
 import InfoNote, { InfoText, type InfoPoint } from "../../fields/InfoNote.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { railId } from "../../rails/railItems.ts";
@@ -890,10 +891,11 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                     />
 
                                                     {/* What its category's channels are, the chosen one first. */}
+                                                    {/* (And a platform's own sale weeks, with the country's rule on showing a reduction: B6.) */}
                                                     {channelOptionHelp(channel.category, channel.name).length > 0 && (
                                                         <InfoNote
                                                             label="Subchannel"
-                                                            points={channelOptionHelp(channel.category, channel.name)}
+                                                            points={[...channelOptionHelp(channel.category, channel.name), ...platformSalePoints(channel.name, identity?.country ?? "")]}
                                                             fullList
                                                             size="wide"
                                                         />

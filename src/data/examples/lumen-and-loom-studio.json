@@ -1499,6 +1499,13 @@
                       ],
                       "o30": [
                         "before"
+                      ],
+                      "o41": [
+                        "blackfriday",
+                        "christmas"
+                      ],
+                      "o42": [
+                        "year"
                       ]
                     }
                   },
@@ -1556,6 +1563,9 @@
                       ],
                       "o30": [
                         "before"
+                      ],
+                      "o41": [
+                        "christmas"
                       ]
                     }
                   }
@@ -2254,7 +2264,8 @@
                     "channelIds": [
                       "segment-8lu427u5-channel",
                       "channel-lnetsy01",
-                      "channel-lnemail01"
+                      "channel-lnemail01",
+                      "channel-lnstudio1"
                     ]
                   }
                 ],

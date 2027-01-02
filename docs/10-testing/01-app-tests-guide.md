@@ -549,6 +549,14 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - names each country's own week and sick pay in the "i", each figure laid out by date with one value a row (Interface 9 s8.9)
   - names a state's or province's own paid sick leave, laid out by date with one value a row (the law by place proposal, Interface 9 s8.9)
 
+#### YearPeriods.test.ts (4)
+
+- **the year's periods register** (4)
+  - works each period's 2027 and 2028 dates out from its rule
+  - names a festival for each religion the census counts as its own group, with its share, and none where the census asks no question
+  - leaves out a year its source has not set, and lists every period once its review day comes
+  - cites an accepted source for every period in every country (Research 1 s2.1)
+
 ## Identity & Brand: every test
 
 The Identity and Brand Systems: the Legal Entity and its founders, the Opening Date, positioning, purpose, Mission and Ambassador, the brand style, palette and inventory.
@@ -1103,7 +1111,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - keeps a tick when the item's words are edited, and matches the Profile by id
   - keeps each line's id through an edit, a new line, a split and a removal
 
-#### JourneySuggestions.test.ts (39)
+#### JourneySuggestions.test.ts (40)
 
 - **the channels the Foundation suggests, stage by stage** (6)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -1121,9 +1129,10 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - an Offering's types: the answers' less those removed, then those added; never none
 - **every Offering's relationships, the one list the page and the documents read (owner, 2026-11-13)** (1)
   - each Offering of the Segment, in its order, with the types the page shows and their saved details; an Offering with nothing saved has its types too
-- **the subchannels the answers make (owner, 2026-11-13 13:56)** (3)
+- **the subchannels the answers make (owner, 2026-11-13 13:56)** (4)
   - a platform the Profiles name is made, at its stage, serving every Offering; a generic suggestion only where the category has no channel at that stage
   - a platform, community or event written in under Other is made too, by its name (owner, 2026-11-15 16:08)
+  - a channel the Profiles tick in a group no competitor's K5 holds comes first; with no K5 answered the order stays (B10)
   - a removed one stays removed; added again it is back; an untouched one goes with its answer
 - **the Goals a stage starts with (owner, 2026-11-14 11:15)** (1)
   - Get before the sale, Keep at Delivery, Keep and Grow at Support where its customers buy out of habit
@@ -2597,7 +2606,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
   - gives a shop's visitors none
-  - gives the tenders won theirs, and a Bristol consultancy's funnel only its own help: no study supports a vendor's win rate or landing page rate
+  - gives the tenders won theirs, and a Bristol consultancy's funnel the textbook's whole-funnel line, its placeholder kept: no study supports a landing page rate
 - **the market-size check** (1)
   - says the customers a year as a share of the market's band, never changing a figure
 - **the Identity answers in the source suggestions** (1)
@@ -2984,6 +2993,19 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
 
+#### demandPattern.test.ts (8)
+
+- **the demand pattern (B3)** (6)
+  - a Cardiff potter's mugs, bought for sales, seasons or planned gifts: a gift peak on the GB home goods figures, November the busiest
+  - bicycle repairs in Cork, bought urgently: a level need
+  - children's swimming lessons in Calgary: term-led, level as Canada publishes no monthly figures for classes
+  - a Perth coffee subscription: level, with the sale weeks named
+  - tax returns in Austin: deadline-led on the US accountants' quarters, January to March the busiest
+  - a business buyer is budget-led and level; a product to people with no season follows its kind's shop figures
+- **the months line (B4)** (2)
+  - names the busiest and quietest months, the periods with their census share, the last day to order and the source
+  - a level Offering says why it is level
+
 #### FinancialModel.test.ts (41)
 
 - **numbers written back as text** (1)
@@ -3196,11 +3218,12 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - each charge lists only the units its price can be per, Other last
   - an earlier Subscription or Licence reads as Client, on a stream and on a competitor's range
 
-#### salesThroughYear.test.ts (6)
+#### salesThroughYear.test.ts (7)
 
-- **the year's shopping months (M1)** (2)
-  - GB and US read their official series, the twelve factors average one; the four other countries stay level
+- **the monthly patterns from the official figures (B2)** (3)
+  - every series averages one; GB home goods peak in November; a country or kind with none stays level
   - a level year keeps its total, and an event's own sales come once on top
+  - closed days stop the walk-in sales of their month only (B5): half the sales in person, a quarter of August closed, August sells 12.5% less
 - **growth a year by place (G1)** (1)
   - each place grows by its own rate: 12 a month at 15% and 4 at 10% reach 13.8 and 4.4 after a year
 - **posting only on what is sent (S1)** (2)
@@ -3208,6 +3231,13 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - a resource ticked on the posting card falls on the units sent, one on a studio or fair card on those handed over, one on both on every unit
 - **whole units, rounded up (U1)** (1)
   - shown rounded up, the money on the exact figure
+
+#### salesWays.test.ts (3)
+
+- **the ways that fit** (3)
+  - Lumen's throws: the studio seen, Etsy and the customer referrals lead; a throw is never a free sample
+  - Lumen's workshops: the studio, the customer referrals, then the ways that work from the first day
+  - Quillfield's audit: a business buyer, so no presence or promotions; the demo and the referral partners lead
 
 #### sessionMinimum.test.ts (4)
 

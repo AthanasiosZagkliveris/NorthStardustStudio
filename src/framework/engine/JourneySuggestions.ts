@@ -8,6 +8,7 @@ import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
 import { offeringFormOf, ownShopSells } from "./choices/OfferingQuestions.ts";
+import { BUSINESS_CHANNEL_CATEGORIES } from "./businessFoundation/channelCategories.ts";
 
 /*
     CUSTOMER ENGAGEMENT FOLLOWS THE FOUNDATION (Questions 17, section 3; Questions 2, section 7.4): what Page 1 already says about a Segment proposes its channels, stage by
@@ -529,7 +530,25 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         }
     }
 
-    return out;
+    return competitorGapsFirst(out, segment);
+}
+
+/** The discovery channels the Profiles tick (C2 to C4), by the source journeySuggestions gives them. */
+const PROFILE_PICKED = ["your Profiles' social media", "your Profiles' communities", "your Profiles' events"];
+
+/**
+ * CHANNELS NO COMPETITOR USES COME FIRST (the proposal "Busy & quiet periods in the forecast", B10): a channel the Profiles tick (C2 to C4) in a group that no
+ * competitor's "How do they reach customers?" (K5) holds leads the suggestions, as the customers are there and the competitors are not. An order only: every
+ * suggestion stays, and nothing changes until a competitor has K5 answered.
+ */
+function competitorGapsFirst(out: ChannelSuggestion[], segment: BusinessCustomerSegmentValue): ChannelSuggestion[] {
+    const held = new Set((segment.competitors ?? []).flatMap(competitor => competitor.questions?.k5 ?? []));
+    if (held.size === 0) {
+        return out;
+    }
+    const gap = (suggestion: ChannelSuggestion) => PROFILE_PICKED.includes(suggestion.source)
+        && !held.has(BUSINESS_CHANNEL_CATEGORIES.find(category => category.label === suggestion.category)?.id ?? "");
+    return [...out.filter(gap), ...out.filter(suggestion => !gap(suggestion))];
 }
 
 /** A suggestion is met once the Segment has the channel: the same category and subchannel, or, for a category alone, any channel of it. */
@@ -828,8 +847,9 @@ interface DemandSuggestion {
 }
 
 /** A made source the founder has not touched: no figure, no input, no basis. Only such a one goes when its rule no longer applies (Questions 17, 7.5). */
+// (Comes Back alone counts as untouched: O42 starts it, B7.)
 const untouched = (source: DemandValue["sources"][number]) =>
-    source.fromAnswers === true && source.estimate.trim() === "" && source.basis.trim() === "" && Object.values(source.inputs).every(value => value.trim() === "");
+    source.fromAnswers === true && source.estimate.trim() === "" && source.basis.trim() === "" && Object.entries(source.inputs).every(([key, value]) => key === "often" || value.trim() === "");
 
 /**
  * THE CUSTOMER SOURCES THE ANSWERS MAKE (owner, 2026-11-16 19:18: "the same as channels"): each Demand row the Foundation proposes for an Offering
@@ -862,7 +882,10 @@ export function withAnswerSources(demand: DemandValue | undefined, segment: Busi
             sources[at] = { ...source, channelId: "", group: source.group ?? row.group, channelIds: [...new Set([...own, ...(source.channelIds ?? []), ...(row.channelIds ?? [])])] };
         } else {
             changed = true;
-            sources = [...sources, { ...createDemandSource(row.type, row.channelId), ...(row.name ? { name: row.name } : {}), ...(row.group ? { group: row.group, channelIds: row.channelIds ?? [] } : {}), fromAnswers: true }];
+            // (A Repeat customers source starts Comes Back from how often people buy its kind of thing, O42.)
+            const made = createDemandSource(row.type, row.channelId);
+            const often = row.type === "repeat" ? COMES_BACK_OF_OFTEN[offeringOften(segment, offeringId, identity)] : undefined;
+            sources = [...sources, { ...made, ...(often ? { inputs: { ...made.inputs, often } } : {}), ...(row.name ? { name: row.name } : {}), ...(row.group ? { group: row.group, channelIds: row.channelIds ?? [] } : {}), fromAnswers: true }];
         }
     }
     return changed ? { ...base, sources } : demand;
@@ -910,10 +933,23 @@ function referralsOwn(segment: BusinessCustomerSegmentValue, offeringId: string,
     return !sources.some(source => source.type === "crosssell") && offeringRoute(segment, offeringId, identity) !== "visit" && servingChannels(channels, offeringId).some(channel => demandSourceOf(channel.category, channel.name) === "referrals");
 }
 
-/** Repeat customers, where the answers say they come back: bought out of habit (the Segment's `path`; O17's repairs and refills no longer count, 2026-12-17). */
-function repeatMade(segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): boolean {
-    return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
+/**
+ * Repeat customers, where the answers say they come back: bought out of habit (the Segment's `path`; O17's repairs and refills no longer count, 2026-12-17), or an
+ * Offering whose kind of thing people buy again (O42, B7). Once only makes none.
+ */
+function repeatMade(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): boolean {
+    const often = offeringOften(segment, offeringId, identity);
+    return often !== "once" && ((effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit") || often !== "");
 }
+
+/** How often people buy the Offering's kind of thing (O42), by its id; "" where not answered. */
+function offeringOften(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): string {
+    const offering = segment.offerings.find(entry => entry.id === offeringId);
+    return offering ? effectiveOfferingAnswers(offering, segment, identity).o42?.[0] ?? "" : "";
+}
+
+/** Comes Back (Repeat customers' `often`) started from O42: Every week is Weekly, Twice a year Semiannually. */
+const COMES_BACK_OF_OFTEN: Readonly<Record<string, string>> = { week: "weekly", month: "monthly", quarter: "quarterly", twice: "semiannually", year: "annually" };
 
 /**
  * Recommended by customers, where the answers say customers pass it on (Questions 18, section 3, P2; owner, 2026-12-19 15:35 UTC+2): they tell friends and family
@@ -930,7 +966,7 @@ function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, ch
     const referrals = referralsOwn(segment, offeringId, channels, sources, identity);
     // (Recommended by customers never beside a Referrals source: the people introduced are counted there.)
     const recommended = recommendedMade(segment, identity) && !referrals && !sources.some(source => source.type === "referrals");
-    return [first, ...(referrals ? ["referrals"] : []), ...(recommended ? ["recommended"] : []), ...(repeatMade(segment, identity) ? ["repeat"] : [])];
+    return [first, ...(referrals ? ["referrals"] : []), ...(recommended ? ["recommended"] : []), ...(repeatMade(segment, offeringId, identity) ? ["repeat"] : [])];
 }
 
 /** A Discover channel's category → the Customer Source its customers come by (Questions 2, 7.5). */
@@ -1004,14 +1040,14 @@ export function demandSuggestions(segment: BusinessCustomerSegmentValue, offerin
     // THEIR CHANNELS (owner's screenshot 2026-12-16 16:32 UTC, a Repeat customers card asking for a Channel): the Support & Follow Up channels that serve the
     // Offering -- how the founder keeps in touch and helps after the sale --, read, never picked; a Referral channel there brings new customers, not these.
     const repeats = demand.sources.filter(source => source.type === "repeat");
-    if (repeatMade(segment, identity) && !demand.recurring && repeats.length <= 1) {
+    if (repeatMade(segment, offeringId, identity) && !demand.recurring && repeats.length <= 1) {
         const habit = (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
         const listed = repeats[0] ? [repeats[0].channelId, ...((repeats[0] as { channelIds?: readonly string[] }).channelIds ?? [])] : [];
         const back = channels.filter(channel => channel.stages.includes("support") && demandSourceOf(channel.category, channel.name) !== "referrals"
             && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId))).map(channel => channel.id);
         const fresh = back.filter(id => !listed.includes(id));
         if (!repeats[0] || fresh.length > 0 || !repeats[0].group) {
-            out.push({ type: "repeat", channelId: "", label: "Repeat customers", source: habit ? "they buy out of habit" : "what comes after the sale", group: "Repeat customers", channelIds: fresh });
+            out.push({ type: "repeat", channelId: "", label: "Repeat customers", source: habit ? "they buy out of habit" : "how often they buy this kind of thing", group: "Repeat customers", channelIds: fresh });
         }
     }
     return out;

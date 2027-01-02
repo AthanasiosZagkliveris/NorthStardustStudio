@@ -47,7 +47,8 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
         expect(throws.opening).toBe(17);
         const year = stockYear(throws);
         expect(wholeUnits(year.made)).toBe(267);
-        expect(wholeUnits(year.sold)).toBe(153);
+        // (B5 and B7: two throws fewer sold, as the studio is closed in the weeks both founders are on leave, and some repeat buyers now come to the studio.)
+        expect(wholeUnits(year.sold)).toBe(151);
         expect(year.firstShort).toBeNull();
         expect(stockWarning(year, f.financial!.planStart)).toBe("More are made than the expected sales take: make fewer, sell more or give some away.");
     });

@@ -1065,6 +1065,8 @@ No questions: the tile shows a draft sentence and the open items, read from the 
 | 29 | O39 | `o39` | How do they book it? | BusinessTicks | – | a Service sold by the session or visit, the course or hours or days of work, given live online or in person; more than one way offered (one is kept); options from the Segment's Where do your customers buy? and its booking marketplaces that fit the end result | On your booking page, where offered | built | Questions 16, O39 |
 | 30 | O38 | `o38` | How do you take payments? | BusinessTicks | – | the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors | the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides | built | Questions 16, O38 |
 | 31 | O30 | `o30` | How do they pay? | RadioChoice | – | more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38) | a Service sold as a project: A deposit; else Before they get it | built | Questions 16, O30 |
+| 32 | O41 | `o41` | Which occasions do they buy for? | BusinessTicks | 3 | people buy, the Segment ticks Sales, seasons or planned gifts, and no subscription, retainer, Compliance purpose, Minor end user, habit or urgent need gives the occasion; up to three; a saved answer stays shown | none | built | Questions 16, O41 |
+| 33 | O42 | `o42` | How often do they buy this kind of thing? | FittingRadioChoice | – | no subscription, retainer, Compliance purpose or business Segment gives how often, and not a Service sold as sessions or a course; a saved answer stays shown | none | built | Questions 16, O42 |
 | – | O12 | – | Is a minimum age to buy it set by law? | none | – | no longer a question: a derived Review item from the activities and the country (proposed, owner 2026-11-06) | – | not built | Questions 16, O12 |
 
 - **O28. How do they buy it?**
@@ -1139,14 +1141,23 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - Options: Physical product: Before they get it. Digital product: Before they get it; In instalments. Service: Before they get it; A deposit, then the rest; In stages as the work is done; After they get it (On invoice terms only where the Segment pays by invoice).
   - "i":
     - When the money comes in.
+- **O41. Which occasions do they buy for?**
+  - Options: Christmas; Black Friday & the sales; Valentine's Day; Mother's & Father's Day; Birthdays; Weddings; A new baby.
+  - "i":
+    - The days or seasons that bring the buying. The Sales Forecast names their dates beside the busy months.
+    - Choose up to three.
+- **O42. How often do they buy this kind of thing?**
+  - Options: Every week; Every month; Every quarter; Twice a year; Once a year; Once only.
+  - "i":
+    - How often people buy this kind of thing from anyone. It starts Comes Back on the Repeat customers of its Sales Forecast.
 
 ### 7.5 Support & Communication (once per Segment, the Offerings dialog's last section)
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| 32 | Support, 1 | `help` on the Segment (`questions`) | Where can customers reach you for help? | BusinessTicks (ends in Other, written in) | 3 | always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; one tick for each social platform and each community the Profiles name (Messages on Instagram, Your community on Slack; C2, C3); live chat, contact form and help centre where they shop online; one tick for each marketplace they buy on (Messages on Etsy); video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected | where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides | built | Questions 16, Support & Communication |
-| 33 | Support, 2 | `reply` on the Segment (`questions`) | How fast do you reply? | FittingRadioChoice | – | always from Launching; held back while Planning, its saved answer kept | the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17 | built | Questions 16, Support & Communication |
-| 34 | Support, 3 | `keep` on the Segment (`questions`) | How do you keep in touch after the sale? | BusinessTicks (ends in Other, written in) | 3 | always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list | the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged | built | Questions 16, Support & Communication |
+| 34 | Support, 1 | `help` on the Segment (`questions`) | Where can customers reach you for help? | BusinessTicks (ends in Other, written in) | 3 | always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; one tick for each social platform and each community the Profiles name (Messages on Instagram, Your community on Slack; C2, C3); live chat, contact form and help centre where they shop online; one tick for each marketplace they buy on (Messages on Etsy); video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected | where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides | built | Questions 16, Support & Communication |
+| 35 | Support, 2 | `reply` on the Segment (`questions`) | How fast do you reply? | FittingRadioChoice | – | always from Launching; held back while Planning, its saved answer kept | the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17 | built | Questions 16, Support & Communication |
+| 36 | Support, 3 | `keep` on the Segment (`questions`) | How do you keep in touch after the sale? | BusinessTicks (ends in Other, written in) | 3 | always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list | the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged | built | Questions 16, Support & Communication |
 
 - **Support, 1. Where can customers reach you for help?**
   - Options: Phone, text or messaging apps; Email; Messages on social media; Your community; Live chat or contact form; Help centre / FAQ; Marketplace messages; Video call; In person; Other.
@@ -1248,6 +1259,6 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | Profile | 25 | 6 | 7 |
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
-| Offering | 34 | 1 | 17 |
+| Offering | 36 | 1 | 17 |
 | Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 31 | 6 | 2 |
-| **All** | **154** | **13** | **39** |
+| **All** | **156** | **13** | **39** |

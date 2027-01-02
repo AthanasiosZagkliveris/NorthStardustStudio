@@ -17,21 +17,30 @@ import { monthOrdinal } from "./period.ts";
 import { monthIndexOf } from "./CalculatedLines.ts";
 import { monthsToClose } from "../JourneySuggestions.ts";
 import { type EventRuns } from "./eventSales.ts";
-import { shoppingMonths } from "./shoppingMonths.ts";
-import { segmentIsBusiness } from "../SegmentContext.ts";
+import { offeringDemandPattern } from "./demandPattern.ts";
+import { closedMonths } from "../capability/closedWeeks.ts";
+import { type SegmentIdentity, segmentIdentityOf } from "../SegmentContext.ts";
 
 /** The channel category of a place where the customer is there to take what they buy (a studio, a shop, a fair): nothing is sent. */
 const IN_PERSON = "In Person";
 
-/** Where the plan sells (withDemand): the Legal Entity's country and the Segments' channels. */
+/** Where the plan sells (withDemand): the Legal Entity's country, the Organisation's answers the Offerings' patterns read, and the Segments' channels. */
 interface SalesPlace {
     country?: string;
+    identity?: SegmentIdentity;
+    /** Each month's share of open days closed (closedMonths, B5): walk-in sales are lost on them. */
+    closed?: Record<string, number>;
     channels?: readonly { id: string; category: string; stages: readonly string[]; offerings: readonly string[] }[];
 }
 
 /** The SalesPlace from the Legal Entity's country and the Business Engagement answer: one reading for the pages, the documents and the exports. */
-export function salesPlaceOf(country: string | undefined, engagement: unknown): SalesPlace {
-    return { country: country ?? "", channels: asBusinessEngagementValue(engagement).segments.flatMap(segment => segment.channels) };
+export function salesPlaceOf(organisation: Parameters<typeof segmentIdentityOf>[0] | undefined, engagement: unknown, capability?: Parameters<typeof closedMonths>[0]): SalesPlace {
+    const closed = capability ? closedMonths(capability) : {};
+    return {
+        country: organisation?.country ?? "", ...(organisation ? { identity: segmentIdentityOf(organisation) } : {}),
+        ...(Object.keys(closed).length > 0 ? { closed } : {}),
+        channels: asBusinessEngagementValue(engagement).segments.flatMap(segment => segment.channels)
+    };
 }
 
 /* ==========================================================
@@ -137,18 +146,20 @@ export function withDemand(
     if (!demand && segments.length === 0) {
         return page;
     }
-    // (THE YEAR'S SHOPPING PATTERN (Questions 18 s3, M1): a Physical product sold to a Segment of people spreads its level sales over the calendar months as the
-    // country's shoppers do; services, subscriptions and sales to businesses stay level.)
-    const pattern = shoppingMonths(place.country ?? "");
+    // (THE DEMAND PATTERN OF EACH OFFERING (Questions 18 s3, B3): its level sales spread over the calendar months as the official figures of its pattern's series
+    // do; a subscription, a level need and a pattern with no series here stay level.)
     const withMonths = (stream: FinancialSustainabilityValue["streams"][number]): FinancialSustainabilityValue["streams"][number] => {
         const segment = segments.find(entry => entry.offerings.some(offering => offering.id === stream.offeringId));
         const offering = segment?.offerings.find(entry => entry.id === stream.offeringId);
-        const toPeople = segment !== undefined && !segmentIsBusiness(segment as unknown as { description: Record<string, string> });
+        const pattern = segment && offering ? offeringDemandPattern(offering, segment, place.identity, place.country ?? "", isRecurringRevenue(stream.frequency)) : null;
         const placed = placedOf(stream.offeringId);
+        // (CLOSED DAYS (B5): the walk-in part of the sales -- in person, and not a booked Service, which moves to the next open day -- is lost on them.)
+        const walkIn = offering && offering.category !== "Service" ? 1 - (placed.sent ?? 0) : 0;
         return {
             ...stream,
-            ...(pattern && toPeople && offering?.category === "Physical product" && !isRecurringRevenue(stream.frequency) ? { months: pattern } : {}),
-            ...placed
+            ...(pattern?.months ? { months: pattern.months } : {}),
+            ...placed,
+            ...(place.closed && walkIn > 0 ? { closed: place.closed, walkIn } : {})
         };
     };
     // (WHERE THE SALES ARE MADE (offeringPlaceSales, D9): the share sent -- every place but one in person, where the customer takes it --, and each ordinary

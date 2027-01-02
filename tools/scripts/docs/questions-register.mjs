@@ -214,7 +214,9 @@ const OFFERING_CODES = {
     o40: ["O40", "a business Segment's Where do your customers buy? has From a shop or supplier; Distributors or wholesalers and Resellers; a Service, made after the order or a subscription hides Distributors; a people Segment asks no shop (your own place is From where? or Where?); a saved tick stays shown", "The Offering before's answer"],
     o38: ["O38", "the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors", "the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides"],
     o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38)", "a Service sold as a project: A deposit; else Before they get it"],
-    o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"]
+    o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"],
+    o41: ["O41", "people buy, the Segment ticks Sales, seasons or planned gifts, and no subscription, retainer, Compliance purpose, Minor end user, habit or urgent need gives the occasion; up to three; a saved answer stays shown", "none"],
+    o42: ["O42", "no subscription, retainer, Compliance purpose or business Segment gives how often, and not a Service sold as sessions or a course; a saved answer stays shown", "none"],
 };
 const OFFERING_NOT_BUILT = [
     ["O12", "Is a minimum age to buy it set by law?", "no longer a question: a derived Review item from the activities and the country (proposed, owner 2026-11-06)"]

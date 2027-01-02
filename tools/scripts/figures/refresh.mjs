@@ -16,6 +16,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { LEGAL_FIGURES, figuresDue, nextReview } from "../../../src/framework/engine/legal/LegalFigures.ts";
 import { holidayListReview, holidayListsDue } from "../../../src/framework/engine/legal/PublicHolidays.ts";
+import { yearPeriodsDue } from "../../../src/framework/engine/legal/YearPeriods.ts";
 import { CHECKED_FILE, EVIDENCE_FILE, checkedSource, evidenceAfter, keyOf, nearOfRow, readFigures } from "./read.mjs";
 import { announcedOf, changeOf, numbersHeld } from "./quote.mjs";
 import { LOG_FILE, logAfter } from "./log.mjs";
@@ -65,6 +66,7 @@ for (const reading of readings) {
 }
 const refreshed = readings.filter(reading => reading.result === "found" && due.has(reading.key));
 const holidays = holidayListsDue(day);
+const periods = yearPeriodsDue(day);
 
 const lines = [];
 if (changed.length) {
@@ -83,8 +85,8 @@ if (announced.length) {
     }
     lines.push("");
 }
-if (waiting.length || holidays.length) {
-    lines.push("**" + (waiting.length + holidays.length) + " for a person to read** (" + day + "; Research 25 s5.4): the page no longer shows the value held, or the row is due and a machine cannot read its page. Read each source again, add the new dated value (keep the old ones), set `checked` to the day of reading, and merge:", "");
+if (waiting.length || holidays.length || periods.length) {
+    lines.push("**" + (waiting.length + holidays.length + periods.length) + " for a person to read** (" + day + "; Research 25 s5.4): the page no longer shows the value held, or the row is due and a machine cannot read its page. Read each source again, add the new dated value (keep the old ones), set `checked` to the day of reading, and merge:", "");
     lines.push("| Figure | Countries | Due | Last checked | Why a person | Source |", "|---|---|---|---|---|---|");
     // (Rows read from one page on one day are one line: the US states, say.)
     const grouped = new Map();
@@ -95,6 +97,11 @@ if (waiting.length || holidays.length) {
     for (const list of holidays) {
         const key = ["Public holidays", "public-holidays", holidayListReview(list), list.checked, "a list of dates by rule", list.source.url].join("|");
         grouped.set(key, [...(grouped.get(key) ?? []), list.id]);
+    }
+    // (The year's periods, B1: each period's dates or rule, read again once a year.)
+    for (const period of periods) {
+        const key = ["The year's periods", period.id, day, "", "dates set each year", "YearPeriods.ts"].join("|");
+        grouped.set(key, [...(grouped.get(key) ?? []), ...period.countries]);
     }
     for (const [key, places] of grouped) {
         const [label, id, when, checked, why, url] = key.split("|");

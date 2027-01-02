@@ -14,6 +14,7 @@ import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../ans
 import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundation.ts";
 import { digitalFromCodes, digitalNarrowed, physicalFromCodes, physicalNarrowFromCode, roleFromCodes, serviceEndsNarrowed, serviceFromCodes, whatFromCodes } from "../legal/OfferingActivities.ts";
 import { SAFETY_KINDS, safetyLineText, type SafetyKind, type SafetyLine } from "../legal/ProductSafety.ts";
+import { yearPeriods } from "../legal/YearPeriods.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
 /*
@@ -25,7 +26,8 @@ export type OfferingAnswers = Record<string, string[]>;
 */
 export type OfferingQuestionId =
     "o4" | "o8" | "o15" | "o20" | "o21" | "o22"
-    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37" | "o38" | "o39" | "o40";
+    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37" | "o38" | "o39" | "o40"
+    | "o41" | "o42";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -92,6 +94,8 @@ export interface OfferingContext {
     industry?: string;
     /** How the Segment's customers usually decide to buy (Box 4, path): out of habit puts a subscription first. */
     path?: string;
+    /** What makes the Segment's customers go shopping (Box 4, 3): sales, seasons or planned gifts reveal Which occasions do they buy for? (O41). */
+    trigger?: readonly string[];
     /** How the Segment's customers are paid (Box 1, 7). */
     workincome?: string;
     /*
@@ -426,7 +430,9 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
         "Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.",
         "Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it. Change it freely."
     ] },
-    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in."] }
+    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in."] },
+    { id: "o41", label: "Which occasions do they buy for?", many: true, max: 3, info: ["The days or seasons that bring the buying. The Sales Forecast names their dates beside the busy months.", "Choose up to three."] },
+    { id: "o42", label: "How often do they buy this kind of thing?", many: false, info: ["How often people buy this kind of thing from anyone. It starts Comes Back on the Repeat customers of its Sales Forecast."] }
 ];
 
 /** The age a product made for children is for, by country (Questions 16, O36). */
@@ -500,6 +506,12 @@ export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, a
     if (id === "o30" && isDigital(context)) {
         info.push("After a free trial: the Sales Forecast counts paying customers from the end of the trial.");
     }
+    if (id === "o41") {
+        const shares = yearPeriods(context.country ?? "", new Date().getFullYear(), ["festival"]).filter(period => period.share).map(period => period.name + ", " + period.share!.group + " " + period.share!.percent + "%");
+        if (shares.length > 0) {
+            info.push("Festivals as your country's census counts each religion: " + shares.join(", ") + ".");
+        }
+    }
     if (id === "o15" && people && context.country === "GB" && isPhysical(context)) {
         info.push("In the UK, goods reach people without undue delay and within 30 days, unless you agree another time (Consumer Rights Act 2015, section 28).");
     }
@@ -516,7 +528,7 @@ export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQu
     // (THE ORDER PLAN, O1 TO O3 (owner's go 2026-12-24 16:38 UTC+2, "Start working on the 2. Offering card offer"): Who sends it? with the delivery, after To
     // where?; How long until they have it? before the booking and the payment; the Customer Benefit box after Content & Scope. No question reads a later one.)
     benefit: ["o8", "o4"],
-    delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o40", "o39", "o38", "o30"]
+    delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o40", "o39", "o38", "o30", "o41", "o42"]
 };
 
 /** O4 keeps the order they were ticked in, so the first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last. */
@@ -660,8 +672,46 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
         case "o38": return takesPayment(context, answers) && offeringOptions("o38", context, answers).length > 1;
         case "o30": return offeringOptions("o30", context, answers).length > 1;
         case "o15": return isPhysical(context) || isService(context);
+        case "o41": return occasionsAsked(context, answers) || (answers.o41 ?? []).length > 0;
+        case "o42": return oftenAsked(context, answers) || (answers.o42 ?? []).length > 0;
     }
 }
+
+/*
+    WHICH OCCASIONS DO THEY BUY FOR? AND HOW OFTEN? (O41 and O42; the proposal "Busy & quiet periods in the forecast", B7; owner's go 2027-01-02 17:30 UTC+2;
+    Questions 2 s3.1, the tailoring check). Asked only where no answer gives them. O41 is revealed where the Segment shops for sales, seasons or planned gifts,
+    and hidden where a certain answer gives the occasion: a need bought out of habit or urgently, a subscription, a minor's school terms, a filing deadline.
+    O42 is hidden where a renewal, a course's sessions, a yearly filing or a business buyer's budget gives how often. A saved answer stays shown until cleared.
+*/
+function certainPattern(context: OfferingContext, answers: OfferingAnswers): boolean {
+    const purpose = context.purposes?.[0] ?? "";
+    return first(answers, "o28") === "subscription" || first(answers, "o25") === "retainer" || purpose === "compliance" || isBusiness(context);
+}
+function occasionsAsked(context: OfferingContext, answers: OfferingAnswers): boolean {
+    const minor = context.children === "minor" || (context.userStages ?? []).includes("age:minor") || context.segmentAge === "minor";
+    const need = context.path === "habit" || context.path === "urgent";
+    return !!context.type && (context.trigger ?? []).includes("seasonal") && !certainPattern(context, answers) && !minor && !need;
+}
+function oftenAsked(context: OfferingContext, answers: OfferingAnswers): boolean {
+    const sessions = isService(context) && ["session", "course"].includes(first(answers, "o25"));
+    return !!context.type && !certainPattern(context, answers) && !sessions;
+}
+
+/** O41's options: people's occasions, then the festivals of each religion the country's census counts as its own group (YearPeriods.ts, the chosen rule). */
+const OCCASIONS: readonly SegmentOption[] = [
+    o("christmas", "Christmas"), o("blackfriday", "Black Friday & the sales"), o("valentines", "Valentine's Day"), o("mothers", "Mother's & Father's Day"),
+    o("birthday", "Birthdays"), o("wedding", "Weddings"), o("newbaby", "A new baby")
+];
+function occasionOptions(context: OfferingContext): SegmentOption[] {
+    const country = context.country ?? "";
+    const thanksgiving = country === "US" || country === "CA" ? [o("thanksgiving", "Thanksgiving")] : [];
+    const festivals = yearPeriods(country, new Date().getFullYear(), ["festival"]).map(period => o(period.id, period.name));
+    return [...OCCASIONS.slice(0, 2), ...thanksgiving, ...OCCASIONS.slice(2), ...festivals];
+}
+/** O42's options: Interface 3's frequencies, and Once only. */
+const BUYS_KIND: readonly SegmentOption[] = [
+    o("week", "Every week"), o("month", "Every month"), o("quarter", "Every quarter"), o("twice", "Twice a year"), o("year", "Once a year"), o("once", "Once only")
+];
 
 /**
  * AN ANSWER THE CARD WORKS OUT (owner, 2026-12-21 22:48 UTC+2: "an answer the card can work out is kept silently and not shown"): the value kept, or null where the
@@ -861,6 +911,8 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
             return isService(context) ? keep(PAY_BY_SALE[sale] ?? ["before", "deposit", "stages", "after"]) : [];
         }
         case "o15": return LEAD_TIME;
+        case "o41": return occasionOptions(context);
+        case "o42": return BUYS_KIND;
     }
 }
 
