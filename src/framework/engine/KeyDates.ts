@@ -11,8 +11,14 @@ import { paysAnyone } from "./legal/LegalStarts.ts";
 import { subdivisionOption } from "./legal/LegalEntityJurisdictions.ts";
 import { namedSafetyKinds } from "./legal/ProductSafety.ts";
 import { organisationSafety } from "./legal/OfferingSafety.ts";
+import type { LegalEntityValue } from "./answers/AnswerLegal.ts";
+import { registrationCards, registrationNamesOf } from "./legal/RegistrationCards.ts";
+import { nextReturnDue, returnKindOfRule, type ReturnFacts, type ReturnKind } from "./legal/returnDays.ts";
+import { yearEndOf } from "./legal/yearEnd.ts";
 
-type KeyDateKind = "plan-start" | "registered" | "opening" | "launching-ends" | "managing-ends" | "growing-ends" | "confirmation-statement" | "minimum-wage-changes" | "small-batch-registration" | "importer-details";
+type KeyDateKind = "plan-start" | "registered" | "opening" | "launching-ends" | "managing-ends" | "growing-ends" | "confirmation-statement" | "minimum-wage-changes" | "small-batch-registration" | "importer-details"
+    /** A return's next due day, by the card it stands on ("return:tax-consumption-number"; a UK company's tax paid "return:<GB6 card>:paid"). */
+    | `return:${string}`;
 
 interface KeyDate {
     id: KeyDateKind;
@@ -110,6 +116,47 @@ export function legalKeyDates(input: { country: string; subdivision: string; leg
     return out;
 }
 
+/** The office each country's returns go to, as the Key dates name it. */
+const TAX_OFFICE: Record<string, string> = { GB: "HMRC", IE: "Revenue", US: "the IRS", CA: "the CRA", AU: "the ATO", NZ: "Inland Revenue" };
+/** The VAT or GST return, as each country names it. */
+const VAT_RETURN: Record<string, string> = { GB: "VAT Return", IE: "VAT return", CA: "GST/HST return", AU: "BAS", NZ: "GST return" };
+
+/**
+ * THE RETURNS' NEXT DUE DAYS (the bookkeeping proposal, change 4, s5.4): the next day of each return the Organisation's cards hold, from the one function the
+ * cards' boxes read (returnDays.ts): the VAT or GST return once registered, and each yearly return card (a UK company's accounts, its Company Tax Return and
+ * the Corporation Tax paid). Only the next day of each; none where the day cannot be worked out yet.
+ */
+export function returnKeyDates(entity: LegalEntityValue, today: Date): Omit<KeyDate, "when">[] {
+    const now = todayIso(today);
+    const { country, legalForm } = entity.organisation;
+    const cards = registrationCards(entity, registrationNamesOf(entity));
+    const vat = cards.find(card => card.kind === "vat");
+    const facts: ReturnFacts = { country, legalForm, founders: entity.founders.length, registered: entity.formation.date, yearEnd: yearEndOf(entity), vat: { registered: vat?.vat?.registered ?? false, start: vat?.start ?? "" } };
+    const office = TAX_OFFICE[country] ?? "the tax office";
+    const out: Omit<KeyDate, "when">[] = [];
+    const add = (id: string, kind: ReturnKind, label: string, detail: string) => {
+        const due = nextReturnDue(kind, facts, now);
+        if (due) {
+            out.push({ id: `return:${id}`, date: due.date, label, detail });
+        }
+    };
+    if (vat?.vat?.registered) {
+        add(vat.id, "vat", (VAT_RETURN[country] ?? vat.name) + " due", "send it and pay " + office);
+    }
+    for (const card of cards) {
+        const kind = returnKindOfRule(card.rule ?? "");
+        if (kind === "accounts") {
+            add(card.id, kind, "Annual accounts due", "send them to Companies House");
+        } else if (kind) {
+            add(card.id, kind, (card.name.trim() || "Tax return") + " due", "send it to " + office);
+            if (card.rule === "GB6") {
+                add(card.id + ":paid", "company-tax-paid", "Corporation Tax due", "pay " + office);
+            }
+        }
+    }
+    return out;
+}
+
 /** The key dates of an organization, read from its saved Foundation answers. */
 export function keyDatesOfSessions(sessions: FoundationSessions, today: Date = new Date()): KeyDate[] {
     const foundation = readFoundation(sessions);
@@ -118,7 +165,7 @@ export function keyDatesOfSessions(sessions: FoundationSessions, today: Date = n
     const formation = foundation.legalEntity.formation;
     const { country, subdivision, legalForm } = foundation.legalEntity.organisation;
     const now = todayIso(today);
-    const legal = legalKeyDates({ country, subdivision, legalForm, registrationDate: formation.date, paysStaff: paysAnyone(foundation.capability), activityCodes: foundation.legalEntity.organisation.activities.map(activity => activity.code), safety: organisationSafety(foundation) }, today)
+    const legal = [...legalKeyDates({ country, subdivision, legalForm, registrationDate: formation.date, paysStaff: paysAnyone(foundation.capability), activityCodes: foundation.legalEntity.organisation.activities.map(activity => activity.code), safety: organisationSafety(foundation) }, today), ...returnKeyDates(foundation.legalEntity, today)]
         .map(entry => ({ ...entry, when: entry.date < now ? "past" as const : entry.date === now ? "today" as const : "ahead" as const }));
     return [...keyDates({
         planStart,

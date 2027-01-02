@@ -68,6 +68,11 @@ describe("the reader's quote", () => {
     it("takes the line that names a part first, and a date in the words a page uses", () => {
         expect(quoteOf("gold 1 gram\npalladium 1 gram", { palladium: 1 }, "", "grams")).toBe("palladium 1 gram");
         expect(quoteOf("may not be used after 31 December 2027.", "2027-12-31")).toBe("may not be used after 31 December 2027.");
+        // (A deadline's day of the month and its month, written as ordinals; a day of the year: the bookkeeping proposal, change 4.)
+        expect(quoteOf("Intro\nA corporation must file by the 15th day of the 4th month after the end of its tax year.", { months: 4, day: 15 })).toBe("A corporation must file by the 15th day of the 4th month after the end of its tax year.");
+        expect(quoteOf("File on, or before, the 23rd of the ninth month.", { months: 9, day: 23 })).toBe("File on, or before, the 23rd of the ninth month.");
+        expect(quoteOf("Your filing deadline is June 15.", "06-15")).toBe("Your filing deadline is June 15.");
+        expect(quoteOf("Your filing deadline is June 16.", "06-15")).toBeNull();
     });
 });
 

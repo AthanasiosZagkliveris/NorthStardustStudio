@@ -123,6 +123,23 @@ describe("InfoNote", () => {
 
     });
 
+    it("draws a place by its name as a link that opens it, after its bold title, and plain words outside the router (the bookkeeping proposal, change 5)", () => {
+
+        const point = { title: "Done in", text: "Bookkeeping", place: { kind: "card" as const, systemNumber: 3, sectionNumber: 3, card: "activity-a8" } };
+        const { unmount } = render(<MemoryRouter><InfoNote label="Type" points={["Sent every year.", point]} /></MemoryRouter>);
+        fireEvent.click(screen.getByRole("button", { name: "Type: what this means" }));
+        const item = [...document.querySelectorAll("li")].find(node => node.textContent === "Done in: Bookkeeping")!;
+        expect(item.querySelector(".info-note-point-title")?.textContent).toBe("Done in:");
+        expect(item.querySelector("button")?.textContent).toBe("Bookkeeping");
+        unmount();
+
+        render(<InfoNote label="Type" points={["Sent every year.", point]} />);
+        fireEvent.click(screen.getByRole("button", { name: "Type: what this means" }));
+        const plain = [...document.querySelectorAll("li")].find(node => node.textContent === "Done in: Bookkeeping")!;
+        expect(plain.querySelector("button")).toBeNull();
+
+    });
+
     it("never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)", () => {
 
         render(<InfoNote label="Trend" points={["Where the market is heading.", "1: falling demand. 3: flat."]} />);

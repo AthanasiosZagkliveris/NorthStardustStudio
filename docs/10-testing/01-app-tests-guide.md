@@ -166,7 +166,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **what a registration number may hold** (1)
   - takes digits only, no more than the country's, where its shape is digits
 
-#### registrationsAndTaxes.test.tsx (13)
+#### registrationsAndTaxes.test.tsx (15)
 
 - **LegalEntityEditor registrations** (1)
   - heads one list of rows, each with its ×: the first moves the next up, the last leaves one empty row
@@ -188,8 +188,10 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
   - ticks a saved requirement an expense already links to, and leaves the others unticked
-- **LegalEntityEditor requirement note** (1)
+- **LegalEntityEditor requirement note** (3)
   - names a requirement's note as the expenses name theirs
+  - shows a return's next due day on its box, and the rule behind it in its Type "i" (the bookkeeping proposal, change 4)
+  - asks a company its Year End after the Registration Date, filled with the law's default, and a sole trader none (Questions 7, 8a)
 
 ### src/framework/engine/financial/
 
@@ -239,8 +241,11 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 ### src/framework/engine/
 
-#### KeyDates.test.ts (3)
+#### KeyDates.test.ts (5)
 
+- **the returns' next due days** (2)
+  - give Lumen its VAT Return, accounts, Company Tax Return and Corporation Tax days
+  - give Quillfield, a sole proprietorship, its individual return
 - **the key dates the law sets** (3)
   - give a UK company's next confirmation statement, on its registration's anniversary
   - give the next change of the minimum wage where the business pays anyone, the state's or province's where it has one
@@ -379,21 +384,22 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (9)
+#### LegalStarts.test.ts (10)
 
 - **registering as an employer (Questions 19 s4.28)** (2)
   - once a member of staff is paid, whatever the legal form, in each country
   - not for a sole trader's own drawings
-- **the legal starts** (7)
+- **the legal starts** (8)
+  - make the yearly return each country's tax office asks of the legal form
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make an Irish company's annual return with its official fee, and the incorporation fee while it is planned (S.I. No. 329 of 2025; owner, 2026-12-29)
-  - make no incorporation fee once the company is registered, and nothing for a sole trader
+  - make no incorporation fee once the company is registered, and only the yearly return for a sole trader
   - make a New York LLC's state items and the federal EIN; every other state its own row's
   - make each item once, by its rule or its name, and never one the founder removed
-  - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
+  - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, its individual return
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (22)
+#### LegalSuggestions.test.ts (24)
 
 - **the legal suggestions** (19)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
@@ -419,6 +425,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - GB: within 30 days of the end of the month it passes
   - IE 30 days, AU and NZ 21 days, from that month's first day
   - CA: over four quarters, 29 days from the end of the month after the quarter; past $30,000 in one quarter, 29 days from that month
+- **Making Tax Digital for Income Tax from the forecast** (2)
+  - gives the first tax year the forecast passes the line, and the 6 April a year after it ends
+  - says nothing under every line, for a company, or outside the UK
 
 #### MachineInstallation.test.ts (4)
 
@@ -485,6 +494,18 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - flags what a card lacks: the app's own from the start (owner, 2026-12-28 22:51 UTC+2), a founder's only once it holds something
   - says a fee's day on its tile: Due the next time from today, Paid once passed or ended
 
+#### returnDays.test.ts (8)
+
+- **the days the returns are due (the bookkeeping proposal, change 4)** (8)
+  - gives a UK company its VAT, accounts, tax return and tax days, counting months as the law does
+  - gives a UK company's first accounts 21 months after registering where the first period runs over a year
+  - gives a sole trader the individual return of the country's tax year, and a company none
+  - gives each country's company return from its Year End
+  - shows no day the register does not hold, nor one without a Year End
+  - gives a US partnership or an LLC with several members the partnership return
+  - gives each country's VAT or GST day
+  - names the return each rule's card stands for
+
 #### RoomCapacity.test.ts (1)
 
 - **the i beside Max** (1)
@@ -549,6 +570,13 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
   - names each country's own week and sick pay in the "i", each figure laid out by date with one value a row (Interface 9 s8.9)
   - names a state's or province's own paid sick leave, laid out by date with one value a row (the law by place proposal, Interface 9 s8.9)
+
+#### yearEnd.test.ts (3)
+
+- **a company's first year end** (3)
+  - is asked of a company, not of a sole trader, a partnership or an LLC
+  - is filled with the law's default where the law sets one
+  - takes the day typed over the law's, and is empty where the company chooses and has not typed it
 
 #### YearPeriods.test.ts (4)
 
@@ -792,7 +820,7 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
   - loads an answer saved before the description with it empty
   - exports the one file of each and the description
 
-#### BusinessStage.test.ts (11)
+#### BusinessStage.test.ts (13)
 
 - **the business stage from the Opening Date** (2)
   - is planning before the Opening Date and with none, launching from it, managing from 12 months after it, growing from 24
@@ -811,6 +839,9 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
     - are the plan's start, the registration, the opening and the ends of the stage windows, in time order, each behind or ahead
     - leave out a date that is missing, and the windows with no Opening Date
     - say how far each is: today, days, months, years
+- **months later, as the calendar and the law count them** (2)
+  - never makes a day the month does not have (31 January and a month: 28 February)
+  - ends a period on the month's last day where it starts on one (Companies Act 2006 s443)
 
 #### DifferentiationFromOpenings.test.ts (5)
 
@@ -4749,13 +4780,14 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (14)
+#### InfoNote.test.tsx (15)
 
-- **InfoNote** (14)
+- **InfoNote** (15)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws one Watch out after the instructions, kept with the references beyond the three points
   - draws a source's words before its citation, and the forms & guides as links kept past the three points (Interface 9 s8)
+  - draws a place by its name as a link that opens it, after its bold title, and plain words outside the router (the bookkeeping proposal, change 5)
   - never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation

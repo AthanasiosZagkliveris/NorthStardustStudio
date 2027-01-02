@@ -3,6 +3,7 @@ import type { NavigateFunction } from "react-router-dom";
 import FoldHead from "../controls/FoldHead";
 import TextLink from "../interview/fields/TextLink";
 import { fieldLocation } from "../interview/tiles/openField";
+import { openPlace } from "../interview/tiles/openPlace";
 // (The edition's lists, data/edition.ts.)
 import { editionCapabilities as capabilities } from "../../data/capabilities";
 import { editionSystems as systems } from "../../data/systems";
@@ -29,6 +30,10 @@ const GROUPS: { id: ReviewGroup; title: string }[] = [
 export function goToReviewPlace(navigate: NavigateFunction, owner: string, place: ReviewPlace): void {
     if (OrganizationService.getSelected() !== owner) {
         OrganizationService.setSelected(owner);
+    }
+    if (place.card) {
+        openPlace(navigate, { kind: "card", systemNumber: place.systemNumber, sectionNumber: place.sectionNumber, card: place.card });
+        return;
     }
     const location = place.key ? fieldLocation(place.key, place.anchors ?? []) : null;
     if (location) {

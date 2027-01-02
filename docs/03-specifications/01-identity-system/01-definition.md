@@ -79,12 +79,13 @@ Only one dialog is open at a time; which one is open is view state and is never 
 
 ## 4. The Organisation tile
 
-**Dialog:** two columns with a 1px divider (12px clear on each side), the **Notes** across the whole width below a divider line. The left column is where the organisation is (name, country, address); the right is what it is and does (legal form, Registration Date, Opening Date, activities). **Every field, its control, its options, its "i" and what it connects to are in Questions 7** (`05-questions/07-organisation-tile.md`); this section keeps what the tile does as a whole.
+**Dialog:** two columns with a 1px divider (12px clear on each side), the **Notes** across the whole width below a divider line. The left column is where the organisation is (name, country, address); the right is what it is and does (legal form, Registration Date, a company's Year End, Opening Date, activities). **Every field, its control, its options, its "i" and what it connects to are in Questions 7** (`05-questions/07-organisation-tile.md`); this section keeps what the tile does as a whole.
 
 - **Frozen until a country is chosen:** Address, Legal Form, State and the activities show the hint "Choose a country first." and keep what they hold.
 - **Country:** the six of the first version and **Other**; it drives the legal forms, the activity scheme and its code name, the registration numbers, the currency and the date format. For Other, the legal forms are the four generic ones (Sole Proprietorship, General Partnership, Private Limited Company, Limited Liability Partnership; `GENERIC_LEGAL_FORMS`) and the activity and its code are typed. Public company, nonprofit and cooperative forms are not offered (Questions 4, section 3).
 - **Legal Form:** a one-owner form removes the ownership questions of Founders & Ownership.
 - **Registration Date:** not asked where the legal form is a sole trader or a sole proprietorship in the six countries (`registrationDateApplies`). A warning stands under it for a date that has not come or a company formed after the Opening Date.
+- **Year End:** a company's first year end, after the Registration Date, filled with the law's default in GB, NZ and AU and typed in IE, US and CA (Questions 7, 8a). The due days of its accounts and company tax return count from it.
 - **Opening Date:** saved in Settings; it decides the business stage (section 8).
 - **Activities:** a finished activity is folded to one line (fold arrow, "Primary", code, path); an open one shows its dropdowns. Changing a level empties the levels below it and the code.
 
