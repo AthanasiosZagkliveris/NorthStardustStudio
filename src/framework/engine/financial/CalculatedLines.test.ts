@@ -101,26 +101,27 @@ describe("channel fees, royalties and partner commissions (X4, X5)", () => {
     });
 
     it("the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800", () => {
-        const { result } = scenario(gateway("Stripe", "9"), {}, { price: "25", volume: "4000" });
+        const { result } = scenario(gateway("Stripe", ""), {}, { price: "25", volume: "4000" });
         // (April: revenue 100,000, 4,000 orders: 1,500 + 500 + 800, at the UK rate checked 14/11/2026.)
         expect(result.percentageLines[0].values[3]).toBe(2800);
         expect(result.percentageLines[0].kind).toBe("channel-fee");
     });
 
-    it("a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)", () => {
+    it("a payment service's card with no price is charged from its fee row; a rate typed replaces the row's rate, once, and its fixed fee still counts (change 10)", () => {
         const priceless = scenario(gateway("Stripe", ""), {}, { price: "25", volume: "4000" }).result.percentageLines;
         expect(priceless).toHaveLength(1);
         expect(priceless[0].values[3]).toBe(2800);
+        // (The founder's own deal, 9%: 9,000 of 100,000, and the row's fixed fee on 4,000 orders, 800.)
         const priced = scenario(gateway("Stripe", "9"), {}, { price: "25", volume: "4000" }).result.percentageLines;
         expect(priced).toHaveLength(1);
-        expect(priced[0].values[3]).toBe(2800);
+        expect(priced[0].values[3]).toBe(9800);
         // (No price and no row of its name: nothing is charged, as before.)
         expect(scenario(gateway("Local gateway", ""), {}, { price: "25", volume: "4000" }).result.percentageLines).toEqual([]);
     });
 
     it("prices that include VAT: the fee is taken of the whole price the customer pays (Questions 20, section 11)", () => {
         // (Typed Including VAT, the price is the gross one: Stripe's 2,800 is charged on the whole 100,000, as with prices typed without VAT.)
-        const gross = scenario(gateway("Stripe", "9"), {}, { price: "25", volume: "4000", vatBasis: "including" });
+        const gross = scenario(gateway("Stripe", ""), {}, { price: "25", volume: "4000", vatBasis: "including" });
         expect(gross.foundation.vatBasis).toBe("including");
         expect(gross.result.percentageLines[0].values[3]).toBe(2800);
     });

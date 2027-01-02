@@ -20,17 +20,17 @@ import { LegalEntityFounderValue } from "./AnswerLegal.ts";
 import { founderProfileOf } from "./AnswerFounders.ts";
 import { type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 import { asPaymentPlan, isoDateText, businessDecimalText, emptyPaymentPlan } from "../capability/paymentPlans.ts";
-import { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, validCostOption } from "../capability/costOptions.ts";
+import { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, validCostOption, costWithOption } from "../capability/costOptions.ts";
 import { BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
 import { PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, BUSINESS_PARTNER_GROUPS } from "../capability/partnerGroups.ts";
 import { asOfferingShares } from "../capability/offeringShares.ts";
 export { asOfferingShares, OFFERING_UNITS_KEY, OFFERING_BASIS_KEY, SHARE_BASES, SHARE_BASIS_HELP, type ShareBasis, type ShareWeights, costIsShared, equalOfferingShares, offeringFractions, offeringSharesFor, offeringSharesIncomplete, offeringSharesTotal, savedShareBasis, shareBasisOf } from "../capability/offeringShares.ts";
 export { businessResponsibleId, businessAutoResponsibleId, responsibleIsOff, strategyObjectiveOwnerId, businessPartnerResponsibleId, businessResponsibilitiesTally, RESPONSIBILITIES_OPEN_UP_TO, businessFounderResponsibilities, businessAllActivities } from "../capability/responsibilities.ts";
-export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LEAD_TIME_GROUPS, RESOURCE_SUPPLIER_GROUPS, supplierGroupsFor, resourceHasSupplierGroups, PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, partnerGroupHelp, partnerGroupInfo, PARTNER_KIND_RULE, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP } from "../capability/partnerGroups.ts";
+export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LEAD_TIME_GROUPS, RESOURCE_SUPPLIER_GROUPS, supplierGroupsFor, resourceHasSupplierGroups, PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, partnerGroupHelp, partnerGroupInfo, groupsInOfferingOrder, offeringsOrderGroups, GROUP_ORDER_LINE, PARTNER_KIND_RULE, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP } from "../capability/partnerGroups.ts";
 export { activityCategoryLabel, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, BUSINESS_DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
 export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, quantityUnitWord, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, TIME_FREQUENCIES, costFrequencyLabel, COST_FREQUENCY_COLUMN, validCostOption, costOptionOf, costOptionsOf, allCostOptionLabels, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
 export { cappedUnits, cappedMeasure, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
-export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_ENDS, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, PAID_TERMS_GROUPS, paidDays, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_ENDS, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, extraLabelOf, PAID_TERMS, PAID_TERMS_GROUPS, paidDays, paidTermsFor, paidAsCustomDays, PAID_CUSTOM_MAX_DAYS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 
 /* ==================================================================
    Business System -- Infrastructure & Capability (Page 3)
@@ -340,19 +340,31 @@ export function supplierConnections(capability: BusinessCapabilityValue, partner
     };
 }
 
-/** The extras a PARTNER or SUPPLIER card COSTS: a producer's duties and minimum, a landlord's by what is connected to it. */
-export function partnerExtraKeys(group: string, connections: SupplierConnections): readonly BusinessExtraKey[] {
+/** A landlord's or lessor's extras, by what it rents (change 3) and a producer's (change 4). */
+const LANDLORD_EXTRAS: readonly BusinessExtraKey[] = ["deposit", "service-charge", "property-tax", "handling-pallet", "road-tax"];
+const PRODUCER_EXTRAS: readonly BusinessExtraKey[] = ["minimum-order", "delivery-charge", "free-over", "import-duty", "clearance-handling", "sending-to-customers"];
+
+/**
+ * The extras a PARTNER or SUPPLIER card COSTS: a producer's minimum, delivery and duties; a landlord's or lessor's BY WHAT IT RENTS (owner's go 2027-01-02 17:40 UTC+2,
+ * change 3; Questions 2 s3.1, behaviour 1): its Cost option, a Lease of a unit its Deposit, Service charge and property tax, Pallet storage its Handling per pallet, a
+ * Vehicle lease its Road tax; with none chosen, what is connected to it (a rented space a lease, a rented vehicle a vehicle lease). Nothing rented, nothing counts.
+ */
+export function partnerExtraKeys(group: string, connections: SupplierConnections, costOption = "", extras: BusinessExtrasValue = {}): readonly BusinessExtraKey[] {
     if (group === "producers-wholesalers") {
         // (SENDING TO CUSTOMERS (M1, owner's go 2026-12-28 13:24 UTC+2): the maker's charge for each order it sends to your customers; the card shows it only where
         // an Offering it serves is sent by the maker (sendingShown), and it counts as a cost of each order.)
-        return ["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers", "delivery-charge", "free-over"];
+        return PRODUCER_EXTRAS;
     }
     if (group === "property-vehicles-facilities" || group === "landlords-leasing-warehouses") {
-        return [
-            ...(connections.space ? ["deposit", "service-charge", "property-tax"] as const : []),
-            ...(connections.workshop && group === "landlords-leasing-warehouses" ? ["handling-pallet"] as const : []),
-            ...(connections.vehicle ? ["road-tax"] as const : [])
-        ];
+        const lease = costOption === "lease-unit" || (costOption === "" && connections.space);
+        // (A Handling per pallet typed before the options, on a rented workshop's landlord, still counts: a saved figure is kept (behaviour 6).)
+        const pallet = group === "landlords-leasing-warehouses" && (costOption === "pallet-storage" || (costOption === "" && connections.workshop && (extras["handling-pallet"] ?? "") !== ""));
+        const vehicle = costOption === "vehicle-lease" || (costOption === "" && connections.vehicle);
+        // (With an option chosen, a figure typed in another of its extras stays and counts until it is cleared (Questions 2 s3.1, behaviour 6).)
+        const kept = (key: BusinessExtraKey) => costOption !== "" && (extras[key] ?? "") !== "";
+        return LANDLORD_EXTRAS.filter(key => kept(key) || (lease && (key === "deposit" || key === "service-charge" || key === "property-tax"))
+            || (pallet && key === "handling-pallet")
+            || (vehicle && key === "road-tax"));
     }
     return [];
 }
@@ -374,15 +386,30 @@ export function minimumOrderShown(partner: Pick<BusinessPartnerValue, "cost" | "
 }
 
 /**
- * The extras a PARTNER or SUPPLIER card SHOWS (the fields): the same as it costs, but a landlord's or lessor's card made by hand and filed in the group, with nothing yet
- * connected to it, shows the group's own (as the card a resource made does); what counts in the costs is still only what is connected.
+ * The extras a PARTNER or SUPPLIER card SHOWS (the fields), in the card's order. A landlord's or lessor's are what it costs (partnerExtraKeys). A PRODUCER'S IN THREE
+ * TICKS (owner's go 2027-01-02 17:40 UTC+2, change 4; Questions 2 s3.1, behaviour 3): Minimum order; Delivery charge, and its Free over once a charge is typed;
+ * Duties on import and Clearance & handling once Imported is ticked (the card draws that tick before them); Sending to customers where the maker sends (sendingShown).
+ * A figure already typed keeps its field shown.
  */
-export function partnerExtraFieldKeys(group: string, connections: SupplierConnections): readonly BusinessExtraKey[] {
-    if ((group === "property-vehicles-facilities" || group === "landlords-leasing-warehouses") && !connections.space && !connections.workshop && !connections.vehicle) {
-        return group === "landlords-leasing-warehouses" ? ["deposit", "service-charge", "property-tax", "handling-pallet"] : ["deposit", "service-charge", "property-tax"];
+export function partnerExtraFieldKeys(partner: Pick<BusinessPartnerValue, "group" | "costOption" | "extras" | "imported">, connections: SupplierConnections): readonly BusinessExtraKey[] {
+    const typed = (key: BusinessExtraKey) => (partner.extras[key] ?? "") !== "";
+    if (partner.group === "producers-wholesalers") {
+        return PRODUCER_EXTRAS.filter(key => typed(key)
+            || key === "minimum-order" || key === "delivery-charge" || key === "sending-to-customers"
+            || (key === "free-over" && typed("delivery-charge"))
+            || ((key === "import-duty" || key === "clearance-handling") && partner.imported === true));
     }
-    return partnerExtraKeys(group, connections);
+    if ((partner.group === "property-vehicles-facilities" || partner.group === "landlords-leasing-warehouses") && partner.costOption === ""
+        && !connections.space && !connections.workshop && !connections.vehicle) {
+        // (A landlord's card made by hand, with no option chosen and nothing yet connected, shows a lease's extras, as the card a rented space makes does.)
+        return LANDLORD_EXTRAS.filter(key => typed(key) || key === "deposit" || key === "service-charge" || key === "property-tax");
+    }
+    return partnerExtraKeys(partner.group, connections, partner.costOption, partner.extras);
 }
+
+/** Whether a producer's card shows Imported ticked: ticked, or a duty or a clearance already typed. */
+export const partnerImported = (partner: Pick<BusinessPartnerValue, "imported" | "extras">): boolean =>
+    partner.imported === true || (partner.extras["import-duty"] ?? "") !== "" || (partner.extras["clearance-handling"] ?? "") !== "";
 
 /**
  * THE SERVICES BUNDLED INTO AN ASSET (rule C2): a Technical Support supplier whose card is named by a Partners & Suppliers status row of an asset card
@@ -531,6 +558,13 @@ function asBusinessExtras(value: unknown): BusinessExtrasValue {
         const text = key in source ? (BUSINESS_EXTRAS[key].kind === "quantity" ? asText(source[key]).replace(/\D/g, "") : businessDecimalText(asText(source[key]))) : "";
         if (text.length > 0) {
             kept[key] = text;
+        }
+    }
+    // (DUTIES ON IMPORT (change 4): a saved Customs duty and Other duties read as one percent, their sum, so the cost stays the same.)
+    if (kept["import-duty"] === undefined) {
+        const duties = ["customs-duty", "other-duties"].map(key => Number(businessDecimalText(asText(source[key]))) || 0);
+        if (duties.some(value => value > 0)) {
+            kept["import-duty"] = businessDecimalText(String(Math.round((duties[0] + duties[1]) * 100) / 100));
         }
     }
     return kept;
@@ -1222,6 +1256,8 @@ function asBusinessPartner(
         hoursAvailable: businessDecimalText(asText(partner.hoursAvailable)),
         leadWeeks: businessDecimalText(asText(partner.leadWeeks)),
         ...(PAID_TERMS.some(term => term.id !== "" && term.id === asText(partner.paid)) ? { paid: asText(partner.paid) } : {}),
+        ...(partner.imported === true ? { imported: true } : {}),
+        ...(asText(partner.paid) === "custom" && asText(partner.paidCustom).replace(/\D/g, "") !== "" ? { paidCustom: asText(partner.paidCustom).replace(/\D/g, "") } : {}),
         extras: asBusinessExtras(partner.extras),
         paymentPlan: asPaymentPlan(partner.paymentPlan),
         offeringShares: asOfferingShares(partner.offeringShares, offeringIdsOf(partner)),
@@ -1232,7 +1268,8 @@ function asBusinessPartner(
         description: withEarlier(withEarlier(description, "frequency", earlierFrequency), "category", earlierCategory),
         responsibleId: asText(partner.responsibleId),
         ...(partner.responsibleOff === true ? { responsibleOff: true } : {}),
-        cost: normalCostOf(withRateOverride(cost, partner.rateOverride), scope, group),
+        // (An option that sets its unit or its driver holds the price in them: a saved card reads that way (change 5, costWithOption).)
+        cost: costWithOption(normalCostOf(withRateOverride(cost, partner.rateOverride), scope, group), scope, group, validCostOption(scope, group, asText(partner.costOption))),
         offeringIds: offeringIdsOf(partner)
     };
 

@@ -23,16 +23,21 @@ function consolidated(partner: object, extra: object = {}) {
     return { capability, foundation, lines };
 }
 
-describe("customs duty and other duties (percent of cost)", () => {
+describe("duties on import (percent of cost)", () => {
 
     it("are lines of the goods' own kind: the card's price times the rate, per unit like the goods", () => {
-        const { lines } = consolidated(producer({ extras: { "customs-duty": "5", "other-duties": "2" } }));
-        const duty = lines.find(line => line.id === "mill:customs-duty")!;
-        const other = lines.find(line => line.id === "mill:other-duties")!;
-        expect(duty.amount).toBe(0.1);
+        const { lines } = consolidated(producer({ extras: { "import-duty": "7" }, imported: true }));
+        const duty = lines.find(line => line.id === "mill:import-duty")!;
+        expect(duty.amount).toBe(0.14);
         expect(duty.frequency).toBe("per-unit");
-        expect(other.amount).toBe(0.04);
         expect(lines.find(line => line.id === "mill")!.amount).toBe(2);
+    });
+
+    // (Change 4, owner's go 2027-01-02 17:40 UTC+2: a saved Customs duty and Other duties read as one Duties on import, their sum, so the cost is the same.)
+    it("a saved customs duty and other duties read as one duty on import, their sum", () => {
+        const { lines } = consolidated(producer({ extras: { "customs-duty": "5", "other-duties": "2" } }));
+        expect(lines.find(line => line.id === "mill:import-duty")!.amount).toBe(0.14);
+        expect(lines.some(line => line.id === "mill:customs-duty" || line.id === "mill:other-duties")).toBe(false);
     });
 
     it("clearance and handling stays one line per shipment", () => {
@@ -55,8 +60,8 @@ describe("customs duty and other duties (percent of cost)", () => {
     });
 
     it("an extra not ticked (no figure) adds nothing", () => {
-        const { lines } = consolidated(producer({ extras: { "customs-duty": "" } }));
-        expect(lines.some(line => line.id === "mill:customs-duty")).toBe(false);
+        const { lines } = consolidated(producer({ extras: { "import-duty": "" } }));
+        expect(lines.some(line => line.id === "mill:import-duty")).toBe(false);
     });
 
 });

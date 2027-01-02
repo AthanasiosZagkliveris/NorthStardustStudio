@@ -240,6 +240,8 @@ const NATURE_OF_GROUP: Readonly<Record<string, ExpenseNature>> = {
 
 const EQUIPMENT_GROUPS: readonly string[] = ["furniture-fittings", "devices-tools", "equipment", "production-machinery", "workstation", "fixtures-displays", "goods-equipment"];
 
+const MARKETPLACE_NAME = /marketplace|booking|\betsy\b|amazon|\bebay\b|folksy|not on the high street|deliveroo|uber ?eats|just eat|wolt|doordash|menulog|classbento|airbnb|eventbrite/i;
+
 const MARKETING_NAME = /market(?!s? ?trading)|advertis|promot|\bstand\b|\bfair\b|\bstall\b|network|meetup|linkedin|copywrit|web design|signage|\bads?\b|newsletter|mailchimp|email marketing/i;
 
 /**
@@ -262,8 +264,9 @@ export function expenseNature(line: CostLine): ExpenseNature {
         return "Travel and vehicles";
     }
     const group = line.groupId ?? "";
-    // (A card's cost option says more than its group: a payment gateway is a financial charge, a marketplace's cut a selling cost, a shop platform software.)
-    if (line.costOption === "marketplace-platform") {
+    // (A card's cost option says more than its group: a fee on each sale is a financial charge, or a selling cost where the card names a marketplace or a
+    // booking site (change 7); a SaaS plan is software.)
+    if (line.costOption === "fee-on-sale" && MARKETPLACE_NAME.test(name)) {
         return "Advertising and marketing";
     }
     if (line.costOption === "saas-platform") {

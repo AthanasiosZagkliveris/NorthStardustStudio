@@ -4720,7 +4720,7 @@
                   "category": "suppliers",
                   "group": "contractors-advisers",
                   "costOption": "",
-                  "quantity": "1",
+                  "quantity": "20",
                   "hoursAvailable": "40",
                   "leadWeeks": "2",
                   "extras": {},
@@ -4738,10 +4738,10 @@
                   "description": "An external developer takes the custom code and the overflow work on larger builds, about 20 hours of each build at about $75 an hour. Most US Zapier developers on Upwork charge $55 to $100 an hour.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
-                    "price": "1500",
+                    "price": "75",
                     "frequency": "per-unit",
                     "frequencyOther": "",
-                    "unit": "unit",
+                    "unit": "hour",
                     "currency": ""
                   },
                   "offeringIds": [
@@ -4752,7 +4752,7 @@
                   "id": "partner-qf-stripe",
                   "category": "suppliers",
                   "group": "platforms-payments",
-                  "costOption": "payment-gateway",
+                  "costOption": "fee-on-sale",
                   "quantity": "",
                   "hoursAvailable": "",
                   "leadWeeks": "",

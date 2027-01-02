@@ -27,7 +27,13 @@ describe("oneSaleUses", () => {
     });
 
     it("reads a fee the Channel Fee Table charges as charged: its rate and its fixed fee an order (owner, 2026-12-17)", () => {
-        const uses = oneSaleUses([card("Card fees – Shopify Payments", "2", "percent-revenue", "", { charged: { percent: 2.5, perOrder: 0.25 } })]);
+        const uses = oneSaleUses([card("Card fees – Shopify Payments", "", "percent-revenue", "", { charged: { percent: 2.5, perOrder: 0.25 } })]);
         expect(uses.map(use => saleUseText(use, amount => "£" + amount.toFixed(2)))).toEqual(["Card fees – Shopify Payments 2.5% of the price and £0.25 an order"]);
+    });
+
+    // (Change 10, owner's go 2027-01-02 17:40 UTC+2: a rate typed is the founder's own deal and replaces the table's rate; the table's fixed fee still counts.)
+    it("a rate typed on a fee card replaces the table's rate, and the table's fixed fee an order still counts", () => {
+        const uses = oneSaleUses([card("Card fees – Shopify Payments", "2", "percent-revenue", "", { charged: { percent: 2.5, perOrder: 0.25 } })]);
+        expect(uses.map(use => saleUseText(use, amount => "£" + amount.toFixed(2)))).toEqual(["Card fees – Shopify Payments 2% of the price and £0.25 an order"]);
     });
 });

@@ -162,6 +162,29 @@ export function partnerGroupInfo(place: "infrastructure" | "offering", type: str
     ];
 }
 
+/** The Offering groups each Offering form calls for (change 9): goods to buy in and send for a physical product, a place for a class, a platform for a digital one. */
+const GROUPS_BY_FORM: Readonly<Record<string, readonly string[]>> = {
+    physical: ["producers-wholesalers", "logistics-fulfilment"],
+    classes: ["venues-organisers"],
+    digital: ["platforms-payments"]
+};
+
+/** The "i" line of a Group list ordered by the Offerings (Questions 2 s3.1, behaviour 4). */
+export const GROUP_ORDER_LINE = "The groups offered follow your Offerings.";
+
+/**
+ * THE OFFERING GROUP LIST IN THE OFFERINGS' ORDER (owner's go 2027-01-02 17:40 UTC+2, change 9; Questions 2 s3.1, behaviour 4): the groups the Offerings' forms
+ * call for come first, each type keeping its own order after them; nothing is hidden (owner, 2026-12-27: a service may still send goods or hire a venue). `forms`
+ * are the card's own Offerings' forms, or every Offering's where the card serves none yet (its own answers first).
+ */
+export function groupsInOfferingOrder<T extends { id: string }>(groups: readonly T[], forms: readonly string[]): T[] {
+    const first = new Set(forms.flatMap(form => GROUPS_BY_FORM[form] ?? []));
+    return [...groups.filter(entry => first.has(entry.id)), ...groups.filter(entry => !first.has(entry.id))];
+}
+
+/** Whether the Offerings' forms move any group to the front. */
+export const offeringsOrderGroups = (forms: readonly string[]): boolean => forms.some(form => (GROUPS_BY_FORM[form] ?? []).length > 0);
+
 /** The help text ("i") of a partner or supplier group, "" for none (no group, or an older answer's). */
 export function partnerGroupHelp(place: "infrastructure" | "offering", type: string | undefined, group: string): string {
     return type === "partners" || type === "suppliers" ? BUSINESS_PARTNER_GROUPS[place][type].find(entry => entry.id === group)?.help ?? "" : "";
