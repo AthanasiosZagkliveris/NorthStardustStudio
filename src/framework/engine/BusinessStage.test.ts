@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthsBetweenIso, stageEnds, stageMessages, stageOf } from "./BusinessStage";
+import { addMonthsIso, monthsBetweenIso, periodEndIso, stageEnds, stageMessages, stageOf } from "./BusinessStage";
 import { keyDateText, keyDates, relativeDay } from "./KeyDates";
 
 const day = (iso: string) => new Date(iso + "T12:00:00");
@@ -138,5 +138,20 @@ describe("the key dates of the plan", () => {
 
         });
 
+    });
+});
+
+describe("months later, as the calendar and the law count them", () => {
+    it("never makes a day the month does not have (31 January and a month: 28 February)", () => {
+        expect(addMonthsIso("2027-01-31", 1)).toBe("2027-02-28");
+        expect(addMonthsIso("2028-01-31", 1)).toBe("2028-02-29");
+        expect(addMonthsIso("2027-03-15", 12)).toBe("2028-03-15");
+    });
+
+    it("ends a period on the month's last day where it starts on one (Companies Act 2006 s443)", () => {
+        expect(periodEndIso("2027-02-28", 9)).toBe("2027-11-30");
+        expect(periodEndIso("2027-04-30", 1)).toBe("2027-05-31");
+        expect(periodEndIso("2027-08-31", 6)).toBe("2028-02-29");
+        expect(periodEndIso("2027-03-15", 9)).toBe("2027-12-15");
     });
 });

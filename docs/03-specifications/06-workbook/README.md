@@ -102,7 +102,7 @@ One column (`.glossary-page`), each Organisation a section headed by its name, t
 |---|---|
 | Still open | the questions and cards not answered yet, page by page |
 | Worth a second look | answers that contradict or outrun others (an Objective outside the Strategic Period, the period beside the Financial Plan, a skill not covered …) |
-| Key dates | the Opening Date, the business stage and the dates the answers set; the next confirmation statement of a UK company and the next change of the minimum wage where the business pays anyone (Questions 2, "Key dates") |
+| Key dates | the Opening Date, the business stage and the dates the answers set; the next confirmation statement of a UK company, the next change of the minimum wage where the business pays anyone, and each return's next due day (Questions 2, "Key dates") |
 | Figures in force | the figures the law sets for the Organisation's country and, where the Legal Entity names one, its state or province: the minimum wage by band, the VAT/GST registration threshold, the company registry fees and the activity-code edition (with the newer edition and its status). Each is one sentence: the value on the day (or the expected value and its basis), when it came into force, the next value, when it was checked, and its Source (`FiguresInForce.ts`, read from the figures register; Research 25 s6, R5, owner 2026-12-14 10:17 UTC+2: in the Workbook, as each country differs) |
 | Missing from the documents | what a document part needs and the answers do not hold yet |
 

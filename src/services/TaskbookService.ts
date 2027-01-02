@@ -23,6 +23,7 @@ import { breakTaken, type TaskbookBreaksValue } from "../framework/engine/capabi
 import { changedSessions, planPerson, sectionBefore, sectionOf, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange, type TaskbookSectionId } from "../framework/engine/capability/taskbookPlan.ts";
 import { PRODUCTION_UNIT_GROUPS, productionLanes } from "../framework/engine/capability/production.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
+import type { LinkTarget } from "../types/linkTarget";
 
 /**
  * THE TASKBOOK'S PEOPLE (the Taskbook, T1 to T3; owner, 2026-12-17 09:50 UTC+2, "Proposal go"; Workbook spec, "The section: Taskbook"): every founder, then the
@@ -585,3 +586,14 @@ export function taskbookLeave(organizationId: string, today: string = todayIsoDa
     });
 }
 
+
+/**
+ * WHERE A CARD THE APP MAKES FOR A CHANNEL'S WORK STANDS (the bookkeeping proposal, change 5: "Done in: Bookkeeping" on each return's card): the Activity card
+ * of that work on Infrastructure & Capability, the founder's own card where it stands in: its name, and the place a link opens (LinkTarget). Null where
+ * there is none.
+ */
+export function channelActivityPlace(organizationId: string, channelActivity: string): { name: string; place: LinkTarget } | null {
+    const found = capabilityOf(organizationId);
+    const card = found ? [...found.capability.activities.flatMap(category => category.activities), ...found.capability.offering.activities].find(activity => activity.channelActivity === channelActivity) : undefined;
+    return found && card ? { name: card.name.trim() || "Unnamed activity", place: { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber: found.sectionNumber, card: card.id } } : null;
+}

@@ -55,9 +55,17 @@ function monthsBetween(from: Day, to: Day): number {
     return to.day < from.day ? months - 1 : months;
 }
 
+/** The last day of a month (1 to 12). */
+function lastDayOf(year: number, month: number): number {
+    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+/** The same day some months later, the month's last day where that month is shorter (31 January and a month: 28 or 29 February, never "31 February"). */
 function addMonths(day: Day, months: number): Day {
     const total = day.year * 12 + (day.month - 1) + months;
-    return { year: Math.floor(total / 12), month: (total % 12) + 1, day: day.day };
+    const year = Math.floor(total / 12);
+    const month = (total % 12) + 1;
+    return { year, month, day: Math.min(day.day, lastDayOf(year, month)) };
 }
 
 function compare(one: Day, other: Day): number {
@@ -161,6 +169,21 @@ export function addMonthsIso(iso: string, months: number): string {
     }
     const later = addMonths(day, months);
     return later.year + "-" + String(later.month).padStart(2, "0") + "-" + String(later.day).padStart(2, "0");
+}
+
+/**
+ * THE END OF A PERIOD OF MONTHS AS THE LAW COUNTS IT (Companies Act 2006 s443, the rule the filing deadlines follow; the bookkeeping proposal, change 4): the same
+ * day some months later, the last day of that month where it has no such day, and the last day of that month where the period starts on a month's last day
+ * (a year end of 28 February and 9 months: 30 November).
+ */
+export function periodEndIso(iso: string, months: number): string {
+    const day = parse(iso);
+    if (!day) {
+        return iso;
+    }
+    const later = addMonths(day, months);
+    const end = day.day === lastDayOf(day.year, day.month) ? { ...later, day: lastDayOf(later.year, later.month) } : later;
+    return end.year + "-" + String(end.month).padStart(2, "0") + "-" + String(end.day).padStart(2, "0");
 }
 
 /** Whole days from one ISO day to another (negative where the second is earlier). */

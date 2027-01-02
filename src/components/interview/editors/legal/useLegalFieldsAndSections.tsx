@@ -3,6 +3,7 @@ import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
  * THE FIELDS and the first two sections (Organization, Founders & Ownership).
  * One part of LegalEntityEditor (see LegalEntityEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import { lawsYearEnd, yearEndApplies, yearEndOf } from "../../../../framework/engine/legal/yearEnd.ts";
 import { currentBrowserCountryHint } from "../../../../framework/engine/BrowserRegion.ts";
 import { holidayPlaceOfOrganisation } from "../../../../framework/engine/legal/PublicHolidays.ts";
 import { professionFromCode } from "../../../../framework/engine/legal/LegalFacts.ts";
@@ -151,6 +152,20 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     const hintCode = currentBrowserCountryHint(FIRST_VERSION_COUNTRIES);
     const countryHintName = hintCode ? sixCountries.find(country => country.code === hintCode)?.name ?? "" : "";
     const registrationDateShown = registrationDateApplies(entity.organisation.country, entity.organisation.subdivision, entity.organisation.legalForm);
+    /**
+     * THE YEAR END (Questions 7, 8a; the bookkeeping proposal, change 3): a company's first year end, after its Registration Date, filled with the law's
+     * default where the law sets one (yearEnd.ts); its "i" says which.
+     */
+    const yearEndShown = registrationDateShown && yearEndApplies(entity.organisation.legalForm);
+    const lawsEnd = lawsYearEnd(entity.organisation.country, entity.formation.date);
+    const yearEndInfo: InfoPoint[] = [
+        "The last day of the company's first financial year. Its accounts and company tax return run to it.",
+        ...(entity.organisation.country === "GB" ? ["Filled with the law's default: the last day of the month in which the anniversary of its registration falls."] : []),
+        ...(entity.organisation.country === "NZ" ? ["Filled with the balance date an IRD number starts with: 31 March."] : []),
+        ...(entity.organisation.country === "AU" ? ["Filled with the standard income year's end: 30 June. Another date needs the ATO's leave."] : []),
+        ...(["IE", "US", "CA"].includes(entity.organisation.country) ? ["The company chooses it: type the day."] : []),
+        ...(lawsEnd ? [{ title: "Source", source: lawsEnd.source }] : [])
+    ];
     // An "i" says only what holds at the business stage the user is in: the points about the other stages, and the sentences about what is locked or ideal while planning and launching, go.
     const early = stage !== "manage" && stage !== "grow";
     const forStage = (points: InfoPoint[]): InfoPoint[] => points
@@ -582,6 +597,24 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     )}
                 </> }], key: "legal-entity-org-registration", className: "legal-entity-org-registration", tint: true }
                 ),
+                yearEndShown && (
+                { band: [{ shared: <>
+                    {labelled(
+                        "Year End",
+                        <DateCellInput
+                            ariaLabel="Year End"
+                            // (The first year ends after the company is registered.)
+                            min={entity.formation.date || undefined}
+                            disabled={disabled}
+                            value={yearEndOf(entity)}
+                            onChange={(next) => updateFormation({ yearEnd: next })}
+                        />,
+                        false,
+                        undefined,
+                        yearEndInfo
+                    )}
+                </> }], key: "legal-entity-org-year-end", className: "legal-entity-org-year-end" }
+                ),
                 { band: [{ shared: <>
                 {labelled(
                     "Opening Date",
@@ -590,7 +623,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     undefined,
                     INFO.openingDate
                 )}
-                </> }], key: "legal-entity-org-opening", className: "legal-entity-org-opening" },
+                </> }], key: "legal-entity-org-opening", className: "legal-entity-org-opening", tint: Boolean(yearEndShown) },
                 ] },
 
                 /* What cannot be: a registered company whose date has not come, and a company formed after the day the business opens. */

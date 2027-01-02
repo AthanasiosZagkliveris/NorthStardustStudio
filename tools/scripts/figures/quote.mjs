@@ -61,6 +61,7 @@ function dayForms(day) {
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 /** The unit a number is written with, from its key ("payMonths", "fileDays") or the row's unit ("grams", "%"); "" where it stands alone. */
 function unitOf(key, unit) {
+    if (/^(day|dueDay|onlineDay)$/.test(key)) return "day of month";
     if (/months?$/i.test(key)) return "month";
     if (/days?$/i.test(key)) return "day";
     if (/weeks?$/i.test(key)) return "week";
@@ -69,10 +70,31 @@ function unitOf(key, unit) {
     return unit === "%" ? "%" : "";
 }
 
-/** A number's forms with its unit ("14 days", "one day", "23%"): a small number alone says too little to be found. */
+const ORDINAL_WORDS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"];
+
+/** A whole number as an ordinal, "23rd", "4th". */
+function ordinalOf(number) {
+    const tens = number % 100;
+    return number + (tens >= 11 && tens <= 13 ? "th" : ["th", "st", "nd", "rd"][number % 10] ?? "th");
+}
+
+/** The forms a page may write a day of the year ("MM-DD") in: "15 June", "June 15", "15th June". */
+function monthDayForms(monthDay) {
+    const [month, date] = monthDay.split("-").map(Number);
+    return [date + " " + MONTHS[month - 1], MONTHS[month - 1] + " " + date, ordinalOf(date) + " " + MONTHS[month - 1], MONTHS[month - 1] + " " + ordinalOf(date)];
+}
+
+/** A number's forms with its unit ("14 days", "one day", "23%"): a small number alone says too little to be found. A month or a day of the month is also
+ *  looked for as an ordinal, as a deadline is written ("the 23rd", "the 4th month", "the ninth month"). */
 function withUnit(number, unit) {
     const forms = formsOf(number);
     if (!unit) return forms;
+    if (Number.isInteger(number) && number > 0 && (unit === "month" || unit === "day of month")) {
+        const ordinals = [ordinalOf(number), ...(ORDINAL_WORDS[number] ? [ORDINAL_WORDS[number]] : [])];
+        const counted = unit === "month" ? withUnit(number, "months") : [];
+        return unit === "month" ? [...counted, ...ordinals.map(form => form + " month")] : [ordinalOf(number) + " day", ordinalOf(number)];
+    }
+    if (unit === "months") unit = "month";
     // (A table may give a rate or a number of hours under its heading alone: the bare number is the last form tried.)
     if (unit === "%") return [...forms.flatMap(form => [form + "%", form + " %", form + " per cent"]), ...forms];
     const words = Number.isInteger(number) && number <= 20 ? [...forms, WORDS[number]] : forms;
@@ -88,6 +110,9 @@ export function needlesOf(value, unit = "", key = "") {
     if (typeof value === "string") {
         if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
             return [{ key, forms: dayForms(value) }];
+        }
+        if (/^\d{2}-\d{2}$/.test(value)) {
+            return [{ key, forms: monthDayForms(value) }];
         }
         // (An edition's name, "UK SIC 2007", "NAICS Canada 2022 v1.0": its acronym and year on one line, in any order; the name as a whole before them.)
         const tokens = value.match(/\b[A-Z]{3,}\b|\b\d{4}\b/g) ?? [];

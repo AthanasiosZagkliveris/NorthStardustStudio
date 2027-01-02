@@ -19,20 +19,37 @@ describe("registering as an employer (Questions 19 s4.28)", () => {
 
     it("once a member of staff is paid, whatever the legal form, in each country", () => {
         // (A Norwich sole trader with a shop assistant; a Waterford company paying its director; a Perth company and a Napier sole trader with staff.)
-        expect(rules(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Sole Trader" }), paid: true, staff: true }))).toEqual(["GB10"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Sole Trader" }), paid: true, staff: true }))).toEqual(["GB10", "GB21"]);
         expect(rules(legalStartsFor({ entity: entityWith({ country: "IE", legalForm: "Private Company Limited by Shares (LTD)" }), paid: true }))).toContain("IE5");
         expect(rules(legalStartsFor({ entity: entityWith({ country: "AU", legalForm: "Proprietary Limited Company (Pty Ltd)" }), paid: true, staff: true }))).toContain("AU4");
-        expect(rules(legalStartsFor({ entity: entityWith({ country: "NZ", legalForm: "Sole Trader" }), paid: true, staff: true }))).toEqual(["NZ4"]);
-        expect(rules(legalStartsFor({ entity: entityWith({ country: "CA", legalForm: "Sole Proprietorship" }), paid: false, staff: true }))).toEqual(["CA4"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "NZ", legalForm: "Sole Trader" }), paid: true, staff: true }))).toEqual(["NZ4", "NZ6"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "CA", legalForm: "Sole Proprietorship" }), paid: false, staff: true }))).toEqual(["CA4", "CA6"]);
     });
 
     it("not for a sole trader's own drawings", () => {
-        expect(legalStartsFor({ entity: entityWith({ country: "IE", legalForm: "Sole Trader" }), paid: true })).toEqual([]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "IE", legalForm: "Sole Trader" }), paid: true }))).toEqual(["IE7"]);
     });
 
 });
 
 describe("the legal starts", () => {
+
+    // THE YEARLY RETURN CARDS (the bookkeeping proposal, change 4; Questions 10 s2): each country's year-end return by legal form.
+    it("make the yearly return each country's tax office asks of the legal form", () => {
+        const returns = (country: string, legalForm: string, founders = 1) => rules(legalStartsFor({ entity: { ...entityWith({ country, legalForm }), founders: Array.from({ length: founders }, () => entityWith({}).founders[0]!) }, paid: false })).filter(rule => /^(GB21|IE6|IE7|US1[123]|CA[56]|AU[56]|NZ[56])$/.test(rule));
+        expect(returns("GB", "Private Company Limited by Shares (Ltd)")).toEqual([]);
+        expect(returns("GB", "Limited Liability Partnership (LLP)")).toEqual(["GB21"]);
+        expect(returns("IE", "Private Company Limited by Shares (LTD)")).toEqual(["IE6"]);
+        expect(returns("US", "C Corporation")).toEqual(["US11"]);
+        expect(legalStartsFor({ entity: entityWith({ country: "US", legalForm: "S Corporation" }), paid: false }).find(start => start.rule === "US11")!.name).toBe("S corporation income tax return (Form 1120-S)");
+        expect(returns("US", "Limited Liability Company (LLC)", 2)).toEqual(["US12"]);
+        expect(returns("US", "General Partnership")).toEqual(["US12"]);
+        expect(returns("CA", "Corporation (provincial)")).toEqual(["CA5"]);
+        expect(returns("AU", "Proprietary Limited Company (Pty Ltd)")).toEqual(["AU5"]);
+        expect(returns("AU", "Trust")).toEqual([]);
+        expect(returns("NZ", "Limited Company")).toEqual(["NZ5"]);
+        expect(returns("NZ", "Look-Through Company (LTC)")).toEqual(["NZ6"]);
+    });
 
     it("make a UK limited company's filings, with the official fees, and PAYE once anyone is paid", () => {
         const entity = entityWith({ country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" });
@@ -48,15 +65,15 @@ describe("the legal starts", () => {
         expect(fees).toEqual([["IE1", "50", "One time"], ["IE2", "20", "Annually"]]);
     });
 
-    it("make no incorporation fee once the company is registered, and nothing for a sole trader", () => {
+    it("make no incorporation fee once the company is registered, and only the yearly return for a sole trader", () => {
         expect(rules(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" }, "16234587"), paid: false }))).not.toContain("GB1");
-        expect(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Sole Trader" }), paid: true })).toEqual([]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Sole Trader" }), paid: true }))).toEqual(["GB21"]);
     });
 
     // (Owner, 2026-11-19 21:44 UTC+2: "I need the registrations, tax and legal docs to cover the whole USA, not only NY".)
     it("make a New York LLC's state items and the federal EIN; every other state its own row's", () => {
-        expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "New York", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toEqual(["US1", "US2", "US3", "US4"]);
-        expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "California", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toEqual(["US1", "US2", "US4", "US10"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "New York", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toEqual(["US1", "US2", "US3", "US4", "US13"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "California", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toEqual(["US1", "US2", "US4", "US10", "US13"]);
         // (The Legal Entity's two-year filings keep Every two years: New York's Biennial Statement; owner, 2026-11-20 13:31 UTC+2.)
         expect(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "NY", legalForm: "Limited Liability Company (LLC)" }), paid: false }).find(start => start.rule === "US4")?.fee?.frequency).toBe("Every two years");
         expect(LEGAL_ENTITY_EXPENSE_FREQUENCIES).toContain("Every two years");
@@ -65,7 +82,7 @@ describe("the legal starts", () => {
         // (Publication only where the state asks for it: an Arizona LLC publishes, a Texas one does not; a state with no confirmed figure makes the EIN alone.)
         expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "Arizona", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toContain("US3");
         expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "Texas", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).not.toContain("US3");
-        expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toEqual(["US1"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "US", subdivision: "", legalForm: "Limited Liability Company (LLC)" }), paid: false }))).toEqual(["US1", "US13"]);
     });
 
     it("make each item once, by its rule or its name, and never one the founder removed", () => {
@@ -80,11 +97,12 @@ describe("the legal starts", () => {
         expect(pendingLegalStarts({ entity: removed, paid: false })).toEqual([]);
     });
 
-    it("leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none", () => {
+    it("leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, its individual return", () => {
         const entity = legalOf(lumen as Example);
         expect(pendingLegalStarts({ entity, paid: paysAnyone(capabilityOf(lumen as Example)) })).toEqual([]);
         expect(entity.requirements.map(requirement => requirement.rule).filter(Boolean)).toEqual(["GB4", "GB2", "GB3", "GB6", "GB7"]);
-        expect(legalStartsFor({ entity: legalOf(quill as Example), paid: true })).toEqual([]);
+        expect(rules(legalStartsFor({ entity: legalOf(quill as Example), paid: true }))).toEqual(["US13"]);
+        expect(pendingLegalStarts({ entity: legalOf(quill as Example), paid: true })).toEqual([]);
     });
 
 

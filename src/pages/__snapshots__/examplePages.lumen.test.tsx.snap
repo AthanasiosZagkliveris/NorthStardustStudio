@@ -281,7 +281,7 @@ exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile legal-en
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile legal-entity-registrations 1`] = `
-"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 785. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies House11. Company Tax Return12. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
+"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 78Due 07/02/20275. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies HouseDue 30/11/202711. Company Tax ReturnDue 28/02/202712. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
 [fields] "
 `;
 
@@ -291,10 +291,10 @@ exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile mission-
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile organization 1`] = `
-"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
+"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiYear EndiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
 [fields] Lumen & Loom Studio Ltd | Unit 4, Hackney Wick Maker Yard, 92 Wallis Road
 London
-E9 5LN | 03/02/2025 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
+E9 5LN | 03/02/2025 | 28/02/2026 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile philosophy-manifesto 1`] = `
@@ -323,7 +323,7 @@ exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile legal-entit
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile legal-entity-registrations 1`] = `
-"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 785. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies House11. Company Tax Return12. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
+"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 78Due 07/02/20275. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies HouseDue 30/11/202711. Company Tax ReturnDue 28/02/202712. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
 [fields] "
 `;
 
@@ -333,10 +333,10 @@ exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile mission-vis
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile organization 1`] = `
-"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
+"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiYear EndiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
 [fields] Lumen & Loom Studio Ltd | Unit 4, Hackney Wick Maker Yard, 92 Wallis Road
 London
-E9 5LN | 03/02/2025 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
+E9 5LN | 03/02/2025 | 28/02/2026 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile philosophy-manifesto 1`] = `
@@ -365,7 +365,7 @@ exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile legal-
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile legal-entity-registrations 1`] = `
-"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 785. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies House11. Company Tax Return12. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
+"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 78Due 07/02/20275. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies HouseDue 30/11/202711. Company Tax ReturnDue 28/02/202712. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
 [fields] "
 `;
 
@@ -375,10 +375,10 @@ exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile missio
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile organization 1`] = `
-"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
+"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiYear EndiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
 [fields] Lumen & Loom Studio Ltd | Unit 4, Hackney Wick Maker Yard, 92 Wallis Road
 London
-E9 5LN | 03/02/2025 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
+E9 5LN | 03/02/2025 | 28/02/2026 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile philosophy-manifesto 1`] = `
@@ -407,7 +407,7 @@ exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile le
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile legal-entity-registrations 1`] = `
-"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 785. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies House11. Company Tax Return12. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
+"Registrations & ComplianceRegistrations & ComplianceiBack1. Companies House16234587£50 One timePaid 03/02/20252. UK Trade Mark (LUMEN & LOOM)UK00004012345£220 One timePaid 12/02/20253. UTR34567890124. VATGB 412 3456 78Due 07/02/20275. PAYE Employer Reference120/AB456786. PSC registerMaya Chen 50%, Oliver Grant 50%7. Company SecretaryOliver Grant8. ICO registrationZB712345£52 AnnuallyDue 17/02/20279. Confirmation statement£50 AnnuallyDue 17/02/202710. Annual accounts to Companies HouseDue 30/11/202711. Company Tax ReturnDue 28/02/202712. Company details on the website, order forms and letters13. Trade mark renewalUK00004012345£305 Every 10 yearsDue 12/02/2035+Add CardBack‹›
 [fields] "
 `;
 
@@ -417,10 +417,10 @@ exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile mi
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile organization 1`] = `
-"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
+"OrganisationOrganisationiBack1.OrganisationOrganisation NameCountryUnited KingdomAddressUnit 4, Hackney Wick Maker Yard, 92 Wallis Road London E9 5LNPublic HolidaysiEngland & WalesLegal FormiPrivate Company Limited by Shares (Ltd)Ltd, Private limited companyRegistration DateiYear EndiOpening DateiActivitiesiPrimarySIC 13921i SecondarySIC 85520× NotesLumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio.Back‹›
 [fields] Lumen & Loom Studio Ltd | Unit 4, Hackney Wick Maker Yard, 92 Wallis Road
 London
-E9 5LN | 03/02/2025 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
+E9 5LN | 03/02/2025 | 28/02/2026 | 01/04/2025 | Lumen & Loom Studio Ltd is a small handweaving studio in Hackney Wick, East London, founded in 2025 by Maya Chen and Oliver Grant, a couple who weave together. We handweave throws from good quality wool on two floor looms, in a small catalogue of set patterns and three sizes, and every Saturday we teach a needle-weaving workshop in the studio."
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile philosophy-manifesto 1`] = `

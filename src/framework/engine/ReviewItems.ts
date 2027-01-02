@@ -17,6 +17,7 @@ import { BUSINESS_FOUNDATION_SUBSECTIONS } from "./answers/AnswerBusinessFoundat
 import { sectionSegment } from "./fields/FieldKeys.ts";
 import { BUSINESS_CAPABILITY_SECTIONS, asBusinessCapabilityValue } from "./answers/AnswerBusinessCapability.ts";
 import { leadDaysOf } from "./capability/types.ts";
+import { BOOKKEEPING } from "./channels/channelActivities.ts";
 import { asFoundersProfileValue } from "./answers/AnswerFounders.ts";
 import { neededSkills } from "./capability/skills.ts";
 import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
@@ -73,6 +74,8 @@ export interface ReviewPlace {
     /** The section, card or field to open on it (FieldKeys.ts). */
     key?: FieldKey;
     anchors?: string[];
+    /** The card to open on it, floating, as a press on its box opens it (openPlace; the bookkeeping proposal, changes 4 and 6). */
+    card?: string;
 }
 
 export interface ReviewItem {
@@ -220,12 +223,13 @@ function secondLook(input: ReviewInput): ReviewItem[] {
     const identity = input.sessions[1];
     const legal = pageOf(identity, AnswerType.LegalEntity);
     if (legal) {
+        const books = bookkeepingPlace(input);
         for (const suggestion of legalSuggestions(f, input.today)) {
             items.push({
                 group: "second-look",
                 text: input.titles[1] + " → " + pageName(legal) + ": " + suggestion.text,
                 ...(suggestion.source ? { source: suggestion.source } : {}),
-                place: { systemNumber: 1, sectionNumber: legal.number },
+                place: suggestion.opensBookkeeping && books ? books : { systemNumber: 1, sectionNumber: legal.number },
                 capability: "foundation"
             });
         }
@@ -254,12 +258,32 @@ function timing(input: ReviewInput): ReviewItem[] {
     return stageMessages(openingDate, planStart, input.today, durations).map(text => ({ group: "second-look" as const, text, capability: "foundation" }));
 }
 
-/** THE KEY DATES, the organization's milestones, past and to come, in time order (KeyDates.ts): the plan's start, the registration, the opening and the ends of the stages' windows. */
+/** The Bookkeeping card on Infrastructure & Capability, as a place Go there opens; null where there is none. */
+function bookkeepingPlace(input: ReviewInput): ReviewPlace | null {
+    const business = input.sessions[3];
+    const page = business ? pageOf(business, AnswerType.BusinessCapability) : null;
+    if (!business || !page) {
+        return null;
+    }
+    const capability = asBusinessCapabilityValue(business.getResponse(page.number));
+    const card = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].find(activity => activity.channelActivity === BOOKKEEPING);
+    return card ? { systemNumber: 3, sectionNumber: page.number, card: card.id } : null;
+}
+
+/** THE KEY DATES, the organization's milestones, past and to come, in time order (KeyDates.ts): the plan's start, the registration, the opening and the ends of the stages' windows.
+ *  A return's due day goes there to its card (the bookkeeping proposal, s5.4). */
 function keyDateItems(input: ReviewInput): ReviewItem[] {
     if (!input.sessions[1] && !input.sessions[3]) {
         return [];
     }
-    return keyDatesOfSessions(foundationSessions(input), input.today).map(entry => ({ group: "key-dates" as const, text: keyDateText(entry, input.today), capability: "foundation", when: entry.when }));
+    const legal = input.sessions[1] ? pageOf(input.sessions[1], AnswerType.LegalEntity) : null;
+    return keyDatesOfSessions(foundationSessions(input), input.today).map(entry => ({
+        group: "key-dates" as const,
+        text: keyDateText(entry, input.today),
+        capability: "foundation",
+        when: entry.when,
+        ...(legal && entry.id.startsWith("return:") ? { place: { systemNumber: 1, sectionNumber: legal.number, card: entry.id.slice("return:".length).replace(/:paid$/, "") } } : {})
+    }));
 }
 
 /** THE FIGURES IN FORCE for the Organisation's country (and state or province), once the Legal Entity names the country. */
