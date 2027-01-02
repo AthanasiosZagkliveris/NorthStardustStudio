@@ -4,6 +4,7 @@ import { PRODUCTION_UNIT_GROUPS, bookedHours, utilityUseAMonth } from "../capabi
 import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
+import { extraLabelOf } from "../capability/types.ts";
 import { BUSINESS_EXTRAS, PAID_TERMS_GROUPS, paidDays, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
 import { overtimeOf, payAMonth } from "../legal/LegalFigures.ts";
@@ -114,12 +115,16 @@ export interface CostLine {
     sourcePath: string[];
 }
 
+/** The units that are one a customer's order: the order, and the parcel it is sent in. */
+export const ORDER_UNITS: readonly string[] = ["order", "parcel"];
+
 /** Page 3's frequencies onto this page's. */
 function fromCapabilityFrequency(frequency: string, unit = "", purchase = false): CostFrequency {
     /* A purchase of an asset (an asset group's card priced Per unit) is paid once, for its quantity; any other Per unit is a cost of each unit -- per order
        where its unit is the order. A share of revenue is not scheduled here: it is a calculated line of the Financial Foundation (a later task). */
     if (frequency === "per-unit") {
-        return purchase ? "one-time" : unit.trim() === "order" ? "per-order" : "per-unit";
+        // (A parcel is one order sent: a courier's price Per parcel counts once an order (change 5).)
+        return purchase ? "one-time" : ORDER_UNITS.includes(unit.trim()) ? "per-order" : "per-unit";
     }
     return frequency === "one-time" || frequency === "monthly" || frequency === "quarterly" || frequency === "annually" || frequency === "biennially" ||
         frequency === "per-order" || frequency === "per-project"
@@ -332,7 +337,7 @@ export function consolidateCosts(
                 }
                 if (definition.frequency === "percent-revenue") {
                     fromCost(
-                        id + ":" + key, name + ": " + definition.label.toLowerCase(), origin, sourceLabel,
+                        id + ":" + key, name + ": " + extraLabelOf(key, sources.legalEntity.organisation.country).toLowerCase(), origin, sourceLabel,
                         { price: amount, frequency: "percent-revenue", frequencyOther: "", unit: "", currency },
                         defaultGroup, offeringIds, "", sourcePath, false, shares
                     );
@@ -342,7 +347,7 @@ export function consolidateCosts(
                         continue;
                     }
                     fromCost(
-                        id + ":" + key, name + ": " + definition.label.toLowerCase() + " (" + amount + "%)", origin, sourceLabel,
+                        id + ":" + key, name + ": " + extraLabelOf(key, sources.legalEntity.organisation.country).toLowerCase() + " (" + amount + "%)", origin, sourceLabel,
                         { price: String(Math.round(price * rate) / 100), frequency: basis.frequency, frequencyOther: basis.frequencyOther, unit: basis.unit, currency },
                         defaultGroup, offeringIds, "", sourcePath, false, shares
                     );
@@ -354,7 +359,7 @@ export function consolidateCosts(
             }
             const before = lines.length;
             fromCost(
-                id + ":" + key, name + ": " + definition.label.toLowerCase(), origin, sourceLabel,
+                id + ":" + key, name + ": " + extraLabelOf(key, sources.legalEntity.organisation.country).toLowerCase(), origin, sourceLabel,
                 { price: amount, frequency: definition.frequency, frequencyOther: "", unit: key === "handling-pallet" ? "pallet" : key === "sending-to-customers" ? "order" : "", currency },
                 defaultGroup, offeringIds, "", sourcePath, false, shares
             );
@@ -584,7 +589,7 @@ export function consolidateCosts(
                 const path = [partner.id, "partners-infrastructure-" + partnerKindOf(partner, kind), "section-infrastructure-partners", "capability-infrastructure"];
                 const label = "Infrastructure → " + (partnerKindOf(partner, kind) === "providers" ? "Suppliers" : "Partners");
                 fromCost(partner.id, partner.name, "infrastructure", label, partner.cost, "operating", [], partnerHasQuantity(connections, partner.cost) ? partner.quantity : "", path, false, {}, true);
-                extraLines(partner.id, partner.name, "infrastructure", label, partner.extras, partnerExtraKeys(partner.group, connections), partner.cost.currency, "operating", [], path, {}, partner.cost);
+                extraLines(partner.id, partner.name, "infrastructure", label, partner.extras, partnerExtraKeys(partner.group, connections, partner.costOption, partner.extras), partner.cost.currency, "operating", [], path, {}, partner.cost);
             });
         });
 
@@ -639,7 +644,7 @@ export function consolidateCosts(
                 if (own && days !== 0) {
                     own.paidDays = days;
                 }
-                extraLines(partner.id, partner.name, "offering-capability", label, partner.extras, partnerExtraKeys(partner.group, connections), partner.cost.currency, "offering", partner.offeringIds, path, partner.offeringShares, partner.cost);
+                extraLines(partner.id, partner.name, "offering-capability", label, partner.extras, partnerExtraKeys(partner.group, connections, partner.costOption, partner.extras), partner.cost.currency, "offering", partner.offeringIds, path, partner.offeringShares, partner.cost);
             });
         });
 

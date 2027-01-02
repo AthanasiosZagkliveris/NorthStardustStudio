@@ -310,7 +310,7 @@ Pink = Infrastructure, brown = Offering. This document holds only what has been 
 | Groups | 21 in Infrastructure and 26 in Offering, 47 in all. Partners and Suppliers use their groups as categories. |
 | Activity groups | Infrastructure: Pre-Operational (with a type, Capital Expenditure or Start-up Expenses, which is not shown as a category) and Operational. Offering: Production, Marketing, Sales & Customer. No special card kinds. |
 | Drivers (7), labelled Frequency on the card | One-time, Monthly, Quarterly, Annually, Per unit (with a unit name), Per project, % of Rev. A card's behaviour is worked out from the driver and the billing type. |
-| Billing types | For Platforms & Payments, Revenue Partners, Royalties, Insurances and Licences: Percentage, Fixed amount or Lump sum (section 5). |
+| Billing types | For Platforms & Payments, Revenue Partners, Royalties, Insurances and Licences: Percentage, Fixed amount or Lump sum (section 5). The Cost option holds it and locks the Frequency, so no Billing type row is shown (change 8, owner's go 2027-01-02 17:40 UTC+2). |
 | Cost nature | Start-up, CapEx, OpEx, COGS, and Contingency draws. Set automatically by the rules in section 4; the user can change it on the card. |
 
 ### 2. What each card contains
@@ -345,8 +345,8 @@ The app unlocks a field only where it is needed, to keep the card quiet.
 | Card | Fields shown | Fields hidden |
 |---|---|---|
 | Asset groups: Equipment, Vehicles, Furniture & Fittings, Fixtures & Displays | Qty; Useful life (when the status is Costs or Buy and one unit's price is at or above the limit); Warranty checkbox (Equipment only, optional) | Import duties, rates |
-| Supplier card of Producers & Wholesalers | Minimum order, Customs duty, Clearance and handling, Other duties | Warranty, useful life |
-| Billing type Percentage (Royalties, Revenue Partners, Platforms & Payments) | Billing type and Rate override | Everything else |
+| Supplier card of Producers & Wholesalers | Minimum order, Delivery charge (Free over once a charge is typed), Imported (Duties on import and Clearance and handling once ticked), Sending to customers | Warranty, useful life |
+| Billing type Percentage (Royalties, Revenue Partners, Platforms & Payments) | Rate (%) | Everything else |
 | Premises, Workshop & Storage, Company Vehicles, Delivery Vehicles | Status: Rent (a name from one supplier group) or Buy (the price) | Useful life when rented |
 | Landlord or leasing supplier | By what is connected: a workspace shows Deposit, Service charge, Commercial property tax; a vehicle shows Qty and Road tax | The extras of the other kind |
 | A Per unit frequency | A unit chosen from a dropdown of the group's units (always including “unit”; bill and order work too), with no label, like the currency |  |
@@ -412,13 +412,13 @@ The app unlocks a field only where it is needed, to keep the card quiet.
 |---|---|---|---|---|---|---|---|
 | Partners | Revenue Partners | Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher. | % of Rev; Per project | Variable | Calculated COGS line (the rate comes from Settings) | None; billing type | Created by a channel (T10) |
 | Partners | Accreditation Bodies | Bodies whose approval gives your work credibility, e.g. Weavers' guild, Craft standards panel, Culinary institute. | Annually (membership) | Fixed | OpEx | None | Assessments and audits are Certificates cards |
-| Suppliers | Producers & Wholesalers | Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller. | Per unit | Variable | COGS | Minimum order, Customs duty, Clearance and handling, Other duties | Materials & Stock |
+| Suppliers | Producers & Wholesalers | Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller. | Per unit | Variable | COGS | Minimum order, Delivery charge, Free over, Imported (Duties on import, Clearance and handling), Sending to customers | Materials & Stock |
 | Suppliers | Logistics & Fulfilment | Carriers and warehouses that deliver orders to buyers, e.g. Courier, National post, Fulfilment centre, Freight forwarder. | Per unit (parcel); Monthly | Semi-variable | COGS | Cost options, one per card: flat per parcel, by weight or zone, monthly flat fee, fulfilment per item | Created by a channel (T9) |
 | Suppliers | Contractors & Advisers | Outsourced specialists who do part of an offering's job or guide it, e.g. Dye works, Freelance developer, Product-safety adviser, Electrician. | Per project; Per unit (hour) | Variable | COGS | None | Outsourced work on an offering |
 | Suppliers | Agencies & Influencers | Firms and creators paid to spread the word, e.g. Marketing agency, Instagram creator, Poster press, Podcast sponsor. | Per project; Monthly | Variable | OpEx (marketing) | Cost options, one per card: campaign fee, monthly budget, retainer, per post | Created by a channel (T4) |
 | Suppliers | Venues & Organisers | Hosts of the places and events where you sell, e.g. Fair organiser, Exhibition hall, Show promoter. | Per project (event) | Step | COGS | None | Site Hire |
 | Suppliers | Landlords, Leasing & Warehouses | Owners of premises used for making or storing stock, and lessors of vehicles, e.g. Estate owner, Depot firm, Chilled-storage outfit, Van leasing specialist. | Monthly (rent, lease) | Fixed | OpEx | When a workspace is connected: Deposit, Service charge, Commercial property tax, Handling per pallet. When a vehicle is connected: Qty before the price and Road tax | Holds the rent of a rented Workshop & Storage card, or the lease of a Delivery Vehicles card, and shows the link to it |
-| Suppliers | Platforms & Payments | Intermediaries between you and the customer who charge a fee, e.g. Online marketplace, Payment processor, App store, Reservation portal. | % of Rev; Per unit (order); Monthly | Semi-variable | Payment gateways and marketplaces: calculated COGS line. SaaS e-commerce platform: fixed OpEx line | None; billing type | Created by a channel (T2, T3) |
+| Suppliers | Platforms & Payments | Intermediaries between you and the customer who charge a fee, e.g. Online marketplace, Payment processor, App store, Reservation portal. | % of Rev; Per unit (order); Monthly | Semi-variable | Fee on each sale: calculated COGS line. SaaS plan: fixed OpEx line | Cost option | Created by a channel (T2, T3) |
 
 ### 4. Cost nature, set automatically
 
@@ -459,7 +459,7 @@ A card in Platforms & Payments, Revenue Partners, Royalties, Insurances or Licen
 
 | Billing type | Cost options | Driver | Routing |
 |---|---|---|---|
-| Percentage | Payment gateway, marketplace or delivery platform, royalty on sales, affiliate or agent commission | The billing type is locked to Percentage; the driver becomes % of Rev | C5: a calculated COGS line linked to the revenue. Zero if no sale |
+| Percentage | Fee on each sale (a payment service or a marketplace), royalty on sales, affiliate or agent commission | The billing type is locked to Percentage; the driver becomes % of Rev | C5: a calculated COGS line linked to the revenue. Zero if no sale |
 | Fixed amount | Commercial property insurance, annual licence, fixed royalty, SaaS platform | The billing type is Fixed amount; the driver is Monthly or Annually | C6: an OpEx line |
 | Lump sum | Upfront franchise fee, legal drafting, set-up fee, initial operating licence | The billing type is Lump sum; the driver is One-time | C3 (or C1 when dated before the opening): a Start-up expense, or an intangible asset amortised automatically |
 
@@ -477,7 +477,7 @@ The ranges are indicative and not verified.
 
 | Category | Option | Billing type | Routing | Model and range |
 |---|---|---|---|---|
-| Platforms & Payments | Payment gateway (Stripe, PayPal, Viva) | Percentage | Calculated COGS line | Channel revenue × (2 to 3.5% + a fixed fee per transaction) |
+| Platforms & Payments | Fee on each sale (Stripe, PayPal, Etsy) | Percentage | Calculated COGS line | Channel revenue × (2 to 3.5% + a fixed fee per transaction) |
 | Platforms & Payments | Marketplace and delivery platform (Wolt, e-food, Booking.com, Amazon) | Percentage | Calculated COGS line | Channel revenue × 15 to 30% |
 | Platforms & Payments | SaaS e-commerce platform (Shopify, WooCommerce subscription) | Fixed amount | OpEx line | An amount a month, for example 39 |
 | Documents & Rights: Royalties | Royalty on sales | Percentage | Calculated COGS line | Product revenue × 5 to 15% |
@@ -559,9 +559,8 @@ The formulas, the start of each line and where it lands are rules X1 (depreciati
 | Founders & Owners, Admin Team, Delivery Team | Bonus | Optional | Adds | Annually | A payment above pay. |
 | Landlords, Leasing & Warehouses (when a Workshop & Storage card is connected) | Handling per pallet | Optional | Adds | Per unit (pallet) | The charge for each pallet moved in or out. Typical rates are about 3.50 to 12 per pallet. |
 | Producers & Wholesalers | Minimum order | Optional | Floor: if a purchase is needed and the planned volume of a month is below it, that month's COGS and cash use the minimum; the excess carries over as inventory and reduces the next month's demand before the floor is checked again | Per unit (minimum) | The smallest order the seller accepts. |
-| Producers & Wholesalers | Customs duty | Optional | Adds | % of cost | The customs value times the duty rate of the goods' tariff code. |
+| Producers & Wholesalers | Duties on import | Optional, once Imported is ticked | Adds | % of cost | Customs duty, excise and levies as one rate of the goods' cost. |
 | Producers & Wholesalers | Clearance and handling | Optional | Adds | Per project (shipment) | Customs-broker, port and inspection fees for a shipment. |
-| Producers & Wholesalers | Other duties | Optional | Adds | % of cost or Per unit | Excise, anti-dumping and levies such as packaging taxes. |
 
 ### 9. Taxes and fees: where each sits
 
@@ -571,8 +570,7 @@ If a tax or fee depends on one card, it is an extra on that card. If it is a rat
 |---|---|---|---|---|
 | Commercial property tax | Tax | Annually | Card extra: Premises, Workshop & Storage (bought); the supplier's card when rented | Value of the premises times a local rate |
 | Road tax | Tax | Annually | Card extra: vehicles | Vehicle class, weight or emissions |
-| Customs duty | Tax | % of cost | Card extra: Producers & Wholesalers | Customs value times the duty rate of the tariff code |
-| Other duties (excise, anti-dumping, packaging levy) | Tax | % of cost or Per unit | Card extra: Producers & Wholesalers | A rate on the goods, or an amount per unit |
+| Duties on import (customs duty, excise, anti-dumping, packaging levy) | Tax | % of cost | Card extra: Producers & Wholesalers, once Imported is ticked | One rate on the goods' cost |
 | Import VAT | Tax | % of cost plus duty | Financial foundation, with VAT: a later batch | (Customs value + duty) times the VAT rate |
 | Employer costs | Tax | By the country's law | Financial foundation: calculated OpEx lines | Employer contributions on pay |
 | Income or corporate tax | Tax | Annually | Financial foundation, calculated from profit with the rate in Settings | A rate on net profit |
@@ -588,7 +586,7 @@ If a tax or fee depends on one card, it is an extra on that card. If it is a rat
 
 ### 10. Import taxes and duties
 
-They are not one tax. The model uses three lines on the Producers & Wholesalers card: **Customs duty** (% of cost: the customs value, which is the goods price plus shipping and insurance, times the duty rate of the goods' tariff code), **Clearance and handling** (per shipment) and **Other duties** (excise, anti-dumping, levies such as packaging taxes). Import VAT is charged on the customs value plus the duty and is usually recoverable, so it sits with VAT in the financial foundation, which is a later batch.
+They are not one tax. The model uses two lines on the Producers & Wholesalers card, asked once Imported is ticked: **Duties on import** (% of cost: customs duty, excise, anti-dumping and levies such as packaging taxes, as one rate of the goods' cost) and **Clearance and handling** (per shipment). Import VAT is charged on the customs value plus the duty and is usually recoverable, so it sits with VAT in the financial foundation, which is a later batch.
 
 Example: goods 1,000, shipping and insurance 100, so customs value 1,100. At a 5% duty rate the duty is 55. VAT at 20% is (1,100 + 55) × 20% = 231, recoverable. Clearance 40. The cost counted is 1,100 + 55 + 40 = 1,195, and 231 goes to VAT.
 
@@ -599,9 +597,9 @@ Channel categories include Retail & Wholesale, and Referral & Affiliates. A chan
 | No. | Channel expense type | Group where the card is created | Card type | Extras or options | Drivers |
 |---|---|---|---|---|---|
 | T1 | Platform or tool subscription | Offering > Digital Infrastructure > Sales & Delivery Tools | Resource | None | Monthly or Annually |
-| T2 | Payment processing fees | Offering > Platforms & Payments | Supplier | None. Billing type Percentage: a calculated COGS line from the channel fee table; a set-up fee is a Lump sum card | % of Rev |
+| T2 | Payment processing fees | Offering > Platforms & Payments | Supplier | Cost option Fee on each sale: a calculated COGS line from the channel fee table, a rate typed replacing the table's; a set-up fee is a Lump sum card | % of Rev |
 | T3 | Marketplace fees and commission | Offering > Platforms & Payments | Supplier | None. Percentage: a calculated COGS line; a monthly plan is a Fixed amount card in OpEx | % of Rev or Monthly |
-| T4 | Ads and influencers | Offering > Agencies & Influencers | Supplier | Cost options, one per card: campaign fee, monthly budget, retainer, per post. No share of sales (that is T10). Campaign details: objective, platform, dates, audience, linked offerings, target result | Per project or Monthly budget |
+| T4 | Ads and influencers | Offering > Agencies & Influencers | Supplier | Cost options, one per card: campaign fee, monthly fee, per post. No share of sales (that is T10). Campaign details: objective, platform, dates, audience, linked offerings, target result | Per project or Monthly fee |
 | T5 | Stall, pitch, stand or event fee | Offering > Workspace > Site Hire | Resource | None. One price per event | Per project (event) |
 | T6 | Display kit or hardware | Offering > Equipment > Devices & Tools | Resource | None. One price | One-time |
 | T7 | Travel and van hire | Offering > Documents & Rights > Tickets & Trip Costs; Offering > Vehicles > Delivery Vehicles (short-term hire) | Resource | None. One price per trip or project | Per unit (trip) or Per project |
@@ -940,7 +938,7 @@ The four principles and, for each kind of card, why a field is shown, required o
 | Field | Access | Why |
 |---|---|---|
 | Organisation name, contact, agreement dates, what it brings | Shown | A partner is a relationship, not just a price. |
-| Billing type, rate override | Shown on Revenue Partners (Percentage) | A commission follows results; the default rate is in Settings and the card may override it. |
+| Rate (%) | Shown on Revenue Partners (Percentage) | A commission follows results; the default rate is in Settings and shows grey in the cell until a rate is typed. |
 | Extras | Hidden | An onboarding fee is a Lump sum card; a minimum is a Fixed amount card. |
 | Created by a channel | Revenue Partners (T10) | The referral template creates the card. |
 
@@ -950,7 +948,7 @@ The four principles and, for each kind of card, why a field is shown, required o
 |---|---|---|
 | Supplier name, contact, terms, lead time | Shown | A supplier is a relationship with terms. |
 | Landlords (Property & Facilities, Landlords & Warehouses): rent, deposit, commercial property tax, service charge, link to the workspace | Shown | The landlord holds the cost of a rented space. |
-| Producers & Wholesalers: Minimum order, Customs duty, Clearance and handling, Other duties | Shown | They depend on what is bought and from where. Useful life and warranty are hidden. |
+| Producers & Wholesalers: Minimum order, Delivery charge, Imported (Duties on import, Clearance and handling) | Shown | They depend on what is bought and from where. Useful life and warranty are hidden. |
 | Platforms & Payments: option and billing type | Required | Rates come from the Channel Fee Table, so the card has no extras. |
 | Logistics & Fulfilment, Agencies & Influencers: cost options | One per card | A courier or a campaign is priced one way per card: flat, by band, monthly, per item; or campaign fee, budget, retainer, per post. |
 | Contractors & Advisers, Venues & Organisers, Technical Support: Per project or hourly, Payment plan | Shown | Work is paid by the job or the hour, often in stages. |

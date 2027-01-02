@@ -2047,21 +2047,22 @@ What the business needs to deliver: activities and their hours, people, founders
   - takes the unit with an only Per unit frequency
   - says Select where there is no group
 
-#### CostOptions.test.tsx (14)
+#### CostOptions.test.tsx (15)
 
-- **the options of the cost model** (5)
+- **the options of the cost model** (6)
   - each group has its own, and each option its billing type
   - a courier's or a campaign's option has no billing type
   - the billing type locks the driver: Percentage is % of Rev, a Lump sum is One-time, a Fixed amount Monthly or Annually
   - choosing an option sets the driver, keeps one it allows, and sets the unit of a Per unit option
   - a saved option is kept only when it is one of the group's
+  - a saved option that was merged reads as the option it became, with its figure
 - **a card that lacks its option or its period** (4)
   - is incomplete without a cost option, in a group that asks for one
   - a card of a group with no options is not asked for one
   - an upfront franchise fee also needs its amortisation period
   - a supplier or partner is asked for its option from the start
 - **the cost option on the card** (5)
-  - shows the Cost option, then its Billing type as text, and the choice locks the Frequency
+  - shows the Cost option, no Billing type, and the choice locks the Frequency
   - a Percentage option's price is its Rate (%), the default rate of the Global Settings shown while it is empty; no Rate override
   - a Fixed amount is a price, not a rate, and offers Monthly or Annually
   - an upfront franchise fee is One-time (not shown) and asks for the amortisation period
@@ -2116,7 +2117,7 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **where an extra is offered** (3)
   - a bought space has its tax and charge, a bought vehicle its road tax, a person Allowance, Commission and Bonus
-  - a producer has its duties; a landlord or lessor those of what is connected to it
+  - a producer has its duties; a landlord or lessor those of what it rents: its Cost option, else what is connected to it
   - what is connected is what rents from the supplier
 - **how extras are kept** (2)
   - only a figure typed is kept, cleaned to its kind; an unknown extra is dropped
@@ -2301,6 +2302,25 @@ What the business needs to deliver: activities and their hours, people, founders
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
+#### TailoredPartnerCards.test.tsx (11)
+
+- **change 1: Paid by country, with a Custom number of days** (3)
+  - each country lists its own terms, and every list ends with Custom
+  - a Custom term is paid its days after delivery, at most 120; a saved term the country does not list reads as Custom with its days
+  - the card offers its country's terms; Custom opens Custom (days), and another term closes it
+- **change 2: a contractor asked by how they charge** (2)
+  - Per project asks the Weeks and the Payment plan, no Hours and no Paid; Per hour asks the Hours and Paid, no Weeks
+  - an answer already typed stays shown
+- **change 3: a landlord by what it rents, its property tax by the country's name** (3)
+  - the property tax is named as each country names it
+  - the Cost option says which extras the card asks, and a figure already typed stays
+  - the card shows Business rates in GB and Council rates in NZ
+- **change 4: a producer in three ticks** (2)
+  - Free over follows a Delivery charge typed; Imported reveals the duties and the clearance, and unticking it clears them
+  - a duty saved before shows Imported ticked
+- **change 9: the Group list in the Offerings' order** (1)
+  - the groups a form calls for come first; nothing is hidden
+
 #### timeOff.test.tsx (3)
 
 - **Time Off, weeks a year** (3)
@@ -2470,10 +2490,11 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the Capability descriptions** (1)
   - give every Capability its own text, and Foundation only its own
 
-#### CardExtras.test.ts (9)
+#### CardExtras.test.ts (10)
 
-- **customs duty and other duties (percent of cost)** (4)
+- **duties on import (percent of cost)** (5)
   - are lines of the goods' own kind: the card's price times the rate, per unit like the goods
+  - a saved customs duty and other duties read as one duty on import, their sum
   - clearance and handling stays one line per shipment
   - Sending to customers is a cost of each order, shown where the maker sends an Offering it serves or a figure is typed
   - an extra not ticked (no figure) adds nothing
@@ -2908,7 +2929,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
-  - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)
+  - a payment service's card with no price is charged from its fee row; a rate typed replaces the row's rate, once, and its fixed fee still counts (change 10)
   - prices that include VAT: the fee is taken of the whole price the customer pays (Questions 20, section 11)
   - a card of no channel in the table uses its own rate, on the revenue of its Offerings
   - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
@@ -3148,12 +3169,13 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - says what does not fit: over the limit, too long, variable, a fee
   - leaves a lender's rate to check unless it is in the SBA's range, and asks for Futurpreneur's year of interest only and 1% fee
 
-#### oneSaleUses.test.ts (3)
+#### oneSaleUses.test.ts (4)
 
-- **oneSaleUses** (3)
+- **oneSaleUses** (4)
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
   - reads a fee the Channel Fee Table charges as charged: its rate and its fixed fee an order (owner, 2026-12-17)
+  - a rate typed on a fee card replaces the table's rate, and the table's fixed fee an order still counts
 
 #### OpeningStockCost.test.ts (4)
 
