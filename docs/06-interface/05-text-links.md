@@ -34,9 +34,7 @@ The walk opens every page of the four systems, every master tile and the first t
 | Business System / Foundation & Engagement / tile Channels &Journey / card 1 | A. | `business-capability-card-link-kind` | rgb(55, 84, 98) | 600 |
 | Business System / Foundation & Engagement / tile Channels &Journey / card 1 | Promote on social media and in groups | `text-link.business-capability-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Channels &Journey / card 2 | Channels & Journey | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 84, 98) | 400 |
-| Business System / Foundation & Engagement / tile Competitors | Xenon Tech | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | Door5 Digital | `text-link` | rgb(62, 95, 111) | 400 |
-| Business System / Foundation & Engagement / tile Competitors | Christina Savell LLC | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | DIY AI tools | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Sales Forecast / card 1 | Sales Forecast | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 84, 98) | 400 |
 | Business System / Infrastructure / tile Activities / card 1 | Activities | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(98, 55, 73) | 400 |
