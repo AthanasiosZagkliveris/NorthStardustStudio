@@ -2285,7 +2285,7 @@
                     "inputs": {
                       "prospects": "160",
                       "qualified": "25",
-                      "buy": "30"
+                      "buy": "33"
                     },
                     "basis": "People find the class on ClassBento and book there, on Instagram and book through the link in its bio, or in the studio and pay by card there: about a third each.",
                     "channelId": "",
@@ -2321,7 +2321,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, with both founders there for its 5 hours: Maya usually teaches, and Oliver films it for social media, serves the studio's shop and helps. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and three cover a session's costs. The founders aim to fill all 8. Places are booked on ClassBento: on its marketplace, which keeps 20%, or through the workshop's own link, which costs 3.9% plus 25p. Everyone who asks by message or by email is sent the link, and a place booked in the studio is paid by card there."
+                "assumptions": "At least 3 places every paid Saturday, about 15 a month from the opening: the founders' estimate after the free workshop's posts, with a third of those who ask about the class booking it (the funnel's 33%). A workshop runs every Saturday, 52 a year, with Maya teaching for its 5 hours and Oliver filming it for social media and helping until 12:00, when he moves on to pressing, inspecting and labelling the throws. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and three cover a session's costs. The founders aim to fill all 8. Places are booked on ClassBento: on its marketplace, which keeps 20%, or through the workshop's own link, which costs 3.9% plus 25p. Everyone who asks by message or by email is sent the link, and a place booked in the studio is paid by card there."
               }
             },
             "channelResources": [
@@ -3924,7 +3924,7 @@
                   "name": "Frame looms: Rico Design",
                   "quantity": "24",
                   "hoursAvailable": "",
-                  "description": "A small wooden frame loom for each participant to take home with the piece woven on it. The first 24 frames are ordered and paid on 26 March and arrive within 5 working days, before the first workshop on 5 April. After that the frames are ordered on the third Tuesday of each month with the throws' yarn: 24 on 15 April, then the frames used since the last order, about 14 a month. A full class of 8 is always on the shelf before the next delivery, even in a month with five Saturdays.",
+                  "description": "A small wooden frame loom for each participant to take home with the piece woven on it. The first 24 frames are ordered and paid on 26 March and arrive within 5 working days, before the first workshop on 5 April. After that the frames are ordered on the third Tuesday of each month with the throws' yarn: 24 on 15 April, then the frames used since the last order, about 15 a month. A full class of 8 is always on the shelf before the next delivery, even in a month with five Saturdays.",
                   "status": "costs",
                   "cost": {
                     "price": "15.52",
@@ -7094,7 +7094,7 @@
                   "year": "2025"
                 },
                 "development": "gradual",
-                "initialVolume": "12",
+                "initialVolume": "15",
                 "rampMonths": "6",
                 "detailed": [],
                 "variableCost": "",
@@ -7390,7 +7390,7 @@
                         {
                           "id": "theme-tx00wv50-metric-1",
                           "name": "Workshop occupancy",
-                          "baseline": "40",
+                          "baseline": "44",
                           "target": "100",
                           "frequency": "Monthly",
                           "unit": "Percentage",
