@@ -56,6 +56,8 @@ const biennial = (name: string, amount: string): UsFee => ({ name, amount, frequ
 const C = US_STATES_CHECKED;
 /** Read again on the state's own pages after the first nightly check (Research 1 s2.1b). */
 const C29 = "2026-12-29";
+/** Read on the state's own guide or statute, where its business pages give no amount (Research 1 s2.1b). */
+const C0102 = "2027-01-02";
 
 export const US_STATES: readonly UsState[] = [
     {
@@ -209,7 +211,7 @@ export const US_STATES: readonly UsState[] = [
         ]
     },
     {
-        code: "GA", name: "Georgia", checked: C,
+        code: "GA", name: "Georgia", checked: C0102,
         llc: { formation: once("Articles of Organization", "100") },
         corporation: {
             report: yearly("Annual Registration", "60"),
@@ -224,6 +226,7 @@ export const US_STATES: readonly UsState[] = [
             "https://georgia.gov/register-llc",
             "https://sos.ga.gov/sites/default/files/forms/Reference%20-%20Filing%20Fees_0.pdf",
             "https://sos.ga.gov/sites/default/files/2025-07/corp-filing_procedure-corporation.pdf",
+            "https://georgia.gov/document/document/filing-procedure-corporationpdf/download",
             "https://dor.georgia.gov/taxes/register-new-business-georgia"
         ]
     },
@@ -486,6 +489,7 @@ export const US_STATES: readonly UsState[] = [
         sources: [
             "https://www.sos.nm.gov/business-services/",
             "https://businessportal.nm.gov/maintain/file-reports/",
+            "https://www.nmonesource.com/nmos/nmsa/en/4400/1/document.do",
             "https://www.tax.newmexico.gov/businesses/gross-receipts-overview/"
         ]
     },
@@ -600,7 +604,7 @@ export const US_STATES: readonly UsState[] = [
     {
         code: "SC", name: "South Carolina", checked: C,
         llc: { formation: once("Articles of Organization", "110") },
-        corporation: { formation: once("Articles of Incorporation", "135") },
+        corporation: { formation: once("Articles of Incorporation", "135", ["10", "100", "25"]) },
         salesTax: true,
         salesTaxRegistration: "Retail License, SC Department of Revenue",
         sources: [
@@ -608,7 +612,9 @@ export const US_STATES: readonly UsState[] = [
             "https://businessfilings.sc.gov/BusinessFiling/Entity/DownloadForm?entityType=1&filingType=ARTICLES+OF+INCORPORATION&formName=F0001",
             "https://dor.sc.gov/business-income-taxes/corporate/corporate-faqs",
             "https://dor.sc.gov/businesses/apply-business-tax-account/licensing-retail-license",
-            "https://dor.sc.gov/tax/registration/faq"
+            "https://dor.sc.gov/tax/registration/faq",
+            "https://www.scstatehouse.gov/code/t33c001.php",
+            "https://scstatehouse.gov/code/t12c020.php"
         ]
     },
     {
