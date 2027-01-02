@@ -963,10 +963,17 @@
                       ],
                       "k9-rating": [
                         "society:4",
-                        "economy:2"
+                        "economy:2",
+                        "technology:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "standout:ease-and-convenience"
+                      ],
+                      "k4": [
+                        "3"
                       ]
                     }
                   },
@@ -978,7 +985,7 @@
                       "offerings": "A London and Dorset design studio whose merino lambswool throws are woven at a family mill in Lancashire, checked on 1 January 2027. Its small throw, 115 × 195 cm, is £260, about £116 a square metre.",
                       "market": "It sells to design-minded households and gift buyers, in the UK and abroad.",
                       "acquisition": "It sells through its own website, its London shop and stockists in 25 countries, among them a London department store and museum shops.",
-                      "experience": "Buying from it is polished. UK delivery is £9.95, returns are taken within 30 days, and its throws are dry clean only. Its sales cut prices by up to half."
+                      "experience": "Buying from it is polished. UK delivery is £6.99 and takes 3 to 5 working days, returns are taken within 30 days, and its throws are dry clean only. Its sales cut prices by up to half."
                     },
                     "strengths": "Strengths: A distinctive house style since 1992, stockists in 25 countries and a team of 17.\nWeaknesses: Its throws come off a mill loom, from wool grown in Australia and South Africa, with no maker to watch at work.",
                     "weaknesses": "",
@@ -1029,7 +1036,7 @@
                         "discovery:5",
                         "evaluation:4",
                         "purchase:5",
-                        "delivery:3",
+                        "delivery:4",
                         "support:4"
                       ],
                       "k8-rating": [
@@ -1040,14 +1047,23 @@
                         "expert-knowledge:4",
                         "ease-and-convenience:4",
                         "good-support:4",
-                        "safety-and-low-risk:4"
+                        "safety-and-low-risk:4",
+                        "speed:4",
+                        "a-service-made-for-them:2"
                       ],
                       "k9-rating": [
                         "economy:2",
-                        "supply:2"
+                        "supply:2",
+                        "technology:3",
+                        "society:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:shared-values-or-identity"
+                      ],
+                      "k4": [
+                        "4"
                       ]
                     }
                   },
@@ -1119,13 +1135,26 @@
                         "speed:4",
                         "a-service-made-for-them:1",
                         "good-support:3",
-                        "safety-and-low-risk:4"
+                        "safety-and-low-risk:4",
+                        "expert-knowledge:3"
                       ],
                       "k9-rating": [
-                        "economy:4"
+                        "economy:4",
+                        "technology:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:shared-values-or-identity"
+                      ],
+                      "k4": [
+                        "4"
+                      ],
+                      "k16": [
+                        "need-41brmd",
+                        "need-l94bfg"
                       ]
                     }
                   },
@@ -1195,14 +1224,26 @@
                         "speed:4",
                         "a-service-made-for-them:1",
                         "good-support:2",
-                        "safety-and-low-risk:4"
+                        "safety-and-low-risk:4",
+                        "expert-knowledge:4"
                       ],
                       "k9-rating": [
-                        "economy:4"
+                        "economy:4",
+                        "technology:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:shared-values-or-identity",
                         "stage:support"
+                      ],
+                      "k4": [
+                        "3"
+                      ],
+                      "k16": [
+                        "need-2b2j92"
                       ]
                     }
                   },
@@ -1272,14 +1313,25 @@
                         "trust-and-reputation:3",
                         "ease-and-convenience:5",
                         "good-support:4",
-                        "safety-and-low-risk:5"
+                        "safety-and-low-risk:5",
+                        "speed:4",
+                        "expert-knowledge:3",
+                        "a-service-made-for-them:3",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
                         "society:4",
-                        "economy:2"
+                        "economy:2",
+                        "technology:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "standout:trust-and-reputation"
+                      ],
+                      "k4": [
+                        "3"
                       ]
                     }
                   },
@@ -1354,14 +1406,23 @@
                         "ease-and-convenience:3",
                         "a-service-made-for-them:4",
                         "good-support:3",
-                        "safety-and-low-risk:4"
+                        "safety-and-low-risk:4",
+                        "speed:3",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
                         "society:4",
-                        "economy:2"
+                        "economy:2",
+                        "technology:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "standout:lower-price"
+                      ],
+                      "k4": [
+                        "4"
                       ]
                     }
                   }

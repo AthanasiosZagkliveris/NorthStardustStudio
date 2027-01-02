@@ -27,6 +27,11 @@ const SOURCE_TITLES = ["framework/engine/Sources.ts"];
 const QUOTED_TITLES = ["Part-time employment; Lunch breaks"];
 
 
+/** Files whose strings only developers read: the token notes (written into the stylesheet's comments) and a migration's console note. */
+const DEVELOPER_TEXTS = ["styles/tokens/tokens.ts", "services/storageMigrations.ts"];
+
+/** Two hyphens standing in for a dash between words: "a -- b" (owner, 2027-01-02: "only what is visible and readable in the app"). */
+const DOUBLE_HYPHEN = /\S\s+--,?\s+\S|\s--,/;
 /** A semicolon between two words: "a; b". */
 const SEMICOLON = /[^\s"'`]; +\S/;
 /** Code that only looks like wording: a data URL, CSS declarations. */
@@ -42,6 +47,9 @@ function wordingFault(text: string): string | null {
     }
     if (plain.includes("—")) {
         return "em dash";
+    }
+    if (DOUBLE_HYPHEN.test(plain)) {
+        return "dash";
     }
     return null;
 }
@@ -65,7 +73,7 @@ function codeOffenders(): string[] {
                 const text = (node as ts.LiteralLikeNode).text;
                 const fault = wordingFault(text);
                 // The em dash of a title separator stays (noEmDash.test.ts lists them); a lone dash is an empty cell.
-                if (fault === "semicolon") {
+                if (fault === "semicolon" || (fault === "dash" && !DEVELOPER_TEXTS.includes(path))) {
                     found.push(path + ":" + (file.getLineAndCharacterOfPosition(node.getStart()).line + 1) + ": " + text.trim().slice(0, 120));
                 }
             }
@@ -123,6 +131,8 @@ describe("no semicolon and no em dash in the app's wording", () => {
     it("finds a semicolon between words, and passes code and entities over", () => {
         expect(wordingFault("Say what you do today; the future belongs in the Vision.")).toBe("semicolon");
         expect(wordingFault("A plan — then a start.")).toBe("em dash");
+        expect(wordingFault("Should add up to 100% -- currently 80%")).toBe("dash");
+        expect(wordingFault("--space-card")).toBeNull();
         expect(wordingFault("Say what you do today. The future belongs in the Vision.")).toBeNull();
         expect(wordingFault("color: red; width: 2px")).toBeNull();
         expect(wordingFault("Fish &amp; chips")).toBeNull();
