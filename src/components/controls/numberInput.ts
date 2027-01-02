@@ -110,6 +110,9 @@ export const NUMBER_LIMITS = {
     /** A useful life or an amortisation period: whole years, in the square box (Design 7, TXT.SQR.001.005: years; owner, 2026-10-15 and 2026-12-08). */
     years: { max: 100, decimals: 0, unit: "years" },
     weeks: { max: 520, decimals: 1 },
+    /** A delivery time in whole days: a supplier's Days to deliver and an Offering's Calendar Time (owner, 2027-01-02 19:50 UTC+2: "Change to days, do not mixed up
+     *  information"), up to 999, the XS cell of every count. */
+    days: { max: 999, decimals: 0 },
     /** A Custom Paid term's days after delivery: whole days up to 120, the XS cell of every count (owner, 2027-01-02: "The custom should be an input for the number of days"). */
     paidDays: { max: 120, decimals: 0 },
     /** Weeks a year away from work (Time Off, Questions 19 s4.8): up to 52, one decimal (5.6 weeks), the XS cell. */

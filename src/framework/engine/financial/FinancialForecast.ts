@@ -44,7 +44,7 @@
       due, except an Offering Producers & Wholesalers or Contractors &
       Advisers card's "Paid" terms (S1, 2026-12-28): N days after
       delivery moves its cash later (Payments due to suppliers), On
-      order pays its Weeks to deliver ahead (Prepaid expenses). The stock
+      order pays its Days to deliver ahead (Prepaid expenses). The stock
       line's orders are paid when delivered, or on their supplier's terms
       from then, and a supplier's Delivery charge (S2, 2026-12-29) is a cost
       of sales when its orders are delivered.
@@ -589,7 +589,7 @@ export function financialForecast(
         return out;
     };
     // (THE STOCK LINE'S ORDERS (S1 with the stock line's S2): booked when placed, paid when delivered, or as their supplier's Paid terms say from the delivery;
-    // On order pays the Weeks to deliver ahead, so when placed. The supplier's delivery charge falls when delivered and is paid on the same terms.)
+    // On order pays the Days to deliver ahead, so when placed. The supplier's delivery charge falls when delivered and is paid on the same terms.)
     const supplierDays = new Map<string, number>(lines.filter(line => line.paidDays !== undefined).map(line => [line.id, line.paidDays ?? 0]));
     const shift = (into: number[], booked: number, from: number, amount: number, days: number) => {
         const falls = zeros();

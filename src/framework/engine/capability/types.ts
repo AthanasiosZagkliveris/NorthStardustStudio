@@ -76,7 +76,7 @@ export const extraLabelOf = (key: BusinessExtraKey, country: string): string =>
  * WHEN A SUPPLIER IS PAID (S1, owner's go 2026-12-28 13:24 UTC+2; BY COUNTRY, owner 2027-01-01 17:17 UTC+2 "Then adjusted per country", and a Custom number of
  * days, owner 2027-01-02 17:32 and 17:39 UTC+2): the terms a producer, wholesaler, maker or contractor sets. Each country lists On order, On delivery and the terms
  * an official page names (paidTermsFor; Research 25, "When suppliers are paid"), then Custom, where the founder types the days. On order is paid when ordered, its
- * Weeks to deliver ahead. `days` moves the payment from the month the cost falls: negative is earlier. The 20th of the following month falls 35 days after an
+ * Days to deliver ahead. `days` moves the payment from the month the cost falls: negative is earlier. The 20th of the following month falls 35 days after an
  * invoice of the middle of a month, the average.
  */
 export const PAID_TERMS: readonly { id: string; label: string; days: number | "order" | "custom" }[] = [
@@ -128,8 +128,17 @@ export function paidAsCustomDays(card: { paid?: string; paidCustom?: string }, c
 /** The groups whose cards ask when they are paid (S1): the Offering's producers, wholesalers and makers, and its contractors. */
 export const PAID_TERMS_GROUPS: readonly string[] = ["producers-wholesalers", "contractors-advisers"];
 
-/** The days a card's payment moves (negative: earlier): On order its Weeks to deliver ahead, else the term's days. */
-export function paidDays(card: { paid?: string; paidCustom?: string; leadWeeks: string }): number {
+/** A supplier's Days to deliver as a number (0 when empty): the delivery times are typed in days (owner, 2027-01-02 19:50 UTC+2). */
+export function leadDaysOf(card: { leadDays?: string } | undefined): number {
+    const days = Number.parseFloat(card?.leadDays ?? "");
+    return Number.isFinite(days) && days > 0 ? days : 0;
+}
+
+/** The same in weeks, for the plans that count in weeks (the Calendar, the stock orders). */
+export const leadWeeksOf = (card: { leadDays?: string } | undefined): number => leadDaysOf(card) / 7;
+
+/** The days a card's payment moves (negative: earlier): On order its Days to deliver ahead, else the term's days. */
+export function paidDays(card: { paid?: string; paidCustom?: string; leadDays?: string }): number {
     const term = PAID_TERMS.find(entry => entry.id === (card.paid ?? ""));
     if (!term) {
         return 0;
@@ -139,8 +148,8 @@ export function paidDays(card: { paid?: string; paidCustom?: string; leadWeeks: 
         return Number.isFinite(days) && days > 0 ? Math.min(days, PAID_CUSTOM_MAX_DAYS) : 0;
     }
     if (term.days === "order") {
-        const weeks = Number.parseFloat(card.leadWeeks);
-        return Number.isFinite(weeks) && weeks > 0 ? -Math.round(weeks * 7) : 0;
+        const days = leadDaysOf(card);
+        return days > 0 ? -days : 0;
     }
     return term.days;
 }
@@ -549,7 +558,7 @@ export interface BusinessPartnerValue {
     /** A Partner's or Supplier's hours a month they can give (Questions 19, 14): their own row and bar in Capacity & Delivery; "" where not said. */
     hoursAvailable: string;
     /** A Supplier's lead time in weeks (DV13): added to the Calendar Time of an Offering it can hold up; "" where not said. */
-    leadWeeks: string;
+    leadDays: string;
     /** When the supplier is paid (S1, PAID_TERMS' id): absent is On delivery, the month the cost falls; kept only once chosen. */
     paid?: string;
     /** The days a Custom Paid term types (paidDays), whole days up to PAID_CUSTOM_MAX_DAYS; kept only with "custom". */

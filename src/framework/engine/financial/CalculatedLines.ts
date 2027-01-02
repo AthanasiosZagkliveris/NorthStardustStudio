@@ -1,4 +1,5 @@
 import { isPartnered, supplierIdOf } from "../answers/AnswerBusinessCapability.ts";
+import { leadDaysOf } from "../capability/types.ts";
 import { staffContract } from "./taskbookCosts.ts";
 import { employerCosts, type EmployerLine, type PayStream } from "./EmployerCosts.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
@@ -919,8 +920,7 @@ function materialOrders(
             // (Its supplier: the card's own, or the one a second status names, "Partners & Suppliers" beside its cost.)
             const supplierId = supplierIdOf(slot);
             const supplier = suppliers.find(entry => entry.id === supplierId);
-            const weeks = Number.parseFloat(supplier?.leadWeeks ?? "");
-            const ahead = Number.isFinite(weeks) && weeks > 0 ? Math.round(weeks * 7 / DAYS_A_MONTH) : 0;
+            const ahead = Math.round(leadDaysOf(supplier) / DAYS_A_MONTH);
             // (What the card bought before the opening beyond what the opening stock used: its units left over.)
             const before = natureOf(cost).before?.nature === "inventory" ? (natureOf(cost).before?.amount ?? 0) / Math.max(1, cost.offeringIds.length) : 0;
             let held = amount > 0 ? Math.max(0, before / amount - line.opening) : 0;
