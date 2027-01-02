@@ -3120,7 +3120,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 17 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35), all ready on 1 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,496.93 of materials and £765.85 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
+  - Lumen: 18 throws woven in the opening hours March's other work and the break leave (Questions 19 s4.35) ready on 1 April and a 19th on 3 April, the yarn of the two orders before the opening (65 cones), the labels, the packing (tissue, care cards, postal boxes and carrier bags) and the first workshop kits, £3,501.51 of materials and £795.27 of March's studio costs at normal capacity (the weaving the settled sales take, the sales plan's D2), all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3198,7 +3198,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 
 - **the stock line (the doc Stock in Tiles, S1, S3, S4, S7)** (7)
   - Lumen: the Handmade Chelsea stand runs every November from 2025, so its sales come in November
-  - Lumen: 17 throws ready at the opening; the weaving fills the opening hours (Questions 19 s4.35), so the first year makes more than the expected sales take, and the stock says so
+  - Lumen: 19 throws ready at the opening, the last on 3 April; the weaving fills the opening hours (Questions 19 s4.35), so the first year makes more than the expected sales take, and the stock says so
   - more are made than the sales take every month: the stock grows, and it says so
   - Quillfield makes nothing, so it has no stock line
   - the sales need more than the stock holds: it runs out, and says in which month
@@ -3452,8 +3452,8 @@ The documents built from the answers, the Review, and the export: every printed 
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,352 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,340 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April, its weaving filling the opening hours, £4,263; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,602 both, its £46 of costs paid ahead included; with its stools bought on the opening day, £14,590 with them)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 18 throws ready on 1 April and a 19th on 3 April, its weaving filling the opening hours, £4,297; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3737,7 +3737,7 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
   - reads the people where their rows always were: the founders' own card values
   - shows the Opening Hours, folded at first, with the shop-hours law in its "i"
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
-  - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday with both founders, 5 hours each (owner, 2026-12-31)
+  - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday with both founders, Maya for its 5 hours and Oliver for 2 of them (owner, 2026-12-31)
   - opens without writing while it draws, so the header's saved signal is never updated mid-draw
   - writes each passed day into the Log once, so a later change to the plan never rewrites it
   - shows the Log's records to edit, and each placed day on the Calendar

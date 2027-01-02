@@ -40,13 +40,13 @@ describe("the stock line (the doc Stock in Tiles, S1, S3, S4, S7)", () => {
         expect("dated" in runs && runs.dated.slice(0, 2)).toEqual([{ month: { month: "11", year: "2025" }, share: 1 }, { month: { month: "11", year: "2026" }, share: 1 }]);
     });
 
-    test("Lumen: 17 throws ready at the opening; the weaving fills the opening hours (Questions 19 s4.35), so the first year makes more than the expected sales take, and the stock says so", () => {
+    test("Lumen: 19 throws ready at the opening, the last on 3 April; the weaving fills the opening hours (Questions 19 s4.35), so the first year makes more than the expected sales take, and the stock says so", () => {
         const f = foundationOf(lumenText);
         const throws = Object.values(f.stock)[0];
         expect(Object.keys(f.stock)).toHaveLength(1);
-        expect(throws.opening).toBe(17);
+        expect(throws.opening).toBe(19);
         const year = stockYear(throws);
-        expect(wholeUnits(year.made)).toBe(267);
+        expect(wholeUnits(year.made)).toBe(297);
         expect(wholeUnits(year.sold)).toBe(153);
         expect(year.firstShort).toBeNull();
         expect(stockWarning(year, f.financial!.planStart)).toBe("More are made than the expected sales take: make fewer, sell more or give some away.");
@@ -118,15 +118,15 @@ describe("what is made each month follows the Taskbook (the sales plan's D2, own
     const made = () => Object.values(foundationOf(lumenText).stock)[0].months.map(month => month.made);
     test("Lumen: the weeks of leave make less (26 to 29 August 2025, 26 to 30 January 2026)", () => {
         const months = made();
-        expect(months[6]).toBe(18);
+        expect(months[6]).toBe(19);
         expect(months[6]).toBeLessThan(months[5]);
-        expect(months[11]).toBe(17);
+        expect(months[11]).toBe(19);
         expect(months[11]).toBeLessThan(months[10]);
     });
     test("Lumen: the cards in turn each make their own months, the build-up's from April to October 2025, the settled card's from November, each filling the opening hours", () => {
         const months = made();
-        expect(months.slice(2, 9)).toEqual([22, 21, 24, 25, 18, 24, 25]);
-        expect(months[9]).toBe(20);
+        expect(months.slice(2, 9)).toEqual([24, 24, 26, 29, 19, 27, 28]);
+        expect(months[9]).toBe(23);
         expect(Math.min(...months.slice(12, 21))).toBeGreaterThanOrEqual(21);
     });
 });
