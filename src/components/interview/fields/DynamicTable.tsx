@@ -922,7 +922,7 @@ function DynamicTable({
                                                         title={
                                                             isBalanced
                                                                 ? "This Stream's Methods add up to 100%"
-                                                                : `This Stream's Methods should add up to 100% -- currently ${groupTotal}%`
+                                                                : `This Stream's Methods should add up to 100%, currently ${groupTotal}%`
                                                         }
                                                     >
                                                         {isBalanced ? "✓" : "⚠"} {groupTotal}%
@@ -969,7 +969,7 @@ function DynamicTable({
                                                 title={
                                                     isBalanced
                                                         ? "Adds up to 100%"
-                                                        : `Should add up to 100% -- currently ${total}%`
+                                                        : `Should add up to 100%, currently ${total}%`
                                                 }
                                             >
                                                 {isBalanced ? "✓" : "⚠"} {total}%

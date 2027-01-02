@@ -427,8 +427,8 @@ export default function OperationalLogEditor({
             {rows.length === 0 ? (
 
                 <div className="operational-log-empty">
-                    No changes logged yet -- editing a Process in Process Library
-                    and moving on will automatically add an entry here.
+                    No changes logged yet. Editing a Process in Process Library
+                    and moving on adds an entry here.
                 </div>
 
             ) : (

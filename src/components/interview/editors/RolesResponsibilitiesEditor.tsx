@@ -70,7 +70,7 @@ export default function RolesResponsibilitiesEditor({
         return (
 
             <div className="roles-responsibilities-empty">
-                No Processes have an Owner assigned yet -- add an Owner to a Process in
+                No Processes have an Owner assigned yet. Add an Owner to a Process in
                 Process Library to see it here.
             </div>
 
