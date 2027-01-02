@@ -3039,18 +3039,22 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
 
-#### demandPattern.test.ts (8)
+#### demandPattern.test.ts (12)
 
-- **the demand pattern (B3)** (6)
+- **the demand pattern (B3)** (9)
   - a Cardiff potter's mugs, bought for sales, seasons or planned gifts: a gift peak on the GB home goods figures, November the busiest
   - bicycle repairs in Cork, bought urgently: a level need
   - children's swimming lessons in Calgary: term-led, level as Canada publishes no monthly figures for classes
   - a Perth coffee subscription: level, with the sale weeks named
   - tax returns in Austin: deadline-led on the US accountants' quarters, January to March the busiest
   - a business buyer is budget-led and level; a product to people with no season follows its kind's shop figures
-- **the months line (B4)** (2)
+  - a Galway wedding photographer: life-event-led on Ireland's marriages by month, August the busiest and January the quietest
+  - weddings in the south: an Auckland florist is busiest in February, a Melbourne celebrant in April, both quietest in winter
+  - a Leeds birthday cake maker and a baby gift box: level, as births change little from month to month
+- **the months line (B4)** (3)
   - names the busiest and quietest months, the periods with their census share, the last day to order and the source
   - a level Offering says why it is level
+  - weddings name the marriages' source, and birthdays & new babies the births'
 
 #### FinancialModel.test.ts (41)
 

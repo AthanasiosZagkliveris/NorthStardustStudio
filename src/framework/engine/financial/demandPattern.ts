@@ -15,7 +15,8 @@ import { seriesMonths, seriesSource, type ShopKind } from "./shoppingMonths.ts";
     3. Deadline-led: a Compliance main purpose, or a legal or accounting activity code.
     4. Budget-led: a business or public buyer.
     5. Term-led: an end user who is a minor, a Learning main purpose, or a skill they learn.
-    6. Life-event-led: Baby items for a new baby, or a wedding or a new baby among the occasions (O41).
+    6. Life-event-led: a wedding among the occasions (O41), whose months follow the country's marriages by month. New babies and birthdays, where they are
+       the only occasions, stay level: births change little from month to month (CSO VSA19, NCHS NVSR 57(19)).
     7. Gift peak: a Gifting main purpose, a buyer who buys for someone else, jewellery or toys, a Segment that shops for sales, seasons or planned gifts,
        or a gift occasion (O41).
     8. Summer-led: an experience or treatment, an Entertainment or Social main purpose.
@@ -54,8 +55,8 @@ const PHYSICAL_SERIES: Readonly<Record<string, ShopKind>> = {
 };
 
 /** The occasions of O41 that are life events, and those that are gifts. */
-const LIFE_EVENTS = ["wedding", "newbaby"];
-const GIFT_OCCASIONS = ["christmas", "blackfriday", "mothers", "fathers", "valentines", "festival", "birthday"];
+const ALL_YEAR = ["newbaby", "birthday"];
+const GIFT_OCCASIONS = ["christmas", "blackfriday", "mothers", "fathers", "valentines", "festival", "thanksgiving"];
 
 /** The legal and accounting activity codes, by scheme: SIC and NACE 69, NAICS 5411 and 5412, ANZSIC 693. */
 const DEADLINE_CODES: Readonly<Record<string, readonly string[]>> = { GB: ["69"], IE: ["69"], US: ["5411", "5412"], CA: ["5411", "5412"], AU: ["693"], NZ: ["693"] };
@@ -97,7 +98,7 @@ export function demandPattern({ context, answers, trigger = [], recurring = fals
         if (context.children === "minor" || (context.userStages ?? []).includes("age:minor") || context.segmentAge === "minor" || purpose === "learning" || first(answers, "o34") === "skill") {
             return "term";
         }
-        if (occasions.some(entry => LIFE_EVENTS.includes(entry))) {
+        if (occasions.includes("wedding") || (occasions.length > 0 && occasions.every(entry => ALL_YEAR.includes(entry)))) {
             return "lifeEvent";
         }
         if (purpose === "gifting" || context.buyer === "proxy" || ["jewellery", "toys"].includes(kind) || trigger.includes("seasonal") || occasions.some(entry => GIFT_OCCASIONS.includes(entry))) {
@@ -111,15 +112,19 @@ export function demandPattern({ context, answers, trigger = [], recurring = fals
     const series = id === "gift" || id === "shop" ? shopSeries
         : id === "deadline" ? country + ":accounting"
             : id === "term" ? country + ":classes"
-                : id === "summer" ? country + ":recreation" : null;
+                : id === "summer" ? country + ":recreation"
+                    : id === "lifeEvent" && occasions.includes("wedding") ? country + ":weddings" : null;
     const months = series ? seriesMonths(series) : null;
     return { id, series: months ? series : null, months, periods: PERIODS[id] };
 }
 
 /** The source of a pattern's months, for the "i"; null where they stay level. */
 function patternSource(pattern: DemandPattern): string | null {
-    return pattern.series ? seriesSource(pattern.series) : null;
+    return pattern.series ? seriesSource(pattern.series) : pattern.id === "lifeEvent" ? BIRTHS_SOURCE : null;
 }
+
+/** Why birthdays and new babies stay level: births by month stay within a tenth of the average month. */
+const BIRTHS_SOURCE = "Central Statistics Office, births by month of occurrence (VSA19), 2022 to 2024, and National Center for Health Statistics, National Vital Statistics Reports 57(19), births by month, 2008";
 
 /** An Offering's demand pattern from the answers as the cards show them: its own, its Segment's and the Organisation's (the country the plan sells in). */
 export function offeringDemandPattern(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, country: string, recurring = false): DemandPattern {
@@ -142,7 +147,7 @@ const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 /** What each series counts, in the line's words. */
 const SERIES_WORDS: Readonly<Record<string, string>> = {
     clothing: "clothing shops", home: "home goods shops", other: "gift & hobby shops", online: "online shops",
-    accounting: "accountants", classes: "classes & lessons", recreation: "days out & recreation"
+    accounting: "accountants", classes: "classes & lessons", recreation: "days out & recreation", weddings: "weddings"
 };
 
 /** Why a pattern with no months stays level, in the line's words. */
@@ -150,7 +155,7 @@ const LEVEL_WHY: Readonly<Record<DemandPatternId, string>> = {
     subscription: "renewals come each month",
     need: "a need is bought all year",
     budget: "business buyers buy all year",
-    lifeEvent: "weddings and new babies come all year",
+    lifeEvent: "birthdays and new babies come all year",
     level: "nothing in the answers sets a season",
     deadline: "the official monthly figures here give no pattern for this work",
     term: "the official monthly figures here give no pattern for classes",
