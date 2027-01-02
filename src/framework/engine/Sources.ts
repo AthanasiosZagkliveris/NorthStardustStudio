@@ -3712,6 +3712,154 @@ export const SOURCES = {
         publisher: "Inland Revenue",
         url: "https://www.ird.govt.nz/managing-my-tax/getting-someone-to-act-on-my-behalf",
         checked: "2027-01-01"
+    },
+    // THE YEAR END THE LAW SETS (the bookkeeping proposal, change 3; owner, 2026-12-31 21:27 UTC+2: the Year End on the Organisation card, filled with the law's
+    // default): a new UK company's first accounting reference date, New Zealand's balance date, Australia's standard income year.
+    ukFirstAccountingReferenceDate: {
+        authors: ["Companies House"],
+        year: "n.d.",
+        title: "Life of a company: annual requirements, part 1 accounts",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/life-of-a-company-annual-requirements/life-of-a-company-part-1-accounts",
+        checked: "2027-01-02"
+    },
+    nzBalanceDates: {
+        authors: ["Inland Revenue"],
+        year: "n.d.",
+        title: "Balance dates",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/balance-dates",
+        checked: "2027-01-02"
+    },
+    auSubstitutedAccountingPeriod: {
+        authors: ["Australian Taxation Office"],
+        year: "n.d.",
+        title: "Applying for a substituted accounting period (SAP)",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/forms-and-instructions/substituted-accounting-period-application",
+        checked: "2027-01-02"
+    },
+    // THE DAYS THE RETURNS ARE DUE (the bookkeeping proposal, change 4; Research 25 F36): each tax office's own page for its VAT or GST return and its year-end
+    // returns, read by the due days of the duty cards and Key dates (legal/returnDays.ts).
+    ukMtdIncomeTaxEligibility: {
+        authors: ["HM Revenue & Customs"],
+        year: "2025",
+        title: "Find out if and when you need to use Making Tax Digital for Income Tax",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
+        checked: "2027-01-02"
+    },
+    ukVatReturnDeadlines: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Sending a VAT Return: when to do a VAT Return",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/vat-returns/deadlines",
+        checked: "2027-01-02"
+    },
+    ukSelfAssessmentDeadlines: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Self Assessment tax returns: deadlines",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+        checked: "2027-01-02"
+    },
+    ukAccountsDeadlines: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Accounts and tax returns for private limited companies",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company",
+        checked: "2027-01-02"
+    },
+    ieVatPayable: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "When VAT becomes payable",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/vat/accounting-for-vat/how-to-account-for-value-added-tax/when-vat-becomes-payable.aspx",
+        checked: "2027-01-02"
+    },
+    usInstructions1120: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Instructions for Form 1120",
+        publisher: "IRS",
+        url: "https://www.irs.gov/instructions/i1120",
+        checked: "2027-01-02"
+    },
+    usInstructions1120S: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Instructions for Form 1120-S",
+        publisher: "IRS",
+        url: "https://www.irs.gov/instructions/i1120s",
+        checked: "2027-01-02"
+    },
+    usInstructions1065: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Instructions for Form 1065",
+        publisher: "IRS",
+        url: "https://www.irs.gov/instructions/i1065",
+        checked: "2027-01-02"
+    },
+    usWhenToFile: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "When to file",
+        publisher: "IRS",
+        url: "https://www.irs.gov/filing/individuals/when-to-file",
+        checked: "2027-01-02"
+    },
+    caGstHstDeadlines: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Reporting requirements and deadlines: file your GST/HST return",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/reporting-requirements-deadlines.html",
+        checked: "2027-01-02"
+    },
+    caT2Deadline: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "When to file your corporation income tax return",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-income-tax-return/when-file-your-corporation-income-tax-return.html",
+        checked: "2027-01-02"
+    },
+    caSelfEmployedDeadlines: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Tax deadlines for Canadian businesses and self-employed individuals",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html",
+        checked: "2027-01-02"
+    },
+    auBasDueDates: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Due dates for lodging and paying your BAS",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas",
+        checked: "2027-01-02"
+    },
+    nzFilingGst: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Filing GST",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/filing-gst",
+        checked: "2027-01-02"
+    },
+    nzReturnsDue7July: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Income tax returns are due 7 July",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/7-july",
+        checked: "2027-01-02"
     }
 } satisfies Record<string, Source>;
 

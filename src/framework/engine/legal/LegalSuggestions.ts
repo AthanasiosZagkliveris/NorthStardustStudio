@@ -31,6 +31,8 @@ interface LegalSuggestion {
     rule: string;
     text: string;
     source: string;
+    /** Go there opens the Bookkeeping card, where the work is done, not the Legal Entity (the bookkeeping proposal, change 6). */
+    opensBookkeeping?: boolean;
 }
 
 /** Each country's consumption tax, by name, and its currency's symbol (Questions 10, section 2); its threshold is the figures register's (LegalFigures.ts). */
@@ -144,6 +146,36 @@ export function consumptionTaxDayOf(facts: { country: string; registered: boolea
     };
 }
 
+/**
+ * MAKING TAX DIGITAL FOR INCOME TAX FROM THE FORECAST (the bookkeeping proposal, change 6; Research 25 F37): a UK sole trader whose forecast turnover in a tax
+ * year (6 April to 5 April, counted by the month it starts in) passes the line the register holds for that year uses it from the 6 April a year after that
+ * year ends. The first such tax year and the day; null where the forecast stays under every line, or the business is not a UK sole trader.
+ */
+export function makingTaxDigitalOf(facts: { country: string; legalForm: string; planStart: Foundation["financial"]["planStart"]; streams: readonly RevenueStreamValue[] }): { taxYear: string; line: number; from: string } | null {
+    const first = monthOrdinal(facts.planStart);
+    if (facts.country !== "GB" || !/Sole Trader/i.test(facts.legalForm) || first === null) {
+        return null;
+    }
+    const earned = new Array<number>(120).fill(0);
+    facts.streams.forEach(stream => streamRevenue(stream, facts.planStart).earned.forEach((value, index) => { earned[index] += value; }));
+    const byYear = new Map<number, number>();
+    earned.forEach((value, index) => {
+        const total = first + index;
+        const month = (total % 12) + 1;
+        const year = Math.floor(total / 12);
+        const starts = month >= 4 ? year : year - 1;
+        byYear.set(starts, (byYear.get(starts) ?? 0) + value);
+    });
+    for (const [starts, income] of [...byYear.entries()].sort((one, other) => one[0] - other[0])) {
+        const from = (starts + 2) + "-04-06";
+        const line = figureOn<number>("mtd-income-tax", "GB", from)?.value;
+        if (line !== undefined && income > line) {
+            return { taxYear: starts + " to " + (starts + 1), line, from };
+        }
+    }
+    return null;
+}
+
 /** The legal suggestions for the Review (Questions 10, stage 2). `today` dates the fees' check. */
 export function legalSuggestions(f: Foundation, today: Date = new Date()): LegalSuggestion[] {
     const { country, subdivision, legalForm } = f.legalEntity.organisation;
@@ -160,6 +192,18 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
             text: taxDay.tax + ": register once your turnover passes " + taxDay.threshold + " in 12 months (or is expected to within the next 30 days). Your forecast passes it in "
                 + taxDay.month + ": register by " + shortDay(taxDay.registerBy) + ". Registering earlier, by choice, is possible too. " + taxDay.note,
             source: taxDay.source
+        });
+    }
+
+    // MAKING TAX DIGITAL FOR INCOME TAX (the bookkeeping proposal, change 6): a UK sole trader's forecast past the line; Go there opens the Bookkeeping card.
+    const digital = makingTaxDigitalOf({ country, legalForm, planStart: f.financial.planStart, streams: f.outlook.streams.map(entry => entry.stream) });
+    if (digital) {
+        out.push({
+            rule: "GB-mtd",
+            text: "Making Tax Digital for Income Tax: your forecast income passes " + money("£", digital.line) + " in the " + digital.taxYear + " tax year, so from "
+                + shortDay(digital.from) + " you keep your records in software that works with it and send HMRC an update each quarter.",
+            source: legalFigure("mtd-income-tax", "GB")!.source.url,
+            opensBookkeeping: true
         });
     }
 

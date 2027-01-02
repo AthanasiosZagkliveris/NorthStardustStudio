@@ -678,6 +678,43 @@ const ROWS: readonly LegalFigure[] = [
     figure("records-years", "CA", "Business records kept", "years", 6, SOURCES.caRecordsLength, { months: 12 }),
     figure("records-years", "AU", "Business records kept", "years", { business: 5, company: 7 }, SOURCES.auRecordKeeping, { months: 12 }),
     figure("records-years", "NZ", "Business records kept", "years", 7, SOURCES.nzRecordKeeping, { months: 12 }),
+    // THE DAYS THE RETURNS ARE DUE (the bookkeeping proposal, change 4; Research 25 F36), read by legal/returnDays.ts for the duty cards' boxes and Key dates.
+    // VAT or GST: the period in months and the day after it (GB 1 month and 7 days; IE the 19th of the next month, the 23rd filed on ROS; NZ the 28th of the
+    // next month, 7 May and 15 January for the periods to 31 March and 30 November; AU each quarter's own day; CA an annual filer's 3 months, 15 June for an
+    // individual with a 31 December year end). Year end: months after it, and the day of that month where the law names one; or a fixed day after the
+    // year end the law expects (AU's 30 June, NZ's 31 March); an individual's return a fixed day after the tax year.
+    // MAKING TAX DIGITAL FOR INCOME TAX (the bookkeeping proposal, change 6; Research 25 F37): a sole trader whose qualifying income (the business's turnover)
+    // passes the line in a tax year uses it from the 6 April a year after that tax year ends. Each value is in force from the day its users start: £50,000
+    // for 2024 to 2025 (from 6 April 2026), £30,000 for 2025 to 2026 (from 6 April 2027), £20,000 for 2026 to 2027 (from 6 April 2028).
+    {
+        id: "mtd-income-tax",
+        country: "GB",
+        label: "Making Tax Digital for Income Tax, qualifying income over",
+        unit: "per tax year",
+        values: [{ from: "2026-04-06", value: 50_000 }, { from: "2027-04-06", value: 30_000 }, { from: "2028-04-06", value: 20_000 }],
+        source: SOURCES.ukMtdIncomeTaxEligibility,
+        checked: "2027-01-02",
+        review: { months: 12 }
+    },
+    figure("vat-return-days", "GB", "VAT Return", "months and days", { periodMonths: 3, dueMonths: 1, dueDays: 7 }, SOURCES.ukVatReturnDeadlines, { months: 12 }),
+    figure("vat-return-days", "IE", "VAT return (VAT3)", "day of the next month", { periodMonths: 2, dueDay: 19, onlineDay: 23 }, SOURCES.ieVatPayable, { months: 12 }),
+    figure("vat-return-days", "CA", "GST/HST return, an annual filer", "months after the year end", { annualMonths: 3, selfDue: "06-15" }, SOURCES.caGstHstDeadlines, { months: 12 }),
+    figure("vat-return-days", "AU", "Business activity statement (BAS)", "day", { quarters: { "09": "10-28", "12": "02-28", "03": "04-28", "06": "07-28" } }, SOURCES.auBasDueDates, { months: 12 }),
+    figure("vat-return-days", "NZ", "GST return", "day of the next month", { periodMonths: 2, dueDay: 28, moved: { "03-31": "05-07", "11-30": "01-15" } }, SOURCES.nzFilingGst, { months: 12 }),
+    figure("accounts-deadline", "GB", "Annual accounts to Companies House", "months after the year end", { months: 9, firstMonths: 21 }, SOURCES.ukAccountsDeadlines, { months: 12 }),
+    figure("company-return-day", "IE", "Corporation Tax return (CT1)", "day of the month after the year end", { months: 9, day: 23 }, SOURCES.ieCorporationTaxFiling, { months: 12 }),
+    figure("company-return-day", "US", "Corporation income tax return (Form 1120)", "day of the month after the year end", { months: 4, day: 15 }, SOURCES.usInstructions1120, { months: 12 }),
+    figure("s-corporation-return-day", "US", "S corporation income tax return (Form 1120-S)", "day of the month after the year end", { months: 3, day: 15 }, SOURCES.usInstructions1120S, { months: 12 }),
+    figure("company-return-day", "CA", "T2 corporation income tax return", "months after the year end", { months: 6 }, SOURCES.caT2Deadline, { months: 12 }),
+    figure("company-return-day", "AU", "Company tax return, lodged by the company", "day after a 30 June year end", { yearEnd: "06-30", due: "02-28" }, SOURCES.auIncomeTaxReturn, { months: 12 }),
+    figure("company-return-day", "NZ", "Companies income tax return (IR4)", "day after a 31 March balance date", { yearEnd: "03-31", due: "07-07" }, SOURCES.nzReturnsDue7July, { months: 12 }),
+    figure("partnership-return-day", "US", "Partnership return (Form 1065)", "day of the month after the year end", { months: 3, day: 15 }, SOURCES.usInstructions1065, { months: 12 }),
+    figure("individual-return-day", "GB", "Self Assessment tax return, online", "day after the tax year", { taxYearEnd: "04-05", due: "01-31" }, SOURCES.ukSelfAssessmentDeadlines, { months: 12 }),
+    figure("individual-return-day", "IE", "Income tax return (Form 11)", "day after the tax year", { taxYearEnd: "12-31", due: "10-31" }, SOURCES.ieFilingTaxReturn, { months: 12 }),
+    figure("individual-return-day", "US", "Individual income tax return (Form 1040)", "day after the tax year", { taxYearEnd: "12-31", due: "04-15" }, SOURCES.usWhenToFile, { months: 12 }),
+    figure("individual-return-day", "CA", "Income tax and benefit return, self-employed", "day after the tax year", { taxYearEnd: "12-31", due: "06-15" }, SOURCES.caSelfEmployedDeadlines, { months: 12 }),
+    figure("individual-return-day", "AU", "Individual tax return, lodged yourself", "day after the income year", { taxYearEnd: "06-30", due: "10-31" }, SOURCES.auIncomeTaxReturn, { months: 12 }),
+    figure("individual-return-day", "NZ", "Individual income tax return (IR3)", "day after the tax year", { taxYearEnd: "03-31", due: "07-07" }, SOURCES.nzReturnsDue7July, { months: 12 }),
     figure("employers-liability-cover", "GB", "Employers' liability insurance, least cover", "per claim", 5_000_000, SOURCES.employersLiability, { months: 12 }),
     // SMALL BUSINESS RATE RELIEF BY NATION (the law by place proposal P4, G4), read for the nation where the business works (PlaceOfWork.ts, figureWhere): England's
     // as "GB"; Wales's and Scotland's from their governments' pages; Northern Ireland's, by net annual value, from its regulations (amended to £15,000 from 2013).

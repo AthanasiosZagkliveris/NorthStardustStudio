@@ -60,7 +60,7 @@ describe("the Registrations & Compliance cards", () => {
 
     it("Quillfield: a sole proprietorship has no registry card; the Assumed Name card holds its fee; the Sales Tax card is not registered", () => {
         const cards = registrationCards(legalOf(quill), { registry: "New York Department of State", taxNumber: "EIN", consumptionTax: "Sales Tax" });
-        expect(cards.map(card => card.name)).toEqual(["EIN", "Sales Tax", "Assumed Name", "Self-employment tax", "NYC Business Tax"]);
+        expect(cards.map(card => card.name)).toEqual(["EIN", "Sales Tax", "Assumed Name", "Self-employment tax", "NYC Business Tax", "Individual income tax return (Form 1040)"]);
         expect(cards.find(card => card.name === "Assumed Name")).toMatchObject({ type: "registration", number: "KC-2026-0817", fee: { cost: "120" } });
         expect(cards.find(card => card.name === "Sales Tax")).toMatchObject({ vat: { registered: false }, numberRequired: false });
         expect(cards.filter(card => registrationCardMissing(card).length > 0)).toEqual([]);

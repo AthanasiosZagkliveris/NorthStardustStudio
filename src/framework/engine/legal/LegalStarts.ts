@@ -87,6 +87,52 @@ function employerStarts(country: string, form: string, paid: boolean, staff: boo
 }
 
 
+/**
+ * THE YEARLY RETURN CARDS (the bookkeeping proposal, change 4, building the registration proposal's R3; Questions 10 s2): the year-end return each country's
+ * tax office asks of the legal form, as a Filing / Return card whose box shows its next due day (returnDays.ts). A UK company's are GB3 and GB6. A company
+ * files its own return; a sole trader, a partner, an LLP's or LTC's member files an individual one; a US partnership, or an LLC with several members, files
+ * Form 1065. A trust is left out (its own return, not held here).
+ */
+function returnStarts(country: string, form: string, founders: number): LegalStart[] {
+    const company = /Limited by Shares|Limited by Guarantee|Community Interest Company|\((LTD|DAC|CLG)\)|Corporation|Pty Ltd|^Limited Company$/.test(form);
+    if (/Trust/.test(form)) {
+        return [];
+    }
+    const card = (rule: string, name: string, says: string, source: Source): LegalStart => ({ rule, kind: "requirement", type: "filing", name, says, source: source.url });
+    switch (country) {
+        case "GB":
+            return company ? [] : [card("GB21", "Self Assessment tax return", "Sent to HMRC online by 31 January after the tax year, which ends on 5 April.", SOURCES.ukSelfAssessmentDeadlines)];
+        case "IE":
+            return company
+                ? [card("IE6", "Corporation Tax return (CT1)", "Filed with Revenue by the 23rd day of the ninth month after the year end.", SOURCES.ieCorporationTaxFiling)]
+                : [card("IE7", "Income tax return (Form 11)", "Filed with Revenue by 31 October after the tax year, a calendar year.", SOURCES.ieFilingTaxReturn)];
+        case "US":
+            if (/S Corporation/.test(form)) {
+                return [card("US11", "S corporation income tax return (Form 1120-S)", "Filed with the IRS by the 15th day of the 3rd month after the year end.", SOURCES.usInstructions1120S)];
+            }
+            if (company) {
+                return [card("US11", "Corporation income tax return (Form 1120)", "Filed with the IRS by the 15th day of the 4th month after the year end.", SOURCES.usInstructions1120)];
+            }
+            return /Partnership/.test(form) || (/\(LLC\)/.test(form) && founders > 1)
+                ? [card("US12", "Partnership return (Form 1065)", "Filed with the IRS by the 15th day of the 3rd month after the tax year.", SOURCES.usInstructions1065)]
+                : [card("US13", "Individual income tax return (Form 1040)", "Filed with the IRS by 15 April for a calendar year, with Schedule C for the business.", SOURCES.usWhenToFile)];
+        case "CA":
+            return company
+                ? [card("CA5", "T2 corporation income tax return", "Filed with the CRA within 6 months of the end of the tax year.", SOURCES.caT2Deadline)]
+                : [card("CA6", "Income tax and benefit return (T1)", "Filed with the CRA by 15 June for a self-employed person, with the balance owing paid by 30 April.", SOURCES.caSelfEmployedDeadlines)];
+        case "AU":
+            return company
+                ? [card("AU5", "Company tax return", "Lodged with the ATO by 28 February after a 30 June year end, when the company lodges it itself.", SOURCES.auIncomeTaxReturn)]
+                : [card("AU6", "Individual tax return", "Lodged with the ATO by 31 October after the income year, when you lodge it yourself.", SOURCES.auIncomeTaxReturn)];
+        case "NZ":
+            return company
+                ? [card("NZ5", "Companies income tax return (IR4)", "Filed with Inland Revenue by 7 July for a 31 March balance date, without a tax agent.", SOURCES.nzReturnsDue7July)]
+                : [card("NZ6", "Individual income tax return (IR3)", "Filed with Inland Revenue by 7 July after the tax year, which ends on 31 March, without a tax agent.", SOURCES.nzReturnsDue7July)];
+        default:
+            return [];
+    }
+}
+
 /** The rules of level (a), by country, from the legal form (Questions 10, section 2). */
 /** A figure of the register in force today (LegalFigures.ts, Research 25 F5): the sentences below read their deadlines from it. */
 function law<T>(id: string, country: string, today: Date): T {
@@ -103,8 +149,9 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
     const planned = formationStatusOf(legalForm, entity.formation.registrationNumber, entity.formation.date) === "planned";
     // (An employer registers whatever its legal form, a sole trader with staff too.)
     const employer = form ? employerStarts(country, form, paid, staff, today) : [];
+    const returns = form ? returnStarts(country, form, entity.founders.length) : [];
     if (!form || NO_REGISTRY_FORM.test(form)) {
-        return employer;
+        return [...employer, ...returns];
     }
     const starts: LegalStart[] = [...employer];
     if (country === "GB") {
@@ -195,7 +242,7 @@ export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, toda
         starts.push({ rule: "IE2", kind: "requirement", type: "filing", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
         starts.push({ rule: "IE3", kind: "requirement", type: "register", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation. Changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
     }
-    return starts;
+    return [...starts, ...returns];
 }
 
 /** Whether a rule's item is already there: by its rule, or by its name (an item the founder wrote before the rules). */

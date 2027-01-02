@@ -5,7 +5,8 @@ vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 import { InterviewSession } from "../../interview";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { reviewItems } from "../ReviewItems.ts";
-import { productLiability, registrationDueDay, thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
+import { makingTaxDigitalOf, productLiability, registrationDueDay, thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
+import { createRevenueStream } from "../financial/FinancialModel.ts";
 import { paidStaffOf } from "./LegalStarts.ts";
 import { asBusinessCapabilityValue, createBusinessResourceSlot } from "../answers/AnswerUtils.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
@@ -304,5 +305,22 @@ describe("the consumption tax's registration day, each country's rule (Research 
         expect(registrationDueDay("CA", first, steady, 6, 30000)).toBe("2026-11-29");
         const burst = [...new Array<number>(6).fill(0), 31000, ...new Array<number>(17).fill(0)];
         expect(registrationDueDay("CA", first, burst, 6, 30000)).toBe("2026-07-30");
+    });
+});
+
+/* MAKING TAX DIGITAL FOR INCOME TAX (the bookkeeping proposal, change 6; Research 25 F37): a UK sole trader's forecast income in a tax year past the register's line. */
+describe("Making Tax Digital for Income Tax from the forecast", () => {
+    const month = (m: number, y: number) => ({ month: String(m).padStart(2, "0"), year: String(y) });
+    const monthly = (price: string, start: { month: string; year: string }) => [{ ...createRevenueStream(), price, volume: "1", start }];
+
+    test("gives the first tax year the forecast passes the line, and the 6 April a year after it ends", () => {
+        expect(makingTaxDigitalOf({ country: "GB", legalForm: "Sole Trader", planStart: month(4, 2025), streams: monthly("3000", month(4, 2025)) })).toEqual({ taxYear: "2025 to 2026", line: 30_000, from: "2027-04-06" });
+        expect(makingTaxDigitalOf({ country: "GB", legalForm: "Sole Trader", planStart: month(1, 2027), streams: monthly("3000", month(1, 2027)) })).toEqual({ taxYear: "2027 to 2028", line: 20_000, from: "2029-04-06" });
+    });
+
+    test("says nothing under every line, for a company, or outside the UK", () => {
+        expect(makingTaxDigitalOf({ country: "GB", legalForm: "Sole Trader", planStart: month(1, 2027), streams: monthly("1500", month(1, 2027)) })).toBeNull();
+        expect(makingTaxDigitalOf({ country: "GB", legalForm: "Private Company Limited by Shares", planStart: month(1, 2027), streams: monthly("3000", month(1, 2027)) })).toBeNull();
+        expect(makingTaxDigitalOf({ country: "IE", legalForm: "Sole Trader", planStart: month(1, 2027), streams: monthly("3000", month(1, 2027)) })).toBeNull();
     });
 });
