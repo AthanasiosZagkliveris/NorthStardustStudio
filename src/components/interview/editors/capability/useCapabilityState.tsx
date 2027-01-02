@@ -7,7 +7,7 @@ import CardBody from "../../cards/CardBody.tsx";
 import { asLegalEntityValue, supplierGroupsFor } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
@@ -1074,15 +1074,14 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
 
     /** How long the asset stays useful to the business, in years (not how long it lasts): it feeds the depreciation line. Optional. */
     /**
-     * THE COST OPTION AND BILLING TYPE, above the cost row, on the groups that ask for a ready-made option (costOptionsOf): the option is chosen, and its
-     * billing type (Percentage, Fixed amount or Lump sum) is read-only text; the option locks the Frequency. Nothing for a group with no options.
+     * THE COST OPTION, above the cost row, on the groups that ask for a ready-made option (costOptionsOf): the option locks the Frequency, which says how it is
+     * charged, so no Billing type row repeats it (owner's go 2027-01-02 17:40 UTC+2, change 8). Nothing for a group with no options.
      */
     function costOptionRows(what: string, place: Scope, groupId: string, optionId: string, onPick: (optionId: string) => void, fixed = false) {
         const options = costOptionsOf(place, groupId);
         if (options.length === 0) {
             return null;
         }
-        const billing = billingOf(place, groupId, optionId);
         const chosen = options.find(option => option.id === optionId)?.label ?? "";
         return (
             <>
@@ -1105,11 +1104,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                         onChange={(next) => onPick(options.find(option => option.label === next)?.id ?? "")}
                     />
                     </> }]} />}
-                {billing !== "" && (
-                    <CardBody parts={[{ field: "Billing type", side: true, by: "business", control: <>
-                        <span className="business-capability-static-value" title={BILLING_TYPES.find(entry => entry.id === billing)?.label}>{BILLING_TYPES.find(entry => entry.id === billing)?.label}</span>
-                    </> }]} />
-                )}
             </>
         );
     }

@@ -63,7 +63,7 @@ Other lists that are not this one:
 | offering | Suppliers | Contractors & Advisers | Per unit, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Annually, % of Rev) |
 | offering | Suppliers | Agencies & Influencers | Monthly, Per project | **5 fewer** (no One-time, Quarterly, Annually, Per unit, % of Rev) |
 | offering | Suppliers | Venues & Organisers | Per project | **6 fewer** (no One-time, Monthly, Quarterly, Annually, Per unit, % of Rev) |
-| offering | Suppliers | Landlords, Leasing & Warehouses | Monthly | **6 fewer** (no One-time, Quarterly, Annually, Per unit, Per project, % of Rev) |
+| offering | Suppliers | Landlords, Leasing & Warehouses | Monthly, Per unit | **5 fewer** (no One-time, Quarterly, Annually, Per project, % of Rev) |
 | offering | Suppliers | Platforms & Payments | Monthly, Per unit, % of Rev | **4 fewer** (no One-time, Quarterly, Annually, Per project) |
 
 ## By cost option (the billing type an option sets limits the frequency again)

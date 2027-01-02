@@ -49,6 +49,9 @@ const priceMissing = (cost: BusinessCostValue, place: "infrastructure" | "offeri
     ...(!filled(cost.frequency) ? [costFrequencyLabel("", optionFrequenciesOf(place, group, costOption) ?? frequencyIdsOf(place, group)) === "Charged" ? "Charged" : "Payment Frequency"] : [])
 ];
 
+/** The landlord and lessor groups, whose Cost option is optional (change 3). */
+const LEASE_GROUPS: readonly string[] = ["property-vehicles-facilities", "landlords-leasing-warehouses"];
+
 /** The ids of everyone a Responsible could name. */
 const founderIdsOf = (capability: BusinessCapabilityValue) => capability.founders.filter(founder => filled(founder.name)).map(founder => founder.id);
 
@@ -119,7 +122,8 @@ function partnerMissing(partner: BusinessPartnerValue, capability: BusinessCapab
         ...(partner.category === UNASSIGNED_CATEGORY ? ["Category"] : []),
         ...(filled(partner.name) ? [] : ["Name"]),
         ...(filled(partner.startDate) ? [] : ["Start date"]),
-        ...(costOptionsOf(place, partner.group).length > 0 && partner.costOption === "" ? ["Cost option"] : []),
+        // (A landlord's or lessor's option is read from what it rents while none is chosen (change 3, partnerExtraKeys), so it is never missing.)
+        ...(costOptionsOf(place, partner.group).length > 0 && partner.costOption === "" && !LEASE_GROUPS.includes(partner.group) ? ["Cost option"] : []),
         ...priceMissing(partner.cost, place, partner.group, partner.costOption),
         ...(paymentPlanIncomplete(partner.cost, partner.paymentPlan, partner.startDate, partner.endDate) ? ["Payment Plan"] : []),
         ...(founderIds.length > 0 && !filled(responsible) ? ["Responsible"] : [])

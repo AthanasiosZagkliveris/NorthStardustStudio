@@ -543,6 +543,65 @@ His words: "Total opening hours - admin (breaks including) = production hours"; 
 - **Lumen:** the weaving cards fill Maya 40 and Oliver 34 hours a week on the opening card, 38.5 and 29.5 on the build-up and settled cards; the gap days from November 2025 to December 2027 fall from 1,127 to 6 (fair days, when one founder is at the stand). Throws made: 267 in the first year, 268 in plan year 2; a throw's full cost £291.70, a workshop place £51.35 (the week split as the owner split it: Questions 20 s15.2); Funding Need £55,467, £12,467 over the £43,000 sought. Quillfield has no such card, so nothing changes.
 - Checks: `openingStock.test.ts`, `stockLine.test.ts`, `Taskbook.test.tsx`, `offeringEconomics.test.ts`, the documents' tests, the golden figures.
 
+### 4.36 The Supplier & Partner cards tailored to the earlier answers (owner's go 2027-01-02 17:40 UTC+2, "start building it")
+
+*Built on the proposal "Tailor the Supplier & Partner cards", https://claude.ai/artifact/TU2pGdfwU5JcCuDMYKBnqi, changes 1 to 11. Each link follows the one tailoring rule (Questions 2, 3.1). The cards' fields are in Foundation 2 (the card structure).*
+
+#### Paid (change 1)
+
+- **Asked when:** a Producers & Wholesalers or Contractors & Advisers card of the Offering (`PAID_TERMS_GROUPS`). A contractor priced Per project is not asked (change 2). A card that holds a term keeps showing it.
+- **Options:** the terms of the Legal Entity's country (`paidTermsFor`, Research 25, "When suppliers are paid"):
+  - GB and IE: On order, On delivery, 30 days after delivery, 60 days after delivery
+  - AU: On order, On delivery, 7, 14 or 30 days after delivery
+  - NZ: On order, On delivery, 20th of the following month
+  - US, CA and a country not set yet: On order, On delivery, 30 days after delivery
+  - Every list ends with Custom, which shows **Custom (days)**: whole days after delivery, up to 120 (`PAID_CUSTOM_MAX_DAYS`).
+- **Keep or clear:** a term saved before that the country does not list shows as Custom with its days (`paidAsCustomDays`), and is paid as before. Another term clears the days.
+- **The "i" says:** When you pay them. The terms offered follow your country. Choose Custom for any other.
+- **Saved as:** `paid` and, for Custom, `paidCustom` (digits).
+- **Read by:** the cash flow and the balance sheet's Payments due to suppliers (`paidDays`).
+
+#### Hours a month they can give, Weeks to deliver (change 2)
+
+- **Asked when:** a Contractors & Advisers card priced Per hour or Per day asks the Hours and Paid. One priced Per project asks Weeks to deliver and the Payment plan, which says when they are paid. Other groups as section 4.6. A card that holds an answer keeps showing it.
+- **The "i" says:** Asked for a price per hour or per day. Asked for a price per project.
+- **Read by:** Capacity & Delivery, as section 4.6.
+
+#### A landlord's Cost option and its extras (change 3)
+
+- **Asked when:** a Property, Vehicles & Facilities card (Infrastructure) or a Landlords, Leasing & Warehouses card (Offering). Optional.
+- **Options:** Lease of a unit, Vehicle lease, and on the Offering's card Pallet storage (Per pallet).
+- **What it sets:** a Lease of a unit asks the Deposit, the Service charge and the property tax, Pallet storage the Handling per pallet, a Vehicle lease the Road tax. With no option, what is connected decides: a rented space a lease, a rented vehicle a vehicle lease (`partnerExtraKeys`).
+- **The property tax by its country's name** (`extraLabelOf`): Business rates (GB), Commercial rates (IE), Property tax (US, CA), Council rates (AU, NZ), on the landlord's card and on a bought space's card.
+- **Keep or clear:** with an option chosen, a figure typed in another extra stays and counts until cleared. A Handling per pallet typed before on a rented workshop's landlord stays and counts.
+- **Read by:** the costs (`costs.ts`), a Deposit as an asset returned later.
+
+#### A producer's extras in three ticks (change 4)
+
+- **Asked when:** a Producers & Wholesalers card. Minimum order (not on a price Per order), Delivery charge and Imported are always offered. Free over shows once a Delivery charge is typed. Duties on import (%) and Clearance & handling show once Imported is ticked. Sending to customers where the maker sends.
+- **Keep or clear:** unticking Imported clears its two figures. A Customs duty and Other duties saved before read as one Duties on import, their sum, and show Imported ticked.
+- **The "i" of Imported says:** Tick when the goods come from another country: the duties and the clearance are then asked.
+- **Saved as:** `imported` (only when ticked) and the extras `import-duty`, `clearance-handling`.
+- **Read by:** the costs, the duty a line of the goods' own kind.
+
+#### The Cost options of Logistics, Agencies and Platforms (changes 5 to 8)
+
+- **Options:** Logistics & Fulfilment: Per parcel, Per pallet, Fulfilment per order, Monthly fee. Agencies & Influencers: Campaign fee, Monthly fee, Per post. Platforms & Payments: Fee on each sale, SaaS plan.
+- **What it sets:** the option sets the driver and the unit, so Charged is text. A price Per parcel counts once an order (`ORDER_UNITS`).
+- **Keep or clear:** options that gave one figure are one. A saved one reads as the option it became, with its figure (`validCostOption`).
+- **No Billing type row:** the Frequency and the Rate (%) label say how it is charged.
+
+#### A fee's Rate (%) (change 10)
+
+- **Suggest:** where the card's name finds its row in the Channel Fee Table, the table's rate shows grey in the empty cell and counts.
+- **Keep:** a rate typed is the founder's own deal and replaces the table's rate. The table's fixed fee each order still counts.
+- **Read by:** the Channel Costs, the forecast's calculated lines and the costs of one sale.
+
+#### Group (change 9)
+
+- **Order:** on an Offering's card, the groups its Offerings' forms call for come first in each type: Producers & Wholesalers and Logistics & Fulfilment for a physical product, Venues & Organisers for a class, Platforms & Payments for a digital product (`groupsInOfferingOrder`). The card's own Offerings decide, or every Offering while it serves none. Nothing is hidden (owner, 2026-12-27).
+- **The "i" says:** The groups offered follow your Offerings.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

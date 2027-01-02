@@ -14,8 +14,9 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, sendingShown, minimumOrderShown, PAID_TERMS, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, groupsInOfferingOrder, offeringsOrderGroups, GROUP_ORDER_LINE, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, partnerImported, sendingShown, minimumOrderShown, paidTermsFor, paidAsCustomDays, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, type BusinessExtraKey, type BusinessExtrasValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, OptionalField, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { offeringFormOf } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import { WEEKS_PER_MONTH, founderMonthlySalary } from "../../../../framework/engine/DemandCapacity.ts";
 import { activityHoursOf, activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
 import SumSteps from "../../cards/SumSteps.tsx";
@@ -41,7 +42,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { channelLinks, linkChannelAdd, capability, foundation, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, completedOpen, costFields, costOptionRows, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { foundationOfferings, channelLinks, linkChannelAdd, capability, foundation, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, completedOpen, costFields, costOptionRows, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /** The Offerings their maker sends to customers (Who sends it to your customers? The maker): their makers' cards show Sending to customers (M1). */
     const makerSends = new Set(businessFoundationSegments(foundation).flatMap(segment => segment.offerings.map(offering => offering.id))
@@ -576,13 +577,17 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             return null;
         }
         // Every group of the place, Partners' then Suppliers': the group picked says whether the card is a Partner or a Supplier.
-        const options = (["partners", "suppliers"] as const).flatMap(type => BUSINESS_PARTNER_GROUPS[scope][type].map(entry => ({ id: entry.id, label: entry.label, type })));
+        // (THE GROUPS IN THE OFFERINGS' ORDER (change 9): on an Offering card, those its Offerings' forms call for come first in each type; the card's own Offerings,
+        // or every Offering while it serves none.)
+        const served = foundationOfferings.filter(offering => partner.offeringIds.includes(offering.id));
+        const forms = scope === "offering" ? (served.length > 0 ? served : foundationOfferings).map(offering => offeringFormOf(offering)) : [];
+        const options = (["partners", "suppliers"] as const).flatMap(type => groupsInOfferingOrder(BUSINESS_PARTNER_GROUPS[scope][type], forms).map(entry => ({ id: entry.id, label: entry.label, type })));
         const current = options.find(entry => entry.type === partner.category && entry.id === partner.group);
         return categoryRow({
             owner,
             label: "Group",
             allowNew: false,
-            info: partnerGroupInfo(scope, partner.category, partner.group, organisation.country),
+            info: [...(offeringsOrderGroups(forms) ? [GROUP_ORDER_LINE] : []), ...partnerGroupInfo(scope, partner.category, partner.group, organisation.country)],
             key: partner.id + ":partner-group",
             options,
             value: current?.label ?? "",
@@ -852,7 +857,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     undefined,
                     // (A Per unit price of a partner or supplier is multiplied by its Qty.)
                     partner.cost.frequency === "per-unit",
-                    { scope, groupId: partner.group, costOption: partner.costOption }
+                    { scope, groupId: partner.group, costOption: partner.costOption, name: partner.name }
                 )}
 
                 {partner.cost.frequency === "per-project" && paymentPlanFields(partner.name.trim() || "Entry " + number, partner.startDate, partner.endDate, partner.paymentPlan, (next, dates) => change({ paymentPlan: next, ...dates }), planTotalOf(partner.cost.price, partnerHasQuantity(supplierConnections(capability, partner.id), partner.cost) ? partner.quantity : ""))}
@@ -863,13 +868,32 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
                     one band of its own (BandSection "options", EngagementBands), on every card that has them. */
                 { section: "options", parts: [{ shared: <>
-                {/* The extras by what is connected: a landlord's deposit, service charge and property tax, a lessor's road tax; a producer's duties. */}
-                {extrasFields(
-                    partner.name.trim() || "Entry " + number,
-                    partnerExtraFieldKeys(partner.group, supplierConnections(capability, partner.id)).filter(key => (key !== "sending-to-customers" || sendingShown(partner, makerSends)) && (key !== "minimum-order" || minimumOrderShown(partner))),
-                    partner.extras, organisationCurrency, (next) => change({ extras: next }),
-                    partner.cost.frequency === "per-unit" ? partner.cost.unit : ""
-                )}
+                {/* The extras by what is rented (a landlord's or lessor's) and a producer's in three ticks: Minimum order, Delivery charge (its Free over once a
+                    charge is typed), Imported (its Duties on import and Clearance & handling). Questions 19, change 3 and 4. */}
+                {(() => {
+                    const what = partner.name.trim() || "Entry " + number;
+                    const imported = partnerImported(partner);
+                    const keys = partnerExtraFieldKeys({ ...partner, imported }, supplierConnections(capability, partner.id))
+                        .filter(key => (key !== "sending-to-customers" || sendingShown(partner, makerSends)) && (key !== "minimum-order" || minimumOrderShown(partner)));
+                    const fields = (part: readonly BusinessExtraKey[]) => extrasFields(what, keys.filter(key => part.includes(key)), partner.extras, organisationCurrency, (next) => change({ extras: next }),
+                        partner.cost.frequency === "per-unit" ? partner.cost.unit : "");
+                    if (partner.group !== "producers-wholesalers") {
+                        return fields(keys);
+                    }
+                    return <>
+                        {fields(["minimum-order", "delivery-charge", "free-over"])}
+                        <OptionalField
+                            label="Imported"
+                            info={["Tick when the goods come from another country: the duties and the clearance are then asked."]}
+                            inline
+                            filled={imported}
+                            onToggle={(ticked) => { if (ticked) { change({ imported: true }); } }}
+                            onClear={() => change({ imported: undefined, extras: Object.fromEntries(Object.entries(partner.extras).filter(([name]) => name !== "import-duty" && name !== "clearance-handling")) as BusinessExtrasValue })}
+                            disabled={disabled}
+                        />
+                        {fields(["import-duty", "clearance-handling", "sending-to-customers"])}
+                    </>;
+                })()}
 
                 </> }] },
 
@@ -894,11 +918,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 {/* (THE HOURS THEY CAN GIVE, and a Supplier's time to deliver: read by Capacity & Delivery -- their own row and bar, and the Calendar Time of an Offering
                     they can hold up; Questions 19, 14 and 16; owner, 2026-11-17. In the Team section, before the Notes (the card's order), and only where they mean
-                    something (owner, 2026-11-19 16:52 UTC+2, 3.5: "Check if these fields are necessary, whether their wording and layout could be improved"): the
-                    hours on a card whose people do part of the job (givesWorkingHours), the weeks on a producer's, a wholesaler's or a contractor's card; a card that
-                    holds an answer keeps showing it.) */}
-                {scope === "offering" && (givesWorkingHours(partner) || partner.hoursAvailable.trim() !== "") && (
-                    <CardBody parts={[{ field: "Hours a month they can give", keyLabel: "Hours a month they can give", side: true, by: "business", control: <>
+                    something (owner, 2026-11-19 16:52 UTC+2, 3.5): the hours on a card whose people do part of the job (givesWorkingHours), the weeks on a producer's,
+                    a wholesaler's or a contractor's card. A CONTRACTOR BY HOW THEY CHARGE (owner's go 2027-01-02 17:40 UTC+2, change 2; Questions 2 s3.1, behaviour 1):
+                    Per project asks Weeks to deliver and the Payment plan, which says when they are paid; Per hour or Per day asks the Hours and Paid. A card that holds an
+                    answer keeps showing it (behaviour 6).) */}
+                {scope === "offering" && (partner.hoursAvailable.trim() !== "" || (givesWorkingHours(partner) && !(partner.group === "contractors-advisers" && partner.cost.frequency === "per-project"))) && (
+                    <CardBody parts={[{ field: "Hours a month they can give", keyLabel: "Hours a month they can give", side: true, by: "business", ...(partner.group === "contractors-advisers" ? { info: ["Asked for a price per hour or per day: the hours they can give you each month."] } : {}), control: <>
                         <HoursCell
                             maxHours={HOURS_LIMITS.month}
                             aria-label={(partner.name.trim() || "Entry " + number) + " hours a month they can give"}
@@ -908,8 +933,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
                 )}
-                {scope === "offering" && partner.category === "suppliers" && (LEAD_TIME_GROUPS.includes(partner.group) || partner.leadWeeks.trim() !== "") && (
-                    <CardBody parts={[{ field: "Weeks to deliver", keyLabel: "Lead time (weeks)", info: ["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead."], side: true, by: "business", control: <>
+                {scope === "offering" && partner.category === "suppliers" && (partner.leadWeeks.trim() !== "" || (LEAD_TIME_GROUPS.includes(partner.group) && !(partner.group === "contractors-advisers" && partner.cost.frequency !== "per-project"))) && (
+                    <CardBody parts={[{ field: "Weeks to deliver", keyLabel: "Lead time (weeks)", info: ["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead.", ...(partner.group === "contractors-advisers" ? ["Asked for a price per project."] : [])], side: true, by: "business", control: <>
                         <NumberCell
  limits={NUMBER_LIMITS.weeks} kind="decimal"
                             aria-label={(partner.name.trim() || "Entry " + number) + " weeks to deliver"}
@@ -920,22 +945,46 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
                 )}
-                {/* (WHEN THEY ARE PAID (S1, owner's go 2026-12-28 13:24 UTC+2): a producer's, wholesaler's, maker's or contractor's terms, read by the cash flow.) */}
-                {scope === "offering" && partner.category === "suppliers" && (PAID_TERMS_GROUPS.includes(partner.group) || (partner.paid ?? "") !== "") && (
-                    <CardBody parts={[{ field: "Paid", keyLabel: "Paid", info: ["When you pay them. The cash flow pays each cost then, and the balance sheet holds what is paid ahead or still owed.", "Payment usually falls 7, 14, 21 or 30 days after delivery."], side: true, by: "business", control: <>
-                        <OptionPicker
-                            label={(partner.name.trim() || "Entry " + number) + " paid"}
-                            fill="fit"
-                            options={PAID_TERMS.map(term => term.label)}
-                            disabled={disabled}
-                            value={PAID_TERMS.find(term => term.id === (partner.paid ?? ""))?.label ?? PAID_TERMS[0].label}
-                            onChange={(next) => {
-                                const id = PAID_TERMS.find(term => term.label === next)?.id ?? "";
-                                change({ paid: id === "" ? undefined : id });
-                            }}
-                        />
-                    </> }]} />
-                )}
+                {/* (WHEN THEY ARE PAID (S1, owner's go 2026-12-28 13:24 UTC+2): a producer's, wholesaler's, maker's or contractor's terms, read by the cash flow. BY
+                    COUNTRY with a Custom number of days (change 1, owner 2027-01-01 17:17 and 2027-01-02 17:32-17:40 UTC+2; paidTermsFor): the country's own terms,
+                    then Custom and its "Custom (days)" input; a saved term the country does not list shows as Custom with its days (paidAsCustomDays), so it still
+                    counts. Not on a contractor's Per project price: its Payment plan says when they are paid.) */}
+                {scope === "offering" && partner.category === "suppliers" && ((PAID_TERMS_GROUPS.includes(partner.group) && !(partner.group === "contractors-advisers" && partner.cost.frequency === "per-project")) || (partner.paid ?? "") !== "") && (() => {
+                    const terms = paidTermsFor(organisation.country);
+                    const customDays = paidAsCustomDays(partner, organisation.country);
+                    const shown = customDays !== null ? "Custom" : terms.find(term => term.id === (partner.paid ?? ""))?.label ?? "On delivery";
+                    const what = partner.name.trim() || "Entry " + number;
+                    return (
+                        <>
+                            <CardBody parts={[{ field: "Paid", keyLabel: "Paid", info: ["When you pay them. The cash flow pays each cost then, and the balance sheet holds what is paid ahead or still owed.", "The terms offered follow your country. Choose Custom for any other."], side: true, by: "business", control: <>
+                                <OptionPicker
+                                    label={what + " paid"}
+                                    fill="fit"
+                                    options={terms.map(term => term.label)}
+                                    disabled={disabled}
+                                    value={shown}
+                                    onChange={(next) => {
+                                        const id = terms.find(term => term.label === next)?.id ?? "";
+                                        change(id === "custom"
+                                            ? { paid: "custom", paidCustom: customDays ?? partner.paidCustom ?? "" }
+                                            : { paid: id === "" ? undefined : id, paidCustom: undefined });
+                                    }}
+                                />
+                            </> }]} />
+                            {customDays !== null && (
+                                <CardBody parts={[{ field: "Custom (days)", keyLabel: "Custom (days)", side: true, by: "business", control: <>
+                                    <NumberCell
+                                        limits={NUMBER_LIMITS.paidDays}
+                                        aria-label={what + " days after delivery"}
+                                        disabled={disabled}
+                                        value={customDays}
+                                        onChange={(event) => change({ paid: "custom", paidCustom: limitedNumberText(event.target.value.replace(/\D/g, ""), customDays, NUMBER_LIMITS.paidDays) })}
+                                    />
+                                </> }]} />
+                            )}
+                        </>
+                    );
+                })()}
                 </> }] },
                 { section: "notes", parts: [{ shared: <>
                 <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Entry " + number + " description", placeholder: noteHint(partner.group), disabled: disabled, value: partner.description, onChange: (next) => change({ description: next }), bare: true }]} />

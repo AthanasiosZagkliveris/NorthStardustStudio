@@ -28,7 +28,7 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
 import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, quantityUnitWord, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount, createBusinessResourceSlot, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, extraLabelOf, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, costOptionOf, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, quantityUnitWord, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount, createBusinessResourceSlot, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, BusinessEmpty, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -47,6 +47,9 @@ import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
 import { PlanCount, PlanPercentCell, PlanTotalRow } from "../../cards/PlanParts.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
+import { chargedFeeFor } from "../../../../framework/engine/financial/CalculatedLines.ts";
+import { createGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
+import { workPlaceOf } from "../../../../framework/engine/legal/PlaceOfWork.ts";
 
 type Earlier = ReturnType<typeof useCapabilityState>;
 
@@ -55,7 +58,7 @@ const CONTRACTS = new WeakMap<object, Map<string, { contract: ContractKind | nul
 
 export function useCapabilityCardFields(earlier: Earlier) {
 
-    const { channelLinks, linkChannelAdd, shareWeights, activityRows, capability, cardDates, legalEntity, costOptionRows, dateNotice, defaultRateOf, disabled, foundation, latestPaymentOf, linksOpen, offeringCategoryCells, onChange, onOpenFoundation, openPair, organisationCurrency, rentRow, resourceCategoryCells, setDateNotice, setLinksOpen, supplierRows, withDefaultRate } = earlier;
+    const { globalSettings, channelLinks, linkChannelAdd, shareWeights, activityRows, capability, cardDates, legalEntity, costOptionRows, dateNotice, defaultRateOf, disabled, foundation, latestPaymentOf, linksOpen, offeringCategoryCells, onChange, onOpenFoundation, openPair, organisationCurrency, rentRow, resourceCategoryCells, setDateNotice, setLinksOpen, supplierRows, withDefaultRate } = earlier;
 
     /**
      * A price, the currency it is in, and how often it is paid.
@@ -87,7 +90,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         /** The card is a purchase of an asset (an asset group's): a Per unit price is then multiplied by the Qty. */
         purchase = false,
         /** Where the card is filed: its group offers its own frequencies and units. A Staff card adds the hours a month they give and the day its pay starts. */
-        where?: { scope: Scope; groupId: string; costOption?: string; hoursAMonth?: string; payFrom?: string; contract?: ContractKind | null; termMonths?: number | null }
+        where?: { scope: Scope; groupId: string; costOption?: string; name?: string; hoursAMonth?: string; payFrom?: string; contract?: ContractKind | null; termMonths?: number | null }
     ) {
         const place = where?.scope ?? "infrastructure";
         const groupId = where?.groupId ?? "";
@@ -159,7 +162,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
         // THE UNIT of a Per unit price, a dropdown of the group's units beside the Frequency, with no label (the currency's way); one unit besides "unit" is text.
         const units = unitsOf(place, groupId);
         const unitIds = cost.unit !== "" && !units.includes(cost.unit) ? [...units.filter(unit => unit !== "unit"), cost.unit, "unit"] : units;
-        const specificUnits = unitIds.filter(unit => unit !== "unit");
+        // (AN OPTION THAT SETS ITS UNIT (change 5: Per parcel, Per pallet, Fulfilment per order, Pallet storage, Per post) charges in that unit alone, so Charged is text.)
+        const optionUnit = where ? costOptionOf(place, groupId, where.costOption ?? "")?.unit : undefined;
+        const specificUnits = optionUnit ? [optionUnit] : unitIds.filter(unit => unit !== "unit");
         // PER UNIT IS ONE OPTION PER UNIT of the group ("Per hour", "Per kg", "Per unit"): choosing one sets the frequency AND the unit, so no list of units
         // follows the Frequency and every list says what it holds.
         const perUnitLabel = (unit: string) => "Per " + (unit || "unit");
@@ -177,6 +182,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
         // (The row's label says what it holds: "Frequency" for a time, "Charged" for per unit, per project or a rate; costOptions.ts.)
         const frequencyLabel = costFrequencyLabel(soleChoice ? soleChoice.frequency : cost.frequency, offered);
 
+        // (THE RATE SHOWN GREY: the Channel Fee Table's, where the card's name finds its row (change 10: a rate typed replaces it), else its option's Settings default.)
+        const tableFee = where?.name ? chargedFeeFor(where.name, globalSettings ?? createGlobalSettings(), organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes", workPlaceOf(organisation)) : null;
+        const rateShown = tableFee ? String(tableFee.percent) : defaultRateOf(where?.costOption ?? "");
         // (A RATE IS A PERCENT, NEVER MONEY: a Percentage billing type or the % of Rev driver makes the Price a rate, "Rate (%)", its unit in its label as every
         // figure's (layout rules, "A figure's unit in its label"; owner, 2027-01-01: "In some fields the information (%, £, etc.) is before the input cell ...").)
         const isRate = billingOf(place, groupId, where?.costOption ?? "") === "percentage" || cost.frequency === "percent-revenue";
@@ -204,7 +212,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         <NumberCell
                             limits={isRate ? NUMBER_LIMITS.percent : NUMBER_LIMITS.money}
                             // (An empty rate is charged at its option's default of the Global Settings: that figure shows in the cell, grey, as the Settings' own.)
-                            {...(isRate && defaultRateOf(where?.costOption ?? "") !== "" ? { placeholder: defaultRateOf(where?.costOption ?? "") } : {})}
+                            {...(isRate && rateShown !== "" ? { placeholder: rateShown } : {})}
                             aria-label={isRate ? what + " rate in percent" : nameWithCurrency(what + " price", organisationCurrency)}
                             disabled={disabled}
                             value={cost.price}
@@ -744,6 +752,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
         };
         return keys.map(key => {
             const definition = BUSINESS_EXTRAS[key];
+            // (An extra by its country's name: the property tax is Business rates in GB, Council rates in AU and NZ (change 3, extraLabelOf).)
+            const named = extraLabelOf(key, asLegalEntityValue(legalEntity).organisation.country);
             const value = extras[key] ?? "";
             const suffix = definition.kind === "money"
                 ? (key === "handling-pallet" ? "a pallet" : key === "delivery-charge" ? "an order" : counted[definition.frequency])
@@ -752,9 +762,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 // (A FIELD ON ONE ROW, ITS CELL AT ITS STEP: the tick and its words, the cell, the unit; layout rules section 8; owner, 2026-11-19 13:34 UTC+2.)
                 <OptionalField
                     key={key}
-                    label={definition.kind === "money" ? labelWithCurrency(definition.label, currency)
-                        : definition.kind === "percent" ? definition.label + " (%)"
-                        : definition.label + " (" + quantityUnitWord(priceUnit) + ")"}
+                    label={definition.kind === "money" ? labelWithCurrency(named, currency)
+                        : definition.kind === "percent" ? named + " (%)"
+                        : named + " (" + quantityUnitWord(priceUnit) + ")"}
                     inline
                     filled={value !== ""}
                     onClear={() => onNext(Object.fromEntries(Object.entries(extras).filter(([name]) => name !== key)) as BusinessExtrasValue)}
@@ -764,7 +774,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         <NumberCell
                             limits={(definition.kind === "percent" ? NUMBER_LIMITS.percent : NUMBER_LIMITS.moneyExtra)}
                             inputMode={definition.kind === "quantity" ? "numeric" : "decimal"}
-                            aria-label={definition.kind === "money" ? nameWithCurrency(what + " " + definition.label.toLowerCase(), currency) : what + " " + definition.label.toLowerCase()}
+                            aria-label={definition.kind === "money" ? nameWithCurrency(what + " " + named.toLowerCase(), currency) : what + " " + named.toLowerCase()}
                             disabled={disabled}
                             value={value}
                             onChange={(event) => {

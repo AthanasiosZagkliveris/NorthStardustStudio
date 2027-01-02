@@ -232,7 +232,7 @@ A cell that opens a list to choose one value from. 44px high, 6px corners, a bor
 **Kind and place**
 - Kind: Cell you choose in: one value from a list
 - Placed in: Cards
-- Fields: Group, Status, Category, Activity, Name, Frequency, Unit, Plan, Cost option, Team, Resource, Rent and 4 more
+- Fields: Group, Status, Category, Activity, Name, Frequency, Unit, Plan, Cost option, Team, Resource, Rent and 3 more
 
 **Size**
 - Height: 44 px
