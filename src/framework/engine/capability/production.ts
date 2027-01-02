@@ -9,6 +9,7 @@ import { activityHoursPeriod, routineMonthFactor } from "./activityHours.ts";
 import { supplierIdOf } from "../answers/AnswerBusinessCapability.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
 import type { BusinessActivityProduction, BusinessActivityValue, BusinessMachineValue, BusinessMachineWorks, BusinessRateTime, BusinessResourceSlotValue } from "./types.ts";
+import { leadDaysOf } from "./types.ts";
 
 /** The groups whose cards can be a Unit: each is busy for a time with each run. */
 export const PRODUCTION_UNIT_GROUPS: readonly string[] = ["production-machinery", "devices-tools", "site-hire", "workshop-storage"];
@@ -511,8 +512,8 @@ export const dateText = (iso: string): string => {
  */
 export function productionDateFaults(
     capability: {
-        offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[]; providers: readonly { id: string; name: string; leadWeeks?: string }[] };
-        providers: readonly { id: string; name: string; leadWeeks?: string }[];
+        offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[]; providers: readonly { id: string; name: string; leadDays?: string }[] };
+        providers: readonly { id: string; name: string; leadDays?: string }[];
         resources: Readonly<Record<string, readonly { slots: readonly BusinessResourceSlotValue[] }[]>>;
     },
     openingDate: string
@@ -545,11 +546,11 @@ export function productionDateFaults(
     const opening = dayOf(openingDate);
     capability.offering.resources.filter(slot => slot.group === "materials-stock" && supplierIdOf(slot) !== "" && dayOf(slot.startDate) !== null).forEach(slot => {
         const supplier = suppliers.find(entry => entry.id === supplierIdOf(slot));
-        const weeks = positive(supplier?.leadWeeks ?? "");
-        if (!supplier || weeks === null) {
+        const days = leadDaysOf(supplier);
+        if (!supplier || days <= 0) {
             return;
         }
-        const arrives = (dayOf(slot.startDate) ?? 0) + weeks * 7;
+        const arrives = (dayOf(slot.startDate) ?? 0) + days;
         const users = cards.filter(activity => activity.production?.inputs.includes(slot.id));
         const needed = users.length > 0 ? Math.min(...users.map(activity => dayOf(activity.startDate) ?? Infinity))
             : slot.offeringIds.length > 0 && opening !== null ? opening : null;
@@ -558,7 +559,7 @@ export function productionDateFaults(
             faults.push({
                 id: slot.id,
                 text: named(slot.name, "A stock card") + " arrives about " + Math.ceil(arrives - needed) + " days after " + by + ", with " + named(supplier.name, "its supplier")
-                    + "'s lead time of " + weeks + (weeks === 1 ? " week" : " weeks") + ": order it earlier."
+                    + "'s lead time of " + days + (days === 1 ? " day" : " days") + ": order it earlier."
             });
         }
     });

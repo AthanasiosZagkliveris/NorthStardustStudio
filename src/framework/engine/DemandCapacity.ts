@@ -891,7 +891,8 @@ export interface DeliveryValue {
      */
     hours: Record<string, string>;
     /** How long one unit takes from start to finish, in weeks: elapsed time. */
-    duration: string;
+    /** Calendar Time: whole days from start to finish (owner, 2027-01-02 19:50 UTC+2, delivery times in days). */
+    calendarDays: string;
     /** LEGACY, read only (DV5, retired 2026-11-17, replaced by DV12): the Constraints text, moved once into holdUpsOther (one row a sentence) where it holds text. */
     constraints: string;
     /** DV6: how many customers one session serves (a class, a workshop, an event); "" is one. The hours typed are then a session's. */
@@ -921,7 +922,7 @@ export interface DeliveryValue {
     deliverers: string[];
     /**
      * How it is delivered, as the founder chooses on its card: "unit",
-     * once per unit sold, over a duration in weeks; or "monthly",
+     * once per unit sold, over a Calendar Time in days; or "monthly",
      * ongoing work for each active client every month (a retainer, a
      * subscription). "" is per unit.
      */
@@ -930,8 +931,23 @@ export interface DeliveryValue {
     period: HoursPeriod;
 }
 
+/** An Offering's Calendar Time in days as a number (0 when empty). */
+export function calendarDaysOf(delivery: { calendarDays?: string } | undefined): number {
+    const days = Number.parseFloat(delivery?.calendarDays ?? "");
+    return Number.isFinite(days) && days > 0 ? days : 0;
+}
+
+/** The same in weeks, for the plans that count in weeks. */
+export const calendarWeeksOf = (delivery: { calendarDays?: string } | undefined): number => calendarDaysOf(delivery) / 7;
+
+/** A delivery time saved in weeks before it was asked in days: whole days, "" when there was none. */
+export function weeksTextAsDays(text: string): string {
+    const weeks = Number.parseFloat(text);
+    return Number.isFinite(weeks) && weeks > 0 ? String(Math.round(weeks * 7)) : "";
+}
+
 export function createDelivery(): DeliveryValue {
-    return { hours: {}, duration: "", constraints: "", perSession: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
+    return { hours: {}, calendarDays: "", constraints: "", perSession: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
 }
 
 export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
@@ -950,7 +966,8 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
         }
         result[offeringId] = {
             hours,
-            duration: asText(source.duration),
+            // (Saved in weeks before 2027-01-02: read as its days.)
+            calendarDays: asText(source.calendarDays) !== "" ? asText(source.calendarDays) : weeksTextAsDays(asText(source.duration)),
             constraints: asText(source.constraints),
             perSession: asText(source.perSession),
             sessionLeast: asText(source.sessionLeast),

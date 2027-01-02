@@ -14,7 +14,7 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, groupsInOfferingOrder, offeringsOrderGroups, GROUP_ORDER_LINE, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, partnerImported, sendingShown, minimumOrderShown, paidTermsFor, paidAsCustomDays, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, type BusinessExtraKey, type BusinessExtrasValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, groupsInOfferingOrder, offeringsOrderGroups, GROUP_ORDER_LINE, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, partnerGroupChange, partnerImported, sendingShown, minimumOrderShown, paidTermsFor, paidAsCustomDays, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, type BusinessExtraKey, type BusinessExtrasValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, OptionalField, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { offeringFormOf } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import { WEEKS_PER_MONTH, founderMonthlySalary } from "../../../../framework/engine/DemandCapacity.ts";
@@ -547,7 +547,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         const setCategory = (category: string, made?: BusinessCategoryValue) => {
             const place = capability.offering.professionals.some(entry => entry.id === partner.id) || capability.offering.providers.some(entry => entry.id === partner.id) ? "offering" : "infrastructure";
             const groups = category === "partners" || category === "suppliers" ? BUSINESS_PARTNER_GROUPS[place][category] : [];
-            const moved = patchPartner(capability, partner.id, { category, group: soleGroupOf(groups), cost: costInGroup(partner.cost, place, soleGroupOf(groups)) });
+            const moved = patchPartner(capability, partner.id, { category, ...partnerGroupChange(partner, soleGroupOf(groups)), cost: costInGroup(partner.cost, place, soleGroupOf(groups)) });
             const used = new Set([...moved.professionals, ...moved.providers, ...moved.offering.professionals, ...moved.offering.providers].map(entry => entry.category));
             // (A category the user made and never named, and no card uses, is dropped again.)
             onChange({
@@ -595,7 +595,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             onPick: (id) => {
                 const picked = options.find(entry => entry.id === id);
                 if (picked && picked !== current) {
-                    onChange(patchPartner(capability, partner.id, { category: picked.type, group: picked.id, cost: costInGroup(partner.cost, scope, picked.id) }));
+                    onChange(patchPartner(capability, partner.id, { category: picked.type, ...partnerGroupChange(partner, picked.id), cost: costInGroup(partner.cost, scope, picked.id) }));
                 }
             },
             onNew: () => undefined,
@@ -920,7 +920,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     they can hold up; Questions 19, 14 and 16; owner, 2026-11-17. In the Team section, before the Notes (the card's order), and only where they mean
                     something (owner, 2026-11-19 16:52 UTC+2, 3.5): the hours on a card whose people do part of the job (givesWorkingHours), the weeks on a producer's,
                     a wholesaler's or a contractor's card. A CONTRACTOR BY HOW THEY CHARGE (owner's go 2027-01-02 17:40 UTC+2, change 2; Questions 2 s3.1, behaviour 1):
-                    Per project asks Weeks to deliver and the Payment plan, which says when they are paid; Per hour or Per day asks the Hours and Paid. A card that holds an
+                    Per project asks Days to deliver and the Payment plan, which says when they are paid; Per hour or Per day asks the Hours and Paid. A card that holds an
                     answer keeps showing it (behaviour 6).) */}
                 {scope === "offering" && (partner.hoursAvailable.trim() !== "" || (givesWorkingHours(partner) && !(partner.group === "contractors-advisers" && partner.cost.frequency === "per-project"))) && (
                     <CardBody parts={[{ field: "Hours a month they can give", keyLabel: "Hours a month they can give", side: true, by: "business", ...(partner.group === "contractors-advisers" ? { info: ["Asked for a price per hour or per day: the hours they can give you each month."] } : {}), control: <>
@@ -933,15 +933,15 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
                 )}
-                {scope === "offering" && partner.category === "suppliers" && (partner.leadWeeks.trim() !== "" || (LEAD_TIME_GROUPS.includes(partner.group) && !(partner.group === "contractors-advisers" && partner.cost.frequency !== "per-project"))) && (
-                    <CardBody parts={[{ field: "Weeks to deliver", keyLabel: "Lead time (weeks)", info: ["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead.", ...(partner.group === "contractors-advisers" ? ["Asked for a price per project."] : [])], side: true, by: "business", control: <>
+                {scope === "offering" && partner.category === "suppliers" && (partner.leadDays.trim() !== "" || (LEAD_TIME_GROUPS.includes(partner.group) && !(partner.group === "contractors-advisers" && partner.cost.frequency !== "per-project"))) && (
+                    <CardBody parts={[{ field: "Days to deliver", keyLabel: "Lead time (days)", info: ["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead.", ...(partner.group === "contractors-advisers" ? ["Asked for a price per project."] : [])], side: true, by: "business", control: <>
                         <NumberCell
- limits={NUMBER_LIMITS.weeks} kind="decimal"
-                            aria-label={(partner.name.trim() || "Entry " + number) + " weeks to deliver"}
-                            placeholder="e.g. 3"
+                            limits={NUMBER_LIMITS.days}
+                            aria-label={(partner.name.trim() || "Entry " + number) + " days to deliver"}
+                            placeholder="e.g. 14"
                             disabled={disabled}
-                            value={partner.leadWeeks}
-                            onChange={(event) => change({ leadWeeks: limitedNumberText(event.target.value, partner.leadWeeks, NUMBER_LIMITS.weeks) })}
+                            value={partner.leadDays}
+                            onChange={(event) => change({ leadDays: limitedNumberText(event.target.value, partner.leadDays, NUMBER_LIMITS.days) })}
                         />
                     </> }]} />
                 )}
@@ -978,7 +978,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                         aria-label={what + " days after delivery"}
                                         disabled={disabled}
                                         value={customDays}
-                                        onChange={(event) => change({ paid: "custom", paidCustom: limitedNumberText(event.target.value.replace(/\D/g, ""), customDays, NUMBER_LIMITS.paidDays) })}
+                                        onChange={(event) => change({ paid: "custom", paidCustom: limitedNumberText(event.target.value, customDays, NUMBER_LIMITS.paidDays) })}
                                     />
                                 </> }]} />
                             )}

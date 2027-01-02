@@ -832,7 +832,7 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
         ]),
 
         heading("Delivery", 2),
-        ...table(["Offering", "Effort per Unit, by Person", "Total", "Duration (weeks)", "What Can Hold Up Delivery"],
+        ...table(["Offering", "Effort per Unit, by Person", "Total", "Calendar Time (days)", "What Can Hold Up Delivery"],
             Object.entries(capability.delivery).map(([offeringId, entry]) => {
                 // (A session's hours shared by the people the plan counts in it: the places sold over the sessions the Taskbook dates, else the average.)
                 const places = demandResult(demandOf(context)?.[offeringId], demandOf(context) ?? {}).expected ?? 0;
@@ -843,7 +843,7 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
                     Object.entries(allocation).map(([personId, hours]) =>
                         (people(personId) || "Unassigned") + (founderIds.has(personId) || personId === "" ? "" : " (external)") + ": " + hours + " h").join(", "),
                     Object.values(allocation).reduce((sum, hours) => sum + hours, 0) + " h",
-                    entry.duration,
+                    entry.calendarDays,
                     holdUpsText(entry, id => [...capability.offering.resources, ...capability.offering.providers].find(card => card.id === id)?.name.trim() ?? "")
                 ];
             })),

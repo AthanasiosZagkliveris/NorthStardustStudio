@@ -54,7 +54,7 @@ describe("the opening stock from the Taskbook's hours", () => {
 
     it("counts a unit still finishing as stock from the day it is ready: Jake's boards cure for a week, 9 on the opening day and 3 after it", () => {
         const card = make("2025-03-03", { jake: "35" }, "16", { jake: week("jake", "7") });
-        const capability = { ...business(card, loom("1"), "16"), delivery: { made: { duration: "1.4" } } } as unknown as BusinessCapabilityValue;
+        const capability = { ...business(card, loom("1"), "16"), delivery: { made: { calendarDays: "10" } } } as unknown as BusinessCapabilityValue;
         const ready = openingStockReady(capability, new Set(["made"]), "2025-04-05", { holidays: new Set(), rule: null });
         expect(ready).toEqual({ made: { made: true, ready: [{ units: 9, from: "2025-04-05" }, { units: 1, from: "2025-04-06" }, { units: 1, from: "2025-04-10" }, { units: 1, from: "2025-04-12" }] } });
         expect(openingStock(capability, new Set(["made"]), "2025-04-05")).toEqual({ made: 12 });
