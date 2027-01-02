@@ -2321,7 +2321,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, with both founders there for its 5 hours: Maya usually teaches, and Oliver films it for social media, serves the studio's shop and helps. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and four cover a session's costs. The founders aim to fill all 8. Places are booked on ClassBento: on its marketplace, which keeps 20%, or through the workshop's own link, which costs 3.9% plus 25p. Everyone who asks by message or by email is sent the link, and a place booked in the studio is paid by card there."
+                "assumptions": "Places grow over the first half year from about 12 a month at the opening. A workshop runs every Saturday, 52 a year, with both founders there for its 5 hours: Maya usually teaches, and Oliver films it for social media, serves the studio's shop and helps. The Christmas open studio's is a festive one. The first workshop, on 5 April 2025, is a free one for 8 invited guests: it is posted on social media and the guests' feedback shapes the class, so the paid Saturdays start on 12 April. A class holds up to 8 people, and three cover a session's costs. The founders aim to fill all 8. Places are booked on ClassBento: on its marketplace, which keeps 20%, or through the workshop's own link, which costs 3.9% plus 25p. Everyone who asks by message or by email is sent the link, and a place booked in the studio is paid by card there."
               }
             },
             "channelResources": [
@@ -6405,7 +6405,7 @@
                 "calendarDays": "7",
                 "constraints": "",
                 "perSession": "8",
-                "sessionLeast": "4",
+                "sessionLeast": "3",
                 "sessionHours": "4",
                 "needs": {
                   "resource-lm-frame": "1",
@@ -7369,7 +7369,7 @@
                     {
                       "id": "theme-tx00wv50-objective-1",
                       "name": "Fill a workshop every Saturday",
-                      "description": "Every paid Saturday has at least the 4 people who cover its costs, and aims for all 8 seats.",
+                      "description": "Every paid Saturday has at least the 3 people who cover its costs, and aims for all 8 seats.",
                       "period": {
                         "start": {
                           "month": "04",
