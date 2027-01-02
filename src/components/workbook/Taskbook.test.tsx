@@ -100,7 +100,7 @@ describe("the Taskbook", () => {
     });
 
 
-    it("places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday with both founders, 5 hours each (owner, 2026-12-31)", () => {
+    it("places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday with both founders, Maya for its 5 hours and Oliver for 2 of them (owner, 2026-12-31)", () => {
         vi.useFakeTimers({ toFake: ["Date"] });
         vi.setSystemTime(new Date("2026-12-18T12:00:00"));
         try {
@@ -124,7 +124,8 @@ describe("the Taskbook", () => {
         // packing and sending days"); a bank holiday or a closed week skips the day.)
         const opening = taskbookPlanDays(id, "2025-03-25", "2025-04-18").filter(day => day.activityId === "activity-lm-shop");
         expect(opening.map(day => [day.date, day.start, day.end, day.skipped ?? ""])).toEqual([["2025-04-01", "10:30", "11:20", ""], ["2025-04-04", "09:20", "10:00", ""], ["2025-04-08", "10:30", "11:20", ""], ["2025-04-11", "09:20", "10:00", ""], ["2025-04-15", "10:30", "11:20", ""], ["2025-04-18", "", "", "holiday"]]);
-        expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-02", 5], ["2027-01-09", 5], ["2027-01-09", 5]]);
+        // (Maya works the 5 hours of the class, Oliver 2 of them: he presses, inspects and labels the week's throws in his other 3 (owner, 2026-12-31: "During the class, by Oliver").)
+        expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-02", 2], ["2027-01-09", 5], ["2027-01-09", 2]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
         // (No paid session on the free opening workshop's Saturday: the sessions run from the Deliver card's Start, 12 April 2025.)
         expect(taskbookPlanDays(id, "2025-04-05", "2025-04-12").filter(day => day.kind === "session").map(day => day.date)).toEqual(["2025-04-12", "2025-04-12"]);
@@ -233,16 +234,15 @@ describe("the Taskbook", () => {
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
         const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant"));
         // (Oliver weaves from late morning to 13:30 (from 11:00 on Thursday) and from 14:00 to closing: the weaving fills the opening hours his other work and the
-        // break leave (Questions 19 s4.35; owner, 2026-12-28: "Total opening hours - admin (breaks including) = production hours"), so no weekday has a gap;
-        // on Friday it goes round the studio tidy, 15:30 to 17:00.)
+        // break leave (Questions 19 s4.35; owner, 2026-12-28: "Total opening hours - admin (breaks including) = production hours"), so no weekday has a gap.
+        // Maya alone opens and tidies the studio, 20 minutes each morning (owner, 2026-12-31).)
         expect(weaving).toContain("Make the products: Handwoven Throws, Oliver Grant, 11:00 to 13:30, 02:30 Hrs");
         expect(weaving.filter(label => /Oliver Grant, (14|17):00 to /.test(label))).toEqual([
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
             "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 15:30, 01:30 Hrs",
-            "Make the products: Handwoven Throws, Oliver Grant, 17:00 to 17:30, 00:30 Hrs"
+            "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs"
         ]);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
@@ -383,9 +383,9 @@ describe("the Taskbook", () => {
     it("opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
-        const row = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-activity='activity-lm-tidy']")!;
-        act(() => { fireEvent.click(within(row()).getByRole("button", { name: "Maximise Operating a studio or shop" })); });
-        expect(within(row()).getByRole("button", { name: "Minimise Operating a studio or shop" })).toBeTruthy();
+        const row = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-activity='activity-lm-weaving']")!;
+        act(() => { fireEvent.click(within(row()).getByRole("button", { name: "Maximise Make the products: Handwoven Throws" })); });
+        expect(within(row()).getByRole("button", { name: "Minimise Make the products: Handwoven Throws" })).toBeTruthy();
         expect(row().querySelector(".taskbook-crew")?.children.length).toBe(2);
         expect(row().querySelector(".taskbook-responsible")?.textContent).toMatch(/^Responsible: .+, overseeing \(no Hrs placed\)$/);
     });
