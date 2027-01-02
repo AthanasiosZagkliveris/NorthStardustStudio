@@ -747,13 +747,24 @@
                         "expert-knowledge:4",
                         "a-service-made-for-them:5",
                         "good-support:4",
-                        "ease-and-convenience:4"
+                        "ease-and-convenience:4",
+                        "speed:3",
+                        "safety-and-low-risk:4",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
-                        "technology:5"
+                        "technology:5",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:4",
+                        "environment:3"
                       ],
                       "k10": [
                         "need:need-1bj6mz"
+                      ],
+                      "k4": [
+                        "3"
                       ]
                     }
                   },
@@ -829,13 +840,23 @@
                         "expert-knowledge:5",
                         "ease-and-convenience:4",
                         "good-support:4",
-                        "safety-and-low-risk:4"
+                        "safety-and-low-risk:4",
+                        "a-service-made-for-them:4",
+                        "shared-values-or-identity:4"
                       ],
                       "k9-rating": [
-                        "technology:5"
+                        "technology:5",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:4",
+                        "environment:3"
                       ],
                       "k10": [
                         "need:need-j6raxw"
+                      ],
+                      "k4": [
+                        "4"
                       ]
                     }
                   },
@@ -897,7 +918,8 @@
                         "discovery:4",
                         "evaluation:4",
                         "purchase:2",
-                        "delivery:5"
+                        "delivery:5",
+                        "support:4"
                       ],
                       "k8-rating": [
                         "speed:5",
@@ -905,14 +927,26 @@
                         "quality-and-results:5",
                         "trust-and-reputation:5",
                         "expert-knowledge:5",
-                        "a-service-made-for-them:4"
+                        "a-service-made-for-them:4",
+                        "ease-and-convenience:3",
+                        "good-support:4",
+                        "safety-and-low-risk:4",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
-                        "technology:4"
+                        "technology:4",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:4",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:lower-price",
                         "stage:purchase"
+                      ],
+                      "k4": [
+                        "3"
                       ]
                     }
                   },
@@ -977,14 +1011,27 @@
                         "speed:4",
                         "ease-and-convenience:3",
                         "good-support:2",
-                        "expert-knowledge:1"
+                        "expert-knowledge:1",
+                        "quality-and-results:3",
+                        "trust-and-reputation:4",
+                        "a-service-made-for-them:2",
+                        "safety-and-low-risk:2",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
-                        "technology:5"
+                        "technology:5",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:2",
+                        "environment:3"
                       ],
                       "k10": [
                         "better:good-support",
                         "stage:support"
+                      ],
+                      "k4": [
+                        "4"
                       ]
                     }
                   },
@@ -1010,11 +1057,19 @@
                         "quality-and-results:2",
                         "lower-price:3",
                         "trust-and-reputation:4",
-                        "safety-and-low-risk:4"
+                        "safety-and-low-risk:4",
+                        "good-support:3",
+                        "expert-knowledge:3",
+                        "a-service-made-for-them:4",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
                         "economy:2",
-                        "technology:2"
+                        "technology:2",
+                        "society:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "cost:speed",
