@@ -238,6 +238,8 @@ The stage names are the app's own. Official and university pages describe the jo
 | Support & Follow Up | O7 (retired 2026-12-17), P20 | Do-it-yourself or automatic help → Website, Automated Email; Personal help → Email, Online / Live; A dedicated person → Online / Live; Community → Community |
 | Relationship type (J3) | P20 and O7 (retired 2026-12-17) | They work it out themselves with no, guide-only or automatic help → Do-it-yourself or Automatic; a little guidance with personal help when needed → Personal help; a formal demonstration with a dedicated person → A dedicated person or team |
 
+**Channels no competitor uses come first** (the proposal "Busy & quiet periods in the forecast", B10; owner's go 2027-01-02 17:30 UTC+2): a discovery channel a Profile ticks (C2 to C4) in a group that no competitor's "How do they reach customers?" (K5) holds leads the suggestions, as the customers are there and the competitors are not. A certain link, so it orders (Questions 2 s3.1). An order only: every suggestion stays, nothing saved changes, and nothing moves until a competitor has K5 answered (`competitorGapsFirst`, `JourneySuggestions.ts`). Quillfield's LinkedIn and communities lead its Discover suggestions.
+
 Age is not used to pick a channel by rule (section 11.4). The channel categories match the lists in official small-business guidance [CHN-03, CHN-04].
 
 ### 7.5 Demand card (one per Offering)

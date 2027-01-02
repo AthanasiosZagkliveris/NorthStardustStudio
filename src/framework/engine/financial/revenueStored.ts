@@ -172,10 +172,16 @@ export interface RevenueStreamValue {
      */
     dated?: { month: StrategyMonthValue; volume: number }[];
     /**
-     * THE YEAR'S SHOPPING PATTERN (Questions 18 s3, M1): twelve factors, January to December, averaging one, that spread a Physical product's level sales to
-     * people over the calendar months (shoppingMonths). Set by withDemand from the Legal Entity's country, never stored.
+     * THE DEMAND PATTERN'S MONTHS (Questions 18 s3, B2 and B3): twelve factors, January to December, averaging one, that spread an Offering's level sales
+     * over the calendar months (demandPattern). Set by withDemand, never stored.
      */
     months?: number[];
+    /**
+     * CLOSED DAYS (Questions 18 s3, B5): each month's share of open days closed ("YYYY-MM"), and the share of the sales made there and then (walk-in). Set by
+     * withDemand, never stored.
+     */
+    closed?: Record<string, number>;
+    walkIn?: number;
     /**
      * GROWTH A YEAR BY PLACE (Questions 18 s3, G1): each place's part of the level sales and its growth a year (0.15 for 15%), from the Sales Forecast's
      * Growth / Year (%). Set by withDemand, never stored.

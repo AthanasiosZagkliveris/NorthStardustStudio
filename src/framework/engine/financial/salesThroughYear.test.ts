@@ -1,35 +1,45 @@
 import { describe, expect, test } from "vitest";
 import { createRevenueStream } from "./revenueStored.ts";
 import { monthlyPrice, sentShare, streamVariableCost, streamVolumes } from "./revenue.ts";
-import { shoppingMonths, shoppingMonthsLine } from "./shoppingMonths.ts";
+import { SERIES_KEYS, seriesMonths } from "./shoppingMonths.ts";
 import { demandResult, wholeUp } from "../DemandCapacity.ts";
 import { fallsOn } from "./costs.ts";
 import type { BusinessCapabilityValue } from "../capability/types.ts";
 
 // The sales forecast through the year (Questions 18 s3, M1, G1, S1, U1; owner, 2026-12-29 01:01 to 01:15 UTC+2).
-describe("the year's shopping months (M1)", () => {
-    test("GB and US read their official series, the twelve factors average one; the four other countries stay level", () => {
-        for (const country of ["GB", "US"]) {
-            const factors = shoppingMonths(country)!;
-            expect(factors).toHaveLength(12);
-            expect(factors.reduce((sum, value) => sum + value, 0)).toBeCloseTo(12, 9);
+describe("the monthly patterns from the official figures (B2)", () => {
+    test("every series averages one; GB home goods peak in November; a country or kind with none stays level", () => {
+        for (const key of SERIES_KEYS) {
+            const factors = seriesMonths(key)!;
+            expect(factors, key).toHaveLength(12);
+            expect(factors.reduce((sum, value) => sum + value, 0), key).toBeCloseTo(12, 9);
         }
-        const gb = shoppingMonths("GB")!;
+        const gb = seriesMonths("GB:home")!;
         expect(gb[10]).toBeGreaterThan(1.2);
         expect(gb[5]).toBeLessThan(0.95);
-        for (const country of ["IE", "CA", "AU", "NZ"]) {
-            expect(shoppingMonths(country)).toBeNull();
-            expect(shoppingMonthsLine(country)).toContain("not in Tiles yet");
-        }
+        expect(seriesMonths("AU:home")).toBeNull();
+        expect(seriesMonths("NZ:online")).toBeNull();
+        // (US accountants by quarter: each quarter's factor over its three months, the first the busiest.)
+        const accounting = seriesMonths("US:accounting")!;
+        expect(accounting[0]).toBe(accounting[2]);
+        expect(accounting[0]).toBeGreaterThan(1.15);
     });
     test("a level year keeps its total, and an event's own sales come once on top", () => {
         const start = { month: "04", year: "2026" };
-        const throws = { ...createRevenueStream(), volume: "15", development: "steady" as const, start, months: shoppingMonths("GB")!,
+        const throws = { ...createRevenueStream(), volume: "15", development: "steady" as const, start, months: seriesMonths("GB:home")!,
             dated: [{ month: { month: "11", year: "2026" }, volume: 24 }] };
         const volumes = streamVolumes(throws, start);
         expect(volumes.slice(0, 12).reduce((sum, value) => sum + value, 0)).toBeCloseTo(15 * 12 + 24, 6);
-        expect(volumes[7]).toBeCloseTo(15 * shoppingMonths("GB")![10] + 24, 6);
+        expect(volumes[7]).toBeCloseTo(15 * seriesMonths("GB:home")![10] + 24, 6);
         expect(volumes[2]).toBeLessThan(15);
+    });
+    test("closed days stop the walk-in sales of their month only (B5): half the sales in person, a quarter of August closed, August sells 12.5% less", () => {
+        const start = { month: "04", year: "2026" };
+        const stream = { ...createRevenueStream(), volume: "16", development: "steady" as const, start, closed: { "2026-08": 0.25 }, walkIn: 0.5 };
+        const volumes = streamVolumes(stream, start);
+        expect(volumes[4]).toBeCloseTo(16 * (1 - 0.25 * 0.5), 6);
+        expect(volumes[3]).toBe(16);
+        expect(volumes[16]).toBe(16);
     });
 });
 
