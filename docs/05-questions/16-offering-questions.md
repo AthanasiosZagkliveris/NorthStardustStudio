@@ -403,7 +403,7 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **Asked when:** people buy (not a business Segment), the Segment's What makes them buy? ticks Sales, seasons or planned gifts, and no certain answer gives the occasion already: a subscription (O28), a retainer (O25), a Compliance purpose, a Minor end user (school terms), or a need bought out of habit or urgently (How do your customers usually decide to buy?). A saved answer stays shown until cleared (`occasionsAsked`).
 - **Options:** Christmas; Black Friday & the sales; Thanksgiving (US and CA); Valentine's Day; Mother's & Father's Day; Birthdays; Weddings; A new baby; then the festivals of each religion the country's census counts as a group of its own (the chosen rule: no threshold), from the year's periods register (`legal/YearPeriods.ts`).
 - **"i":** "The days or seasons that bring the buying. The Sales Forecast names their dates beside the busy months." · the country's festivals with their census shares · "Choose up to three."
-- **Read by:** the demand pattern (`financial/demandPattern.ts`): Weddings or A new baby make it Life-event-led, a gift occasion Gift peak; the months line's "i" names each period's dates under Expected Sales (Questions 18 s3).
+- **Read by:** the demand pattern (`financial/demandPattern.ts`): Weddings make it Life-event-led on the country's marriages by month; Birthdays or A new baby, as the only occasions, make it Life-event-led and level (births change little from month to month); a gift occasion makes it Gift peak; the months line's "i" names each period's dates under Expected Sales (Questions 18 s3).
 
 ### O42. How often do they buy this kind of thing?
 

@@ -15,7 +15,7 @@
   },
   "activity-codes|CA": {
     "url": "https://www.statcan.gc.ca/en/subjects/standard/naics/2022/v1/introduction",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Introduction to the North American Industry Classification System (NAICS) Canada 2022 Version 1.0",
     "fingerprint": "caf353658583fe8e"
   },
@@ -29,13 +29,13 @@
   },
   "activity-codes|IE": {
     "url": "https://www.cso.ie/en/methods/classifications/csodatastandardsandclassifications/csostatisticalclassifications/nace-classificationofeconomicactivities/",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Since the last version of NACE, NACE Rev. 2, was published in 2006, the European economy has evolved significantly, leading to a need to update the NACE classification. NACE Rev. 2.1 has introduced new concepts at all levels of the classification, and has restructured a number of the existing headin",
     "fingerprint": "e7949a910412a73b"
   },
   "activity-codes|NZ": {
     "url": "https://portal.api.business.govt.nz/api/nzbn",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Business Industry Classification (BIC) codes 2022.zip",
     "fingerprint": "a5fd7397c597bdac"
   },
@@ -49,43 +49,45 @@
   },
   "annual-leave-least|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Note: The calculation of the stub period entitlement will be based on three weeks of vacation only if an employer converts from a standard vacation entitlement year to an alternative one and the employee has five or more years of employment upon completion of the stub period (see example 2 below).",
     "fingerprint": "f33aa76bf8f1e416"
   },
   "annual-leave-least|CA-AB": {
     "url": "https://www.alberta.ca/vacation-pay",
-    "read": "2026-12-27T12:04:00Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "2 weeks with pay after each of the first 4 years of employment",
-    "fingerprint": "4fc04ec724586b37"
+    "fingerprint": "61309f3db19dee5d"
   },
   "annual-leave-least|CA-BC": {
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/time-off/vacation",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site could not be reached (UND_ERR_SOCKET)"
   },
   "annual-leave-least|CA-MB": {
     "url": "https://www.gov.mb.ca/labour/standards/doc,vacations,factsheet.html",
-    "read": "2026-12-27T12:04:00Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Employees must receive at least 2 weeks of vacation per year for the first four years of employment, and a minimum of 3 weeks of vacation after the fifth consecutive year.",
     "fingerprint": "e53507fdacd19f83"
   },
   "annual-leave-least|CA-NB": {
     "url": "https://www.gnb.ca/en/topic/jobs-workplaces/labour-market-workforce/employment-standards/holiday-vacation.html",
-    "read": "2026-12-27T12:04:01Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "If an employee leaves the job before vacation: &nbsp;An employee who is terminated or quits before taking vacation time is entitled to receive all outstanding vacation pay. Payment must be made when the employee receives their final pay cheque. \\r\\n\"}}\" id=\"text-4451ae35c2\" class=\"cmp-text\">",
     "fingerprint": "c5c57c1f8d5419b3"
   },
   "annual-leave-least|CA-NL": {
     "url": "https://www.gov.nl.ca/eccc/files/Your-Rights-At-Work.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Introduction ........................ 2 Adoption Leave .................... 33",
+    "fingerprint": "86a3b2dcfc15a7f6"
   },
   "annual-leave-least|CA-NS": {
     "url": "https://novascotia.ca/lae/employmentrights/vacationleavepay.asp",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the page no longer shows the value held"
   },
   "annual-leave-least|CA-NT": {
     "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 504"
   },
   "annual-leave-least|CA-NU": {
     "url": "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
@@ -93,7 +95,9 @@
   },
   "annual-leave-least|CA-PE": {
     "url": "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/vacation-and-vacation-pay",
-    "waiting": "the site answered 403"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "ID: e2e9d635-cbnf-4801-bd0d-e37f5de457cc",
+    "fingerprint": "731555fd6627ce5b"
   },
   "annual-leave-least|CA-QC": {
     "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation",
@@ -101,7 +105,7 @@
   },
   "annual-leave-least|CA-SK": {
     "url": "https://www.saskatchewan.ca/business/employment-standards/vacations-and-vacation-pay/annual-vacation-and-vacation-pay/calculating-and-paying-vacation-pay",
-    "read": "2026-12-27T12:04:02Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "The vacation pay calculation depends on how many years the employee has worked for the same employer. During the first nine years of employment, multiply the employee's wages for the 12-month period by 3/52 (5.77 per cent). Once an employee has completed 10 years of employment with the same employer",
     "fingerprint": "764c8f0d52caa5d6"
   },
@@ -111,21 +115,21 @@
   },
   "annual-leave-least|GB": {
     "url": "https://www.gov.uk/holiday-entitlement-rights",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Almost all people classed as workers are legally entitled to 5.6 weeks’ paid holiday a year (known as statutory leave entitlement or annual leave).",
     "fingerprint": "fbb4908eee460098"
   },
   "annual-leave-least|IE": {
     "url": "https://www.workplacerelations.ie/en/what_you_should_know/leave/annual-leave/",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "4 working weeks in a leave year in which the employee works at least 1,365 hours (unless it is a leave year in which he or she changes employment)",
     "fingerprint": "fe2a8a38fa87a819"
   },
   "annual-leave-least|NZ": {
     "url": "https://www.employment.govt.nz/leave-and-holidays/annual-holidays",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "All employees become entitled to 4 weeks annual holidays (annual leave) after 12 months of continuous employment.",
-    "fingerprint": "b7b5259708592a08"
+    "fingerprint": "83c7cd4c7f836528"
   },
   "annual-leave-least|US": {
     "url": "https://www.dol.gov/general/topic/workhours/vacation_leave",
@@ -133,13 +137,14 @@
   },
   "beneficial-owner-deadlines|IE": {
     "url": "https://rbo.gov.ie/",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "cancel-days|GB": {
     "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30",
     "read": "2026-12-27T06:02:33Z",
     "quote": "the cancellation period ends at the end of 14 days after the day on which the contract is entered into.",
-    "fingerprint": "5deee33588463cf1"
+    "fingerprint": "5deee33588463cf1",
+    "waiting": "the site answered 503"
   },
   "cancel-days|IE": {
     "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
@@ -151,13 +156,13 @@
   },
   "child-least|IE": {
     "url": "https://www.gov.ie/en/department-of-social-protection/publications/budget-2026",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Weekly increase of €16 to €78 for children aged 12 and over (up to €4,056 per annum) and, … Weekly increase of €8 to €58 for children under 12 (up to €3,016 per annum).",
     "fingerprint": "8244d28c2b9415a8"
   },
   "child-least|NZ": {
     "url": "https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "$151.91 … $123.78",
     "fingerprint": "5958079c75d8abcd"
   },
@@ -167,27 +172,27 @@
   },
   "company-fees|CA": {
     "url": "https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "It will cost $200 and will take 1 day. … It will cost $12 and will take 1 day.",
     "fingerprint": "e898cf45ab4205a2"
   },
   "company-fees|GB": {
     "url": "https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "£100 … £50",
     "fingerprint": "ebe57f09905ba9d0"
   },
   "company-fees|IE": {
     "url": "https://www.irishstatutebook.ie/eli/2025/si/329/made/en/print",
-    "read": "2026-12-29T17:03:22Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "€50 … €20",
     "fingerprint": "a92f598564e4598c"
   },
   "company-fees|NZ": {
     "url": "https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "$136.55 … $57.20",
-    "fingerprint": "a58b44e737c1a77b"
+    "fingerprint": "fa51008002d34c95"
   },
   "company-return-day|AU": {
     "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return",
@@ -215,13 +220,13 @@
   },
   "company-tax-deadlines|GB": {
     "url": "https://www.gov.uk/company-tax-returns",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "The deadline for your tax return is 12 months after the end of the accounting period it covers. You’ll have to pay a penalty for late filing if you miss the deadline. … There’s a separate deadline to pay your Corporation Tax bill . It’s usually 9 months and one day after the end of the accounting period.",
     "fingerprint": "d83c7e34cc9c90a9"
   },
   "confirmation-statement|GB": {
     "url": "https://www.gov.uk/guidance/confirmation-statement-guidance",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You must review your records and file at least one confirmation statement every 12 months. You can file your statement up to 14 days after the review period has ended.",
     "fingerprint": "b3cb4dcbc62677dc"
   },
@@ -231,51 +236,51 @@
   },
   "consumption-tax-rate|CA": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "If Emma instead picks up the laptop in Winnipeg, the place of supply is Manitoba (a non‑participating province). The electronics store charges GST of 5% and the PST that applies in Manitoba of 7%.",
     "fingerprint": "d97b6fc062e209fe"
   },
   "consumption-tax-rate|CA-NB": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:38Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "15%",
     "fingerprint": "08271a7cc81eed79"
   },
   "consumption-tax-rate|CA-NL": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:39Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "15%",
     "fingerprint": "08271a7cc81eed79"
   },
   "consumption-tax-rate|CA-NS": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:41Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "As of April 1, 2025 , the HST rate has decreased to 14% in Nova Scotia.",
     "fingerprint": "08271a7cc81eed79"
   },
   "consumption-tax-rate|CA-ON": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:44Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "13%",
     "fingerprint": "08271a7cc81eed79"
   },
   "consumption-tax-rate|CA-PE": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:48Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "15%",
     "fingerprint": "08271a7cc81eed79"
   },
   "consumption-tax-rate|GB": {
     "url": "https://www.gov.uk/vat-rates",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "The standard VAT rate is 20%",
     "fingerprint": "0cd073486899cd61"
   },
   "consumption-tax-rate|IE": {
     "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "23",
-    "fingerprint": "232fc3325d2c8ebe"
+    "fingerprint": "e32ddbb09bbf6b40"
   },
   "consumption-tax-rate|NZ": {
     "url": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/in-detail/trans-tasman-rules/comparing-the-new-zealand-and-australian-tax-system/goods-and-services-tax",
@@ -283,35 +288,37 @@
   },
   "consumption-tax-threshold|AU": {
     "url": "https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst",
-    "waiting": "the site answered 403"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "your business has a GST turnover of $75,000 or more",
+    "fingerprint": "f30a55941f62dab9"
   },
   "consumption-tax-threshold|CA": {
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Small supplier means a person whose revenue (along with the revenue of all persons associated with that person) from worldwide taxable supplies was equal to or less than $30,000 ($50,000 for public service bodies) in a single calendar quarter and over the last four consecutive calendar quarters. The",
     "fingerprint": "7698cf96dd4af510"
   },
   "consumption-tax-threshold|GB": {
     "url": "https://www.gov.uk/register-for-vat",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "your total taxable turnover for the last 12 months goes over £90,000 (the VAT threshold)",
     "fingerprint": "3a7397fadce829af"
   },
   "consumption-tax-threshold|IE": {
     "url": "https://www.revenue.ie/en/corporate/press-office/budget-information/previous-years/2025/budget-summary.pdf",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "for a year until 31 December 2025. be €85,000, up from €80,000 … and expenses for certain road vehicles the new threshold will be €42,500, up from",
     "fingerprint": "7a17211e4131e396"
   },
   "consumption-tax-threshold|NZ": {
     "url": "https://www.ird.govt.nz/gst/registering-for-gst",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Sales from your taxable activity are at least $60,000 a year or you add GST to your prices.",
-    "fingerprint": "f393514a88464ba9"
+    "fingerprint": "6a95e5c6e32bd665"
   },
   "data-protection-fee|GB": {
     "url": "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "retain the £5 discount applicable to Direct Debit payments across all tiers; and … Having carefully considered the consultation feedback, the government intends to proceed with increasing the fees for Tier 1, but at a lower rate of 29.8%. This is below the 37.2% increase consulted on and below historic RPI increases since 2018. This means that the fee payable will go up from £40 t",
     "fingerprint": "47afa249ff46e3a2"
   },
@@ -325,13 +332,13 @@
   },
   "employer-pension|IE": {
     "url": "https://www.gov.ie/en/department-of-social-protection/publications/auto-enrolment-retirement-savings-system-for-employers/",
-    "read": "2026-12-27T08:50:31Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "you will be required to match members’ contributions up to an eventual maximum of 6% subject to an earnings threshold of €80,000 … earning €20,000 or more per annum across all employments … Year 1 to 3 (contribution rate at 1.5%)",
     "fingerprint": "468f2a151963a6ee"
   },
   "employer-pension|NZ": {
     "url": "https://www.ird.govt.nz/updates/news-folder/2026/changes-to-the-kiwisaver-contribution-rate",
-    "read": "2026-12-27T08:50:32Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Employers can reduce their contribution to match the employee’s reduced rate once their reduced rate takes effect. However, when an employee moves to a higher contribution rate, the employer must also increase their employer contributions to match the compulsory 3.5% rate, or higher if they choose.",
     "fingerprint": "597559a6944fa70a"
   },
@@ -341,33 +348,33 @@
   },
   "employer-tax|CA-QC": {
     "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/employers-principal-changes-for-2026-1/",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "employer-tax|GB": {
     "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
-    "read": "2026-12-27T08:49:24Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "£5,000 per year … The National Insurance Class 1A rate on expenses and benefits for 2026 to 2027 is 15%. … Employment Allowance for 2026 to 2027 is £10,500.",
     "fingerprint": "9d6019e0f24734f6"
   },
   "employer-tax|IE": {
     "url": "https://assets.gov.ie/static/documents/64de05a7/20260623_20250620_Mid_Year_Advance_Notice_-_June_2026_final.pdf_FINAL_3.pdf",
-    "read": "2026-12-27T08:49:25Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": " The Class A employer rates of 9.00% and 11.25% will increase by 0.15% to 9.15% and 11.40% respectively. … Weekly €38 to €352 * up to and including €352 … Weekly €424.01 to €552",
     "fingerprint": "df3849c8b942ec86"
   },
   "employer-tax|US": {
     "url": "https://www.ssa.gov/oact/cola/cbb.html",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "employers-liability-cover|GB": {
     "url": "https://www.hse.gov.uk/pubns/hse40.pdf",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You must be insured for at least £5 million. However, you should look carefully at",
     "fingerprint": "3527fefd5b0d4c37"
   },
   "hallmark-weights|GB": {
     "url": "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "gold 1 gram … silver 7.78 grams … platinum 0.5 gram … palladium 1 gram",
     "fingerprint": "e1922b6a16493aca"
   },
@@ -377,43 +384,47 @@
   },
   "holiday-pay-rate|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
-    "read": "2026-12-27T12:04:04Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Stub period is September 1 to December 31 (4 months)",
     "fingerprint": "f33aa76bf8f1e416"
   },
   "holiday-pay-rate|CA-AB": {
     "url": "https://www.alberta.ca/vacation-pay",
-    "read": "2026-12-27T12:04:05Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Non-urgent government operations are closed December 24 to January 1, reopening January 4. View available services during this period .",
-    "fingerprint": "4fc04ec724586b37"
+    "fingerprint": "61309f3db19dee5d"
   },
   "holiday-pay-rate|CA-BC": {
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/time-off/vacation",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site could not be reached (UND_ERR_SOCKET)"
   },
   "holiday-pay-rate|CA-MB": {
     "url": "https://www.gov.mb.ca/labour/standards/doc,vacations,factsheet.html",
-    "read": "2026-12-27T12:04:05Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Vacation pay is calculated based on the gross earnings in the previous year. Employees who are entitled to two weeks of vacation receive 4% of their gross wages as vacation pay and employees with three weeks’ vacation receive 6%.",
     "fingerprint": "e53507fdacd19f83"
   },
   "holiday-pay-rate|CA-NB": {
     "url": "https://www.gnb.ca/en/topic/jobs-workplaces/labour-market-workforce/employment-standards/holiday-vacation.html",
-    "read": "2026-12-27T12:04:06Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "An employee who has less than eight years of service is entitled to vacation pay equal to 4% of their gross wages (before deductions) and a vacation of the lesser of the following two options: \\r\\n",
     "fingerprint": "c5c57c1f8d5419b3"
   },
   "holiday-pay-rate|CA-NL": {
     "url": "https://www.gov.nl.ca/eccc/files/Your-Rights-At-Work.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Benefit Eligibility ............... 4 Bereavement Leave ..............35",
+    "fingerprint": "86a3b2dcfc15a7f6"
   },
   "holiday-pay-rate|CA-NS": {
     "url": "https://novascotia.ca/lae/employmentrights/vacationleavepay.asp",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "An employee earns vacation pay during the first 12 months of work for an employer and every 12 months after that. Employee status does not affect vacation pay (full-time, part-time, seasonal, etc.). Employers must pay employees vacation pay of at least 4 percent of gross wages. Vacation pay earnings",
+    "fingerprint": "8de08ae7af339da9"
   },
   "holiday-pay-rate|CA-NT": {
     "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 504"
   },
   "holiday-pay-rate|CA-NU": {
     "url": "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
@@ -421,7 +432,7 @@
   },
   "holiday-pay-rate|CA-PE": {
     "url": "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/vacation-and-vacation-pay",
-    "waiting": "the site answered 403"
+    "waiting": "the page no longer shows the value held"
   },
   "holiday-pay-rate|CA-QC": {
     "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation",
@@ -429,7 +440,7 @@
   },
   "holiday-pay-rate|CA-SK": {
     "url": "https://www.saskatchewan.ca/business/employment-standards/vacations-and-vacation-pay/annual-vacation-and-vacation-pay/calculating-and-paying-vacation-pay",
-    "read": "2026-12-27T12:04:07Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "The vacation pay calculation depends on how many years the employee has worked for the same employer. During the first nine years of employment, multiply the employee's wages for the 12-month period by 3/52 (5.77 per cent). Once an employee has completed 10 years of employment with the same employer",
     "fingerprint": "764c8f0d52caa5d6"
   },
@@ -439,37 +450,37 @@
   },
   "holiday-pay-rate|GB": {
     "url": "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
-    "read": "2026-12-27T08:49:29Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "For leave years beginning on or after 1 April 2024, there is a new accrual method for irregular hour workers and part-year workers in the first year of employment and beyond. Holiday entitlement for these workers will be calculated as 12.07% of actual hours worked in a pay period.",
     "fingerprint": "4eda96e2881e34cf"
   },
   "holiday-pay-rate|IE": {
     "url": "https://www.workplacerelations.ie/en/what_you_should_know/leave/annual-leave/",
-    "read": "2026-12-27T08:49:29Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "8% of the hours an employee works in a leave year (but subject to a maximum of 4 working weeks).",
     "fingerprint": "fe2a8a38fa87a819"
   },
   "holiday-pay-rate|NZ": {
     "url": "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/leave-and-holiday-pay/pay-as-you-go-annual-holiday-payments",
-    "read": "2026-12-27T08:49:30Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "In limited circumstances, some employees can be paid holiday pay as ‘pay-as-you-go’. This means they are paid 8% of their gross earnings on top of their pay instead of getting 4 weeks of paid annual holidays each year.",
-    "fingerprint": "cc3c73a69d56962b"
+    "fingerprint": "1450a6e0a366caa7"
   },
   "holiday-premium|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Premium pay is 1½ times an employee's regular rate of pay. If an employee is entitled to receive premium pay for work on a public holiday, they must be paid 1½ times their regular rate of pay for each hour worked.",
     "fingerprint": "992c6be0cfba51a0"
   },
   "holiday-premium|NZ": {
     "url": "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-rights-for-employees",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "for the time worked on the day, not including any penal rates, plus half that amount again (time and a half), or",
-    "fingerprint": "dbc5cb52dda8e2cc"
+    "fingerprint": "d49905d0dd8da3c9"
   },
   "importer-details-until|GB": {
     "url": "https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "On 20 June 2022, the Government announced the provisions for UKCA labelling and importer labelling would be extended until 31 December 2025. On 14 November 2022 the Government announced it would be extending the provisions for UKCA labelling and importer labelling until 31 December 2027. The Product",
     "fingerprint": "81faf7a6d6735034"
   },
@@ -503,23 +514,23 @@
   },
   "living-least|AU": {
     "url": "https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf",
-    "waiting": "the site answered 403"
+    "waiting": "the site could not be reached (TimeoutError)"
   },
   "living-least|IE": {
     "url": "https://www.gov.ie/en/department-of-social-protection/publications/budget-2026",
-    "read": "2026-12-27T10:37:13Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "254.00 … 168.60",
     "fingerprint": "8244d28c2b9415a8"
   },
   "living-least|NZ": {
     "url": "https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "$372.55 … $633.94",
     "fingerprint": "5958079c75d8abcd"
   },
   "living-least|US": {
     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/national-standards-food-clothing-and-other-items",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Total | $867 | $1,558 | $1,857 | $2,176 … For each additional person, add to four-person total allowance: | $397",
     "fingerprint": "d9538fdacc6896dc"
   },
@@ -533,49 +544,49 @@
   },
   "minimum-wage|CA": {
     "url": "https://www.canada.ca/en/employment-social-development/news/2026/03/government-of-canada-raises-the-federal-minimum-wage.html",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Today, the Government of Canada announced that, starting April 1, 2026, the federal minimum wage will rise to $18.15 per hour. This represents a total cumulative increase of 21% since the introduction of the standalone federal minimum wage in 2021. This measure has supported thousands of workers in ",
     "fingerprint": "1248ee79602ac1d2"
   },
   "minimum-wage|CA-AB": {
     "url": "https://www.alberta.ca/minimum-wage",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Most employees (general minimum wage) | $15/hour",
-    "fingerprint": "285215fe22197369"
+    "fingerprint": "f8c12a2b4354db5d"
   },
   "minimum-wage|CA-BC": {
     "url": "https://news.gov.bc.ca/releases/2026LBR0021-000581",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "B.C.’s minimum wage increases to $18.25, June 1",
     "fingerprint": "c062c13485fda23e"
   },
   "minimum-wage|CA-MB": {
     "url": "https://www.gov.mb.ca/labour/standards/doc,minimum-wage,factsheet.html",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Minimum wage is $16.40 per hour effective October 1, 2026.",
     "fingerprint": "63c01d88dd19cc95"
   },
   "minimum-wage|CA-NB": {
     "url": "https://www.gnb.ca/en/news/n-b.2026.02.minimum-wage-to-increase-to-1590-per-hour.html",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Minimum wage to increase to $15.90 per hour - gnb.ca",
     "fingerprint": "b0e758858ce01dd9"
   },
   "minimum-wage|CA-NL": {
     "url": "https://www.stats.gov.nl.ca/Statistics/Topics/minimumwage/PDF/Minimum_Wage_Rate.pdf",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "April 1, 2026 16.35",
     "fingerprint": "8a6bfa374047a39a"
   },
   "minimum-wage|CA-NS": {
     "url": "https://news.novascotia.ca/en/2026/10/01/minimum-wage-rises-17",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Minimum Wage Rises to $17 | Government of Nova Scotia News Releases",
     "fingerprint": "2d3fe81819257c23"
   },
   "minimum-wage|CA-NT": {
     "url": "https://www.gov.nt.ca/en/newsroom/nwt-minimum-wage-set-increase-sept-1-2026",
-    "waiting": "the site answered 504"
+    "waiting": "the site could not be reached (TimeoutError)"
   },
   "minimum-wage|CA-NU": {
     "url": "https://www.gov.nu.ca/en/newsroom/nunavuts-minimum-wage-increases-september-1-2017-hour-2026-06-30",
@@ -583,13 +594,13 @@
   },
   "minimum-wage|CA-ON": {
     "url": "https://www.ontario.ca/minimumwage",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "General minimum wage | $17.95 per hour | $17.60 per hour | $17.20 per hour | $16.55 per hour",
-    "fingerprint": "0b5600bcc695c05d"
+    "fingerprint": "db2f26bde6881c5a"
   },
   "minimum-wage|CA-PE": {
     "url": "https://www.princeedwardisland.ca/en/news/minimum-wage-set-to-increase",
-    "waiting": "the site answered 403"
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|CA-QC": {
     "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage",
@@ -597,7 +608,7 @@
   },
   "minimum-wage|CA-SK": {
     "url": "https://www.saskatchewan.ca/government/news-and-media/2026/june/29/protecting-jobs-and-increasing-workers-wages",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "On October 1, 2026, minimum wage in Saskatchewan will increase to $15.70 per hour.",
     "fingerprint": "44388a305f70bc98"
   },
@@ -607,7 +618,7 @@
   },
   "minimum-wage|GB": {
     "url": "https://www.gov.uk/national-minimum-wage-rates",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "£12.71 … £10.85 … £8 … An apprentice aged 21 in the first year of their apprenticeship is entitled to a minimum hourly rate of £8.",
     "fingerprint": "b7f538ced3bf7886"
   },
@@ -615,295 +626,311 @@
     "url": "https://assets.gov.ie/static/documents/14a24e70/Low_Pay_Commission_Annual_Report_2026.pdf",
     "read": "2026-12-27T06:02:33Z",
     "quote": "by 79 cents from €14.15 to €14.94 per hour from 1st January 2027. … Aged 19 €12.74 90% … Age-based Rates Aged 18 €11.32 80% … Aged under 18 €9.91 70%",
-    "fingerprint": "deb3ccee75bf0331"
+    "fingerprint": "deb3ccee75bf0331",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|NZ": {
     "url": "https://www.employment.govt.nz/news-and-updates/minimum-wage-is-increasing-on-1-april-2026",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Adult minimum wage: increases from NZD$23.50 to NZD$23.95 per hour … Starting-out and training minimum wage: increases from NZD$18.80 to NZD$19.16 per hour.",
-    "fingerprint": "0ec5c6c967439f88"
+    "fingerprint": "1a771dc9d713d856"
   },
   "minimum-wage|US": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T13:17:39Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Employers subject to the Fair Labor Standards Act must pay the current Federal minimum wage of $7.25 per hour.",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-AK": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $14.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-AR": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $11.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-AZ": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $15.15",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-CA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $16.90",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-CO": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $15.16",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-CT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $16.94",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-DC": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $18.40",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-DE": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-FL": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-GA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $5.15",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-HI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $16.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-IA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-ID": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-IL": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-IN": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-KS": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-KY": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-MA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-MD": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-ME": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $15.10",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-MI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
-    "quote": "Basic Minimum Rate (per hour): $13.73",
-    "fingerprint": "c2f1746b686cd945"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Basic Minimum Rate (per hour): $15.00",
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-MN": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $11.41",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-MO": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-MT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $10.85",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-NC": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-ND": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-NE": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-NH": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-NJ": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $15.92",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-NM": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $12.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-NV": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $12.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-NY": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $17.00 (New York City, Nassau County, Suffolk County, & Westchester County); $16.00 (remainder of the state)",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-OH": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $11.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-OK": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-OR": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $15.55 (standard state rate); $16.80 (Portland Metro Area); $14.55 (Non-Urban counties)",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-PA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-RI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $16.00",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-SD": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $11.85",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-TX": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-UT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-VA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $12.77",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-VT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $14.42",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-WA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
     "read": "2026-12-27T06:02:33Z",
     "quote": "Basic Minimum Rate (per hour): $17.13",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "c2f1746b686cd945",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|US-WI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-WV": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $8.75",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "minimum-wage|US-WY": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Basic Minimum Rate (per hour): $5.15",
-    "fingerprint": "c2f1746b686cd945"
+    "fingerprint": "e436dd1a2d58a283"
   },
   "mtd-income-tax|GB": {
     "url": "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
@@ -913,23 +940,25 @@
   },
   "overtime-week|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "For most employees, whether they work full-time, part-time, are students, temporary help agency assignment employees, or casual workers, overtime begins after they have worked 44 hours in a work week. Their hours after 44 must be paid at the overtime pay rate. … An employee works as a punch press operator earning $20.00/hour and also as a shipping logistics coordinator earning $25.00/hour for the same employer. The employee’s overtime threshold is 44 hours and the overtime rate is 1.5 times the regular rate.",
     "fingerprint": "deebc68a54804c1e"
   },
   "overtime-week|CA-AB": {
     "url": "https://www.alberta.ca/overtime-hours-overtime-pay",
-    "read": "2026-12-27T10:20:57Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Overtime is all hours worked over 8 hours a day or 44 hours a week, whichever is greater (8/44 rule). … Except where there is a written overtime agreement, an employer must pay an employee overtime pay of at least 1.5 times the employee’s regular wage rate for all overtime hours worked.",
-    "fingerprint": "4f4e7a7d04b0b2a9"
+    "fingerprint": "dd3594471e24c5e7"
   },
   "overtime-week|CA-BC": {
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/hours/overtime-pay",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site could not be reached (UND_ERR_SOCKET)"
   },
   "overtime-week|CA-MB": {
     "url": "https://gov.mb.ca/labour/standards/doc,overtime,factsheet.html",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Standard hours of work are generally 8 hours in a day and 40 hours in a week. Work beyond these hours is overtime and must be paid at 1 &frac12; times the employee’s regular wage rate. … Hourly Wage &times;1.5 = Overtime",
+    "fingerprint": "7869d5bb8f3d9781"
   },
   "overtime-week|CA-NB": {
     "url": "https://www.gnb.ca/fr/sujet/emplois-lieux-travail/marche-du-travail/normes-emploi/salaire-payee.html",
@@ -937,23 +966,27 @@
   },
   "overtime-week|CA-NL": {
     "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc960781.htm",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "(1) For the purpose of paragraph 21(a) of the Act, \"standard working hours\" means 40 hours in a week. … the minimum wage rate calculated under subsection 8(4) multiplied by 1.5; and",
+    "fingerprint": "8671f085b9b6212b"
   },
   "overtime-week|CA-NS": {
     "url": "https://novascotia.ca/lae/employmentrights/overtime.asp",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "The general rule for overtime is that employees are entitled to receive 1½ times their regular wage for each hour worked after 48 hours in a week. A week is defined as a consistent seven-day period (such as Monday to Sunday or Wednesday to Tuesday). … Note: For municipal employees doing street construction, restoration or maintenance work, overtime is 1.5 times their regular rate after 48 hours in a week; if these employees are unionized the collective agreement applies instead.",
+    "fingerprint": "9b3cfc634762c878"
   },
   "overtime-week|CA-NT": {
     "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 504"
   },
   "overtime-week|CA-NU": {
     "url": "https://gov.nu.ca/sites/default/files/labour_standards_act.pdf",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "overtime-week|CA-PE": {
     "url": "https://princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/overtime",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the page no longer shows the value held"
   },
   "overtime-week|CA-QC": {
     "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/salaire-paye/salaire/overtime",
@@ -969,25 +1002,33 @@
   },
   "overtime-week|US": {
     "url": "https://www.dol.gov/agencies/whd/overtime",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "The federal overtime provisions are contained in the Fair Labor Standards Act (FLSA). Unless exempt, employees covered by the Act must receive overtime pay for hours worked over 40 in a workweek at a rate not less than time and one-half their regular rates of pay. There is no limit in the Act on the",
     "fingerprint": "6439d0b4423ae907"
   },
   "overtime-week|US-AK": {
     "url": "https://dol.alaska.gov/lss/whact.htm",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Payment for Overtime - An employer may not employ an employee for a workweek longer than 40 hours or for more than eight hours in a day. Should an employer find it necessary to employ an employee in excess of these standards, compensation for such overtime shall be paid at the rate of one and one-ha … Any employee of an employer who employs less than 4 employees in the regular course of business",
+    "fingerprint": "7c39937de4a64840"
   },
   "overtime-week|US-CA": {
     "url": "https://dir.ca.gov/dlse/FAQ_Overtime.htm",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "In California, the general overtime provisions are that a nonexempt employee 18 years of age or older, or any minor employee 16 or 17 years of age who is not required by law to attend school and is not otherwise prohibited by law from engaging in the subject work, shall not be employed more than eig … One and one-half times the employee's regular rate of pay for all hours worked in excess of eight hours up to and including 12 hours in any workday, and for the first eight hours worked on the seventh consecutive day of work in a workweek; and … Ordinarily, the hours to be used in computing the regular rate of pay may not exceed the legal maximum regular hours which, in most cases, is 8 hours per workday , 40 hours per workweek . This maximum may also be affected by the number of days one works in a workweek. It is important to determine wh … Yes, if it is a nondiscretionary bonus. A nondiscretionary bonus is included in determining the regular rate of pay for computing overtime when the bonus is compensation for hours worked, production or proficiency, or as an incentive to remain employed by the same employer. Incentive bonuses include",
+    "fingerprint": "fee2db7fa29ba236"
   },
   "overtime-week|US-CO": {
     "url": "https://cdle.colorado.gov/sites/cdle/files/2026_comps_order_poster_english_%5Baccessible%5D.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Overtime: 1½ regular rate after 40 weekly hours, or 12 daily or consecutive (Rule 4) • Sleep time required to be on-site – but not if lengthy and uninterrupted (Rule 1.9.3)",
+    "fingerprint": "22b2627266c986f0"
   },
   "overtime-week|US-NV": {
     "url": "https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/26.06.29%20Annual%20Bulletin%20-%20Daily%20Overtime.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "EMPLOYERS MUST PAY 1.5 TIMES AN EMPLOYEE’S REGULAR WAGE RATE WHENEVER … RATE WORKS MORE THAN 40 HOURS IN ANY WORKWEEK OR MORE THAN 8 HOURS IN … EFFECTIVE JULY 1, 2026, EMPLOYEES WHO EARN LESS THAN $18.00 PER HOUR ARE",
+    "fingerprint": "f74ba10f4c3987c6"
   },
   "partnership-return-day|US": {
     "url": "https://www.irs.gov/instructions/i1065",
@@ -997,47 +1038,47 @@
   },
   "paye-earliest|GB": {
     "url": "https://www.gov.uk/register-employer",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You must register before the first payday to get your employer PAYE reference number. This will be sent to you in a letter. You cannot register more than 2 months before you start paying people.",
     "fingerprint": "b45d76f4f9a5bd48"
   },
   "privacy-turnover|AU": {
     "url": "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "provincial-sales-tax|CA-BC": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:51Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "7%",
     "fingerprint": "08271a7cc81eed79"
   },
   "provincial-sales-tax|CA-MB": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:54Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "7%",
     "fingerprint": "08271a7cc81eed79"
   },
   "provincial-sales-tax|CA-QC": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:30:15Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "9.975%",
     "fingerprint": "08271a7cc81eed79"
   },
   "provincial-sales-tax|CA-SK": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
-    "read": "2026-12-27T06:29:58Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "6%",
     "fingerprint": "08271a7cc81eed79"
   },
   "psc-change-days|GB": {
     "url": "https://www.gov.uk/guidance/people-with-significant-control-pscs",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You must tell Companies House about any changes to your PSC information, such as a change of personal details or nature of control. You must do this within 14 days of confirming the change.",
     "fingerprint": "8d31a44f4569d43c"
   },
   "rate-relief|GB": {
     "url": "https://www.gov.uk/apply-for-business-rate-relief/small-business-rate-relief",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "your property’s rateable value is less than £15,000 … You will not pay business rates on a property with a rateable value of £12,000 or less, if that’s the only property you use.",
     "fingerprint": "55d1cb67a63c6536"
   },
@@ -1045,15 +1086,20 @@
     "url": "https://www.legislation.gov.uk/nisr/2010/4/regulation/3",
     "read": "2026-12-27T06:44:51Z",
     "quote": "(a) 50% if the net annual value of the hereditament does not exceed £2,000; … (b) 25% if the net annual value of the hereditament exceeds £2,000 but does not exceed £5,000; … (c) 20% if the net annual value of the hereditament exceeds £5,000 but does not exceed [ F2 £15,000 ] .",
-    "fingerprint": "4c9fa48564439886"
+    "fingerprint": "4c9fa48564439886",
+    "waiting": "the site answered 503"
   },
   "rate-relief|GB-SCT": {
     "url": "https://www.mygov.scot/non-domestic-rates-relief/reliefs-available",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "each property you occupy has a rateable value of £20,000 or less … Up to £12,000 … From £12,001 to £15,000",
+    "fingerprint": "80d865c130c3b273"
   },
   "rate-relief|GB-WLS": {
     "url": "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Eligible business premises with a rateable value of up to £6,000 receive 100% relief; and … Those with a rateable value between £6,001 and £12,000 receive relief on a tapered basis from 100% to zero.",
+    "fingerprint": "269558354d108f93"
   },
   "records-years-self|GB": {
     "url": "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records",
@@ -1099,29 +1145,29 @@
   },
   "salary-level|US": {
     "url": "https://www.dol.gov/agencies/whd/overtime/salary-levels",
-    "read": "2026-12-27T08:50:37Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Standard Salary Level | $684 per week (equivalent to a $35,568 annual salary)",
     "fingerprint": "8648ece24e8b24ba"
   },
   "self-employed-contributions|GB": {
     "url": "https://www.gov.uk/self-employed-national-insurance-rates",
-    "read": "2026-12-27T08:49:32Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Class 2 contributions are treated as having been paid to protect your National Insurance record. This means you do not have to pay Class 2 contributions. … If your profits are more than £12,570 a year, you must pay Class 4 contributions. … 6% on profits over £12,570 up to £50,270",
     "fingerprint": "1606ced7fb2385df"
   },
   "self-employed-contributions|US": {
     "url": "https://www.irs.gov/taxtopics/tc554",
-    "read": "2026-12-27T08:49:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You're self-employed for this purpose if you're a sole proprietor (including an independent contractor), a partner in a partnership (including a member of a multi-member limited liability company (LLC) that is treated as a partnership for federal tax purposes) or are otherwise in business for yourse",
     "fingerprint": "0a2f7108628fee8c"
   },
   "sick-pay|AU": {
     "url": "https://www.fairwork.gov.au/leave/sick-and-carers-leave",
-    "waiting": "the site could not be reached (TimeoutError)"
+    "waiting": "the site answered 403"
   },
   "sick-pay|CA-BC": {
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/paid-sick-leave",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site could not be reached (UND_ERR_SOCKET)"
   },
   "sick-pay|CA-QC": {
     "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness",
@@ -1129,115 +1175,148 @@
   },
   "sick-pay|GB": {
     "url": "https://www.gov.uk/statutory-sick-pay",
-    "read": "2026-12-27T08:49:40Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You can get up to £123.25 per week Statutory Sick Pay ( SSP ) if you’re too ill to work. It’s paid by your employer for up to 28 weeks.",
     "fingerprint": "65cbadf885a0e950"
   },
   "sick-pay|IE": {
     "url": "https://workplacerelations.ie/en/what_you_should_know/leave/sick-leave/",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "For 2024 the entitlement was 5 days paid sick leave. … Employees are entitled to a rate of 70% of their usual daily earnings up to a maximum of €110 a day for certified leave only. … Employees must have completed 13 weeks’ continuous service with the employer before availing of statutory sick leave. The employee must provide their employer with a medical certificate from a registered medical practitioner and the certificate must state that the employee named is unfit to work due",
+    "fingerprint": "9dcdf0268bad4661"
   },
   "sick-pay|NZ": {
     "url": "https://www.employment.govt.nz/leave-and-holidays/sick-leave/sick-leave-entitlements/",
-    "read": "2026-12-27T08:50:26Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "Eligible employees are entitled to 10 days of paid sick leave each year, to care for themselves, their partners and children, or other dependants. … you have been working for the same employer continuously for 6 months, or … You can accumulate up to 20 days of sick leave, which means you can carry over 10 days of unused sick leave into the next year.",
-    "fingerprint": "2b9084e6c8589cc1"
+    "fingerprint": "e34d131f18fa97b2"
   },
   "sick-pay|US-AK": {
     "url": "https://www.labor.alaska.gov/lss/sick-leave-faq.html",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Minors under 18 years of age who work less than 30 hours per week. If the minor works more than 30 hours in a week, they must earn sick leave for all hours worked that week. … Employers with fewer than 15 employees (FTE’s) must allow workers to accrue and use up to 40 hours of paid sick leave per year. Employers with 15 or more employees (FTE’s) must allow up to 56 hours per year. Unused sick leave carries over into the next year, and employees continue to accrue leave up",
+    "fingerprint": "edd3605938c088c1"
   },
   "sick-pay|US-AZ": {
     "url": "https://www.azica.gov/sites/default/files/AZ%20Earned%20Paid%20Sick%20Time%20Poster%202017.pdf",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "sick-pay|US-CA": {
     "url": "https://www.dir.ca.gov/dlse/paid_sick_leave.htm",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Starting on January 1, 2024, employers must generally provide 5 days or 40 hours of paid sick leave to their employees in California. The Labor Commissioner has updated the paid sick leave poster ( Spanish ) ( Korean ) ( Tagalog ) ( Chinese Simplified ) ( Vietnamese ) and 2810.5 employee notice ( Sp … All employees who work at least 30 days for the same employer within a year in California, including part-time, per diem, in-home supportive services (IHSS) providers, and temporary employees, are covered by this law with some narrow exceptions.",
+    "fingerprint": "fe0dd3c11ca6758c"
   },
   "sick-pay|US-CO": {
     "url": "https://cdle.colorado.gov/sites/cdle/files/info_%236b_rights_and_obligations_under_hfwa_2.27.2026.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "➢ Accrued Leave — up to 48 hours of paid leave per year, for use for a variety of health and safety … (i) 1 hour per 30. All employees “earn” (accrue) one hour of accrued paid leave for every 30 hours",
+    "fingerprint": "5b6ac9ad77688e8a"
   },
   "sick-pay|US-CT": {
     "url": "https://portal.ct.gov/dol/divisions/legal/connecticut-leave-programs/paid-sick-leave-faqs",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "7. When I started my employment, it was unclear if I would be working for them for 120 days or more. It was not clear if I was a seasonal employee or not. Now, it looks like the employment will end on the 130-day mark before the year ends, and I will work at least 30 hours in the additional 10 days. … An employee can accrue a maximum of 40 hours per year.",
+    "fingerprint": "dd56a3751a1d798b"
   },
   "sick-pay|US-IL": {
     "url": "https://labor.illinois.gov/laws-rules/paidleave.html",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "The Paid Leave for All Workers Act (PLAWA) allows workers to earn up to 40 hours of paid leave from work each year. Workers can use paid leave for any reason and employers may not require workers to provide a basis for their time off request. Workers earn one (1) hour of paid leave for every 40 hour",
+    "fingerprint": "41a657ffb0a2e002"
   },
   "sick-pay|US-MA": {
     "url": "https://www.mass.gov/info-details/massachusetts-law-about-sick-leave",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "sick-pay|US-MD": {
     "url": "https://labor.maryland.gov/paidleave/paidleavefaqs.shtml",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "*NEW* House Bill 1, the Maryland Healthy Working Families Act, was introduced during the 2017 session of the Maryland General Assembly. As drafted, the bill provided that the law became effective January 1, 2018. The General Assembly voted to pass the bill but the Governor vetoed it. When the Genera … An employee is entitled to accrue 40 hours of sick and safe leave in a year regardless of the number of hours worked. An employee is entitled to carry over up to 40 hours of earned but unused sick and safe leave from one year to the next unless it would provide the employee with more than 64 hours o",
+    "fingerprint": "d82607edb215dcf2"
   },
   "sick-pay|US-ME": {
     "url": "https://legislature.maine.gov/legis/statutes/26/title26sec637-2.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "every 40 hours worked, up to 40 hours in one year of employment. Accrual of leave begins at the start",
+    "fingerprint": "106b4237fc4ad1d6"
   },
   "sick-pay|US-MI": {
     "url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/frequently-asked-questions/wage-and-hour/earned-sick-time-faqs",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "sick-pay|US-MN": {
     "url": "https://www.dli.mn.gov/sick-leave-FAQs",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Employers must provide each employee in Minnesota at least one hour of paid sick and safe time for every 30 hours worked, up to at least 48 hours of accrued ESST a year. An employee is anyone who an employer anticipates will work at least 80 hours in a year for an employer in Minnesota and is not an … No, the ESST law does not authorize prorating front-loaded hours. An employer must provide at least one hour of ESST for every 30 hours worked, up to at least 48 ESST hours per year, or front load at least 48 hours. However, an employer could choose to place new employees on an accrual system when h",
+    "fingerprint": "afb83f038539a14d"
   },
   "sick-pay|US-NE": {
     "url": "https://dol.nebraska.gov/LaborStandards/PaidSickTime/PSTFAQs",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Businesses with 20 or more employees are required to provide accrual of at least 56 hours of paid sick time in a year. … Employees accrue 1 hour of paid sick time for every 30 hours worked. Small businesses with 11 to 19 employees must provide accrual up to 40 hours of paid sick time per year.",
+    "fingerprint": "4336ef27eb4a8026"
   },
   "sick-pay|US-NJ": {
     "url": "https://www.nj.gov/labor/myworkrights/leave-benefits/sick-leave/",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Employers of all sizes must provide full-time, part-time, and temporary employees with up to 40 hours of earned sick leave per year so they can care for themselves or a loved one. … Earn one hour of earned sick leave for every 30 hours you work. The maximum amount employers are required to provide you is 40 hours of leave per benefit year. However, they can choose to exceed the law and provide more sick leave.",
+    "fingerprint": "5bf85483cfbc3c60"
   },
   "sick-pay|US-NM": {
     "url": "https://www.srca.nm.gov/parts/title11/11.001.0006.html",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 403"
   },
   "sick-pay|US-NV": {
     "url": "https://labor.nv.gov/uploadedfiles/labornvgov/content/employer/sb%20312%20paid%20leave%20english.pdf",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the page no longer shows the value held"
   },
   "sick-pay|US-NY": {
     "url": "https://www.ny.gov/new-york-paid-sick-leave/new-york-paid-sick-leave",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "Employers with 100 or more employees must provide up to 56 hours of paid sick leave per calendar year. … Employees begin accruing leave on September 30, 2020. Leave must be accrued at a rate not less than one hour for every thirty hours worked.",
+    "fingerprint": "c5c1a5de471e46d0"
   },
   "sick-pay|US-OR": {
     "url": "https://www.oregon.gov/boli/workers/pages/sick-time.aspx",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "The chance for employees to earn and use protected time off to care for themselves or a family member. Employees earn at least 1 hour of protected sick time for every 30 hours of work, up to 40 hours per year. (Employers can choose to front-load at least 40 hours of sick time at the beginning of the",
+    "fingerprint": "4be93ed9dd9da2a0"
   },
   "sick-pay|US-RI": {
     "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/pdf/ls/HSFWfactsheet.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "earn at least one hour of sick/safe leave for every 35 hours … to 40 hours per year. Once annual cap is reached, accrual Still have questions?",
+    "fingerprint": "ac971715453d3f8a"
   },
   "sick-pay|US-VT": {
     "url": "https://labor.vermont.gov/sites/labor/files/doc_library/Earned%20Sick%20Time%20FAQ%20modified.pdf",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "2017 and 2018, and 40 hours per year of paid leave after January 1, 2019, to address certain … time is accrued for every 52 hours of actual work, including overtime.",
+    "fingerprint": "8f3a48fa129396c0"
   },
   "sick-pay|US-WA": {
     "url": "https://lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
-    "waiting": "the site could not be reached (0)"
+    "read": "2027-01-02T09:12:32Z",
+    "quote": "An employee works 40 hours per week and already has a balance of 40 hours of accrued paid sick leave on July 1st. Their employer defines the fiscal year (July 1 – June 30) as their accrual year in their written paid sick leave policy. If the employee does not use any of their paid sick leave, on Jan",
+    "fingerprint": "8d9a2a0b9bfacb51"
   },
   "start-up-loan-rate|GB": {
     "url": "https://www.startuploans.co.uk/support-and-guidance/frequently-asked-questions/changes-to-interest-rate-and-eligibility",
     "read": "2026-12-28T21:01:15Z",
     "quote": "Similarly, if tranche A was drawn at an interest rate of 7.5%, then tranche B will also be offered at an interest rate of 7.5%.",
-    "fingerprint": "ca49900f6dee931a"
+    "fingerprint": "ca49900f6dee931a",
+    "waiting": "the site answered 403"
   },
   "uc-child-amounts|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You’ll get £303.94 a month for each child that lives with you. … £164.79 - the lower amount",
     "fingerprint": "2058cedeb517e54f"
   },
   "uc-standard-allowance|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",
-    "read": "2026-12-27T06:02:33Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "£338.58 … £424.90 … £528.34 (for you both) … £666.97 (for you both)",
     "fingerprint": "2058cedeb517e54f"
   },
@@ -1267,11 +1346,11 @@
   },
   "weekly-hours|AU": {
     "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/maximum-weekly-hours",
-    "waiting": "the site answered 403"
+    "waiting": "the site could not be reached (TimeoutError)"
   },
   "weekly-hours|CA-NT": {
     "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
-    "waiting": "the site could not be reached (0)"
+    "waiting": "the site answered 504"
   },
   "weekly-hours|CA-NU": {
     "url": "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
@@ -1279,20 +1358,20 @@
   },
   "weekly-hours|GB": {
     "url": "https://www.gov.uk/maximum-weekly-working-hours/weekly-working-hours-and-rest",
-    "read": "2026-12-27T08:49:34Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "You cannot work more than 48 hours a week on average - normally averaged over 17 weeks . This law is sometimes called the ‘working time directive’ or ‘working time regulations’.",
     "fingerprint": "f7ac6752688dcbb8"
   },
   "weekly-hours|IE": {
     "url": "https://www.workplacerelations.ie/en/what_you_should_know/hours-and-wages",
-    "read": "2026-12-27T08:49:34Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "The maximum number of hours that an employee should work in an average working week is 48 hours. This working week average should be calculated over a 4-month period. There are, however some exceptions to this average period. … for employees generally - 4 months",
     "fingerprint": "82684166a428c92d"
   },
   "weekly-hours|NZ": {
     "url": "https://www.employment.govt.nz/pay-and-hours/hours-and-breaks/hours-of-work",
-    "read": "2026-12-27T08:49:38Z",
+    "read": "2027-01-02T09:12:32Z",
     "quote": "and employee agree otherwise. If the maximum number of hours (not including overtime) is less than 40, the employer and employee must try to fix the hours, so they are worked on no more than five days of the week.",
-    "fingerprint": "112774ce92d12b07"
+    "fingerprint": "9a5d40364fdca3b2"
   }
 }

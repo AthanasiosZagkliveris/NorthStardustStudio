@@ -6,7 +6,10 @@
  * weeks people buy ahead of an occasion are already in it. The Offering's demand pattern (demandPattern.ts) names the series its months take. Its yearly
  * total stays the same, because the twelve factors average one. The months an event card runs keep their own sales on top (withDated).
  *
- * Only a series read from a statistics office is used. A country or kind without one stays level, and the months line's "i" says so. The US services
+ * Weddings follow each country's marriages by month: a wedding's services, flowers and gifts are sold for the month it takes place (IFRS 15 counts a service's
+ * sale when it is done). Where a country stopped publishing them by month (the US, Canada), the latest published years are used, and the source says so.
+ *
+ * Only a series read from a statistics office or a births, deaths & marriages registry is used. A country or kind without one stays level, and the months line's "i" says so. The US services
  * figures come by quarter only: each quarter's factor is spread over its three months.
  *
  * Refreshing: read each office's file again (the URLs in YearPeriods.ts, SHOP_SERIES), replace a series' three years and its source, and merge. Australia's
@@ -155,6 +158,48 @@ const SERIES: Readonly<Record<string, Series>> = {
             [1649.4, 1464, 1551.6, 1546.3, 1559.8, 1524.9, 1510.8, 1509.6, 1508.4, 1672.5, 1954, 2342.7]
         ],
         source: "Stats NZ, Electronic card transactions, durables, actual values, 2023 to 2025"
+    },
+    "GB:weddings": {
+        years: [
+            [5667, 7699, 11154, 18015, 21634, 24922, 28054, 31080, 27415, 18250, 11906, 11105],
+            [6148, 9224, 12102, 22348, 26232, 28006, 31596, 32643, 26772, 20134, 12001, 11891],
+            [5860, 8007, 11736, 16503, 23828, 25369, 24812, 33970, 23255, 17271, 11807, 10704]
+        ],
+        source: "Office for National Statistics, Marriages in England & Wales, opposite-sex marriages by date (Table 9a), 2023, 2022 & 2019 (2020 & 2021 left out for the pandemic)"
+    },
+    "IE:weddings": {
+        years: [
+            [638, 815, 1213, 1658, 1725, 2358, 2392, 2586, 2294, 1620, 1335, 1879],
+            [630, 827, 1100, 1384, 2019, 2195, 2155, 2641, 2034, 1658, 1417, 1620],
+            [661, 801, 1013, 1392, 2188, 1907, 2098, 2495, 1953, 1737, 1319, 1710]
+        ],
+        source: "Central Statistics Office, opposite-sex marriages by month of occurrence (VSA46), 2023 to 2025"
+    },
+    "US:weddings": {
+        years: [[132000, 136000, 141000, 159000, 176000, 218000, 233000, 225000, 213000, 206000, 161000, 161000]],
+        source: "National Center for Health Statistics, National Vital Statistics Reports 57(19), provisional marriages by month, 2008 (the latest monthly figures published)"
+    },
+    "CA:weddings": {
+        years: [
+            [3766, 5385, 5681, 6231, 12363, 19603, 20530, 29189, 17722, 12711, 6731, 6826],
+            [3897, 5325, 5408, 6147, 13760, 17117, 21495, 30321, 17274, 13295, 6788, 6564],
+            [4213, 6024, 4788, 6310, 13345, 15883, 25669, 25156, 18148, 14477, 5654, 6575]
+        ],
+        source: "Statistics Canada, marriages by month (table 39-10-0009, archived), 2002 to 2004 (the latest monthly figures published)"
+    },
+    "AU:weddings": {
+        years: [
+            [3744, 4327, 2881, 3241, 2587, 2165, 1794, 1107, 2546, 2133, 2554, 3008],
+            [2802, 2489, 3399, 3672, 3284, 2026, 1394, 1385, 1922, 2819, 2483, 2529]
+        ],
+        source: "Births, Deaths & Marriages Victoria, marriages registered by month, 2024 & 2025 (registered within 14 days of the wedding)"
+    },
+    "NZ:weddings": {
+        years: [
+            [2259, 2499, 2556, 1815, 912, 807, 813, 732, 1173, 1371, 1905, 1824],
+            [1881, 2583, 2496, 1620, 975, 822, 723, 834, 978, 1362, 1995, 1584]
+        ],
+        source: "Stats NZ, marriages & civil unions by month of marriage, 2023 & 2024"
     },
     "US:accounting": {
         quarters: [83099, 69535, 64998, 60450],
