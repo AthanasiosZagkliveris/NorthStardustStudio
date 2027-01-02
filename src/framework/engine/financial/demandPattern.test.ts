@@ -77,6 +77,7 @@ describe("the months line (B4)", () => {
         const wedding = monthsLine(photos, []);
         expect(wedding.line).toBe("Busiest in August, quietest in January, as the official monthly figures for weddings here show.");
         expect(wedding.points).toContainEqual({ title: "Busiest", text: "August, 76% above an average month" });
+        expect(wedding.points).toContainEqual(expect.objectContaining({ title: "Booked ahead", text: expect.stringContaining("month of the wedding") }));
         expect(wedding.points[wedding.points.length - 1]).toMatchObject({ title: "Source", text: expect.stringContaining("Marriages in England & Wales") });
         const cakes = monthsLine(demandPattern({ context: people({ country: "GB" }), answers: { o31: ["food"], o41: ["birthday"] }, trigger: ["seasonal"] }), []);
         expect(cakes.line).toBe("Every month sells the same, as birthdays and new babies come all year.");

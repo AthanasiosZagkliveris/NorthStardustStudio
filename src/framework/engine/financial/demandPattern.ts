@@ -203,6 +203,10 @@ export function monthsLine(pattern: DemandPattern, periods: readonly { name: str
     if (extra.closed && extra.closed.length > 0) {
         points.push({ title: "Closed days", text: "Sales made in person stop on them, in " + extra.closed.map(month => MONTHS[Number(month.slice(5, 7)) - 1]).join(", ") + ". Online and posted sales go on." });
     }
+    // (Weddings: the sale counts in the wedding's month, when the work is done (IFRS 15). A booking taken ahead brings its deposit earlier.)
+    if (pattern.series?.endsWith(":weddings")) {
+        points.push({ title: "Booked ahead", text: "Each sale counts in the month of the wedding, when the work is done. A booking taken months ahead brings its deposit in earlier." });
+    }
     const source = patternSource(pattern);
     if (source) {
         points.push({ title: "Source", text: source });
