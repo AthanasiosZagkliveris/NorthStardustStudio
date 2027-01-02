@@ -9,6 +9,8 @@ const channel = (id: string, category: string, name: string, offerings: string[]
 const engagementWith = (...channels: ReturnType<typeof channel>[]) => asBusinessEngagementValue({ segments: [{ segmentId: "s1", channels }] });
 const all = (capability: BusinessCapabilityValue) => [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
 const dates = { planStart: "2027-01-01", opening: "2027-03-01" };
+/** The cards other than Bookkeeping, which every business with an Opening Date keeps (the bookkeeping proposal B1). */
+const others = (capability: BusinessCapabilityValue) => all(capability).filter(activity => activity.channelActivity !== "A8");
 
 describe("the card each subchannel stands under", () => {
     it("follows the subchannel, then its category", () => {
@@ -61,14 +63,14 @@ describe("the cards the channels make", () => {
         const engagement = engagementWith(channel("c1", "Social Media", "Instagram"));
         const once = withChannelActivities(engagement, asBusinessCapabilityValue(undefined), segments, dates);
         const deleted = { ...once, offering: { ...once.offering, activities: [] } };
-        expect(all(withChannelActivities(engagement, deleted, segments, dates))).toEqual([]);
+        expect(others(withChannelActivities(engagement, deleted, segments, dates))).toEqual([]);
     });
 
     it("follows the subchannels while untouched, and goes with the last of them", () => {
         const once = withChannelActivities(engagementWith(channel("c1", "Social Media", "Instagram", ["o1"])), asBusinessCapabilityValue(undefined), segments, dates);
         const followed = withChannelActivities(engagementWith(channel("c1", "Social Media", "Instagram", ["o1"]), channel("c2", "Community", "Discord", ["o2"])), once, segments, dates);
         expect(followed.offering.activities[0]).toMatchObject({ description: "Instagram and Discord", offeringIds: ["o1", "o2"] });
-        expect(all(withChannelActivities(engagementWith(), followed, segments, dates))).toEqual([]);
+        expect(others(withChannelActivities(engagementWith(), followed, segments, dates))).toEqual([]);
     });
 
     it("keeps a card the founder edited when its last subchannel goes, and its Description as they wrote it; its Offerings follow the channels", () => {
@@ -79,7 +81,7 @@ describe("the cards the channels make", () => {
         expect(more.offering.activities[0]).toMatchObject({ description: "Reels on Tuesday", offeringIds: ["o1", "o2"] });
         expect(underChannelName(more.offering.activities[0])).toBe(true);
         expect(underChannelName({ ...more.offering.activities[0], name: "Our socials" })).toBe(false);
-        expect(all(withChannelActivities(engagementWith(), edited, segments, dates))).toHaveLength(1);
+        expect(others(withChannelActivities(engagementWith(), edited, segments, dates))).toHaveLength(1);
     });
 
     it("files the studio or shop in Infrastructure when it serves every Offering, else with the Offerings it serves", () => {
@@ -98,5 +100,33 @@ describe("the cards the channels make", () => {
         const used = usedInstead(made, card.id, "own");
         expect(all(used).map(activity => [activity.name, activity.channelActivity])).toEqual([["Monthly bookkeeping", "A8"]]);
         expect(withChannelActivities(engagement, used, segments, dates)).toBe(used);
+    });
+});
+
+describe("the Bookkeeping card every business keeps (the bookkeeping proposal B1)", () => {
+    const books = (capability: BusinessCapabilityValue) => all(capability).filter(activity => activity.channelActivity === "A8");
+
+    it("is made with the Opening Date, with no subchannel at all", () => {
+        const made = withChannelActivities(engagementWith(), asBusinessCapabilityValue(undefined), segments, dates);
+        expect(books(made)).toHaveLength(1);
+        expect(books(made)[0]).toMatchObject({ name: "Bookkeeping", category: "operational", description: "", startDate: "2027-03-01" });
+        expect(made.channelActivitiesMade).toEqual(["A8"]);
+    });
+
+    it("waits for the Opening Date when no Direct Payment subchannel stands", () => {
+        expect(books(withChannelActivities(engagementWith(), asBusinessCapabilityValue(undefined), segments, { planStart: "2027-01-01", opening: "" }))).toEqual([]);
+    });
+
+    it("stands for a marketplace's payouts too, naming it in its Description", () => {
+        const made = withChannelActivities(engagementWith(channel("c1", "Marketplace", "Etsy"), channel("c2", "Direct Payment", "Card")), asBusinessCapabilityValue(undefined), segments, dates);
+        expect(books(made)[0].description).toBe("Etsy and Card");
+        expect(all(made).find(activity => activity.channelActivity === "A2")?.description).toBe("Etsy");
+    });
+
+    it("stays when its last subchannel goes, and stays gone once deleted", () => {
+        const once = withChannelActivities(engagementWith(channel("c1", "Direct Payment", "Card")), asBusinessCapabilityValue(undefined), segments, { planStart: "2027-01-01", opening: "" });
+        expect(books(withChannelActivities(engagementWith(), once, segments, { planStart: "2027-01-01", opening: "" }))).toHaveLength(1);
+        const deleted = withChannelActivities(engagementWith(), { ...once, activities: [] }, segments, dates);
+        expect(books(deleted)).toEqual([]);
     });
 });

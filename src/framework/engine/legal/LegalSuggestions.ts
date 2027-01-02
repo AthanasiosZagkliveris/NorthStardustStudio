@@ -10,6 +10,7 @@ import { organisationSafety } from "./OfferingSafety.ts";
 import { organisationOfferingFacts } from "./OfferingLines.ts";
 import { holidayPlaceOfOrganisation } from "./PublicHolidays.ts";
 import { streamRevenue } from "../financial/revenue.ts";
+import type { RevenueStreamValue } from "../financial/revenueStored.ts";
 import { monthOrdinal, planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
 import { figureNote, figureOn, legalFigure } from "./LegalFigures.ts";
@@ -99,18 +100,34 @@ export function registrationDueDay(country: string, first: number, earned: reado
  * IE 30, AU 21 and NZ 21 days from passing it, counted from the month's first day since the forecast is by month; CA, past $30,000 in one quarter 29 days from
  * that month, else 29 days from the end of the month after the quarter. "under" where the forecast stays under it; null where nothing applies.
  */
-export function consumptionTaxDay(f: Foundation, today: Date = new Date()): { tax: string; threshold: string; month: string; registerBy: string; note: string; source: string } | "under" | null {
-    const country = f.legalEntity.organisation.country;
+export function consumptionTaxDay(f: Foundation, today: Date = new Date()): ConsumptionTaxDay | "under" | null {
+    return consumptionTaxDayOf({
+        country: f.legalEntity.organisation.country,
+        registered: f.legalEntity.tax.consumptionTaxStatus === "yes",
+        goods: f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product")),
+        planStart: f.financial.planStart,
+        streams: f.outlook.streams.map(entry => entry.stream)
+    }, today);
+}
+
+/** The month the forecast's sales pass the threshold and the day to register by (consumptionTaxDay). */
+interface ConsumptionTaxDay { tax: string; threshold: string; month: string; registerBy: string; note: string; source: string }
+
+/**
+ * THE CONSUMPTION-TAX DAY FROM THE FACTS IT READS (the Review's line, and the Bookkeeping card's threshold line, the bookkeeping proposal B2): the country, whether
+ * the business is registered, whether it sells goods, the plan's first month and the revenue streams of the forecast.
+ */
+export function consumptionTaxDayOf(facts: { country: string; registered: boolean; goods: boolean; planStart: Foundation["financial"]["planStart"]; streams: readonly RevenueStreamValue[] }, today: Date = new Date()): ConsumptionTaxDay | "under" | null {
+    const { country, goods } = facts;
     const tax = CONSUMPTION_TAXES[country];
     const threshold = tax ? figureOn<Record<string, number>>("consumption-tax-threshold", country, today) : null;
-    const first = monthOrdinal(f.financial.planStart);
-    if (!tax || !threshold || first === null || f.legalEntity.tax.consumptionTaxStatus === "yes") {
+    const first = monthOrdinal(facts.planStart);
+    if (!tax || !threshold || first === null || facts.registered) {
         return null;
     }
-    const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
     const amount = (goods ? threshold.value.goods : undefined) ?? threshold.value.services ?? threshold.value["0"];
     const earned = new Array<number>(120).fill(0);
-    f.outlook.streams.forEach(entry => streamRevenue(entry.stream, f.financial.planStart).earned.forEach((value, index) => { earned[index] += value; }));
+    facts.streams.forEach(stream => streamRevenue(stream, facts.planStart).earned.forEach((value, index) => { earned[index] += value; }));
     const index = thresholdMonth(earned, amount);
     if (index === null) {
         return "under";
@@ -119,7 +136,7 @@ export function consumptionTaxDay(f: Foundation, today: Date = new Date()): { ta
     return {
         tax: tax.name,
         threshold: money(tax.symbol, amount),
-        month: planMonthLabel(f.financial.planStart, index + 1),
+        month: planMonthLabel(facts.planStart, index + 1),
         registerBy,
         // (R3, Research 25 s6: when the threshold started and when the app last read it, before the Source link.)
         note: figureNote<Record<string, number>>("consumption-tax-threshold", country, today, bands => money(tax.symbol, (goods ? bands.goods : undefined) ?? bands.services ?? bands["0"])),

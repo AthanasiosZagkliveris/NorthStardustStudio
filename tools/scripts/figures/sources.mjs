@@ -6,7 +6,7 @@
  *   - US state fees (UsStates.ts): each state's formation, report, publication and fixed annual amounts, each on one of the state's own pages. Due yearly.
  *   - Funding schemes (fundingSchemeList.ts): each scheme's amounts and rates on its official page. Due 180 days after its check.
  *   - Asset lives (UsefulLifeReferences.ts) and the studies behind the typical figures (DemandCapacity.ts TYPICAL): the page itself, still there and
- *     unchanged since it was last read (its fingerprint). Due yearly.
+ *     unchanged since it was last read (its fingerprint). Due yearly. The Bookkeeping card's forms & guides (LawSources.ts BOOKKEEPING_FORMS) the same way.
  *
  * A row whose page no longer shows its figure, or a page that has changed, goes to the issue "Sources due for review" at once. A row due that a machine
  * cannot read (the site refuses it, or the row names no page address) goes there once it is due. A row found as held moves its evidence on
@@ -22,6 +22,7 @@ import { US_STATES } from "../../../src/framework/engine/legal/UsStates.ts";
 import { FUNDING_SCHEMES } from "../../../src/framework/engine/financial/fundingSchemeList.ts";
 import { usefulLifeSources } from "../../../src/framework/engine/UsefulLifeReferences.ts";
 import { TYPICAL } from "../../../src/framework/engine/DemandCapacity.ts";
+import { BOOKKEEPING_FORMS } from "../../../src/framework/engine/legal/LawSources.ts";
 import { referenceList } from "../../../src/framework/engine/Sources.ts";
 import { fingerprintOf, textOf } from "./pageText.mjs";
 import { quoteOf } from "./quote.mjs";
@@ -125,6 +126,11 @@ export function sourceRows() {
             const source = SOURCES.get(id);
             if (source?.url) pages.set(source.url, { label: "Typical figure: " + source.title, source });
         }
+    }
+    // (The Bookkeeping card's forms & guides, each country's official pages: still there and unchanged (the bookkeeping proposal B7).)
+    for (const pagesOf of Object.values(BOOKKEEPING_FORMS)) {
+        const all = [pagesOf.invoice?.page, pagesOf.records.company, pagesOf.records.self, pagesOf.tax, pagesOf.company, pagesOf.self, pagesOf.partners, pagesOf.agent.page];
+        for (const page of all) if (page) pages.set(page.source.url, { label: "Forms & guides: " + page.source.title, source: page.source });
     }
     for (const [url, { label, source }] of pages) {
         rows.push({ key: "page|" + url, label, urls: [url], numbers: [], checked: source.checked ?? "", kind: "page" });

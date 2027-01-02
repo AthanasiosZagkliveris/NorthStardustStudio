@@ -668,6 +668,16 @@ const ROWS: readonly LegalFigure[] = [
     figure("holiday-premium", "CA", "Pay for a public holiday worked (Ontario's, for every province)", "times the regular rate", 1.5, SOURCES.ontarioPublicHolidays, { months: 12 }),
     figure("holiday-premium", "NZ", "Pay for a public holiday worked", "times the regular rate", 1.5, SOURCES.nzPublicHolidayPay, { months: 12 },
         "the Employment Leave Act 2026 replaces the Holidays Act 2003 from 6 August 2028"),
+    // HOW LONG THE BOOKS ARE KEPT (the bookkeeping proposal B6; Research 25 F35): each tax office's own rule, read by the Bookkeeping card's "i" (channels/bookkeeping.ts).
+    // A UK company keeps them 6 years from the end of its financial year, a UK sole trader at least 5 years after the 31 January deadline; Australia's ATO asks
+    // 5 years of every business and names ASIC's 7 for a company.
+    figure("records-years", "GB", "Business records kept, a company", "years", 6, SOURCES.ukCompanyRecords, { months: 12 }),
+    figure("records-years-self", "GB", "Business records kept, a sole trader or partner", "years", 5, SOURCES.ukSelfEmployedRecordsLength, { months: 12 }),
+    figure("records-years", "IE", "Business records kept", "years", 6, SOURCES.ieRecordsLength, { months: 12 }),
+    figure("records-years", "US", "Business records kept, as the rule", "years", 3, SOURCES.usRecordsLength, { months: 12 }),
+    figure("records-years", "CA", "Business records kept", "years", 6, SOURCES.caRecordsLength, { months: 12 }),
+    figure("records-years", "AU", "Business records kept", "years", { business: 5, company: 7 }, SOURCES.auRecordKeeping, { months: 12 }),
+    figure("records-years", "NZ", "Business records kept", "years", 7, SOURCES.nzRecordKeeping, { months: 12 }),
     figure("employers-liability-cover", "GB", "Employers' liability insurance, least cover", "per claim", 5_000_000, SOURCES.employersLiability, { months: 12 }),
     // SMALL BUSINESS RATE RELIEF BY NATION (the law by place proposal P4, G4), read for the nation where the business works (PlaceOfWork.ts, figureWhere): England's
     // as "GB"; Wales's and Scotland's from their governments' pages; Northern Ireland's, by net annual value, from its regulations (amended to £15,000 from 2013).

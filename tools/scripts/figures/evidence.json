@@ -985,6 +985,42 @@
     "url": "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
     "waiting": "the site could not be reached (0)"
   },
+  "records-years-self|GB": {
+    "url": "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records",
+    "read": "2027-01-02T15:37:00Z",
+    "quote": "You must keep your records for at least 5 years after the 31 January submission deadline of the relevant tax year. HM Revenue and Customs ( HMRC ) may check your records to make sure you’re paying the right amount of tax.",
+    "fingerprint": "fe27edb37b876dee"
+  },
+  "records-years|AU": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business",
+    "waiting": "the site answered 403"
+  },
+  "records-years|CA": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/keeping-records/where-keep-your-records-long-request-permission-destroy-them-early.html",
+    "waiting": "the page no longer shows the value held"
+  },
+  "records-years|GB": {
+    "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
+    "read": "2027-01-02T15:37:00Z",
+    "quote": "You must keep records for 6 years from the end of the last company financial year they relate to, or longer if:",
+    "fingerprint": "154db399e7812376"
+  },
+  "records-years|IE": {
+    "url": "https://www.revenue.ie/en/vat/vat-records-invoices-credit-notes/vat-records-to-be-kept/how-long-keep-records.aspx",
+    "waiting": "the page no longer shows the value held"
+  },
+  "records-years|NZ": {
+    "url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
+    "read": "2027-01-02T15:37:04Z",
+    "quote": "in electronic form) for at least 7 tax years.",
+    "fingerprint": "cf6042bf9bd81845"
+  },
+  "records-years|US": {
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+    "read": "2027-01-02T15:37:01Z",
+    "quote": "Keep records for 3 years if situations (4), (5), and (6) below do not apply to you.",
+    "fingerprint": "60b6dd44df39678e"
+  },
   "salary-level|US": {
     "url": "https://www.dol.gov/agencies/whd/overtime/salary-levels",
     "read": "2026-12-27T08:50:37Z",
