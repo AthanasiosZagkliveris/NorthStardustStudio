@@ -490,6 +490,7 @@ export const US_STATES: readonly UsState[] = [
             "https://www.sos.nm.gov/business-services/",
             "https://businessportal.nm.gov/maintain/file-reports/",
             "https://www.nmonesource.com/nmos/nmsa/en/4400/1/document.do",
+            "https://nmonesource.com/nmos/nmsa-unanno/en/18556/1/document.do",
             "https://www.tax.newmexico.gov/businesses/gross-receipts-overview/"
         ]
     },
@@ -614,7 +615,8 @@ export const US_STATES: readonly UsState[] = [
             "https://dor.sc.gov/businesses/apply-business-tax-account/licensing-retail-license",
             "https://dor.sc.gov/tax/registration/faq",
             "https://www.scstatehouse.gov/code/t33c001.php",
-            "https://scstatehouse.gov/code/t12c020.php"
+            "https://scstatehouse.gov/code/t12c020.php",
+            "https://www.scstatehouse.gov/code/t33c044.php"
         ]
     },
     {
