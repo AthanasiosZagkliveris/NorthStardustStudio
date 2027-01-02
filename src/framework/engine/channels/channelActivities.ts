@@ -139,6 +139,9 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
     }
 ];
 
+/** The Bookkeeping card: every Organisation with an Opening Date keeps books, whatever its channels (the bookkeeping proposal B1). */
+export const BOOKKEEPING = "A8";
+
 export const channelActivityById = (id: string | undefined): ChannelActivity | undefined => CHANNEL_ACTIVITIES.find(entry => entry.id === id);
 
 /** The subchannels that stand under another card than their category's, by category label then name. */
@@ -195,7 +198,12 @@ export function channelActivitySources(
             const offeringIds = channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS)
                 ? segmentOfferings
                 : channel.offerings.filter(offering => segmentOfferings.includes(offering));
-            sources.set(id, [...(sources.get(id) ?? []), { segmentId: segment.id, channelId: channel.id, category: channel.category, name: channel.name.trim(), offeringIds }]);
+            const source = { segmentId: segment.id, channelId: channel.id, category: channel.category, name: channel.name.trim(), offeringIds };
+            sources.set(id, [...(sources.get(id) ?? []), source]);
+            // (A marketplace's payouts are booked too: its subchannel stands under Bookkeeping as well as its listing card (the bookkeeping proposal B1).)
+            if (businessChannelCategoryLabel(channel.category.trim()) === "Marketplace" && id !== BOOKKEEPING) {
+                sources.set(BOOKKEEPING, [...(sources.get(BOOKKEEPING) ?? []), source]);
+            }
         });
     });
     return sources;
@@ -254,6 +262,8 @@ function withActivityChanged(capability: BusinessCapabilityValue, id: string, ch
  * - one made before that the founder deleted is not made again;
  * - while it stands: its Offerings always follow the subchannels', its Description while it is still the list the app wrote;
  * - its last subchannel gone: an untouched card goes, an edited one stays.
+ * Bookkeeping (A8) is made for every Organisation with an Opening Date, with or without a subchannel, stands for Direct Payment and Marketplace subchannels,
+ * and stays when they go (the bookkeeping proposal B1).
  * The founder's own card standing in its place (usedInstead) is never changed. The capability is returned as it was where nothing changes.
  */
 export function withChannelActivities(
@@ -273,7 +283,12 @@ export function withChannelActivities(
     for (const made of CHANNEL_ACTIVITIES) {
         const standing = sources.get(made.id) ?? [];
         const cards = allActivities(next).filter(activity => activity.channelActivity === made.id);
-        if (standing.length === 0) {
+        // (Bookkeeping stands for the business itself: made with the Opening Date, and never taken away by a channel change.)
+        const everyBusiness = made.id === BOOKKEEPING && dates.opening !== "";
+        if (standing.length === 0 && made.id === BOOKKEEPING && cards.length > 0) {
+            continue;
+        }
+        if (standing.length === 0 && !everyBusiness) {
             cards.filter(untouchedChannelActivity).forEach(card => {
                 next = withActivityChanged(next, card.id, () => undefined);
             });

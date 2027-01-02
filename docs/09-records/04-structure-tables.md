@@ -369,8 +369,8 @@ Each field once, with the component it uses (CO) and the functions it carries (F
 | F010 | Rent | dropdown | CO02 | FN07 | 4 |
 | F011 | Link symbol | link symbol | - | FN08 | 72 |
 | F012 | Activity | dropdown | CO02 | FN07 | 31 |
-| F013 | Price | number box | CO07 | FN09 | 46 |
-| F014 | Currency | dropdown | CO02 | FN10 | 46 |
+| F013 | Price | number box | CO07 | FN09 | 44 |
+| F014 | Currency | dropdown | CO02 | FN10 | 44 |
 | F015 | Extra: Commercial property tax (when bought) | extra (tick + number) | - | FN11 | 2 |
 | F016 | Extra: Service charge (when bought) | extra (tick + number) | - | FN11 | 2 |
 | F017 | Notes | optional note | CO09 | FN12 | 52 |
@@ -378,8 +378,8 @@ Each field once, with the component it uses (CO) and the functions it carries (F
 | F019 | Add Date | button | - | FN03 | 52 |
 | F020 | Group | dropdown | CO02 | FN05 | 67 |
 | F021 | Name | dropdown | CO02 | FN07 | 27 |
-| F022 | Qty | number box | CO07 | FN14, FN20 | 31 |
-| F023 | Frequency | read-only | - | FN13 | 23 |
+| F022 | Qty | number box | CO07 | FN14 | 29 |
+| F023 | Frequency | read-only | - | FN13 | 21 |
 | F024 | Unit | dropdown | CO02 | FN15 | 22 |
 | F025 | Useful life | number box | CO07 | FN16 | 7 |
 | F026 | Frequency | dropdown | CO02 | FN05 | 26 |
@@ -387,172 +387,170 @@ Each field once, with the component it uses (CO) and the functions it carries (F
 | F028 | Warranty until | date cell | CO01 | FN18 | 3 |
 | F029 | Unit | read-only | - | FN13 | 3 |
 | F030 | Extra: Road tax (when bought) | extra (tick + number) | - | FN11 | 2 |
-| F031 | Cost option | dropdown | CO02 | FN05 | 7 |
-| F032 | Billing type | read-only | - | FN13 | 7 |
-| F033 | Payment Plan | tick box | CO11 | FN17 | 12 |
-| F034 | Plan | dropdown | CO02 | FN15 | 12 |
-| F035 | Deposit % | number box | CO07 | FN19 | 12 |
-| F036 | Balance date | date cell | CO01 | FN04 | 12 |
-| F037 | Instalments | number box | CO07 | FN20 | 12 |
-| F038 | Instalment lines | date cell | CO01 | FN21 | 12 |
-| F039 | Milestone | text box | CO10 | FN02 | 12 |
-| F040 | Milestone % | number box | CO07 | FN19 | 12 |
-| F041 | Milestone date | date cell | CO01 | FN04 | 12 |
-| F042 | Allowance | number box | CO07 | FN22 | 3 |
-| F043 | Extra: Commission | extra (tick + number) | - | FN11 | 3 |
-| F044 | Extra: Bonus | extra (tick + number) | - | FN11 | 3 |
-| F045 | Name | read-only | - | FN13 | 1 |
-| F046 | Roles | read-only | - | FN23 | 1 |
-| F047 | Salary | number box | CO07 | FN22 | 1 |
-| F048 | Working Hrs | number box | CO07 | FN22 | 1 |
-| F049 | Delivery Hrs | number box | CO07 | FN22 | 1 |
-| F050 | Responsibilities | read-only | - | FN24 | 1 |
-| F051 | Type | dropdown | CO02 | FN05 | 2 |
-| F052 | Team | dropdown | CO02 | FN05 | 5 |
-| F053 | Resources | tick box | CO11 | FN17 | 5 |
-| F054 | Resource | dropdown | CO02 | FN05 | 5 |
-| F055 | Units | number box | CO07 | FN20 | 5 |
-| F056 | Cost | read-only | - | FN13 | 5 |
-| F057 | Responsible | tick + dropdown | - | FN25 | 20 |
-| F058 | Completed | tick box | CO11 | FN17 | 5 |
-| F059 | Extra: Deposit | extra (tick + number) | - | FN11 | 2 |
-| F060 | Extra: Service charge | extra (tick + number) | - | FN11 | 2 |
-| F061 | Extra: Commercial property tax | extra (tick + number) | - | FN11 | 2 |
-| F062 | Extra: Road tax | extra (tick + number) | - | FN11 | 2 |
-| F063 | Linked to | tick list (+ number) | - | FN26, FN27 | 29 |
-| F064 | Rate override | number box | CO07 | FN19 | 2 |
-| F065 | Amortisation period | number box | CO07 | FN16 | 1 |
-| F066 | Extra: Minimum order | extra (tick + number) | - | FN11 | 1 |
-| F067 | Extra: Customs duty | extra (tick + number) | - | FN11 | 1 |
-| F068 | Extra: Clearance & handling | extra (tick + number) | - | FN11 | 1 |
-| F069 | Extra: Other duties | extra (tick + number) | - | FN11 | 1 |
-| F070 | Extra: Sending to customers | extra (tick + number) | - | FN11 | 1 |
-| F071 | Extra: Delivery charge | extra (tick + number) | - | FN11 | 1 |
-| F072 | Extra: Free over | extra (tick + number) | - | FN11 | 1 |
-| F073 | Cost options | dropdown | CO02 | FN05 | 2 |
-| F074 | Extra: Handling per pallet | extra (tick + number) | - | FN11 | 1 |
-| F075 | Date | date cell | CO01 | FN04 | 1 |
-| F076 | Cost | number box | CO07 | FN22 | 1 |
-| F077 | Responsibility | dropdown | CO02 | FN28 | 1 |
-| F078 | Linked registration | dropdown | CO02 | FN05 | 1 |
-| F079 | Colour 4 name | text area | CO09 | - | 1 |
-| F080 | Remove Colour 4 | x | CO12 | - | 1 |
-| F081 | Role: what this means | info | CO04 | - | 2 |
-| F082 | Rolei | dropdown | CO02 | - | 2 |
-| F083 | Colour: what this means | info | CO04 | - | 1 |
-| F084 | Secondary B HEX | text box | CO10 | - | 1 |
-| F085 | Colouri | x | CO12 | - | 1 |
-| F086 | Notes | tick box | CO11 | - | 3 |
-| F087 | Typeface 3 name | text area | CO09 | - | 1 |
-| F088 | Remove Typeface 3 | x | CO12 | - | 1 |
-| F089 | Image 4 name | text area | CO09 | - | 1 |
-| F090 | Remove Image 4 | x | CO12 | - | 1 |
-| F091 | text box | text box | CO10 | - | 1 |
-| F092 | Segment 1, Profile 3 name | text area | CO09 | - | 1 |
-| F093 | Remove Profile 3 | x | CO12 | - | 1 |
-| F094 | Personal Details: what this | info | CO04 | - | 1 |
-| F095 | Personal Detailsi | text area | CO09 | - | 1 |
-| F096 | Psychographics: what this means | info | CO04 | - | 1 |
-| F097 | Psychographicsi | text area | CO09 | - | 1 |
-| F098 | Social & Interest Hubs: what this means | info | CO04 | - | 1 |
-| F099 | Social & Interest Hubsi | text area | CO09 | - | 1 |
-| F100 | Information & Shopping Habits: what this | info | CO04 | - | 1 |
-| F101 | Information & Shopping Habitsi | text area | CO09 | - | 1 |
-| F102 | Goals: what this means | info | CO04 | - | 1 |
-| F103 | Goalsi | text area | CO09 | - | 1 |
-| F104 | Challenges: what this means | info | CO04 | - | 1 |
-| F105 | Challengesi | text area | CO09 | - | 1 |
-| F106 | Objections: what this means | info | CO04 | - | 1 |
-| F107 | Objectionsi | text area | CO09 | - | 1 |
-| F108 | Functional: what this means | info | CO04 | - | 1 |
-| F109 | Functionali | text area | CO09 | - | 1 |
-| F110 | Emotional: what this means | info | CO04 | - | 1 |
-| F111 | Emotionali | text area | CO09 | - | 1 |
-| F112 | Social: what this means | info | CO04 | - | 1 |
-| F113 | Sociali | text area | CO09 | - | 1 |
-| F114 | Typei | text area | CO09 | - | 2 |
-| F115 | Typei | x | CO12 | - | 1 |
-| F116 | Type: what this means | info | CO04 | - | 1 |
-| F117 | Typei | dropdown | CO02 | - | 1 |
-| F118 | Offerings: what this means | info | CO04 | - | 1 |
-| F119 | Offeringsi | text area | CO09 | - | 1 |
-| F120 | Market: what this means | info | CO04 | - | 1 |
-| F121 | Marketi | text area | CO09 | - | 1 |
-| F122 | Customer Acquisition: what this means | info | CO04 | - | 1 |
-| F123 | Customer Acquisitioni | text area | CO09 | - | 1 |
-| F124 | Customer Experience: what this means | info | CO04 | - | 1 |
-| F125 | Customer Experiencei | text area | CO09 | - | 1 |
-| F126 | Strengths: what this means | info | CO04 | - | 1 |
-| F127 | Strengthsi | text area | CO09 | - | 1 |
-| F128 | Weaknesses: what this means | info | CO04 | - | 1 |
-| F129 | Weaknessesi | text area | CO09 | - | 1 |
-| F130 | Opportunities: what this means | info | CO04 | - | 1 |
-| F131 | Opportunitiesi | text area | CO09 | - | 1 |
-| F132 | Threats: what this means | info | CO04 | - | 1 |
-| F133 | Threatsi | text area | CO09 | - | 1 |
-| F134 | Insights: what this means | info | CO04 | - | 1 |
-| F135 | Type | text area | CO09 | - | 1 |
-| F136 | Type | x | CO12 | - | 1 |
-| F137 | tick box | tick box | CO11 | - | 5 |
-| F138 | Function: what this means | info | CO04 | - | 1 |
-| F139 | Functioni | text area | CO09 | - | 1 |
-| F140 | Customer Benefit: what this means | info | CO04 | - | 1 |
-| F141 | Customer Benefiti | text area | CO09 | - | 1 |
-| F142 | Content & Scope: what this means | info | CO04 | - | 1 |
-| F143 | Content & Scopei | text area | CO09 | - | 1 |
-| F144 | Purchase & Delivery: what this means | info | CO04 | - | 1 |
-| F145 | Purchase & Deliveryi | text area | CO09 | - | 1 |
-| F146 | Support & Communication: what this means | info | CO04 | - | 1 |
-| F147 | Support & Communicationi | text area | CO09 | - | 1 |
-| F148 | Requirements & Conditions: what this mea | info | CO04 | - | 1 |
-| F149 | Requirements & Conditionsi | text area | CO09 | - | 1 |
-| F150 | Subchannel name: Select a subchannel | dropdown | CO02 | - | 12 |
-| F151 | Remove Subchannel | x | CO12 | - | 13 |
-| F152 | Action: what this means | info | CO04 | - | 13 |
-| F153 | Journey Stage: what this means | info | CO04 | - | 13 |
-| F154 | Links | tick box | CO11 | - | 13 |
-| F155 | Expenses | plus | CO08 | - | 13 |
-| F156 | Offerings of Subchannel 2: All Offerings | tick box | CO11 | - | 1 |
-| F157 | Offerings of Subchannel 2: AI Workflow A | tick box | CO11 | - | 1 |
-| F158 | Offerings of Subchannel 2: Automation Bu | tick box | CO11 | - | 1 |
-| F159 | Offerings of Subchannel 2: Automation Ca | tick box | CO11 | - | 1 |
-| F160 | Journey Stage 1 for Subchannel 2: Select | dropdown | CO02 | - | 1 |
-| F161 | Offerings of Subchannel 4: All Offerings | tick box | CO11 | - | 1 |
-| F162 | Offerings of Subchannel 4: AI Workflow A | tick box | CO11 | - | 1 |
-| F163 | Offerings of Subchannel 4: Automation Bu | tick box | CO11 | - | 1 |
-| F164 | Offerings of Subchannel 4: Automation Ca | tick box | CO11 | - | 1 |
-| F165 | Journey Stage 1 for Subchannel 4: Select | dropdown | CO02 | - | 1 |
-| F166 | Offerings of Subchannel 6: All Offerings | tick box | CO11 | - | 1 |
-| F167 | Offerings of Subchannel 6: AI Workflow A | tick box | CO11 | - | 1 |
-| F168 | Offerings of Subchannel 6: Automation Bu | tick box | CO11 | - | 1 |
-| F169 | Offerings of Subchannel 6: Automation Ca | tick box | CO11 | - | 1 |
-| F170 | Journey Stage 1 for Subchannel 6: Select | dropdown | CO02 | - | 1 |
-| F171 | Subchannel name | text area | CO09 | - | 1 |
-| F172 | Offerings of Subchannel 7: All Offerings | tick box | CO11 | - | 1 |
-| F173 | Offerings of Subchannel 7: AI Workflow A | tick box | CO11 | - | 1 |
-| F174 | Offerings of Subchannel 7: Automation Bu | tick box | CO11 | - | 1 |
-| F175 | Offerings of Subchannel 7: Automation Ca | tick box | CO11 | - | 1 |
-| F176 | Journey Stage 1 for Subchannel 7: Select | dropdown | CO02 | - | 1 |
-| F177 | Offerings of Subchannel 8: All Offerings | tick box | CO11 | - | 1 |
-| F178 | Offerings of Subchannel 8: AI Workflow A | tick box | CO11 | - | 1 |
-| F179 | Offerings of Subchannel 8: Automation Bu | tick box | CO11 | - | 1 |
-| F180 | Offerings of Subchannel 8: Automation Ca | tick box | CO11 | - | 1 |
-| F181 | Journey Stage 1 for Subchannel 8: Select | dropdown | CO02 | - | 1 |
-| F182 | Offerings of Subchannel 9: All Offerings | tick box | CO11 | - | 1 |
-| F183 | Offerings of Subchannel 9: AI Workflow A | tick box | CO11 | - | 1 |
-| F184 | Offerings of Subchannel 9: Automation Bu | tick box | CO11 | - | 1 |
-| F185 | Offerings of Subchannel 9: Automation Ca | tick box | CO11 | - | 1 |
-| F186 | Journey Stage 1 for Subchannel 9: Select | dropdown | CO02 | - | 1 |
-| F187 | Offerings of Subchannel 10: All Offering | tick box | CO11 | - | 1 |
-| F188 | Offerings of Subchannel 10: AI Workflow | tick box | CO11 | - | 1 |
-| F189 | Offerings of Subchannel 10: Automation B | tick box | CO11 | - | 1 |
-| F190 | Offerings of Subchannel 10: Automation C | tick box | CO11 | - | 1 |
-| F191 | Journey Stage 1 for Subchannel 10: Selec | dropdown | CO02 | - | 1 |
-| F192 | Offerings of Subchannel 11: All Offering | tick box | CO11 | - | 6 |
-| F193 | Offerings of Subchannel 11: AI Workflow | tick box | CO11 | - | 6 |
-| F194 | Offerings of Subchannel 11: Automation B | tick box | CO11 | - | 6 |
-| F195 | Offerings of Subchannel 11: Automation C | tick box | CO11 | - | 6 |
-| F196 | Journey Stage 1 for Subchannel 11: Selec | dropdown | CO02 | - | 6 |
+| F031 | Cost option | dropdown | CO02 | FN05 | 11 |
+| F032 | Payment Plan | tick box | CO11 | FN17 | 12 |
+| F033 | Plan | dropdown | CO02 | FN15 | 12 |
+| F034 | Deposit % | number box | CO07 | FN19 | 12 |
+| F035 | Balance date | date cell | CO01 | FN04 | 12 |
+| F036 | Instalments | number box | CO07 | FN20 | 12 |
+| F037 | Instalment lines | date cell | CO01 | FN21 | 12 |
+| F038 | Milestone | text box | CO10 | FN02 | 12 |
+| F039 | Milestone % | number box | CO07 | FN19 | 12 |
+| F040 | Milestone date | date cell | CO01 | FN04 | 12 |
+| F041 | Allowance | number box | CO07 | FN22 | 3 |
+| F042 | Extra: Commission | extra (tick + number) | - | FN11 | 3 |
+| F043 | Extra: Bonus | extra (tick + number) | - | FN11 | 3 |
+| F044 | Name | read-only | - | FN13 | 1 |
+| F045 | Roles | read-only | - | FN23 | 1 |
+| F046 | Salary | number box | CO07 | FN22 | 1 |
+| F047 | Working Hrs | number box | CO07 | FN22 | 1 |
+| F048 | Delivery Hrs | number box | CO07 | FN22 | 1 |
+| F049 | Responsibilities | read-only | - | FN24 | 1 |
+| F050 | Type | dropdown | CO02 | FN05 | 2 |
+| F051 | Team | dropdown | CO02 | FN05 | 5 |
+| F052 | Resources | tick box | CO11 | FN17 | 5 |
+| F053 | Resource | dropdown | CO02 | FN05 | 5 |
+| F054 | Units | number box | CO07 | FN20 | 5 |
+| F055 | Cost | read-only | - | FN13 | 5 |
+| F056 | Responsible | tick + dropdown | - | FN25 | 20 |
+| F057 | Completed | tick box | CO11 | FN17 | 5 |
+| F058 | Extra: Deposit | extra (tick + number) | - | FN11 | 2 |
+| F059 | Extra: Service charge | extra (tick + number) | - | FN11 | 2 |
+| F060 | Extra: Commercial property tax | extra (tick + number) | - | FN11 | 2 |
+| F061 | Extra: Road tax | extra (tick + number) | - | FN11 | 2 |
+| F062 | Linked to | tick list (+ number) | - | FN26, FN27 | 29 |
+| F063 | Rate override | number box | CO07 | FN19 | 2 |
+| F064 | Amortisation period | number box | CO07 | FN16 | 1 |
+| F065 | Extra: Minimum order | extra (tick + number) | - | FN11 | 1 |
+| F066 | Extra: Delivery charge | extra (tick + number) | - | FN11 | 1 |
+| F067 | Extra: Free over | extra (tick + number) | - | FN11 | 1 |
+| F068 | Imported | tick box | CO11 | FN17 | 1 |
+| F069 | Extra: Duties on import | extra (tick + number) | - | FN11 | 1 |
+| F070 | Extra: Clearance & handling | extra (tick + number) | - | FN11 | 1 |
+| F071 | Extra: Sending to customers | extra (tick + number) | - | FN11 | 1 |
+| F072 | Extra: Handling per pallet | extra (tick + number) | - | FN11 | 1 |
+| F073 | Date | date cell | CO01 | FN04 | 1 |
+| F074 | Cost | number box | CO07 | FN22 | 1 |
+| F075 | Responsibility | dropdown | CO02 | FN28 | 1 |
+| F076 | Linked registration | dropdown | CO02 | FN05 | 1 |
+| F077 | Colour 4 name | text area | CO09 | - | 1 |
+| F078 | Remove Colour 4 | x | CO12 | - | 1 |
+| F079 | Role: what this means | info | CO04 | - | 2 |
+| F080 | Rolei | dropdown | CO02 | - | 2 |
+| F081 | Colour: what this means | info | CO04 | - | 1 |
+| F082 | Secondary B HEX | text box | CO10 | - | 1 |
+| F083 | Colouri | x | CO12 | - | 1 |
+| F084 | Notes | tick box | CO11 | - | 3 |
+| F085 | Typeface 3 name | text area | CO09 | - | 1 |
+| F086 | Remove Typeface 3 | x | CO12 | - | 1 |
+| F087 | Image 4 name | text area | CO09 | - | 1 |
+| F088 | Remove Image 4 | x | CO12 | - | 1 |
+| F089 | text box | text box | CO10 | - | 1 |
+| F090 | Segment 1, Profile 3 name | text area | CO09 | - | 1 |
+| F091 | Remove Profile 3 | x | CO12 | - | 1 |
+| F092 | Personal Details: what this | info | CO04 | - | 1 |
+| F093 | Personal Detailsi | text area | CO09 | - | 1 |
+| F094 | Psychographics: what this means | info | CO04 | - | 1 |
+| F095 | Psychographicsi | text area | CO09 | - | 1 |
+| F096 | Social & Interest Hubs: what this means | info | CO04 | - | 1 |
+| F097 | Social & Interest Hubsi | text area | CO09 | - | 1 |
+| F098 | Information & Shopping Habits: what this | info | CO04 | - | 1 |
+| F099 | Information & Shopping Habitsi | text area | CO09 | - | 1 |
+| F100 | Goals: what this means | info | CO04 | - | 1 |
+| F101 | Goalsi | text area | CO09 | - | 1 |
+| F102 | Challenges: what this means | info | CO04 | - | 1 |
+| F103 | Challengesi | text area | CO09 | - | 1 |
+| F104 | Objections: what this means | info | CO04 | - | 1 |
+| F105 | Objectionsi | text area | CO09 | - | 1 |
+| F106 | Functional: what this means | info | CO04 | - | 1 |
+| F107 | Functionali | text area | CO09 | - | 1 |
+| F108 | Emotional: what this means | info | CO04 | - | 1 |
+| F109 | Emotionali | text area | CO09 | - | 1 |
+| F110 | Social: what this means | info | CO04 | - | 1 |
+| F111 | Sociali | text area | CO09 | - | 1 |
+| F112 | Typei | text area | CO09 | - | 2 |
+| F113 | Typei | x | CO12 | - | 1 |
+| F114 | Type: what this means | info | CO04 | - | 1 |
+| F115 | Typei | dropdown | CO02 | - | 1 |
+| F116 | Offerings: what this means | info | CO04 | - | 1 |
+| F117 | Offeringsi | text area | CO09 | - | 1 |
+| F118 | Market: what this means | info | CO04 | - | 1 |
+| F119 | Marketi | text area | CO09 | - | 1 |
+| F120 | Customer Acquisition: what this means | info | CO04 | - | 1 |
+| F121 | Customer Acquisitioni | text area | CO09 | - | 1 |
+| F122 | Customer Experience: what this means | info | CO04 | - | 1 |
+| F123 | Customer Experiencei | text area | CO09 | - | 1 |
+| F124 | Strengths: what this means | info | CO04 | - | 1 |
+| F125 | Strengthsi | text area | CO09 | - | 1 |
+| F126 | Weaknesses: what this means | info | CO04 | - | 1 |
+| F127 | Weaknessesi | text area | CO09 | - | 1 |
+| F128 | Opportunities: what this means | info | CO04 | - | 1 |
+| F129 | Opportunitiesi | text area | CO09 | - | 1 |
+| F130 | Threats: what this means | info | CO04 | - | 1 |
+| F131 | Threatsi | text area | CO09 | - | 1 |
+| F132 | Insights: what this means | info | CO04 | - | 1 |
+| F133 | Type | text area | CO09 | - | 1 |
+| F134 | Type | x | CO12 | - | 1 |
+| F135 | tick box | tick box | CO11 | - | 5 |
+| F136 | Function: what this means | info | CO04 | - | 1 |
+| F137 | Functioni | text area | CO09 | - | 1 |
+| F138 | Customer Benefit: what this means | info | CO04 | - | 1 |
+| F139 | Customer Benefiti | text area | CO09 | - | 1 |
+| F140 | Content & Scope: what this means | info | CO04 | - | 1 |
+| F141 | Content & Scopei | text area | CO09 | - | 1 |
+| F142 | Purchase & Delivery: what this means | info | CO04 | - | 1 |
+| F143 | Purchase & Deliveryi | text area | CO09 | - | 1 |
+| F144 | Support & Communication: what this means | info | CO04 | - | 1 |
+| F145 | Support & Communicationi | text area | CO09 | - | 1 |
+| F146 | Requirements & Conditions: what this mea | info | CO04 | - | 1 |
+| F147 | Requirements & Conditionsi | text area | CO09 | - | 1 |
+| F148 | Subchannel name: Select a subchannel | dropdown | CO02 | - | 12 |
+| F149 | Remove Subchannel | x | CO12 | - | 13 |
+| F150 | Action: what this means | info | CO04 | - | 13 |
+| F151 | Journey Stage: what this means | info | CO04 | - | 13 |
+| F152 | Links | tick box | CO11 | - | 13 |
+| F153 | Expenses | plus | CO08 | - | 13 |
+| F154 | Offerings of Subchannel 2: All Offerings | tick box | CO11 | - | 1 |
+| F155 | Offerings of Subchannel 2: AI Workflow A | tick box | CO11 | - | 1 |
+| F156 | Offerings of Subchannel 2: Automation Bu | tick box | CO11 | - | 1 |
+| F157 | Offerings of Subchannel 2: Automation Ca | tick box | CO11 | - | 1 |
+| F158 | Journey Stage 1 for Subchannel 2: Select | dropdown | CO02 | - | 1 |
+| F159 | Offerings of Subchannel 4: All Offerings | tick box | CO11 | - | 1 |
+| F160 | Offerings of Subchannel 4: AI Workflow A | tick box | CO11 | - | 1 |
+| F161 | Offerings of Subchannel 4: Automation Bu | tick box | CO11 | - | 1 |
+| F162 | Offerings of Subchannel 4: Automation Ca | tick box | CO11 | - | 1 |
+| F163 | Journey Stage 1 for Subchannel 4: Select | dropdown | CO02 | - | 1 |
+| F164 | Offerings of Subchannel 6: All Offerings | tick box | CO11 | - | 1 |
+| F165 | Offerings of Subchannel 6: AI Workflow A | tick box | CO11 | - | 1 |
+| F166 | Offerings of Subchannel 6: Automation Bu | tick box | CO11 | - | 1 |
+| F167 | Offerings of Subchannel 6: Automation Ca | tick box | CO11 | - | 1 |
+| F168 | Journey Stage 1 for Subchannel 6: Select | dropdown | CO02 | - | 1 |
+| F169 | Subchannel name | text area | CO09 | - | 1 |
+| F170 | Offerings of Subchannel 7: All Offerings | tick box | CO11 | - | 1 |
+| F171 | Offerings of Subchannel 7: AI Workflow A | tick box | CO11 | - | 1 |
+| F172 | Offerings of Subchannel 7: Automation Bu | tick box | CO11 | - | 1 |
+| F173 | Offerings of Subchannel 7: Automation Ca | tick box | CO11 | - | 1 |
+| F174 | Journey Stage 1 for Subchannel 7: Select | dropdown | CO02 | - | 1 |
+| F175 | Offerings of Subchannel 8: All Offerings | tick box | CO11 | - | 1 |
+| F176 | Offerings of Subchannel 8: AI Workflow A | tick box | CO11 | - | 1 |
+| F177 | Offerings of Subchannel 8: Automation Bu | tick box | CO11 | - | 1 |
+| F178 | Offerings of Subchannel 8: Automation Ca | tick box | CO11 | - | 1 |
+| F179 | Journey Stage 1 for Subchannel 8: Select | dropdown | CO02 | - | 1 |
+| F180 | Offerings of Subchannel 9: All Offerings | tick box | CO11 | - | 1 |
+| F181 | Offerings of Subchannel 9: AI Workflow A | tick box | CO11 | - | 1 |
+| F182 | Offerings of Subchannel 9: Automation Bu | tick box | CO11 | - | 1 |
+| F183 | Offerings of Subchannel 9: Automation Ca | tick box | CO11 | - | 1 |
+| F184 | Journey Stage 1 for Subchannel 9: Select | dropdown | CO02 | - | 1 |
+| F185 | Offerings of Subchannel 10: All Offering | tick box | CO11 | - | 1 |
+| F186 | Offerings of Subchannel 10: AI Workflow | tick box | CO11 | - | 1 |
+| F187 | Offerings of Subchannel 10: Automation B | tick box | CO11 | - | 1 |
+| F188 | Offerings of Subchannel 10: Automation C | tick box | CO11 | - | 1 |
+| F189 | Journey Stage 1 for Subchannel 10: Selec | dropdown | CO02 | - | 1 |
+| F190 | Offerings of Subchannel 11: All Offering | tick box | CO11 | - | 6 |
+| F191 | Offerings of Subchannel 11: AI Workflow | tick box | CO11 | - | 6 |
+| F192 | Offerings of Subchannel 11: Automation B | tick box | CO11 | - | 6 |
+| F193 | Offerings of Subchannel 11: Automation C | tick box | CO11 | - | 6 |
+| F194 | Journey Stage 1 for Subchannel 11: Selec | dropdown | CO02 | - | 6 |
 
 ### FN. Functions of a field (Part F's Function column)
 
@@ -602,69 +600,69 @@ A card kind lists its fields (F ids) top to bottom. The standard order: head (nu
 | K007 | Infrastructure Resource card | Infrastructure > Resources > Digital Infrastructure > Software & Web | Digital Infrastructure | Software & Web | 25 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F017 F018 F019 | Foundation 2 (v007) |
 | K008 | Infrastructure Resource card | Infrastructure > Resources > Digital Infrastructure > Cloud & Security | Digital Infrastructure | Cloud & Security | 24 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F017 F018 F019 | Foundation 2 (v008) |
 | K009 | Infrastructure Resource card | Infrastructure > Resources > Materials & Inventory > Business Consumables | Materials & Inventory | Business Consumables | 25 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F017 F018 F019 | Foundation 2 (v009) |
-| K010 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Insurances | Documents & Rights | Insurances | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F032 F022 F013 F014 F026 F017 F018 F019 | Foundation 2 (v010) |
-| K011 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Licences | Documents & Rights | Licences | 27 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F032 F022 F013 F014 F026 F024 F017 F018 F019 | Foundation 2 (v011) |
+| K010 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Insurances | Documents & Rights | Insurances | 25 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F022 F013 F014 F026 F017 F018 F019 | Foundation 2 (v010) |
+| K011 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Licences | Documents & Rights | Licences | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F022 F013 F014 F026 F024 F017 F018 F019 | Foundation 2 (v011) |
 | K012 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Certificates | Documents & Rights | Certificates | 24 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F017 F018 F019 | Foundation 2 (v012) |
-| K013 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Tickets & Trip Costs | Documents & Rights | Tickets & Trip Costs | 35 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F017 F018 F019 | Foundation 2 (v013) |
-| K014 | Infrastructure Resource card | Infrastructure > Resources > Human Resources > Admin Team | Human Resources | Admin Team | 28 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F042 F023 F043 F044 F017 F018 F019 | Foundation 2 (v014) |
-| K015 | Infrastructure Resource card | Infrastructure > Resources > Human Resources > Founders & Owners (the Founders tile) | Human Resources | Founders & Owners (the Founders tile) | 14 | F001 F045 F003 F004 F046 F047 F026 F048 F049 F042 F023 F043 F044 F050 | Foundation 2 (v015) |
-| K016 | Infrastructure Activity card | Infrastructure > Activities > Pre-Operational |  | Pre-Operational | 21 | F001 F002 F003 F004 F005 F020 F051 F052 F011 F009 F053 F054 F055 F011 F009 F056 F057 F017 F018 F019 F058 | Foundation 2 (v016) |
-| K017 | Infrastructure Activity card | Infrastructure > Activities > Operational |  | Operational | 20 | F001 F002 F003 F004 F005 F020 F052 F011 F009 F053 F054 F055 F011 F009 F056 F057 F017 F018 F019 F058 | Foundation 2 (v017) |
-| K018 | Infrastructure Partner card | Infrastructure > Partners > Alliances & Networks > Alliances & Networks | Alliances & Networks | Alliances & Networks | 13 | F001 F002 F003 F004 F005 F007 F013 F014 F023 F057 F017 F018 F019 | Foundation 2 (v018) |
-| K019 | Infrastructure Supplier card | Infrastructure > Suppliers > Goods & Equipment > Goods & Equipment | Goods & Equipment | Goods & Equipment | 14 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F024 F057 F017 F018 F019 | Foundation 2 (v019) |
-| K020 | Infrastructure Supplier card | Infrastructure > Suppliers > Business Services > Business Services | Business Services | Business Services | 23 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F057 F017 F018 F019 | Foundation 2 (v020) |
-| K021 | Infrastructure Supplier card | Infrastructure > Suppliers > Creative & IT Services > Creative & IT Services | Creative & IT Services | Creative & IT Services | 23 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F057 F017 F018 F019 | Foundation 2 (v021) |
-| K022 | Infrastructure Supplier card | Infrastructure > Suppliers > Property, Vehicles & Facilities > Property, Vehicles & Facilities | Property, Vehicles & Facilities | Property, Vehicles & Facilities | 18 | F001 F002 F003 F004 F005 F020 F022 F013 F014 F023 F059 F060 F061 F062 F057 F017 F018 F019 | Foundation 2 (v022) |
-| K023 | Infrastructure Supplier card | Infrastructure > Suppliers > Technical Support > Technical Support | Technical Support | Technical Support | 24 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F024 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F057 F017 F018 F019 | Foundation 2 (v023) |
-| K024 | Offering Resource card | Offering > Resources > Workspace > Site Hire | Workspace | Site Hire | 35 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F017 F018 F019 F063 | Foundation 2 (v024) |
-| K025 | Offering Resource card | Offering > Resources > Workspace > Workshop & Storage | Workspace | Workshop & Storage | 23 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F010 F011 F012 F011 F008 F003 F013 F014 F015 F016 F017 F018 F019 F063 | Foundation 2 (v025) |
-| K026 | Offering Resource card | Offering > Resources > Utilities > Process Utilities | Utilities | Process Utilities | 26 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F063 | Foundation 2 (v026) |
-| K027 | Offering Resource card | Offering > Resources > Workstation > Fixtures & Displays | Workstation | Fixtures & Displays | 27 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F025 F017 F018 F019 F063 | Foundation 2 (v027) |
-| K028 | Offering Resource card | Offering > Resources > Equipment > Production Machinery | Equipment | Production Machinery | 29 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F025 F027 F028 F017 F018 F019 F063 | Foundation 2 (v028) |
-| K029 | Offering Resource card | Offering > Resources > Equipment > Devices & Tools | Equipment | Devices & Tools | 29 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F025 F027 F028 F017 F018 F019 F063 | Foundation 2 (v029) |
-| K030 | Offering Resource card | Offering > Resources > Vehicles > Delivery Vehicles | Vehicles | Delivery Vehicles | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F010 F011 F012 F011 F008 F003 F022 F013 F014 F023 F029 F025 F030 F017 F018 F019 F063 | Foundation 2 (v030) |
-| K031 | Offering Resource card | Offering > Resources > Vehicles > Delivery Running Costs | Vehicles | Delivery Running Costs | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F063 | Foundation 2 (v031) |
-| K032 | Offering Resource card | Offering > Resources > Digital Infrastructure > Sales & Delivery Tools | Digital Infrastructure | Sales & Delivery Tools | 25 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F017 F018 F019 F063 | Foundation 2 (v032) |
-| K033 | Offering Resource card | Offering > Resources > Digital Infrastructure > Platforms & APIs | Digital Infrastructure | Platforms & APIs | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F063 | Foundation 2 (v033) |
-| K034 | Offering Resource card | Offering > Resources > Materials & Inventory > Materials & Stock | Materials & Inventory | Materials & Stock | 26 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F063 | Foundation 2 (v034) |
-| K035 | Offering Resource card | Offering > Resources > Documents & Rights > Insurances | Documents & Rights | Insurances | 37 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F032 F022 F013 F014 F026 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F017 F018 F019 F063 | Foundation 2 (v035) |
-| K036 | Offering Resource card | Offering > Resources > Documents & Rights > Licences | Documents & Rights | Licences | 28 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F032 F022 F013 F014 F026 F024 F017 F018 F019 F063 | Foundation 2 (v036) |
-| K037 | Offering Resource card | Offering > Resources > Documents & Rights > Royalties | Documents & Rights | Royalties | 29 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F032 F022 F013 F014 F026 F064 F065 F017 F018 F019 F063 | Foundation 2 (v037) |
-| K038 | Offering Resource card | Offering > Resources > Documents & Rights > Certificates | Documents & Rights | Certificates | 35 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F017 F018 F019 F063 | Foundation 2 (v038) |
-| K039 | Offering Resource card | Offering > Resources > Documents & Rights > Tickets & Trip Costs | Documents & Rights | Tickets & Trip Costs | 36 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F017 F018 F019 F063 | Foundation 2 (v039) |
-| K040 | Offering Resource card | Offering > Resources > Human Resources > Delivery Team | Human Resources | Delivery Team | 30 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F029 F042 F023 F043 F044 F017 F018 F019 F063 | Foundation 2 (v040) |
-| K041 | Offering Activity card | Offering > Activities > Production |  | Production | 21 | F001 F002 F003 F004 F005 F020 F052 F011 F009 F053 F054 F055 F011 F009 F056 F057 F017 F018 F019 F063 F058 | Foundation 2 (v041) |
-| K042 | Offering Activity card | Offering > Activities > Marketing |  | Marketing | 21 | F001 F002 F003 F004 F005 F020 F052 F011 F009 F053 F054 F055 F011 F009 F056 F057 F017 F018 F019 F063 F058 | Foundation 2 (v042) |
-| K043 | Offering Activity card | Offering > Activities > Sales & Customer |  | Sales & Customer | 21 | F001 F002 F003 F004 F005 F020 F052 F011 F009 F053 F054 F055 F011 F009 F056 F057 F017 F018 F019 F063 F058 | Foundation 2 (v043) |
-| K044 | Offering Partner card | Offering > Partners > Revenue Partners > Revenue Partners | Revenue Partners | Revenue Partners | 27 | F001 F002 F003 F004 F005 F020 F031 F032 F013 F014 F026 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F064 F057 F017 F018 F019 F063 | Foundation 2 (v044) |
-| K045 | Offering Partner card | Offering > Partners > Accreditation Bodies > Accreditation Bodies | Accreditation Bodies | Accreditation Bodies | 14 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F057 F017 F018 F019 F063 | Foundation 2 (v045) |
-| K046 | Offering Supplier card | Offering > Suppliers > Producers & Wholesalers > Producers & Wholesalers | Producers & Wholesalers | Producers & Wholesalers | 22 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F024 F066 F067 F068 F069 F070 F071 F072 F057 F017 F018 F019 F063 | Foundation 2 (v046) |
-| K047 | Offering Supplier card | Offering > Suppliers > Logistics & Fulfilment > Logistics & Fulfilment | Logistics & Fulfilment | Logistics & Fulfilment | 16 | F001 F002 F003 F004 F005 F020 F073 F013 F014 F026 F024 F057 F017 F018 F019 F063 | Foundation 2 (v047) |
-| K048 | Offering Supplier card | Offering > Suppliers > Contractors & Advisers > Contractors & Advisers | Contractors & Advisers | Contractors & Advisers | 25 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F024 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F057 F017 F018 F019 F063 | Foundation 2 (v048) |
-| K049 | Offering Supplier card | Offering > Suppliers > Agencies & Influencers > Agencies & Influencers | Agencies & Influencers | Agencies & Influencers | 25 | F001 F002 F003 F004 F005 F020 F073 F013 F014 F026 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F057 F017 F018 F019 F063 | Foundation 2 (v049) |
-| K050 | Offering Supplier card | Offering > Suppliers > Venues & Organisers > Venues & Organisers | Venues & Organisers | Venues & Organisers | 24 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F033 F034 F035 F036 F037 F038 F039 F040 F041 F009 F057 F017 F018 F019 F063 | Foundation 2 (v050) |
-| K051 | Offering Supplier card | Offering > Suppliers > Landlords, Leasing & Warehouses > Landlords, Leasing & Warehouses | Landlords, Leasing & Warehouses | Landlords, Leasing & Warehouses | 20 | F001 F002 F003 F004 F005 F020 F022 F013 F014 F023 F059 F060 F061 F074 F062 F057 F017 F018 F019 F063 | Foundation 2 (v051) |
-| K052 | Offering Supplier card | Offering > Suppliers > Platforms & Payments > Platforms & Payments | Platforms & Payments | Platforms & Payments | 17 | F001 F002 F003 F004 F005 F020 F031 F032 F013 F014 F026 F024 F057 F017 F018 F019 F063 | Foundation 2 (v052) |
-| K053 | Legal Entity card | Legal Entity expense card |  | Legal Entity expense card | 11 | F001 F002 F003 F075 F076 F026 F077 F078 F017 F018 F019 | Foundation 2 (v053) |
-| K054 | Brand card | Add Colour to Colours |  |  | 8 | F079 F080 F081 F082 F083 F084 F085 F086 | add probe (a new card) |
-| K055 | Brand card | Add Typeface to Typography & Text Hierarchy |  |  | 5 | F087 F088 F081 F082 F086 | add probe (a new card) |
-| K056 | Brand card | Add Image to Brand Images |  |  | 4 | F089 F090 F091 F086 | add probe (a new card) |
-| K057 | Foundation card | Add Profile to Segment Description |  |  | 22 | F092 F093 F094 F095 F096 F097 F098 F099 F100 F101 F102 F103 F104 F105 F106 F107 F108 F109 F110 F111 F112 F113 | add probe (a new card) |
-| K058 | Foundation card | Add Competitor to Competitors |  |  | 22 | F114 F115 F116 F117 F118 F119 F120 F121 F122 F123 F124 F125 F126 F127 F128 F129 F130 F131 F132 F133 F134 F114 | add probe (a new card) |
-| K059 | Foundation card | Add Offering to Offerings |  |  | 20 | F135 F136 F051 F137 F137 F137 F137 F137 F138 F139 F140 F141 F142 F143 F144 F145 F146 F147 F148 F149 | add probe (a new card) |
-| K060 | Channel card | Add Subchannel to Social Media |  |  | 11 | F150 F151 F152 F153 F154 F155 F156 F157 F158 F159 F160 | add probe (a new card) |
-| K061 | Channel card | Add Subchannel to Website |  |  | 11 | F150 F151 F152 F153 F154 F155 F161 F162 F163 F164 F165 | add probe (a new card) |
-| K062 | Channel card | Add Subchannel to Email |  |  | 11 | F150 F151 F152 F153 F154 F155 F166 F167 F168 F169 F170 | add probe (a new card) |
-| K063 | Channel card | Add Subchannel to Other |  |  | 11 | F171 F151 F152 F153 F154 F155 F172 F173 F174 F175 F176 | add probe (a new card) |
-| K064 | Channel card | Add Subchannel to In Person |  |  | 11 | F150 F151 F152 F153 F154 F155 F177 F178 F179 F180 F181 | add probe (a new card) |
-| K065 | Channel card | Add Subchannel to Direct Payment |  |  | 11 | F150 F151 F152 F153 F154 F155 F182 F183 F184 F185 F186 | add probe (a new card) |
-| K066 | Channel card | Add Subchannel to Online / Live |  |  | 11 | F150 F151 F152 F153 F154 F155 F187 F188 F189 F190 F191 | add probe (a new card) |
-| K067 | Channel card | Add Subchannel to File Delivery |  |  | 11 | F150 F151 F152 F153 F154 F155 F192 F193 F194 F195 F196 | add probe (a new card) |
-| K068 | Channel card | Add Subchannel to Community |  |  | 11 | F150 F151 F152 F153 F154 F155 F192 F193 F194 F195 F196 | add probe (a new card) |
-| K069 | Channel card | Add Subchannel to Marketplace |  |  | 11 | F150 F151 F152 F153 F154 F155 F192 F193 F194 F195 F196 | add probe (a new card) |
-| K070 | Channel card | Add Subchannel to Physical Delivery |  |  | 11 | F150 F151 F152 F153 F154 F155 F192 F193 F194 F195 F196 | add probe (a new card) |
-| K071 | Channel card | Add Subchannel to Retail & Wholesale |  |  | 11 | F150 F151 F152 F153 F154 F155 F192 F193 F194 F195 F196 | add probe (a new card) |
-| K072 | Channel card | Add Subchannel to Referral & Affiliates |  |  | 11 | F150 F151 F152 F153 F154 F155 F192 F193 F194 F195 F196 | add probe (a new card) |
+| K013 | Infrastructure Resource card | Infrastructure > Resources > Documents & Rights > Tickets & Trip Costs | Documents & Rights | Tickets & Trip Costs | 35 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F017 F018 F019 | Foundation 2 (v013) |
+| K014 | Infrastructure Resource card | Infrastructure > Resources > Human Resources > Admin Team | Human Resources | Admin Team | 28 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F041 F023 F042 F043 F017 F018 F019 | Foundation 2 (v014) |
+| K015 | Infrastructure Resource card | Infrastructure > Resources > Human Resources > Founders & Owners (the Founders tile) | Human Resources | Founders & Owners (the Founders tile) | 14 | F001 F044 F003 F004 F045 F046 F026 F047 F048 F041 F023 F042 F043 F049 | Foundation 2 (v015) |
+| K016 | Infrastructure Activity card | Infrastructure > Activities > Pre-Operational |  | Pre-Operational | 21 | F001 F002 F003 F004 F005 F020 F050 F051 F011 F009 F052 F053 F054 F011 F009 F055 F056 F017 F018 F019 F057 | Foundation 2 (v016) |
+| K017 | Infrastructure Activity card | Infrastructure > Activities > Operational |  | Operational | 20 | F001 F002 F003 F004 F005 F020 F051 F011 F009 F052 F053 F054 F011 F009 F055 F056 F017 F018 F019 F057 | Foundation 2 (v017) |
+| K018 | Infrastructure Partner card | Infrastructure > Partners > Alliances & Networks > Alliances & Networks | Alliances & Networks | Alliances & Networks | 13 | F001 F002 F003 F004 F005 F007 F013 F014 F023 F056 F017 F018 F019 | Foundation 2 (v018) |
+| K019 | Infrastructure Supplier card | Infrastructure > Suppliers > Goods & Equipment > Goods & Equipment | Goods & Equipment | Goods & Equipment | 14 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F024 F056 F017 F018 F019 | Foundation 2 (v019) |
+| K020 | Infrastructure Supplier card | Infrastructure > Suppliers > Business Services > Business Services | Business Services | Business Services | 23 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F056 F017 F018 F019 | Foundation 2 (v020) |
+| K021 | Infrastructure Supplier card | Infrastructure > Suppliers > Creative & IT Services > Creative & IT Services | Creative & IT Services | Creative & IT Services | 23 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F056 F017 F018 F019 | Foundation 2 (v021) |
+| K022 | Infrastructure Supplier card | Infrastructure > Suppliers > Property, Vehicles & Facilities > Property, Vehicles & Facilities | Property, Vehicles & Facilities | Property, Vehicles & Facilities | 15 | F001 F002 F003 F004 F005 F020 F031 F058 F059 F060 F061 F056 F017 F018 F019 | Foundation 2 (v022) |
+| K023 | Infrastructure Supplier card | Infrastructure > Suppliers > Technical Support > Technical Support | Technical Support | Technical Support | 24 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F024 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F056 F017 F018 F019 | Foundation 2 (v023) |
+| K024 | Offering Resource card | Offering > Resources > Workspace > Site Hire | Workspace | Site Hire | 35 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F017 F018 F019 F062 | Foundation 2 (v024) |
+| K025 | Offering Resource card | Offering > Resources > Workspace > Workshop & Storage | Workspace | Workshop & Storage | 23 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F010 F011 F012 F011 F008 F003 F013 F014 F015 F016 F017 F018 F019 F062 | Foundation 2 (v025) |
+| K026 | Offering Resource card | Offering > Resources > Utilities > Process Utilities | Utilities | Process Utilities | 26 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F062 | Foundation 2 (v026) |
+| K027 | Offering Resource card | Offering > Resources > Workstation > Fixtures & Displays | Workstation | Fixtures & Displays | 27 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F025 F017 F018 F019 F062 | Foundation 2 (v027) |
+| K028 | Offering Resource card | Offering > Resources > Equipment > Production Machinery | Equipment | Production Machinery | 29 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F025 F027 F028 F017 F018 F019 F062 | Foundation 2 (v028) |
+| K029 | Offering Resource card | Offering > Resources > Equipment > Devices & Tools | Equipment | Devices & Tools | 29 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F025 F027 F028 F017 F018 F019 F062 | Foundation 2 (v029) |
+| K030 | Offering Resource card | Offering > Resources > Vehicles > Delivery Vehicles | Vehicles | Delivery Vehicles | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F010 F011 F012 F011 F008 F003 F022 F013 F014 F023 F029 F025 F030 F017 F018 F019 F062 | Foundation 2 (v030) |
+| K031 | Offering Resource card | Offering > Resources > Vehicles > Delivery Running Costs | Vehicles | Delivery Running Costs | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F062 | Foundation 2 (v031) |
+| K032 | Offering Resource card | Offering > Resources > Digital Infrastructure > Sales & Delivery Tools | Digital Infrastructure | Sales & Delivery Tools | 25 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F017 F018 F019 F062 | Foundation 2 (v032) |
+| K033 | Offering Resource card | Offering > Resources > Digital Infrastructure > Platforms & APIs | Digital Infrastructure | Platforms & APIs | 26 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F062 | Foundation 2 (v033) |
+| K034 | Offering Resource card | Offering > Resources > Materials & Inventory > Materials & Stock | Materials & Inventory | Materials & Stock | 26 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F023 F024 F017 F018 F019 F062 | Foundation 2 (v034) |
+| K035 | Offering Resource card | Offering > Resources > Documents & Rights > Insurances | Documents & Rights | Insurances | 36 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F022 F013 F014 F026 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F017 F018 F019 F062 | Foundation 2 (v035) |
+| K036 | Offering Resource card | Offering > Resources > Documents & Rights > Licences | Documents & Rights | Licences | 27 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F022 F013 F014 F026 F024 F017 F018 F019 F062 | Foundation 2 (v036) |
+| K037 | Offering Resource card | Offering > Resources > Documents & Rights > Royalties | Documents & Rights | Royalties | 28 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F031 F022 F013 F014 F026 F063 F064 F017 F018 F019 F062 | Foundation 2 (v037) |
+| K038 | Offering Resource card | Offering > Resources > Documents & Rights > Certificates | Documents & Rights | Certificates | 35 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F017 F018 F019 F062 | Foundation 2 (v038) |
+| K039 | Offering Resource card | Offering > Resources > Documents & Rights > Tickets & Trip Costs | Documents & Rights | Tickets & Trip Costs | 36 | F001 F002 F003 F004 F005 F006 F020 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F024 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F017 F018 F019 F062 | Foundation 2 (v039) |
+| K040 | Offering Resource card | Offering > Resources > Human Resources > Delivery Team | Human Resources | Delivery Team | 30 | F001 F002 F003 F004 F005 F006 F007 F008 F009 F006 F020 F021 F011 F012 F011 F008 F003 F022 F013 F014 F026 F029 F041 F023 F042 F043 F017 F018 F019 F062 | Foundation 2 (v040) |
+| K041 | Offering Activity card | Offering > Activities > Production |  | Production | 21 | F001 F002 F003 F004 F005 F020 F051 F011 F009 F052 F053 F054 F011 F009 F055 F056 F017 F018 F019 F062 F057 | Foundation 2 (v041) |
+| K042 | Offering Activity card | Offering > Activities > Marketing |  | Marketing | 21 | F001 F002 F003 F004 F005 F020 F051 F011 F009 F052 F053 F054 F011 F009 F055 F056 F017 F018 F019 F062 F057 | Foundation 2 (v042) |
+| K043 | Offering Activity card | Offering > Activities > Sales & Customer |  | Sales & Customer | 21 | F001 F002 F003 F004 F005 F020 F051 F011 F009 F052 F053 F054 F011 F009 F055 F056 F017 F018 F019 F062 F057 | Foundation 2 (v043) |
+| K044 | Offering Partner card | Offering > Partners > Revenue Partners > Revenue Partners | Revenue Partners | Revenue Partners | 26 | F001 F002 F003 F004 F005 F020 F031 F013 F014 F026 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F063 F056 F017 F018 F019 F062 | Foundation 2 (v044) |
+| K045 | Offering Partner card | Offering > Partners > Accreditation Bodies > Accreditation Bodies | Accreditation Bodies | Accreditation Bodies | 14 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F056 F017 F018 F019 F062 | Foundation 2 (v045) |
+| K046 | Offering Supplier card | Offering > Suppliers > Producers & Wholesalers > Producers & Wholesalers | Producers & Wholesalers | Producers & Wholesalers | 22 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F024 F065 F066 F067 F068 F069 F070 F071 F056 F017 F018 F019 F062 | Foundation 2 (v046) |
+| K047 | Offering Supplier card | Offering > Suppliers > Logistics & Fulfilment > Logistics & Fulfilment | Logistics & Fulfilment | Logistics & Fulfilment | 16 | F001 F002 F003 F004 F005 F020 F031 F013 F014 F026 F024 F056 F017 F018 F019 F062 | Foundation 2 (v047) |
+| K048 | Offering Supplier card | Offering > Suppliers > Contractors & Advisers > Contractors & Advisers | Contractors & Advisers | Contractors & Advisers | 25 | F001 F002 F003 F004 F005 F020 F013 F014 F026 F024 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F056 F017 F018 F019 F062 | Foundation 2 (v048) |
+| K049 | Offering Supplier card | Offering > Suppliers > Agencies & Influencers > Agencies & Influencers | Agencies & Influencers | Agencies & Influencers | 25 | F001 F002 F003 F004 F005 F020 F031 F013 F014 F026 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F056 F017 F018 F019 F062 | Foundation 2 (v049) |
+| K050 | Offering Supplier card | Offering > Suppliers > Venues & Organisers > Venues & Organisers | Venues & Organisers | Venues & Organisers | 24 | F001 F002 F003 F004 F005 F020 F013 F014 F023 F032 F033 F034 F035 F036 F037 F038 F039 F040 F009 F056 F017 F018 F019 F062 | Foundation 2 (v050) |
+| K051 | Offering Supplier card | Offering > Suppliers > Landlords, Leasing & Warehouses > Landlords, Leasing & Warehouses | Landlords, Leasing & Warehouses | Landlords, Leasing & Warehouses | 17 | F001 F002 F003 F004 F005 F020 F031 F058 F059 F060 F072 F061 F056 F017 F018 F019 F062 | Foundation 2 (v051) |
+| K052 | Offering Supplier card | Offering > Suppliers > Platforms & Payments > Platforms & Payments | Platforms & Payments | Platforms & Payments | 16 | F001 F002 F003 F004 F005 F020 F031 F013 F014 F026 F024 F056 F017 F018 F019 F062 | Foundation 2 (v052) |
+| K053 | Legal Entity card | Legal Entity expense card |  | Legal Entity expense card | 11 | F001 F002 F003 F073 F074 F026 F075 F076 F017 F018 F019 | Foundation 2 (v053) |
+| K054 | Brand card | Add Colour to Colours |  |  | 8 | F077 F078 F079 F080 F081 F082 F083 F084 | add probe (a new card) |
+| K055 | Brand card | Add Typeface to Typography & Text Hierarchy |  |  | 5 | F085 F086 F079 F080 F084 | add probe (a new card) |
+| K056 | Brand card | Add Image to Brand Images |  |  | 4 | F087 F088 F089 F084 | add probe (a new card) |
+| K057 | Foundation card | Add Profile to Segment Description |  |  | 22 | F090 F091 F092 F093 F094 F095 F096 F097 F098 F099 F100 F101 F102 F103 F104 F105 F106 F107 F108 F109 F110 F111 | add probe (a new card) |
+| K058 | Foundation card | Add Competitor to Competitors |  |  | 22 | F112 F113 F114 F115 F116 F117 F118 F119 F120 F121 F122 F123 F124 F125 F126 F127 F128 F129 F130 F131 F132 F112 | add probe (a new card) |
+| K059 | Foundation card | Add Offering to Offerings |  |  | 20 | F133 F134 F050 F135 F135 F135 F135 F135 F136 F137 F138 F139 F140 F141 F142 F143 F144 F145 F146 F147 | add probe (a new card) |
+| K060 | Channel card | Add Subchannel to Social Media |  |  | 11 | F148 F149 F150 F151 F152 F153 F154 F155 F156 F157 F158 | add probe (a new card) |
+| K061 | Channel card | Add Subchannel to Website |  |  | 11 | F148 F149 F150 F151 F152 F153 F159 F160 F161 F162 F163 | add probe (a new card) |
+| K062 | Channel card | Add Subchannel to Email |  |  | 11 | F148 F149 F150 F151 F152 F153 F164 F165 F166 F167 F168 | add probe (a new card) |
+| K063 | Channel card | Add Subchannel to Other |  |  | 11 | F169 F149 F150 F151 F152 F153 F170 F171 F172 F173 F174 | add probe (a new card) |
+| K064 | Channel card | Add Subchannel to In Person |  |  | 11 | F148 F149 F150 F151 F152 F153 F175 F176 F177 F178 F179 | add probe (a new card) |
+| K065 | Channel card | Add Subchannel to Direct Payment |  |  | 11 | F148 F149 F150 F151 F152 F153 F180 F181 F182 F183 F184 | add probe (a new card) |
+| K066 | Channel card | Add Subchannel to Online / Live |  |  | 11 | F148 F149 F150 F151 F152 F153 F185 F186 F187 F188 F189 | add probe (a new card) |
+| K067 | Channel card | Add Subchannel to File Delivery |  |  | 11 | F148 F149 F150 F151 F152 F153 F190 F191 F192 F193 F194 | add probe (a new card) |
+| K068 | Channel card | Add Subchannel to Community |  |  | 11 | F148 F149 F150 F151 F152 F153 F190 F191 F192 F193 F194 | add probe (a new card) |
+| K069 | Channel card | Add Subchannel to Marketplace |  |  | 11 | F148 F149 F150 F151 F152 F153 F190 F191 F192 F193 F194 | add probe (a new card) |
+| K070 | Channel card | Add Subchannel to Physical Delivery |  |  | 11 | F148 F149 F150 F151 F152 F153 F190 F191 F192 F193 F194 | add probe (a new card) |
+| K071 | Channel card | Add Subchannel to Retail & Wholesale |  |  | 11 | F148 F149 F150 F151 F152 F153 F190 F191 F192 F193 F194 | add probe (a new card) |
+| K072 | Channel card | Add Subchannel to Referral & Affiliates |  |  | 11 | F148 F149 F150 F151 F152 F153 F190 F191 F192 F193 F194 | add probe (a new card) |
 
 ### H. App header
 

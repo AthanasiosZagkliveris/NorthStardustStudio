@@ -317,8 +317,13 @@ export interface CalendarTask {
  * Where a key date's link lands (Design 2 s10): the field it is typed in (the Organisation's Registration Date and Opening Date) or the Settings row it comes
  * from (the Plan Start; the stages' windows, from the Opening Date and the durations in Settings).
  */
-function keyDateTarget(key: string): LinkTarget {
-    switch (key.replace(/^key:/, "")) {
+function keyDateTarget(key: string, legalSection: number): LinkTarget {
+    const id = key.replace(/^key:/, "");
+    // (A return's due day opens its card on Registrations & Compliance: the bookkeeping proposal, change 4.)
+    if (id.startsWith("return:")) {
+        return { kind: "card", systemNumber: 1, sectionNumber: legalSection, card: id.slice("return:".length).replace(/:paid$/, "") };
+    }
+    switch (id) {
         case "registered":
             return { kind: "field", key: "1.1:organization/registration-date" };
         case "opening":
@@ -592,6 +597,7 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             globalSettings: OrganizationService.getGlobalSettings(organizationId)
         });
         const identity = systems.find(candidate => candidate.number === 1);
+        const legalSection = foundation(1)?.getSections().find(section => section.answer?.type === AnswerType.LegalEntity)?.number ?? 1;
         keyCardDates(keyDates, "").forEach(entry => tasks.push({
             taskId: "key-" + entry.key,
             date: entry.date,
@@ -606,7 +612,7 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             noun: entry.noun,
             label: entry.label,
             name: entry.name,
-            open: keyDateTarget(entry.key)
+            open: keyDateTarget(entry.key, legalSection)
         }));
     } catch {
         // (An organization with nothing saved yet has no key dates.)

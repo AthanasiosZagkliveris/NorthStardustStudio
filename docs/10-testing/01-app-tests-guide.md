@@ -166,7 +166,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **what a registration number may hold** (1)
   - takes digits only, no more than the country's, where its shape is digits
 
-#### registrationsAndTaxes.test.tsx (13)
+#### registrationsAndTaxes.test.tsx (15)
 
 - **LegalEntityEditor registrations** (1)
   - heads one list of rows, each with its ×: the first moves the next up, the last leaves one empty row
@@ -188,8 +188,10 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
   - ticks a saved requirement an expense already links to, and leaves the others unticked
-- **LegalEntityEditor requirement note** (1)
+- **LegalEntityEditor requirement note** (3)
   - names a requirement's note as the expenses name theirs
+  - shows a return's next due day on its box, and the rule behind it in its Type "i" (the bookkeeping proposal, change 4)
+  - asks a company its Year End after the Registration Date, filled with the law's default, and a sole trader none (Questions 7, 8a)
 
 ### src/framework/engine/financial/
 
@@ -239,8 +241,11 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 
 ### src/framework/engine/
 
-#### KeyDates.test.ts (3)
+#### KeyDates.test.ts (5)
 
+- **the returns' next due days** (2)
+  - give Lumen its VAT Return, accounts, Company Tax Return and Corporation Tax days
+  - give Quillfield, a sole proprietorship, its individual return
 - **the key dates the law sets** (3)
   - give a UK company's next confirmation statement, on its registration's anniversary
   - give the next change of the minimum wage where the business pays anyone, the state's or province's where it has one
@@ -379,21 +384,22 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (9)
+#### LegalStarts.test.ts (10)
 
 - **registering as an employer (Questions 19 s4.28)** (2)
   - once a member of staff is paid, whatever the legal form, in each country
   - not for a sole trader's own drawings
-- **the legal starts** (7)
+- **the legal starts** (8)
+  - make the yearly return each country's tax office asks of the legal form
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make an Irish company's annual return with its official fee, and the incorporation fee while it is planned (S.I. No. 329 of 2025; owner, 2026-12-29)
-  - make no incorporation fee once the company is registered, and nothing for a sole trader
+  - make no incorporation fee once the company is registered, and only the yearly return for a sole trader
   - make a New York LLC's state items and the federal EIN; every other state its own row's
   - make each item once, by its rule or its name, and never one the founder removed
-  - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
+  - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, its individual return
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (22)
+#### LegalSuggestions.test.ts (24)
 
 - **the legal suggestions** (19)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
@@ -419,6 +425,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - GB: within 30 days of the end of the month it passes
   - IE 30 days, AU and NZ 21 days, from that month's first day
   - CA: over four quarters, 29 days from the end of the month after the quarter; past $30,000 in one quarter, 29 days from that month
+- **Making Tax Digital for Income Tax from the forecast** (2)
+  - gives the first tax year the forecast passes the line, and the 6 April a year after it ends
+  - says nothing under every line, for a company, or outside the UK
 
 #### MachineInstallation.test.ts (4)
 
@@ -485,16 +494,29 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - flags what a card lacks: the app's own from the start (owner, 2026-12-28 22:51 UTC+2), a founder's only once it holds something
   - says a fee's day on its tile: Due the next time from today, Paid once passed or ended
 
+#### returnDays.test.ts (8)
+
+- **the days the returns are due (the bookkeeping proposal, change 4)** (8)
+  - gives a UK company its VAT, accounts, tax return and tax days, counting months as the law does
+  - gives a UK company's first accounts 21 months after registering where the first period runs over a year
+  - gives a sole trader the individual return of the country's tax year, and a company none
+  - gives each country's company return from its Year End
+  - shows no day the register does not hold, nor one without a Year End
+  - gives a US partnership or an LLC with several members the partnership return
+  - gives each country's VAT or GST day
+  - names the return each rule's card stands for
+
 #### RoomCapacity.test.ts (1)
 
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
-#### sourcesCheck.test.ts (10)
+#### sourcesCheck.test.ts (11)
 
-- **the sources checked again each night** (10)
+- **the sources checked again each night** (11)
   - gives every checked channel fee its provider's own page
   - reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages
+  - reads again each country's forms & guides page the Bookkeeping card offers (the bookkeeping proposal B7)
   - finds a Galway jeweller's Etsy rates as held, and lists a changed rate at once
   - lists a page that has changed since it was last read, until a person reads it again
   - leaves a page a machine cannot read to a person once it is due, 90 days after a fee's check
@@ -548,6 +570,13 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
   - names each country's own week and sick pay in the "i", each figure laid out by date with one value a row (Interface 9 s8.9)
   - names a state's or province's own paid sick leave, laid out by date with one value a row (the law by place proposal, Interface 9 s8.9)
+
+#### yearEnd.test.ts (3)
+
+- **a company's first year end** (3)
+  - is asked of a company, not of a sole trader, a partnership or an LLC
+  - is filled with the law's default where the law sets one
+  - takes the day typed over the law's, and is empty where the company chooses and has not typed it
 
 #### YearPeriods.test.ts (4)
 
@@ -791,7 +820,7 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
   - loads an answer saved before the description with it empty
   - exports the one file of each and the description
 
-#### BusinessStage.test.ts (11)
+#### BusinessStage.test.ts (13)
 
 - **the business stage from the Opening Date** (2)
   - is planning before the Opening Date and with none, launching from it, managing from 12 months after it, growing from 24
@@ -810,6 +839,9 @@ The Identity and Brand Systems: the Legal Entity and its founders, the Opening D
     - are the plan's start, the registration, the opening and the ends of the stage windows, in time order, each behind or ahead
     - leave out a date that is missing, and the windows with no Opening Date
     - say how far each is: today, days, months, years
+- **months later, as the calendar and the law count them** (2)
+  - never makes a day the month does not have (31 January and a month: 28 February)
+  - ends a period on the month's last day where it starts on one (Companies Act 2006 s443)
 
 #### DifferentiationFromOpenings.test.ts (5)
 
@@ -1249,6 +1281,15 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
 
 ### src/framework/engine/channels/
 
+#### bookkeeping.test.ts (5)
+
+- **the Bookkeeping card's "i"** (5)
+  - reads Lumen & Loom's answers: a GB company registered for VAT, selling by card and on two marketplaces, with a payroll
+  - reads Quillfield's answers: a US sole proprietor who invoices
+  - names the threshold month while not registered, and the check in the work
+  - follows the country and the legal form
+  - names no bookkeeper for a business that keeps books for others, and banks the cash
+
 #### ChannelActions.test.ts (5)
 
 - **a Segment's shared channel actions** (5)
@@ -1258,7 +1299,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the fair
 
-#### channelActivities.test.ts (9)
+#### channelActivities.test.ts (13)
 
 - **the card each subchannel stands under** (2)
   - follows the subchannel, then its category
@@ -1271,6 +1312,11 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - keeps a card the founder edited when its last subchannel goes, and its Description as they wrote it; its Offerings follow the channels
   - files the studio or shop in Infrastructure when it serves every Offering, else with the Offerings it serves
   - lets the founder's own card of the same category stand in its place
+- **the Bookkeeping card every business keeps (the bookkeeping proposal B1)** (4)
+  - is made with the Opening Date, with no subchannel at all
+  - waits for the Opening Date when no Direct Payment subchannel stands
+  - stands for a marketplace's payouts too, naming it in its Description
+  - stays when its last subchannel goes, and stays gone once deleted
 
 #### ChannelResources.test.ts (9)
 
@@ -2032,21 +2078,22 @@ What the business needs to deliver: activities and their hours, people, founders
   - takes the unit with an only Per unit frequency
   - says Select where there is no group
 
-#### CostOptions.test.tsx (14)
+#### CostOptions.test.tsx (15)
 
-- **the options of the cost model** (5)
+- **the options of the cost model** (6)
   - each group has its own, and each option its billing type
   - a courier's or a campaign's option has no billing type
   - the billing type locks the driver: Percentage is % of Rev, a Lump sum is One-time, a Fixed amount Monthly or Annually
   - choosing an option sets the driver, keeps one it allows, and sets the unit of a Per unit option
   - a saved option is kept only when it is one of the group's
+  - a saved option that was merged reads as the option it became, with its figure
 - **a card that lacks its option or its period** (4)
   - is incomplete without a cost option, in a group that asks for one
   - a card of a group with no options is not asked for one
   - an upfront franchise fee also needs its amortisation period
   - a supplier or partner is asked for its option from the start
 - **the cost option on the card** (5)
-  - shows the Cost option, then its Billing type as text, and the choice locks the Frequency
+  - shows the Cost option, no Billing type, and the choice locks the Frequency
   - a Percentage option's price is its Rate (%), the default rate of the Global Settings shown while it is empty; no Rate override
   - a Fixed amount is a price, not a rate, and offers Monthly or Annually
   - an upfront franchise fee is One-time (not shown) and asks for the amortisation period
@@ -2101,7 +2148,7 @@ What the business needs to deliver: activities and their hours, people, founders
 
 - **where an extra is offered** (3)
   - a bought space has its tax and charge, a bought vehicle its road tax, a person Allowance, Commission and Bonus
-  - a producer has its duties; a landlord or lessor those of what is connected to it
+  - a producer has its duties; a landlord or lessor those of what it rents: its Cost option, else what is connected to it
   - what is connected is what rents from the supplier
 - **how extras are kept** (2)
   - only a figure typed is kept, cleaned to its kind; an unknown extra is dropped
@@ -2286,6 +2333,25 @@ What the business needs to deliver: activities and their hours, people, founders
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
+#### TailoredPartnerCards.test.tsx (11)
+
+- **change 1: Paid by country, with a Custom number of days** (3)
+  - each country lists its own terms, and every list ends with Custom
+  - a Custom term is paid its days after delivery, at most 120; a saved term the country does not list reads as Custom with its days
+  - the card offers its country's terms; Custom opens Custom (days), and another term closes it
+- **change 2: a contractor asked by how they charge** (2)
+  - Per project asks the Weeks and the Payment plan, no Hours and no Paid; Per hour asks the Hours and Paid, no Weeks
+  - an answer already typed stays shown
+- **change 3: a landlord by what it rents, its property tax by the country's name** (3)
+  - the property tax is named as each country names it
+  - the Cost option says which extras the card asks, and a figure already typed stays
+  - the card shows Business rates in GB and Council rates in NZ
+- **change 4: a producer in three ticks** (2)
+  - Free over follows a Delivery charge typed; Imported reveals the duties and the clearance, and unticking it clears them
+  - a duty saved before shows Imported ticked
+- **change 9: the Group list in the Offerings' order** (1)
+  - the groups a form calls for come first; nothing is hidden
+
 #### timeOff.test.tsx (3)
 
 - **Time Off, weeks a year** (3)
@@ -2455,10 +2521,11 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the Capability descriptions** (1)
   - give every Capability its own text, and Foundation only its own
 
-#### CardExtras.test.ts (9)
+#### CardExtras.test.ts (10)
 
-- **customs duty and other duties (percent of cost)** (4)
+- **duties on import (percent of cost)** (5)
   - are lines of the goods' own kind: the card's price times the rate, per unit like the goods
+  - a saved customs duty and other duties read as one duty on import, their sum
   - clearance and handling stays one line per shipment
   - Sending to customers is a cost of each order, shown where the maker sends an Offering it serves or a figure is typed
   - an extra not ticked (no figure) adds nothing
@@ -2893,7 +2960,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
-  - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)
+  - a payment service's card with no price is charged from its fee row; a rate typed replaces the row's rate, once, and its fixed fee still counts (change 10)
   - prices that include VAT: the fee is taken of the whole price the customer pays (Questions 20, section 11)
   - a card of no channel in the table uses its own rate, on the revenue of its Offerings
   - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
@@ -3133,12 +3200,13 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - says what does not fit: over the limit, too long, variable, a fee
   - leaves a lender's rate to check unless it is in the SBA's range, and asks for Futurpreneur's year of interest only and 1% fee
 
-#### oneSaleUses.test.ts (3)
+#### oneSaleUses.test.ts (4)
 
-- **oneSaleUses** (3)
+- **oneSaleUses** (4)
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
   - reads a fee the Channel Fee Table charges as charged: its rate and its fixed fee an order (owner, 2026-12-17)
+  - a rate typed on a fee card replaces the table's rate, and the table's fixed fee an order still counts
 
 #### OpeningStockCost.test.ts (4)
 
@@ -4734,12 +4802,14 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (13)
+#### InfoNote.test.tsx (15)
 
-- **InfoNote** (13)
+- **InfoNote** (15)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws one Watch out after the instructions, kept with the references beyond the three points
+  - draws a source's words before its citation, and the forms & guides as links kept past the three points (Interface 9 s8)
+  - draws a place by its name as a link that opens it, after its bold title, and plain words outside the router (the bookkeeping proposal, change 5)
   - never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation

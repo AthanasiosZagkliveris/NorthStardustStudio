@@ -129,7 +129,7 @@ export const GROUP_FREQUENCIES: Record<string, readonly string[]> = {
     "offering:contractors-advisers": ["per-project", "per-unit"],
     "offering:agencies-influencers": ["per-project", "monthly"],
     "offering:venues-organisers": ["per-project"],
-    "offering:landlords-leasing-warehouses": ["monthly"],
+    "offering:landlords-leasing-warehouses": ["monthly", "per-unit"],
     "offering:platforms-payments": ["percent-revenue", "per-unit", "monthly"]
 };
 
@@ -165,21 +165,35 @@ export const COST_OPTIONS: Record<string, readonly BusinessCostOption[]> = {
         { id: "sales-agents", label: "Sales agents & B2B brokers", billing: "percentage" }
     ],
     "offering:platforms-payments": [
-        { id: "payment-gateway", label: "Payment gateway", billing: "percentage" },
-        { id: "marketplace-platform", label: "Marketplace or delivery platform", billing: "percentage" },
-        { id: "saas-platform", label: "SaaS e-commerce platform", billing: "fixed" }
+        // (Change 7: a payment gateway and a marketplace both take a share of each sale, one option; the forecast still files a marketplace's by its name,
+        // FinancialForecast's expenseNature.)
+        { id: "fee-on-sale", label: "Fee on each sale", billing: "percentage" },
+        { id: "saas-platform", label: "SaaS plan", billing: "fixed" }
     ],
+    // (ONE CHOICE (owner's go 2027-01-02 17:40 UTC+2, change 5): the option is how they charge and sets the unit itself; Flat per parcel and By weight or zone were
+    // one average price a parcel, so they are one option (Questions 2 s3.1, behaviour 2; a saved one moves, RENAMED_COST_OPTIONS).)
     "offering:logistics-fulfilment": [
-        { id: "flat-per-parcel", label: "Flat per parcel", billing: "", frequencies: ["per-unit"], unit: "parcel" },
-        { id: "by-weight-zone", label: "By weight or zone", billing: "", frequencies: ["per-unit"], unit: "parcel" },
-        { id: "monthly-flat-fee", label: "Monthly flat fee", billing: "", frequencies: ["monthly"] },
-        { id: "fulfilment-per-item", label: "Fulfilment per item", billing: "", frequencies: ["per-unit"], unit: "order" }
+        { id: "per-parcel", label: "Per parcel", billing: "", frequencies: ["per-unit"], unit: "parcel" },
+        { id: "per-pallet", label: "Per pallet", billing: "", frequencies: ["per-unit"], unit: "pallet" },
+        { id: "fulfilment-per-order", label: "Fulfilment per order", billing: "", frequencies: ["per-unit"], unit: "order" },
+        { id: "monthly-fee", label: "Monthly fee", billing: "", frequencies: ["monthly"] }
     ],
+    // (Monthly budget and Retainer were both a monthly amount: one option, Monthly fee (change 6).)
     "offering:agencies-influencers": [
         { id: "campaign-fee", label: "Campaign fee", billing: "", frequencies: ["per-project"] },
-        { id: "monthly-budget", label: "Monthly budget", billing: "", frequencies: ["monthly"] },
-        { id: "retainer", label: "Retainer", billing: "", frequencies: ["monthly"] },
+        { id: "monthly-fee", label: "Monthly fee", billing: "", frequencies: ["monthly"] },
         { id: "per-post", label: "Per post", billing: "", frequencies: ["per-unit"], unit: "post" }
+    ],
+    // (WHAT IS RENTED (change 3): the option says which extras the landlord or lessor asks (partnerExtraKeys): a lease of a unit its Deposit, Service charge and
+    // property tax, pallet storage its Handling per pallet, a vehicle lease its Road tax. Pallet storage is the Offering's warehouses' only.)
+    "infrastructure:property-vehicles-facilities": [
+        { id: "lease-unit", label: "Lease of a unit", billing: "", frequencies: ["monthly"] },
+        { id: "vehicle-lease", label: "Vehicle lease", billing: "", frequencies: ["monthly"] }
+    ],
+    "offering:landlords-leasing-warehouses": [
+        { id: "lease-unit", label: "Lease of a unit", billing: "", frequencies: ["monthly"] },
+        { id: "pallet-storage", label: "Pallet storage", billing: "", frequencies: ["per-unit"], unit: "pallet" },
+        { id: "vehicle-lease", label: "Vehicle lease", billing: "", frequencies: ["monthly"] }
     ]
 };
 
@@ -232,9 +246,23 @@ export function costWithOption(cost: BusinessCostValue, place: "infrastructure" 
     return frequency === cost.frequency && unit === cost.unit && cost.frequencyOther === "" ? cost : { ...cost, frequency, unit, frequencyOther: "" };
 }
 
-/** An option as saved: kept when it is one of the group's, else none. */
-export const validCostOption = (place: "infrastructure" | "offering", groupId: string, optionId: string): string =>
-    costOptionOf(place, groupId, optionId) ? optionId : "";
+/** Options merged into one (changes 5 and 6, owner's go 2027-01-02 17:40 UTC+2): a saved one reads as the option it became, with the same figure. */
+const RENAMED_COST_OPTIONS: Readonly<Record<string, string>> = {
+    "offering:logistics-fulfilment:flat-per-parcel": "per-parcel",
+    "offering:logistics-fulfilment:by-weight-zone": "per-parcel",
+    "offering:logistics-fulfilment:fulfilment-per-item": "fulfilment-per-order",
+    "offering:logistics-fulfilment:monthly-flat-fee": "monthly-fee",
+    "offering:agencies-influencers:monthly-budget": "monthly-fee",
+    "offering:agencies-influencers:retainer": "monthly-fee",
+    "offering:platforms-payments:payment-gateway": "fee-on-sale",
+    "offering:platforms-payments:marketplace-platform": "fee-on-sale"
+};
+
+/** An option as saved: kept when it is one of the group's (a merged one as the option it became), else none. */
+export function validCostOption(place: "infrastructure" | "offering", groupId: string, optionId: string): string {
+    const id = RENAMED_COST_OPTIONS[place + ":" + groupId + ":" + optionId] ?? optionId;
+    return costOptionOf(place, groupId, id) ? id : "";
+}
 
 /** The groups whose costs may run two years: permits and licences (owner, 2026-11-20 13:31 UTC+2). */
 const TWO_YEAR_GROUPS = new Set(["licences"]);
@@ -285,7 +313,8 @@ export const GROUP_UNITS: Record<string, readonly string[]> = {
     "offering:logistics-fulfilment": ["parcel", "pallet", "order"],
     "offering:contractors-advisers": ["hour", "day"],
     "offering:platforms-payments": ["order", "transaction"],
-    "offering:agencies-influencers": ["post"]
+    "offering:agencies-influencers": ["post"],
+    "offering:landlords-leasing-warehouses": ["pallet"]
 };
 
 /** The units of a group, "unit" last (always there). */

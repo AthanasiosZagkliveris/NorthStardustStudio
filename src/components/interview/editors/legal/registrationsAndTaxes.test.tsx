@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import LegalEntityEditor from "../LegalEntityEditor";
@@ -304,6 +304,56 @@ describe("LegalEntityEditor requirement note", () => {
         }
         expect(screen.getAllByText("Notes").length).toBeGreaterThan(0);
         expect(screen.queryByText("Relevant Information", { exact: true })).toBeNull();
+    });
+
+    it("shows a return's next due day on its box, and the rule behind it in its Type \"i\" (the bookkeeping proposal, change 4)", () => {
+
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2027-01-02T12:00:00"));
+        render(<LegalEntityEditor
+            value={asLegalEntityValue({
+                organisation: { country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" },
+                formation: { status: "registered", registrationNumber: "16234587", date: "2025-02-03" },
+                requirements: [
+                    { id: "accounts", type: "filing", name: "Annual accounts to Companies House", rule: "GB3" },
+                    { id: "tax-return", type: "filing", name: "Company Tax Return", rule: "GB6" }
+                ]
+            })}
+            onChange={() => undefined}
+            asTiles
+        />);
+        fireEvent.click(document.querySelector("[data-tile=legal-entity-registrations]")!);
+        const box = (name: RegExp) => screen.getAllByRole("button", { name })[0];
+        expect(box(/Card \d+: Annual accounts to Companies House/).textContent).toContain("Due 30/11/2027");
+        expect(box(/Card \d+: Company Tax Return/).textContent).toContain("Due 28/02/2027");
+        fireEvent.click(box(/Card \d+: Annual accounts to Companies House/));
+        fireEvent.click(screen.getByRole("button", { name: "Type: what this means" }));
+        const figure = document.querySelector(".info-note-figure")!;
+        expect(figure.textContent).toContain("9 months after the year end");
+        expect(figure.textContent).toContain("30/11/2027, for the year to 28/02/2027");
+        vi.useRealTimers();
+
+    });
+
+    it("asks a company its Year End after the Registration Date, filled with the law's default, and a sole trader none (Questions 7, 8a)", () => {
+
+        function Formation({ initial }: { initial: unknown }) {
+            const [value, setValue] = useState<unknown>(initial);
+            return <LegalEntityEditor value={value} onChange={setValue} />;
+        }
+
+        render(<Formation initial={asLegalEntityValue({ organisation: { country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" }, formation: { date: "2025-02-03", registrationNumber: "16234587" } })} />);
+
+        const cells = [...document.querySelector(".legal-entity-org-dates")!.children];
+        expect(cells).toHaveLength(3);
+        expect(cells[1].textContent).toContain("Year End");
+        const yearEnd = screen.getByLabelText("Year End") as HTMLInputElement;
+        expect(yearEnd.value).toBe("28/02/2026");
+        cleanup();
+
+        render(<Formation initial={asLegalEntityValue({ organisation: { country: "GB", legalForm: "Sole Trader" }, formation: { date: "2025-02-03" } })} />);
+        expect(screen.queryByLabelText("Year End")).toBeNull();
+
     });
 
 });

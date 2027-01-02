@@ -1,7 +1,7 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
 import { type CostFrequency } from "./lists.ts";
-import { isPerUnit, isScheduled, type CostLine } from "./costs.ts";
+import { isPerUnit, isScheduled, ORDER_UNITS, type CostLine } from "./costs.ts";
 import { lineMonthly } from "./natures.ts";
 import { parseDecimal } from "./Amounts.ts";
 
@@ -125,6 +125,11 @@ export function oneSaleUses(cards: readonly SaleCard[]): SaleUse[] {
     const uses: SaleUse[] = [];
     for (const card of cards) {
         const price = parseDecimal(card.price);
+        // (A fee card with no rate typed is charged the table's rate (change 10).)
+        if (card.frequency === "percent-revenue" && card.charged && (price === null || price <= 0)) {
+            uses.push({ name: card.name.trim(), amount: card.charged.percent, per: "percent", ...(card.charged.perOrder > 0 ? { perOrder: card.charged.perOrder } : {}) });
+            continue;
+        }
         if (price === null || price <= 0 || card.purchase || (card.frequency === "per-project" && card.dated)) {
             continue;
         }
@@ -134,9 +139,10 @@ export function oneSaleUses(cards: readonly SaleCard[]): SaleUse[] {
             // (THE FEE AS CHARGED (owner, 2026-12-17 06:59 UTC+2, the Shopify card's 25p an order): a fee the Channel Fee Table charges reads its rate and its
             // fixed fee an order from there, as the forecast counts them, not only the rate typed on the card.)
             uses.push(card.charged
-                ? { name: card.name.trim(), amount: card.charged.percent, per: "percent", ...(card.charged.perOrder > 0 ? { perOrder: card.charged.perOrder } : {}) }
+                // (A rate typed on the card is the founder's own deal and replaces the table's; the table's fixed fee still counts (change 10).)
+                ? { name: card.name.trim(), amount: price, per: "percent", ...(card.charged.perOrder > 0 ? { perOrder: card.charged.perOrder } : {}) }
                 : { name: card.name.trim(), amount: price, per: "percent" });
-        } else if (card.frequency === "per-order" || (card.frequency === "per-unit" && card.unit.trim() === "order")) {
+        } else if (card.frequency === "per-order" || (card.frequency === "per-unit" && ORDER_UNITS.includes(card.unit.trim()))) {
             uses.push({ name: card.name.trim(), amount, per: "order" });
         } else if (card.frequency === "per-unit") {
             uses.push({ name: card.name.trim(), amount, per: "sale" });

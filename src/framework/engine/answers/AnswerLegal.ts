@@ -2,6 +2,7 @@
  * THE LEGAL ENTITY page.
  * Split out of AnswerUtils.ts (still importable from there).
  */
+import { yearEndApplies, yearEndOf } from "../legal/yearEnd.ts";
 import { registrationDateApplies } from "../legal/LegalEntityJurisdictions.ts";
 import { parseAmount, parseDecimal } from "../financial/Amounts.ts";
 import { asText, randomId } from "./Readers.ts";
@@ -190,6 +191,8 @@ interface LegalEntityFormationValue {
     authority: string;
     registrationNumber: string;
     additionalNumbers: LegalEntityNumberValue[];
+    /** A company's first year end, ISO yyyy-mm-dd, as typed; "" keeps the law's default where it sets one (yearEnd.ts). */
+    yearEnd: string;
 }
 
 /** Whether the organization is registered for the consumption tax. */
@@ -539,7 +542,8 @@ export function asLegalEntityValue(value: unknown): LegalEntityValue {
             date: asText(formationSource.date),
             authority: asText(formationSource.authority),
             registrationNumber: asText(formationSource.registrationNumber),
-            additionalNumbers: legalEntityNumberList(formationSource.additionalNumbers)
+            additionalNumbers: legalEntityNumberList(formationSource.additionalNumbers),
+            yearEnd: asText(formationSource.yearEnd)
         },
 
         tax: {
@@ -650,7 +654,9 @@ export function legalEntitySectionsEmpty(value: unknown): boolean[] {
         : (entity.formation.date.trim().length === 0 && registrationDateApplies(entity.organisation.country, entity.organisation.subdivision, entity.organisation.legalForm)) ||
             entity.formation.authority.trim().length === 0 ||
             // (A legal form with no company registry has no registry number: RegistrationCards.ts.)
-            (!NO_REGISTRY_FORM.test(entity.organisation.legalForm) && entity.formation.registrationNumber.trim().length === 0);
+            (!NO_REGISTRY_FORM.test(entity.organisation.legalForm) && entity.formation.registrationNumber.trim().length === 0) ||
+            // (A company whose law sets no year end (IE, US, CA) types its own: yearEnd.ts.)
+            (yearEndApplies(entity.organisation.legalForm) && yearEndOf(entity) === "");
 
     // The consumption tax is a tick now, and an unticked box is a
     // complete answer -- so what is left to ask for is the number

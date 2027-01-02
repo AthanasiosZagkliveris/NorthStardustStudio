@@ -3,6 +3,12 @@
     "url": "https://www.acc.co.nz/assets/business/Levy-Guidebook-2026-2027.pdf",
     "waiting": "the page no longer shows the value held"
   },
+  "accounts-deadline|GB": {
+    "url": "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company",
+    "read": "2027-01-02T17:00:17Z",
+    "quote": "21 months after the date you registered with Companies House … 9 months after your company’s financial year ends",
+    "fingerprint": "6f9cb801e368676d"
+  },
   "activity-codes|AU": {
     "url": "https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-industrial-classification-anzsic/2006-revision-2-0/numbering-system-and-titles/division-subdivision-group-and-class-codes-and-titles",
     "waiting": "the site answered 503"
@@ -182,6 +188,30 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "$136.55 … $57.20",
     "fingerprint": "a58b44e737c1a77b"
+  },
+  "company-return-day|AU": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return",
+    "waiting": "the site answered 403"
+  },
+  "company-return-day|CA": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-income-tax-return/when-file-your-corporation-income-tax-return.html",
+    "waiting": "the page no longer shows the value held"
+  },
+  "company-return-day|IE": {
+    "url": "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax-payment-and-filing/payment-and-filing.aspx",
+    "read": "2027-01-02T17:01:18Z",
+    "quote": "A company must file its return, and pay any tax due, nine months after the end of the accounting period. The company must make this payment on, or before, the 23rd of the ninth month. Companies that fail to pay and file electronically must submit their return and pay any associated tax. These compan",
+    "fingerprint": "c9d49bffd6640aa5"
+  },
+  "company-return-day|NZ": {
+    "url": "https://www.ird.govt.nz/7-july",
+    "waiting": "the page no longer shows the value held"
+  },
+  "company-return-day|US": {
+    "url": "https://www.irs.gov/instructions/i1120",
+    "read": "2027-01-02T17:01:19Z",
+    "quote": "Generally, a corporation must file its income tax return by the 15th day of the 4th month after the end of its tax year. A new corporation filing a short-period return must generally file by the 15th day of the 4th month after the short period ends. A corporation that has dissolved must generally fi",
+    "fingerprint": "b91cfbe9369514ca"
   },
   "company-tax-deadlines|GB": {
     "url": "https://www.gov.uk/company-tax-returns",
@@ -442,6 +472,34 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "On 20 June 2022, the Government announced the provisions for UKCA labelling and importer labelling would be extended until 31 December 2025. On 14 November 2022 the Government announced it would be extending the provisions for UKCA labelling and importer labelling until 31 December 2027. The Product",
     "fingerprint": "81faf7a6d6735034"
+  },
+  "individual-return-day|AU": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return",
+    "waiting": "the site answered 403"
+  },
+  "individual-return-day|CA": {
+    "url": "https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html",
+    "read": "2027-01-02T17:01:22Z",
+    "quote": "Instalment Payments: due on March 15, June 15, September 15, December 15 in 2027 … Annual Filers: File and pay three months after the fiscal year-end . However, for self-employed individuals with a December 31 fiscal year-end , your payment deadline is April 30, 2027 and your filing deadline is June 15, 2027",
+    "fingerprint": "0f41eb404ca5c214"
+  },
+  "individual-return-day|GB": {
+    "url": "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+    "read": "2027-01-02T17:01:21Z",
+    "quote": "The last tax year started on 6 April 2025 and ended on 5 April 2026. The deadline for earlier tax returns has passed and you may have to pay a penalty. Send your tax return or payment as soon as possible to avoid further penalties. … You must still pay the tax you owe by 11:59pm on 31 January 2027 or you’ll get a penalty .",
+    "fingerprint": "4c8c0a0d49b61ba7"
+  },
+  "individual-return-day|IE": {
+    "url": "https://www.revenue.ie/en/self-assessment-and-self-employment/filing-your-tax-return/index.aspx",
+    "waiting": "the page no longer shows the value held"
+  },
+  "individual-return-day|NZ": {
+    "url": "https://www.ird.govt.nz/7-july",
+    "waiting": "the page no longer shows the value held"
+  },
+  "individual-return-day|US": {
+    "url": "https://www.irs.gov/filing/individuals/when-to-file",
+    "waiting": "the page no longer shows the value held"
   },
   "living-least|AU": {
     "url": "https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf",
@@ -847,6 +905,12 @@
     "quote": "Basic Minimum Rate (per hour): $5.15",
     "fingerprint": "c2f1746b686cd945"
   },
+  "mtd-income-tax|GB": {
+    "url": "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
+    "read": "2027-01-02T17:28:54Z",
+    "quote": "£50,000 for the 2024 to 2025 tax year, you should’ve started using Making Tax Digital for Income Tax from 6 April 2026 — you can still sign up or sign up your client , if you have not already done so",
+    "fingerprint": "0b9b762d8bde5bda"
+  },
   "overtime-week|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay",
     "read": "2026-12-27T06:02:33Z",
@@ -925,6 +989,12 @@
     "url": "https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/26.06.29%20Annual%20Bulletin%20-%20Daily%20Overtime.pdf",
     "waiting": "the site could not be reached (0)"
   },
+  "partnership-return-day|US": {
+    "url": "https://www.irs.gov/instructions/i1065",
+    "read": "2027-01-02T17:01:21Z",
+    "quote": "Generally, a domestic partnership must file Form 1065 by the 15th day of the 3rd month following the date its tax year ended as shown at the top of Form 1065. For calendar-year partnerships, the due date is March 15.",
+    "fingerprint": "bc0d4001baafa32a"
+  },
   "paye-earliest|GB": {
     "url": "https://www.gov.uk/register-employer",
     "read": "2026-12-27T06:02:33Z",
@@ -984,6 +1054,48 @@
   "rate-relief|GB-WLS": {
     "url": "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
     "waiting": "the site could not be reached (0)"
+  },
+  "records-years-self|GB": {
+    "url": "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records",
+    "read": "2027-01-02T15:37:00Z",
+    "quote": "You must keep your records for at least 5 years after the 31 January submission deadline of the relevant tax year. HM Revenue and Customs ( HMRC ) may check your records to make sure you’re paying the right amount of tax.",
+    "fingerprint": "fe27edb37b876dee"
+  },
+  "records-years|AU": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business",
+    "waiting": "the site answered 403"
+  },
+  "records-years|CA": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/keeping-records/where-keep-your-records-long-request-permission-destroy-them-early.html",
+    "waiting": "the page no longer shows the value held"
+  },
+  "records-years|GB": {
+    "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
+    "read": "2027-01-02T15:37:00Z",
+    "quote": "You must keep records for 6 years from the end of the last company financial year they relate to, or longer if:",
+    "fingerprint": "154db399e7812376"
+  },
+  "records-years|IE": {
+    "url": "https://www.revenue.ie/en/vat/vat-records-invoices-credit-notes/vat-records-to-be-kept/how-long-keep-records.aspx",
+    "waiting": "the page no longer shows the value held"
+  },
+  "records-years|NZ": {
+    "url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
+    "read": "2027-01-02T15:37:04Z",
+    "quote": "in electronic form) for at least 7 tax years.",
+    "fingerprint": "cf6042bf9bd81845"
+  },
+  "records-years|US": {
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+    "read": "2027-01-02T15:37:01Z",
+    "quote": "Keep records for 3 years if situations (4), (5), and (6) below do not apply to you.",
+    "fingerprint": "60b6dd44df39678e"
+  },
+  "s-corporation-return-day|US": {
+    "url": "https://www.irs.gov/instructions/i1120s",
+    "read": "2027-01-02T17:00:20Z",
+    "quote": "Under the provisions of section 444, an S corporation can elect to have a tax year other than a required year, but only if the deferral period of the tax year isn’t longer than the shorter of 3 months or the deferral period of the tax year being changed. This election is made by filing Form 8716, El … If “Yes,” attach Form 2553 if not already filed. Form 2553 must generally be filed no more than 2 months and 15 days after the beginning of the tax year the election is to take effect. A Form 2553 filed with Form 1120-S will generally be a late election. But with reasonable cause you may be able to ",
+    "fingerprint": "132f57da74ef80f6"
   },
   "salary-level|US": {
     "url": "https://www.dol.gov/agencies/whd/overtime/salary-levels",
@@ -1128,6 +1240,30 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "£338.58 … £424.90 … £528.34 (for you both) … £666.97 (for you both)",
     "fingerprint": "2058cedeb517e54f"
+  },
+  "vat-return-days|AU": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas",
+    "waiting": "the site answered 403"
+  },
+  "vat-return-days|CA": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/reporting-requirements-deadlines.html",
+    "read": "2027-01-02T17:01:17Z",
+    "quote": "For most businesses that file annually, your filing and final payment deadline is 3 months after your fiscal year-end . … If you meet all of the following criteria, your payment deadline is April 30 and your filing deadline is June 15 :",
+    "fingerprint": "3eebbb8095752132"
+  },
+  "vat-return-days|GB": {
+    "url": "https://www.gov.uk/vat-returns/deadlines",
+    "waiting": "the page no longer shows the value held"
+  },
+  "vat-return-days|IE": {
+    "url": "https://www.revenue.ie/en/vat/accounting-for-vat/how-to-account-for-value-added-tax/when-vat-becomes-payable.aspx",
+    "read": "2027-01-02T17:01:17Z",
+    "quote": "You must file and pay your Value-Added Tax (VAT) by the 19th day of the month following the end of each taxable period. This should be a true and correct return furnished to the Collector-General through Revenue Online Service (ROS) . … For ROS filers, the time limit for filing a VAT return is extended to the 23rd day of the month. … The taxable period is a two-month period (bi-monthly) commencing on the first day of January, March, May, July, September and November. However, the Collector-General may authorise the following taxable periods:",
+    "fingerprint": "240aedfafc1293bc"
+  },
+  "vat-return-days|NZ": {
+    "url": "https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/filing-gst",
+    "waiting": "the page no longer shows the value held"
   },
   "weekly-hours|AU": {
     "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/maximum-weekly-hours",

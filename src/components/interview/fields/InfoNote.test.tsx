@@ -90,6 +90,56 @@ describe("InfoNote", () => {
 
     });
 
+    it("draws a source's words before its citation, and the forms & guides as links kept past the three points (Interface 9 s8)", async () => {
+
+        const opened: (string | URL | undefined)[] = [];
+        const open = window.open;
+        window.open = ((url?: string | URL) => { opened.push(url); return null; }) as typeof window.open;
+        render(
+            <InfoNote
+                label="Bookkeeping"
+                points={[
+                    "The books every return to HMRC is made from.",
+                    "Record every sale and cost.",
+                    "Match the card payouts to the sales.",
+                    "Bank the cash takings.",
+                    { title: "Source", text: "Keep the records for 6 years.", source: SOURCES.ukCompanyRecords },
+                    { title: "Forms & guides, use any that help", links: [{ title: "VAT Returns", source: SOURCES.ukVatReturns }, { title: "Company and accounting records", source: SOURCES.ukCompanyRecords }] }
+                ]}
+            />
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Bookkeeping: what this means" }));
+
+        const references = document.querySelector("[data-info-group=references]")!;
+        expect(references.querySelector("li")?.textContent).toBe("Source: Keep the records for 6 years. " + harvardCitation(SOURCES.ukCompanyRecords));
+        const links = [...references.querySelectorAll(".info-note-links-list a")];
+        expect(links.map(link => [link.textContent, link.getAttribute("href")])).toEqual([["VAT Returns", SOURCES.ukVatReturns.url], ["Company and accounting records", SOURCES.ukCompanyRecords.url]]);
+        fireEvent.click(links[0]);
+        // (Outside the installed app the opener falls back to the browser's own window, a moment later.)
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(opened).toEqual([SOURCES.ukVatReturns.url]);
+        window.open = open;
+
+    });
+
+    it("draws a place by its name as a link that opens it, after its bold title, and plain words outside the router (the bookkeeping proposal, change 5)", () => {
+
+        const point = { title: "Done in", text: "Bookkeeping", place: { kind: "card" as const, systemNumber: 3, sectionNumber: 3, card: "activity-a8" } };
+        const { unmount } = render(<MemoryRouter><InfoNote label="Type" points={["Sent every year.", point]} /></MemoryRouter>);
+        fireEvent.click(screen.getByRole("button", { name: "Type: what this means" }));
+        const item = [...document.querySelectorAll("li")].find(node => node.textContent === "Done in: Bookkeeping")!;
+        expect(item.querySelector(".info-note-point-title")?.textContent).toBe("Done in:");
+        expect(item.querySelector("button")?.textContent).toBe("Bookkeeping");
+        unmount();
+
+        render(<InfoNote label="Type" points={["Sent every year.", point]} />);
+        fireEvent.click(screen.getByRole("button", { name: "Type: what this means" }));
+        const plain = [...document.querySelectorAll("li")].find(node => node.textContent === "Done in: Bookkeeping")!;
+        expect(plain.querySelector("button")).toBeNull();
+
+    });
+
     it("never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)", () => {
 
         render(<InfoNote label="Trend" points={["Where the market is heading.", "1: falling demand. 3: flat."]} />);

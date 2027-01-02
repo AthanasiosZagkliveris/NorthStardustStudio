@@ -45,12 +45,18 @@ describe("where an extra is offered", () => {
         expect(slotExtraKeys("devices-tools", "costs")).toEqual([]);
     });
 
-    it("a producer has its duties; a landlord or lessor those of what is connected to it", () => {
+    it("a producer has its duties; a landlord or lessor those of what it rents: its Cost option, else what is connected to it", () => {
         const none = { space: false, workshop: false, vehicle: false };
-        expect(partnerExtraKeys("producers-wholesalers", none)).toEqual(["minimum-order", "customs-duty", "clearance-handling", "other-duties", "sending-to-customers", "delivery-charge", "free-over"]);
+        expect(partnerExtraKeys("producers-wholesalers", none)).toEqual(["minimum-order", "delivery-charge", "free-over", "import-duty", "clearance-handling", "sending-to-customers"]);
+        // (Change 3, owner's go 2027-01-02 17:40 UTC+2: the Cost option says what is rented, so a rented workshop asks no Handling per pallet.)
+        expect(partnerExtraKeys("landlords-leasing-warehouses", none, "lease-unit")).toEqual(["deposit", "service-charge", "property-tax"]);
+        expect(partnerExtraKeys("landlords-leasing-warehouses", none, "pallet-storage")).toEqual(["handling-pallet"]);
+        expect(partnerExtraKeys("landlords-leasing-warehouses", none, "vehicle-lease")).toEqual(["road-tax"]);
+        expect(partnerExtraKeys("landlords-leasing-warehouses", { ...none, workshop: true })).toEqual([]);
+        expect(partnerExtraKeys("landlords-leasing-warehouses", { ...none, workshop: true }, "", { "handling-pallet": "4" })).toEqual(["handling-pallet"]);
         expect(partnerExtraKeys("property-vehicles-facilities", none)).toEqual([]);
         expect(partnerExtraKeys("property-vehicles-facilities", { ...none, space: true })).toEqual(["deposit", "service-charge", "property-tax"]);
-        expect(partnerExtraKeys("landlords-leasing-warehouses", { space: true, workshop: true, vehicle: true })).toEqual(["deposit", "service-charge", "property-tax", "handling-pallet", "road-tax"]);
+        expect(partnerExtraKeys("landlords-leasing-warehouses", { space: true, workshop: true, vehicle: true })).toEqual(["deposit", "service-charge", "property-tax", "road-tax"]);
         // (Handling per pallet is the Offering\x27s warehouses\x27 only.)
         expect(partnerExtraKeys("property-vehicles-facilities", { space: true, workshop: true, vehicle: false })).not.toContain("handling-pallet");
         expect(partnerExtraKeys("business-services", { space: true, workshop: true, vehicle: true })).toEqual([]);
@@ -77,10 +83,10 @@ describe("how extras are kept", () => {
         const read = asBusinessCapabilityValue({
             formatVersion: 3,
             founders: [{ id: "f", name: "A", roles: [], extras: { bonus: "£1,200", allowance: "", nonsense: "5" } }],
-            providers: [{ id: "p", category: "suppliers", group: "producers-wholesalers", extras: { "minimum-order": "12.5", "customs-duty": "5.5.5" } }]
+            providers: [{ id: "p", category: "suppliers", group: "producers-wholesalers", extras: { "minimum-order": "12.5", "import-duty": "5.5.5" } }]
         });
         expect(read.founders[0].extras).toEqual({ bonus: "1200" });
-        expect(read.providers[0].extras).toEqual({ "minimum-order": "125", "customs-duty": "5.55" });
+        expect(read.providers[0].extras).toEqual({ "minimum-order": "125", "import-duty": "5.55" });
         expect(asBusinessCapabilityValue(read)).toEqual(read);
     });
 
@@ -119,7 +125,7 @@ describe("the extras that are costs", () => {
             resources: {
                 workspace: [{ id: "premises", name: "", slots: [card("Studio", { id: "s", cost: cost("90000", "one-time"), extras: { "property-tax": "600", "service-charge": "80" } })] }]
             },
-            offering: { ...base().offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", { cost: cost("", ""), extras: { "customs-duty": "5", "clearance-handling": "40", "minimum-order": "100" } })] }
+            offering: { ...base().offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", { cost: cost("", ""), extras: { "import-duty": "5", "clearance-handling": "40", "minimum-order": "100" } })] }
         });
         const byId = Object.fromEntries(lines(capability).map(line => [line.id, line]));
         expect(byId["s:property-tax"]).toMatchObject({ frequency: "annually", amount: 600 });
@@ -129,7 +135,7 @@ describe("the extras that are costs", () => {
         // (A commission is a percent of revenue: a calculated line of it, a partner's way.)
         expect(byId["founder-f:commission"]).toMatchObject({ frequency: "usage-based", amount: 5, billing: "percentage" });
         expect(byId["prod:clearance-handling"]).toMatchObject({ frequency: "per-project", amount: 40 });
-        expect(byId["prod:customs-duty"]).toBeUndefined();
+        expect(byId["prod:import-duty"]).toBeUndefined();
         expect(byId["prod:minimum-order"]).toBeUndefined();
     });
 
@@ -213,7 +219,8 @@ describe("the extras on the cards", () => {
         const value = base();
         render(<Harness initial={{ ...value, offering: { ...value.offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", { cost: cost("", "") })] } }} />);
         openTile("Partners & Suppliers", "Suppliers", "Wool Mill");
-        expect(labelsOf()).toEqual(["Minimum order (units)", "Customs duty (%)", "Clearance & handling", "Other duties (%)", "Delivery charge", "Free over"]);
+        // (Change 4: three ticks; Free over once a Delivery charge is typed, the duties and the clearance once Imported is ticked.)
+        expect(labelsOf()).toEqual(["Minimum order (units)", "Delivery charge", "Imported"]);
         cleanup();
         render(<Harness initial={{ ...value, resources: { hr: [{ id: "admin-team", name: "", slots: [card("Bookkeeper", { status: "costs" })] }] } }} />);
         openTile("Human Resources");
@@ -224,7 +231,7 @@ describe("the extras on the cards", () => {
     it("every extra's unit is in its label, a quantity in the price's own unit; after the cell only how it is counted (owner, 2027-01-01)", () => {
         const value = base();
         render(<Harness initial={{ ...value, offering: { ...value.offering, providers: [supplier("prod", "Wool Mill", "producers-wholesalers", {
-            cost: { ...cost("12", "per-unit"), unit: "kg" }, extras: { "minimum-order": "50", "customs-duty": "4" }
+            cost: { ...cost("12", "per-unit"), unit: "kg" }, extras: { "minimum-order": "50", "import-duty": "4" }
         })] } }} />);
         openTile("Partners & Suppliers", "Suppliers", "Wool Mill");
         expect(labelsOf()).toContain("Minimum order (kg)");

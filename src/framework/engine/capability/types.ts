@@ -51,9 +51,10 @@ export const BUSINESS_EXTRAS = {
     "handling-pallet": { label: "Handling per pallet", kind: "money", frequency: "per-unit" },
     "road-tax": { label: "Road tax", kind: "money", frequency: "annually" },
     "minimum-order": { label: "Minimum order", kind: "quantity", frequency: "per-unit" },
-    "customs-duty": { label: "Customs duty", kind: "percent", frequency: "percent-cost" },
+    // (DUTIES ON IMPORT (change 4): one percent of the goods' cost, where Customs duty and Other duties were two that the forecast added together; a saved pair
+    // reads as their sum, asBusinessExtras.)
+    "import-duty": { label: "Duties on import", kind: "percent", frequency: "percent-cost" },
     "clearance-handling": { label: "Clearance & handling", kind: "money", frequency: "per-project" },
-    "other-duties": { label: "Other duties", kind: "percent", frequency: "percent-cost" },
     "sending-to-customers": { label: "Sending to customers", kind: "money", frequency: "per-unit" },
     // (A SUPPLIER'S DELIVERY CHARGE (S2, owner's pick 2026-12-29 00:26 UTC+2): charged on each order the stock line places with it, unless the order's value
     // reaches its Free over. Neither is a cost line of its own: materialOrders reads both.)
@@ -63,28 +64,79 @@ export const BUSINESS_EXTRAS = {
 
 export type BusinessExtraKey = keyof typeof BUSINESS_EXTRAS;
 
+/** THE PROPERTY TAX BY ITS COUNTRY'S NAME (owner's go 2027-01-02 17:40 UTC+2, change 3; Research 25): Business rates (GOV.UK), Commercial rates (Ireland's local
+ *  authorities), Property tax (US, CA), Council rates (AU, NZ). */
+const PROPERTY_TAX_NAMES: Readonly<Record<string, string>> = { GB: "Business rates", IE: "Commercial rates", US: "Property tax", CA: "Property tax", AU: "Council rates", NZ: "Council rates" };
+
+/** An extra's name in the business's country. */
+export const extraLabelOf = (key: BusinessExtraKey, country: string): string =>
+    key === "property-tax" ? PROPERTY_TAX_NAMES[country] ?? BUSINESS_EXTRAS[key].label : BUSINESS_EXTRAS[key].label;
+
 /**
- * WHEN A SUPPLIER IS PAID (S1, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): the terms a producer, wholesaler, maker or contractor
- * sets. Payment usually falls 7, 14, 21 or 30 days after delivery (Business Victoria, "Manage payments to suppliers"); On order is paid when ordered, its Weeks
- * to deliver ahead. `days` moves the payment from the month the cost falls: negative is earlier.
+ * WHEN A SUPPLIER IS PAID (S1, owner's go 2026-12-28 13:24 UTC+2; BY COUNTRY, owner 2027-01-01 17:17 UTC+2 "Then adjusted per country", and a Custom number of
+ * days, owner 2027-01-02 17:32 and 17:39 UTC+2): the terms a producer, wholesaler, maker or contractor sets. Each country lists On order, On delivery and the terms
+ * an official page names (paidTermsFor; Research 25, "When suppliers are paid"), then Custom, where the founder types the days. On order is paid when ordered, its
+ * Weeks to deliver ahead. `days` moves the payment from the month the cost falls: negative is earlier. The 20th of the following month falls 35 days after an
+ * invoice of the middle of a month, the average.
  */
-export const PAID_TERMS: readonly { id: string; label: string; days: number | "order" }[] = [
-    { id: "", label: "On delivery", days: 0 },
+export const PAID_TERMS: readonly { id: string; label: string; days: number | "order" | "custom" }[] = [
     { id: "order", label: "On order", days: "order" },
+    { id: "", label: "On delivery", days: 0 },
     { id: "after-7", label: "7 days after delivery", days: 7 },
     { id: "after-14", label: "14 days after delivery", days: 14 },
     { id: "after-21", label: "21 days after delivery", days: 21 },
-    { id: "after-30", label: "30 days after delivery", days: 30 }
+    { id: "after-30", label: "30 days after delivery", days: 30 },
+    { id: "after-60", label: "60 days after delivery", days: 60 },
+    { id: "next-20", label: "20th of the following month", days: 35 },
+    { id: "custom", label: "Custom", days: "custom" }
 ];
+
+/** The terms each country lists, in order (Research 25, "When suppliers are paid"): GB and IE the law's 30 days and the usual longest 60, AU the government guide's 7,
+ *  14 and 30, NZ the 20th of the following month (MBIE), US and CA 30 days by custom; every list ends with Custom. A country not set yet lists On delivery's
+ *  neighbours and 30 days. */
+const PAID_TERMS_BY_COUNTRY: Record<string, readonly string[]> = {
+    GB: ["order", "", "after-30", "after-60", "custom"],
+    IE: ["order", "", "after-30", "after-60", "custom"],
+    AU: ["order", "", "after-7", "after-14", "after-30", "custom"],
+    NZ: ["order", "", "next-20", "custom"],
+    US: ["order", "", "after-30", "custom"],
+    CA: ["order", "", "after-30", "custom"]
+};
+
+/** The Paid terms a business of this country is offered. */
+export function paidTermsFor(country: string): readonly { id: string; label: string; days: number | "order" | "custom" }[] {
+    const ids = PAID_TERMS_BY_COUNTRY[country] ?? ["order", "", "after-30", "custom"];
+    return ids.map(id => PAID_TERMS.find(term => term.id === id)!);
+}
+
+/** The most days a Custom term may type: four months, past the 60 days the law of GB and IE treats as the usual longest. */
+export const PAID_CUSTOM_MAX_DAYS = 120;
+
+/** A saved term the country does not list shows as Custom with its own days (Questions 2 s3.1, behaviour 6): the days it counts, or null for one that has none. */
+export function paidAsCustomDays(card: { paid?: string; paidCustom?: string }, country: string): string | null {
+    const id = card.paid ?? "";
+    if (id === "custom") {
+        return card.paidCustom ?? "";
+    }
+    if (paidTermsFor(country).some(term => term.id === id)) {
+        return null;
+    }
+    const term = PAID_TERMS.find(entry => entry.id === id);
+    return term && typeof term.days === "number" ? String(term.days) : null;
+}
 
 /** The groups whose cards ask when they are paid (S1): the Offering's producers, wholesalers and makers, and its contractors. */
 export const PAID_TERMS_GROUPS: readonly string[] = ["producers-wholesalers", "contractors-advisers"];
 
 /** The days a card's payment moves (negative: earlier): On order its Weeks to deliver ahead, else the term's days. */
-export function paidDays(card: { paid?: string; leadWeeks: string }): number {
+export function paidDays(card: { paid?: string; paidCustom?: string; leadWeeks: string }): number {
     const term = PAID_TERMS.find(entry => entry.id === (card.paid ?? ""));
     if (!term) {
         return 0;
+    }
+    if (term.days === "custom") {
+        const days = Number.parseInt(card.paidCustom ?? "", 10);
+        return Number.isFinite(days) && days > 0 ? Math.min(days, PAID_CUSTOM_MAX_DAYS) : 0;
     }
     if (term.days === "order") {
         const weeks = Number.parseFloat(card.leadWeeks);
@@ -500,6 +552,10 @@ export interface BusinessPartnerValue {
     leadWeeks: string;
     /** When the supplier is paid (S1, PAID_TERMS' id): absent is On delivery, the month the cost falls; kept only once chosen. */
     paid?: string;
+    /** The days a Custom Paid term types (paidDays), whole days up to PAID_CUSTOM_MAX_DAYS; kept only with "custom". */
+    paidCustom?: string;
+    /** A producer's goods come from abroad (change 4): its Duties on import and Clearance & handling are asked; kept only once ticked. */
+    imported?: boolean;
     /** The optional extras of the card (partnerExtraKeys). */
     extras: BusinessExtrasValue;
     /** The payment plan of a Per project price. */

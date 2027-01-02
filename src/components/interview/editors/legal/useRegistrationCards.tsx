@@ -5,6 +5,8 @@
  * else "Reference or Number" behind a tick; on the VAT card the "Registered for" tick above it); Fees, one cost row; Responsible; Notes. A Type ticks the parts it
  * usually needs (RegistrationCards.ts). Built from the design system's parts alone: CardBody, OptionalField, the cost row, DateCellInput and OptionPicker.
  */
+import { BOOKKEEPING_FORMS } from "../../../../framework/engine/legal/LawSources.ts";
+import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import type { ReactNode } from "react";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
@@ -23,6 +25,13 @@ import { legalFeesChecked, legalStartOf, officialSourceOf } from "../../../../fr
 import { todayIsoDate } from "../../../../framework/engine/answers/AnswerProcess.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { INFO, shownDay, yearsAhead } from "./shared.tsx";
+import { nextReturnDue, returnKindOfRule, type ReturnDue, type ReturnFacts, type ReturnKind } from "../../../../framework/engine/legal/returnDays.ts";
+import { yearEndApplies, yearEndOf } from "../../../../framework/engine/legal/yearEnd.ts";
+import { figureChecked, legalFigure } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { BOOKKEEPING } from "../../../../framework/engine/channels/channelActivities.ts";
+import { channelActivityPlace } from "../../../../services/TaskbookService.ts";
+import { OrganizationService } from "../../../../services/OrganizationService.ts";
+
 import type { useLegalState } from "./useLegalState.tsx";
 
 type Earlier = ReturnType<typeof useLegalState>;
@@ -44,6 +53,24 @@ export function useRegistrationCards(earlier: Earlier) {
     const country = entity.organisation.country;
     const cards = registrationCards(entity, registrationNamesOf(entity));
     const today = todayIsoDate();
+
+    /* ---------- The days the returns are due (the bookkeeping proposal, change 4; returnDays.ts) ---------- */
+
+    const vatCard = cards.find(card => card.kind === "vat");
+    const returnFacts: ReturnFacts = {
+        country,
+        legalForm: entity.organisation.legalForm,
+        founders: entity.founders.length,
+        registered: entity.formation.date,
+        yearEnd: yearEndOf(entity),
+        vat: { registered: vatCard?.vat?.registered ?? false, start: vatCard?.start ?? "" }
+    };
+    /** The return a card stands for: the VAT card's, or the yearly return its rule made; "" for any other card. */
+    const returnKindOf = (card: RegistrationCard): ReturnKind | "" => card.kind === "vat" ? "vat" : returnKindOfRule(card.rule ?? "");
+    const dueOf = (card: RegistrationCard): ReturnDue | null => {
+        const kind = returnKindOf(card);
+        return kind ? nextReturnDue(kind, returnFacts, today) : null;
+    };
 
     /* ---------- Writing a card back where its parts are saved ---------- */
 
@@ -146,6 +173,63 @@ export function useRegistrationCards(earlier: Earlier) {
 
     /** The Type's "i": what the rule that made the card asks, with its official page; the registry's and the tax number's own; else what this country usually asks. */
     function typeInfo(card: RegistrationCard): InfoPoint[] | undefined {
+        const own = returnKindOf(card) ? returnInfo(card) : typeRuleInfo(card);
+        const forms = dutyForms(card);
+        return own || forms.length > 0 ? [...(own ?? []), ...forms] : undefined;
+    }
+    /** How the period a return covers is named: the VAT period, the tax year of an individual, else the company's year. */
+    function periodWords(due: ReturnDue): string {
+        return due.kind === "vat" ? "the period to " : due.kind === "individual-return" || due.kind === "partnership-return" ? "the tax year to " : "the year to ";
+    }
+    /**
+     * A RETURN CARD'S TYPE "i" (the bookkeeping proposal s5.1, change 4 and change 5): the rule behind the due day laid out as a law's figure (its name, the rule,
+     * the next day and the period it covers, the day it was checked; Interface 9 s8.9), a UK company's tax paid beside its return, the card the return is made
+     * from as a link ("Done in"), then the source. Where the day cannot be worked out yet, the rule in words and what the day waits for.
+     */
+    function returnInfo(card: RegistrationCard): InfoPoint[] | undefined {
+        const due = dueOf(card);
+        const start = card.rule ? legalStartOf(entity, card.rule) : undefined;
+        const books = channelActivityPlace(OrganizationService.getSelected() ?? "", BOOKKEEPING);
+        const doneIn: InfoPoint[] = books ? [{ title: "Done in", text: books.name, place: books.place }] : [];
+        if (!due) {
+            const waits = card.kind === "vat"
+                ? (card.vat?.registered ? "Its next due day shows once the Start date is given." : "")
+                : yearEndApplies(entity.organisation.legalForm) && !returnFacts.yearEnd ? "Its next due day shows once the Organisation card has its Year End." : "";
+            const rule = typeRuleInfo(card) ?? [];
+            return rule.length > 0 || waits ? [...rule.filter(point => typeof point === "string"), ...(waits ? [waits] : []), ...doneIn, ...rule.filter(point => typeof point !== "string")] : undefined;
+        }
+        const paid = card.rule === "GB6" ? nextReturnDue("company-tax-paid", returnFacts, today) : null;
+        const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+        const rows = [
+            { label: "Due", value: capital(due.rule) },
+            { label: "Next", value: shownDay(due.date) + ", for " + periodWords(due) + shownDay(due.periodEnd) },
+            ...(paid ? [{ label: "Tax paid", value: capital(paid.rule) + ", next " + shownDay(paid.date) }] : [])
+        ];
+        return [
+            { title: legalFigure(due.figure.id, due.figure.country)?.label ?? start?.name ?? card.name, figure: { periods: [{ heading: "", rows }], checked: figureChecked(due.figure.id, due.figure.country) } },
+            ...doneIn,
+            { title: "Source", source: due.source }
+        ];
+    }
+    /**
+     * A DUTY CARD'S FORMS & GUIDES (the bookkeeping proposal B7, s5.3; Interface 9 s8, item 10): the official page of the card's own return (the VAT or GST return,
+     * a company's accounts and tax return) and the form that lets an accountant act, of the Organisation's country (LawSources.ts), as help.
+     */
+    function dutyForms(card: RegistrationCard): InfoPoint[] {
+        const pages = BOOKKEEPING_FORMS[country];
+        const kind = returnKindOf(card);
+        const page = kind === "vat" ? pages?.tax
+            : kind === "accounts" || kind === "company-tax-return" || kind === "company-return" ? pages?.company
+            : kind === "partnership-return" ? pages?.partners
+            : kind === "individual-return" ? pages?.self
+            : undefined;
+        if (!pages || !page) {
+            return [];
+        }
+        const agent = pages.agent.companiesOnly && !COMPANY_FORM.test(entity.organisation.legalForm) ? [] : [pages.agent.page];
+        return [{ title: "Forms & guides, use any that help", links: [page, ...agent] }];
+    }
+    function typeRuleInfo(card: RegistrationCard): InfoPoint[] | undefined {
         const start = card.rule ? legalStartOf(entity, card.rule) : undefined;
         if (start) {
             return [...(start.says ? [start.says] : []), ...(start.source ? [{ title: "Source", source: officialSourceOf(start.source, start.name, legalFeesChecked(country)) }] : [])];
@@ -307,11 +391,16 @@ export function useRegistrationCards(earlier: Earlier) {
     const vatNote = consumptionTaxLine && consumptionTaxLine !== "under"
         ? ["Your forecast passes the threshold in " + consumptionTaxLine.month + ": register by " + shownDay(consumptionTaxLine.registerBy) + ".", ...consumptionTaxNote]
         : consumptionTaxNote;
+    /** A box's third line: a return's next due day (its fee is paid with the filing), else its fee's day. */
+    const dueLine = (card: RegistrationCard): string => {
+        const due = dueOf(card);
+        return due ? "Due " + shownDay(due.date) : card.fee ? feeDayLine(card.start, card.fee.frequency, card.fee.endDate ?? "", today, shownDay) : "";
+    };
     /** A box's lines, at most three: the number or reference (the VAT card unticked: "Not registered"), the fee in bold with its frequency, then its day. */
     const linesOf = (card: RegistrationCard): string[] => [
         card.vat && !card.vat.registered ? unregisteredLine : card.number.trim(),
         card.fee && card.fee.cost.trim() ? ["**" + moneyText(card.fee.cost, currency) + "**", card.fee.frequency].filter(Boolean).join(" ") : "",
-        card.fee ? feeDayLine(card.start, card.fee.frequency, card.fee.endDate ?? "", today, shownDay) : ""
+        dueLine(card)
     ].filter(line => line.length > 0).slice(0, 3);
     const boxes: CardBox[] = cards.map((card, index) => ({
         id: card.id,

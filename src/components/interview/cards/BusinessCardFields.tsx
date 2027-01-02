@@ -425,12 +425,16 @@ export function OptionalField({
 
     ticked = false,
 
+    onToggle,
+
     children
 
 }: {
 
     label: string;
     info?: InfoPoint[];
+    /** Told when the tick is ticked or unticked, for a tick that is an answer of its own (a producer's Imported, change 4), which may hold no field. */
+    onToggle?: (ticked: boolean) => void;
     /** It loads ticked though empty (a Registrations & Compliance card's Type ticks the parts it usually needs: RegistrationCards.ts). */
     ticked?: boolean;
     /** The field's key where its label was renamed (FieldKeys.ts). */
@@ -444,7 +448,7 @@ export function OptionalField({
     /** Empties the field (as it is unticked). */
     onClear: () => void;
     disabled?: boolean;
-    children: ReactNode;
+    children?: ReactNode;
 
 }) {
 
@@ -478,6 +482,7 @@ export function OptionalField({
             */}
             <span className="business-foundation-label-info optional-field-head">
                 <TickField className="business-foundation-tick business-foundation-tick-inline" disabled={disabled} checked={shown} onChange={(event) => {
+                            onToggle?.(event.target.checked);
                             if (event.target.checked) {
                                 setOpen(true);
                                 setFocusOnOpen(true);
@@ -495,7 +500,7 @@ export function OptionalField({
                 {info && <InfoNote label={label} points={info} fullList />}
             </span>
 
-            {shown && <div className="optional-field-body" ref={body}>{children}</div>}
+            {shown && children !== undefined && <div className="optional-field-body" ref={body}>{children}</div>}
 
         </div>
     );

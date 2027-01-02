@@ -463,7 +463,10 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const table = channelFeeRowFor(line.name, settings.channelFees, input.country ?? "");
         // (The tax a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
         const taxed = table ? feeTaxFactor(table, input.notTaxRegistered === true, new Date(), input.taxPlace) : 1;
-        const percent = table ? ((settingNumber(table.commission) ?? 0) + (settingNumber(table.chargeback) ?? 0)) * taxed : rateOf(line, settings);
+        // (A FEE'S RATE (%) COUNTS (owner's go 2027-01-02 17:40 UTC+2, change 10): a rate typed on the card is the founder's own deal and replaces the table's rate;
+        // the table's fixed fee each order still counts. An empty cell takes the table's rate, which the cell shows grey.)
+        const typed = parseAmount(line.amountText);
+        const percent = typed !== null && typed > 0 ? typed : table ? ((settingNumber(table.commission) ?? 0) + (settingNumber(table.chargeback) ?? 0)) * taxed : rateOf(line, settings);
         // (A fixed fee in another currency is left out of the totals, and said so: foreignFixedFee.)
         const fixed = table && !foreignFixedFee(table, organisationCurrency) ? (settingNumber(table.fixedFee) ?? 0) * taxed : 0;
         const foreign = table ? foreignFeeNote(table, organisationCurrency) : null;

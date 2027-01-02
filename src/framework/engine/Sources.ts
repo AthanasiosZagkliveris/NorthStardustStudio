@@ -3389,6 +3389,477 @@ export const SOURCES = {
         publisher: "Washington State Department of Labor & Industries",
         url: "https://lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
         checked: "2026-12-27"
+    },
+    // THE BOOKKEEPING CARD'S PAGES (the bookkeeping proposal B6, B7; owner, 2027-01-01 22:23 UTC+2: "if there is a link that provides a form ... the user
+    // could find it by the provided link. Just ensure that each document is for the proper country"): each tax office's own page for a document, opened on
+    // the day written (channels/bookkeeping.ts).
+    ukInvoicesMustInclude: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Invoicing and taking payment from customers: invoices, what they must include",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+        checked: "2027-01-01"
+    },
+    ukCompanyRecords: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Running a limited company: company and accounting records",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
+        checked: "2027-01-01"
+    },
+    ukSelfEmployedRecords: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Business records if you're self-employed",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-employed-records",
+        checked: "2027-01-01"
+    },
+    ukSelfEmployedRecordsLength: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Business records if you're self-employed: how long to keep your records",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records",
+        checked: "2027-01-01"
+    },
+    ukVatReturns: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "VAT Returns",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/vat-returns",
+        checked: "2027-01-01"
+    },
+    ukFileAccountsAndTaxReturn: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "File your accounts and Company Tax Return",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/file-your-company-accounts-and-tax-return",
+        checked: "2027-01-01"
+    },
+    ukSelfAssessmentReturns: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Self Assessment tax returns",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-assessment-tax-returns",
+        checked: "2027-01-01"
+    },
+    ukAppointTaxAgent: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Appoint someone to deal with HMRC on your behalf",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/appoint-tax-agent",
+        checked: "2027-01-01"
+    },
+    ukMtdVatSoftware: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Find software that's compatible with Making Tax Digital for VAT",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-vat",
+        checked: "2027-01-02"
+    },
+    ieVatInvoice: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Information required on a VAT invoice",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/vat/vat-records-invoices-credit-notes/invoices/information-required-vat-invoice.aspx",
+        checked: "2027-01-01"
+    },
+    ieKeepingRecords: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Keeping records",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/starting-a-business/starting-a-business/keeping-records.aspx",
+        checked: "2027-01-01"
+    },
+    ieRecordsLength: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "How long do you keep records for?",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/vat/vat-records-invoices-credit-notes/vat-records-to-be-kept/how-long-keep-records.aspx",
+        checked: "2026-12-31"
+    },
+    ieVatReturns: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "VAT returns",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/vat/vat-returns/index.aspx",
+        checked: "2027-01-01"
+    },
+    ieCorporationTaxFiling: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Corporation Tax (CT) payment and filing",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax-payment-and-filing/payment-and-filing.aspx",
+        checked: "2027-01-01"
+    },
+    ieFilingTaxReturn: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Filing your tax return",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/self-assessment-and-self-employment/filing-your-tax-return/index.aspx",
+        checked: "2027-01-01"
+    },
+    ieTaxAgent: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Using a tax agent or tax service",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/jobs-and-pensions/tax-agent-tax-service/inform-revenue-agent.aspx",
+        checked: "2027-01-01"
+    },
+    usPublication583: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Publication 583, Starting a business and keeping records",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/publications/p583",
+        checked: "2027-01-01"
+    },
+    usRecordsLength: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "How long should I keep records?",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+        checked: "2026-12-31"
+    },
+    usScheduleC: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "About Schedule C (Form 1040), Profit or loss from business (sole proprietorship)",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040",
+        checked: "2027-01-01"
+    },
+    usForm1120: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "About Form 1120, U.S. Corporation income tax return",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/forms-pubs/about-form-1120",
+        checked: "2027-01-01"
+    },
+    usForm1065: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "About Form 1065, U.S. Return of partnership income",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/forms-pubs/about-form-1065",
+        checked: "2027-01-01"
+    },
+    usForm8821: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "About Form 8821, Tax information authorization",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/forms-pubs/about-form-8821",
+        checked: "2027-01-01"
+    },
+    caItcDocuments: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Documentary requirements for claiming input tax credits",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/8-4/documentary-requirements-claiming-input-tax-credits.html",
+        checked: "2027-01-01"
+    },
+    caRecordsLength: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Where to keep your records, for how long and how to request permission to destroy them early",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/keeping-records/where-keep-your-records-long-request-permission-destroy-them-early.html",
+        checked: "2026-12-31"
+    },
+    caFileGstHst: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "How to file a GST/HST return",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/how-file.html",
+        checked: "2027-01-01"
+    },
+    caT2: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "T2 Corporation income tax return",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2.html",
+        checked: "2027-01-01"
+    },
+    caT2125: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "T2125 Statement of business or professional activities",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2125.html",
+        checked: "2027-01-01"
+    },
+    caAuthorizeRepresentative: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Authorize a representative: how to give authorization",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/representative-authorization/how.html",
+        checked: "2027-01-01"
+    },
+    auTaxInvoice: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "What your tax invoice needs to include",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include",
+        checked: "2027-01-02"
+    },
+    auRecordKeeping: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Overview of record-keeping rules for business",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business",
+        checked: "2027-01-02"
+    },
+    auLodgeBas: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "How to lodge your BAS",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/how-to-lodge-your-bas",
+        checked: "2027-01-02"
+    },
+    auIncomeTaxReturn: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Income tax return",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return",
+        checked: "2027-01-02"
+    },
+    auNominateAgent: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "How to nominate your registered agent",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/agent-nomination/how-to-nominate-your-registered-agent",
+        checked: "2027-01-02"
+    },
+    auTpbRegistration: {
+        authors: ["Tax Practitioners Board"],
+        year: "2026",
+        title: "Who needs to register?",
+        publisher: "Tax Practitioners Board",
+        url: "https://www.tpb.gov.au/registration",
+        checked: "2027-01-02"
+    },
+    nzTaxableSupplyInformation: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "How taxable supply information for GST works",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/gst/taxable-supply-information-for-gst/how-taxable-supply-information-for-gst-works",
+        checked: "2027-01-01"
+    },
+    nzRecordKeeping: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Record keeping",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/managing-my-tax/record-keeping",
+        checked: "2026-12-31"
+    },
+    nzFileGstReturn: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "File your GST return",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/filing-gst/file-your-gst-return",
+        checked: "2027-01-01"
+    },
+    nzCompanyReturn: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "File a companies income tax return - IR4",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/income-tax-for-companies/file-a-companies-income-tax-return-ir4",
+        checked: "2027-01-01"
+    },
+    nzIndividualReturn: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Individual income tax return - IR3",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/what-happens-at-the-end-of-the-tax-year/individual-income-tax-return---ir3",
+        checked: "2027-01-01"
+    },
+    nzActOnBehalf: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Getting someone to act on my behalf",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/managing-my-tax/getting-someone-to-act-on-my-behalf",
+        checked: "2027-01-01"
+    },
+    // THE YEAR END THE LAW SETS (the bookkeeping proposal, change 3; owner, 2026-12-31 21:27 UTC+2: the Year End on the Organisation card, filled with the law's
+    // default): a new UK company's first accounting reference date, New Zealand's balance date, Australia's standard income year.
+    ukFirstAccountingReferenceDate: {
+        authors: ["Companies House"],
+        year: "n.d.",
+        title: "Life of a company: annual requirements, part 1 accounts",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/life-of-a-company-annual-requirements/life-of-a-company-part-1-accounts",
+        checked: "2027-01-02"
+    },
+    nzBalanceDates: {
+        authors: ["Inland Revenue"],
+        year: "n.d.",
+        title: "Balance dates",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/balance-dates",
+        checked: "2027-01-02"
+    },
+    auSubstitutedAccountingPeriod: {
+        authors: ["Australian Taxation Office"],
+        year: "n.d.",
+        title: "Applying for a substituted accounting period (SAP)",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/forms-and-instructions/substituted-accounting-period-application",
+        checked: "2027-01-02"
+    },
+    // THE DAYS THE RETURNS ARE DUE (the bookkeeping proposal, change 4; Research 25 F36): each tax office's own page for its VAT or GST return and its year-end
+    // returns, read by the due days of the duty cards and Key dates (legal/returnDays.ts).
+    ukMtdIncomeTaxEligibility: {
+        authors: ["HM Revenue & Customs"],
+        year: "2025",
+        title: "Find out if and when you need to use Making Tax Digital for Income Tax",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
+        checked: "2027-01-02"
+    },
+    ukVatReturnDeadlines: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Sending a VAT Return: when to do a VAT Return",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/vat-returns/deadlines",
+        checked: "2027-01-02"
+    },
+    ukSelfAssessmentDeadlines: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Self Assessment tax returns: deadlines",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+        checked: "2027-01-02"
+    },
+    ukAccountsDeadlines: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Accounts and tax returns for private limited companies",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company",
+        checked: "2027-01-02"
+    },
+    ieVatPayable: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "When VAT becomes payable",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/vat/accounting-for-vat/how-to-account-for-value-added-tax/when-vat-becomes-payable.aspx",
+        checked: "2027-01-02"
+    },
+    usInstructions1120: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Instructions for Form 1120",
+        publisher: "IRS",
+        url: "https://www.irs.gov/instructions/i1120",
+        checked: "2027-01-02"
+    },
+    usInstructions1120S: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Instructions for Form 1120-S",
+        publisher: "IRS",
+        url: "https://www.irs.gov/instructions/i1120s",
+        checked: "2027-01-02"
+    },
+    usInstructions1065: {
+        authors: ["Internal Revenue Service"],
+        year: "2025",
+        title: "Instructions for Form 1065",
+        publisher: "IRS",
+        url: "https://www.irs.gov/instructions/i1065",
+        checked: "2027-01-02"
+    },
+    usWhenToFile: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "When to file",
+        publisher: "IRS",
+        url: "https://www.irs.gov/filing/individuals/when-to-file",
+        checked: "2027-01-02"
+    },
+    caGstHstDeadlines: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Reporting requirements and deadlines: file your GST/HST return",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/reporting-requirements-deadlines.html",
+        checked: "2027-01-02"
+    },
+    caT2Deadline: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "When to file your corporation income tax return",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-income-tax-return/when-file-your-corporation-income-tax-return.html",
+        checked: "2027-01-02"
+    },
+    caSelfEmployedDeadlines: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Tax deadlines for Canadian businesses and self-employed individuals",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html",
+        checked: "2027-01-02"
+    },
+    auBasDueDates: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Due dates for lodging and paying your BAS",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas",
+        checked: "2027-01-02"
+    },
+    nzFilingGst: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Filing GST",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/filing-gst",
+        checked: "2027-01-02"
+    },
+    nzReturnsDue7July: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Income tax returns are due 7 July",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/7-july",
+        checked: "2027-01-02"
     }
 } satisfies Record<string, Source>;
 

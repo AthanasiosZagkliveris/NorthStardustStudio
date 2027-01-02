@@ -82,6 +82,15 @@ Related: Questions 8 (Early Positioning, the next tile, in the same form), Quest
   - *Comes from:* nothing; it is checked against the Opening Date. It is saved with the Legal Entity's formation.
   - *Read by (built):* the plan's start (the legal expenses), the key dates on the Review and the Calendar.
 
+### 8a. Year End
+
+- **Control:** a date cell, after the Registration Date, no earlier than it (owner, 2026-12-31 21:27 UTC+2: "cool, so do like this", the bookkeeping proposal, change 3).
+- **Asked when:** the Registration Date is asked and the legal form is a company (an LLC or LTC files through its members, a sole trader or partnership uses its country's tax year: `yearEndApplies`). Where the law sets the first year end it is filled in, and the founder may change it: GB the last day of the month in which the anniversary of the registration falls (Companies House), NZ 31 March (Inland Revenue, the balance date an IRD number starts with), AU 30 June (the ATO's standard income year). IE, US and CA leave it to the company: empty, it keeps Registrations & Compliance incomplete until typed (`yearEndOf`, `legalEntitySectionsEmpty`).
+- **The "i" says:** The last day of the company's first financial year. Its accounts and company tax return run to it. Then the country's default ("Filled with the law's default: the last day of the month in which the anniversary of its registration falls.", "Filled with the balance date an IRD number starts with: 31 March.", "Filled with the standard income year's end: 30 June. Another date needs the ATO's leave.") or "The company chooses it: type the day.", and the Source.
+- **Connections:**
+  - *Comes from:* the Registration Date and the country (the default). Saved with the Legal Entity's formation (`formation.yearEnd`, "" while the default stands).
+  - *Read by (built):* the due days of the accounts and the company tax return (the duty cards, the Key dates).
+
 ### 9. Opening Date
 
 - **Control:** a date cell.
@@ -138,7 +147,7 @@ Settled with the owner on 2026-10-23; **built 2026-10-24 and 25.** The Organisat
 ```
 LEFT: where it is                       | RIGHT: what it is and does
 Organisation Name                       | Legal Form (+ Name the legal form, only for an older answer saved as Other)
-Country (and State or Region)           | Registration Date (not asked for a sole trader or sole proprietorship in the six countries)
+Country (and State or Region)           | Registration Date (not asked for a sole trader or sole proprietorship in the six countries), then the Year End (a company)
 Address (free text)                     | Opening Date
                                         | Activities (i)
                                         |   Primary  SIC 62012            [+]

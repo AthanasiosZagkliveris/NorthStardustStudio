@@ -50,12 +50,12 @@ const FOLLOWING = new RegExp(
  * The group of one point. Its own `group` first; a citation (`source`) is a reference; a titled point whose title names an option or a parameter is app
  * information; otherwise its words decide.
  */
-export function groupOf(point: string | { title?: string; text?: string; group?: InfoGroup; source?: unknown; onOpen?: unknown }): InfoGroup {
+export function groupOf(point: string | { title?: string; text?: string; group?: InfoGroup; source?: unknown; onOpen?: unknown; links?: unknown; place?: unknown }): InfoGroup {
     if (typeof point === "object") {
         if (point.group) {
             return point.group;
         }
-        if (point.source !== undefined) {
+        if (point.source !== undefined || point.links !== undefined) {
             return "references";
         }
         if (point.onOpen !== undefined) {
@@ -94,7 +94,7 @@ export function groupOf(point: string | { title?: string; text?: string; group?:
 /**
  * The points in the note's order, grouped: each group's points in the order they were written, the groups in INFO_GROUP_ORDER, an empty group left out.
  */
-export function inGroups<T extends string | { title?: string; text?: string; group?: InfoGroup; source?: unknown; onOpen?: unknown }>(points: readonly T[]): { group: InfoGroup; points: T[] }[] {
+export function inGroups<T extends string | { title?: string; text?: string; group?: InfoGroup; source?: unknown; onOpen?: unknown; links?: unknown; place?: unknown }>(points: readonly T[]): { group: InfoGroup; points: T[] }[] {
     return INFO_GROUP_ORDER
         .map(group => ({ group, points: points.filter(point => groupOf(point) === group) }))
         .filter(entry => entry.points.length > 0);

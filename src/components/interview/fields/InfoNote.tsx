@@ -6,7 +6,9 @@ import { SOURCES, harvardCitation, type Source, type SourceId } from "../../../f
 import type { FigurePoint } from "../../../framework/engine/legal/LegalFigures.ts";
 import { useInRouterContext, useLocation, useNavigate } from "react-router-dom";
 import { openWorkbook } from "../../notepad/WorkbookButton.tsx";
-import HarvardReference from "../../references/HarvardReference.tsx";
+import { openPlace } from "../tiles/openPlace.ts";
+import type { LinkTarget } from "../../../types/linkTarget";
+import HarvardReference, { openExternal } from "../../references/HarvardReference.tsx";
 
 import TextLink from "./TextLink.tsx";
 import { groupOf, inGroups, keyValueRuns, type InfoGroup } from "./infoGroups.ts";
@@ -24,13 +26,25 @@ import { groupOf, inGroups, keyValueRuns, type InfoGroup } from "./infoGroups.ts
  * follows, its address the link, opened in the reader's own browser
  * rather than inside the app (HarvardReference). A citation is always a `Source` from
  * Sources.ts, so every reference passes the accepted-sources rule;
- * one whose URL fails it is shown as plain text, never as a link.
+ * one whose URL fails it is shown as plain text, never as a link. With `text` beside
+ * `source`, the words the source backs come between the title and the citation
+ * ("Source: Keep the records for 6 years ... (GOV.UK, 2026)").
+ *
+ * With `links`, the point is a list of official pages offered as help (Interface 9 s8,
+ * "Forms & guides"): its title bold, then each page by its own title, one a line, each a
+ * link that opens the page in the reader's own browser. It stands in the references group.
+ *
+ * With `place`, the title is bold and the text after it is a link that opens that place in the app
+ * (a card, a field: openPlace), as "Done in: Bookkeeping" names the card a duty's work is done in
+ * (the bookkeeping proposal, change 5). Outside the app's router it is plain words.
  */
 export type InfoPoint =
     | string
     | { title: string; text: string; onOpen?: () => void; group?: InfoGroup }
-    | { title: string; source: Source }
-    | { title: string; figure: InfoFigure };
+    | { title: string; source: Source; text?: string }
+    | { title: string; figure: InfoFigure }
+    | { title: string; links: readonly { title: string; source: Source }[] }
+    | { title: string; text: string; place: LinkTarget };
 
 /**
  * A FIGURE THE LAW SETS, LAID OUT (Interface 9 s8.9; owner, 2026-12-27: "The information should be well structured. The app pays attention to accessibility
@@ -210,6 +224,24 @@ export function Citation({ id }: { id: SourceId }) {
         return <span className="info-note-citation">{words}</span>;
     }
     return <CitationInRouter id={id} words={words} />;
+}
+
+/** A link that opens a place in the app (openPlace), Back returning where it was pressed; plain words outside the app's router. */
+function PlaceLink({ target, children }: { target: LinkTarget; children: string }) {
+    if (!useInRouterContext()) {
+        return <span>{children}</span>;
+    }
+    return <PlaceLinkInRouter target={target}>{children}</PlaceLinkInRouter>;
+}
+
+function PlaceLinkInRouter({ target, children }: { target: LinkTarget; children: string }) {
+    const navigate = useNavigate();
+    const location = useLocation();
+    return (
+        <TextLink type="button" className="business-engagement-link info-note-link" onClick={() => openPlace(navigate, target, { pathname: location.pathname, state: location.state })}>
+            {children}
+        </TextLink>
+    );
 }
 
 function CitationInRouter({ id, words }: { id: SourceId; words: string }) {
@@ -407,7 +439,7 @@ function PointGroup({ group, points, asReference }: { group: InfoGroup; points: 
                 {points.map((point, at) => (
                     <p key={at} className="info-note-single">
                         {typeof point === "string" ? pointText(point) : "text" in point
-                            ? <><strong className="info-note-point-title">{point.title + ":"}</strong>{" "}{withKeyValues(point.text)}</>
+                            ? <><strong className="info-note-point-title">{point.title + ":"}</strong>{" "}{withKeyValues(point.text ?? "")}</>
                             : null}
                     </p>
                 ))}
@@ -471,13 +503,44 @@ function PointItem({ point, asReference }: { point: InfoPoint; asReference?: boo
             <li>
                 <strong className="info-note-point-title">{point.title + ":"}</strong>
                 {" "}
+                {point.text ? withKeyValues(point.text) : null}
+                {point.text ? " " : null}
                 {id ? <Citation id={id} /> : <HarvardReference source={point.source} />}
+            </li>
+        );
+    }
+
+    if ("links" in point) {
+        // OFFICIAL PAGES OFFERED AS HELP (Interface 9 s8, "Forms & guides"): each page by its own title, one a line, opened in the reader's own browser.
+        return (
+            <li className="info-note-links">
+                <strong className="info-note-point-title">{point.title + ":"}</strong>
+                <ul className="info-note-links-list">
+                    {point.links.map(link => (
+                        <li key={link.source.url}>
+                            <TextLink as="a" href={link.source.url} target="_blank" rel="noreferrer" className="info-note-link" onClick={event => { event.preventDefault(); openExternal(link.source.url); }}>
+                                {link.title}
+                            </TextLink>
+                        </li>
+                    ))}
+                </ul>
             </li>
         );
     }
 
     if ("figure" in point) {
         return <li className="info-note-figure"><FigureLayout title={point.title} figure={point.figure} /></li>;
+    }
+
+    if ("place" in point) {
+        // A PLACE IN THE APP, BY ITS NAME: the title bold, then the name as a link that opens it.
+        return (
+            <li>
+                <strong className="info-note-point-title">{point.title + ":"}</strong>
+                {" "}
+                <PlaceLink target={point.place}>{point.text}</PlaceLink>
+            </li>
+        );
     }
 
     if (asReference) {
