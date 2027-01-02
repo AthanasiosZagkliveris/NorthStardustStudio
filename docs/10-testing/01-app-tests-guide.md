@@ -490,11 +490,12 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
 
-#### sourcesCheck.test.ts (10)
+#### sourcesCheck.test.ts (11)
 
-- **the sources checked again each night** (10)
+- **the sources checked again each night** (11)
   - gives every checked channel fee its provider's own page
   - reads a Cardiff potter's Etsy rates, the US states' fees, each funding scheme's amounts and the asset lives' pages
+  - reads again each country's forms & guides page the Bookkeeping card offers (the bookkeeping proposal B7)
   - finds a Galway jeweller's Etsy rates as held, and lists a changed rate at once
   - lists a page that has changed since it was last read, until a person reads it again
   - leaves a page a machine cannot read to a person once it is due, 90 days after a fee's check
@@ -1249,6 +1250,15 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
 
 ### src/framework/engine/channels/
 
+#### bookkeeping.test.ts (5)
+
+- **the Bookkeeping card's "i"** (5)
+  - reads Lumen & Loom's answers: a GB company registered for VAT, selling by card and on two marketplaces, with a payroll
+  - reads Quillfield's answers: a US sole proprietor who invoices
+  - names the threshold month while not registered, and the check in the work
+  - follows the country and the legal form
+  - names no bookkeeper for a business that keeps books for others, and banks the cash
+
 #### ChannelActions.test.ts (5)
 
 - **a Segment's shared channel actions** (5)
@@ -1258,7 +1268,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the fair
 
-#### channelActivities.test.ts (9)
+#### channelActivities.test.ts (13)
 
 - **the card each subchannel stands under** (2)
   - follows the subchannel, then its category
@@ -1271,6 +1281,11 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - keeps a card the founder edited when its last subchannel goes, and its Description as they wrote it; its Offerings follow the channels
   - files the studio or shop in Infrastructure when it serves every Offering, else with the Offerings it serves
   - lets the founder's own card of the same category stand in its place
+- **the Bookkeeping card every business keeps (the bookkeeping proposal B1)** (4)
+  - is made with the Opening Date, with no subchannel at all
+  - waits for the Opening Date when no Direct Payment subchannel stands
+  - stands for a marketplace's payouts too, naming it in its Description
+  - stays when its last subchannel goes, and stays gone once deleted
 
 #### ChannelResources.test.ts (9)
 
@@ -4734,12 +4749,13 @@ The parts every page is built from: tiles, dialogs, floating cards and links, ca
   - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (13)
+#### InfoNote.test.tsx (14)
 
-- **InfoNote** (13)
+- **InfoNote** (14)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws one Watch out after the instructions, kept with the references beyond the three points
+  - draws a source's words before its citation, and the forms & guides as links kept past the three points (Interface 9 s8)
   - never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation

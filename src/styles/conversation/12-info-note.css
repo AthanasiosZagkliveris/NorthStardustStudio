@@ -323,6 +323,17 @@
 
 }
 
+/* OFFICIAL PAGES OFFERED AS HELP (Interface 9 s8, "Forms & guides"):
+   the title on its line, then one page a line, indented as a list
+   inside the point, at the points' own 8px step. */
+.info-note-links-list{
+
+    margin:8px 0 0;
+
+    padding:0 0 0 20px;
+
+}
+
 /* A note with one thing to say is that thing, not a list of one.
    A single bullet floating beside a single sentence is a list
    pretending to be longer than it is. */

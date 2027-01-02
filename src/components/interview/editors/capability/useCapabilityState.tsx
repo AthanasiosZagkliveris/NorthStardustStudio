@@ -9,6 +9,11 @@ import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGone
 import { useEffect, useRef, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
+import { watchOut } from "../../fields/infoGroups.ts";
+import { bookkeepingHelp } from "../../../../framework/engine/channels/bookkeeping.ts";
+import { consumptionTaxDayOf } from "../../../../framework/engine/legal/LegalSuggestions.ts";
+import { paidStaffOf, paysAnyone, runsPayroll } from "../../../../framework/engine/legal/LegalStarts.ts";
+import { assetUnitCostsOf } from "../../../../framework/engine/financial/whatItWouldTake.ts";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter, planLength, asFinancialFoundationValue, costStartDates, derivedPlanStart, firstMonthUnits, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, salesPlaceOf, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
@@ -18,7 +23,7 @@ import { randomId } from "../../../../framework/engine/answers/Readers.ts";
 import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
 import PeriodCell from "../../fields/PeriodCell.tsx";
 import { capabilityCards, resourceChannels, withLinkedExistingCard, withoutChannelLink } from "../../../../framework/engine/channels/ChannelResources.ts";
-import { cardsToUseInstead, channelActivityById, channelActivitySources, untouchedChannelActivity, usedInstead } from "../../../../framework/engine/channels/channelActivities.ts";
+import { BOOKKEEPING, cardsToUseInstead, channelActivityById, channelActivitySources, untouchedChannelActivity, usedInstead } from "../../../../framework/engine/channels/channelActivities.ts";
 import { cardsToUseForOffering, offeringActivityOf, offeringWorkOf, untouchedOfferingActivity, usedOfferingInstead } from "../../../../framework/engine/capability/offeringActivities.ts";
 import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
 import { madeCardHelp, madeCardDocuments, documentsPoints, musicLicenceOf, smallFirst } from "../../../../framework/engine/capability/offeringActivityHelp.ts";
@@ -269,11 +274,60 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
             ...(entries.common.length > 0 ? ["Other common ones: " + entries.common.map(smallFirst).join(", ") + "."] : [])
         ];
         const country = asLegalEntityValue(legalEntity).organisation.country;
+        if (made.id === BOOKKEEPING) {
+            // (What the books are first, then the subchannels they come from, then the rest.)
+            const books = bookkeepingInfo(sources);
+            return { ...books, title: [...books.title.slice(0, 1), ...links, ...books.title.slice(1), ...instead] };
+        }
         const documents = documentsPoints((made.documents ?? []).map(entry => ({ group: entry.group, names: entry.names.map(name => name === "music" ? musicLicenceOf(country) : name) })));
         return {
             title: [made.work, ...links, ...instead],
             resources: [...list("Resources", made.resources), ...(made.falls ?? []), ...documents],
             team: list("Partners and suppliers", made.team)
+        };
+    }
+    /**
+     * THE BOOKKEEPING CARD'S THREE "i", TAILORED TO THE ORGANISATION (the bookkeeping proposal B2, B6, B7; bookkeeping.ts): beside the title, what the books are,
+     * the subchannels it stands for (put in by channelActivityInfo), the work, the threshold month, a Watch out, the records rule and the official pages; beside
+     * Resources and Team, what this business needs.
+     */
+    function bookkeepingInfo(sources: readonly { category: string; name: string }[]): { title: InfoPoint[]; resources: InfoPoint[]; team: InfoPoint[] } {
+        const entity = asLegalEntityValue(legalEntity);
+        const { country, legalForm } = entity.organisation;
+        const registered = entity.tax.consumptionTaxStatus === "yes";
+        const offerings = businessFoundationSegments(foundation).flatMap(segment => segment.offerings);
+        const goods = offerings.some(offering => offering.category === "Physical product");
+        const day = consumptionTaxDayOf({ country, registered, goods, planStart: rampPlan.planStart, streams: rampRevenue.streams });
+        const help = bookkeepingHelp({
+            country,
+            legalForm,
+            founders: entity.founders.length,
+            registered,
+            threshold: day && day !== "under" ? day : null,
+            subchannels: sources,
+            payroll: runsPayroll(legalForm, paysAnyone(capability), paidStaffOf(capability).length > 0),
+            stock: goods,
+            equipment: Object.keys(assetUnitCostsOf(capability)).length > 0,
+            codes: entity.organisation.activities.map(activity => activity.code)
+        });
+        const sentence = (entries: readonly string[]) => entries.map(smallFirst).join(", ") + ".";
+        return {
+            title: [
+                help.what,
+                ...help.work,
+                ...(help.threshold ? [help.threshold] : []),
+                watchOut(help.watch.lead, help.watch.text),
+                ...(help.records ? [{ title: "Source", text: help.records.text, source: help.records.source }] : []),
+                ...(help.forms.length > 0 ? [{ title: "Forms & guides, use any that help", links: help.forms }] : [])
+            ],
+            resources: [
+                ...(help.resources.channels.length > 0 ? ["Resources its channels need: " + sentence(help.resources.channels)] : []),
+                "Other common ones: " + sentence(help.resources.common)
+            ],
+            team: [
+                ...(help.team.common.length > 0 ? ["Other common ones: " + sentence(help.team.common)] : []),
+                ...(help.team.source ? [{ title: "Source", source: help.team.source }] : [])
+            ]
         };
     }
     /**

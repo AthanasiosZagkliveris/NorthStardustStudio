@@ -56,9 +56,19 @@ export interface LegalFacts {
  * REGISTERING AS AN EMPLOYER, EVERY COUNTRY AND LEGAL FORM (Questions 19 s4.28; plan "Staff cards", PR 2): a tax row once a member of staff is paid, or a
  * company pays its directors. The day-one paperwork is in the row's words. The United States has its EIN (US1).
  */
+/** The legal forms whose directors' pay runs through a payroll (employerStarts). */
+const EMPLOYING_COMPANY = /Limited by Shares|Limited by Guarantee|Community Interest Company|\(LLP\)|\((LTD|DAC|CLG)\)|Corporation|Pty Ltd|Limited Company|\(LTC\)/;
+
+/**
+ * WHETHER THE BUSINESS RUNS A PAYROLL, the one rule the employer registration follows (employerStarts): a member of staff is paid, or a company pays anyone
+ * (its directors). Read by the Bookkeeping card's work line too (the bookkeeping proposal B2; the payroll proposal's one rule).
+ */
+export function runsPayroll(legalForm: string, paid: boolean, staff: boolean): boolean {
+    return staff || (paid && EMPLOYING_COMPANY.test(legalForm.trim()));
+}
+
 function employerStarts(country: string, form: string, paid: boolean, staff: boolean, today: Date): LegalStart[] {
-    const company = /Limited by Shares|Limited by Guarantee|Community Interest Company|\(LLP\)|\((LTD|DAC|CLG)\)|Corporation|Pty Ltd|Limited Company|\(LTC\)/.test(form);
-    if (!(staff || (paid && company))) {
+    if (!runsPayroll(form, paid, staff)) {
         return [];
     }
     switch (country) {

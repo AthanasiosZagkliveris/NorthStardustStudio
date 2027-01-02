@@ -1,3 +1,4 @@
+import { SOURCES } from "../Sources.ts";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CHANNEL_FEE_DATA } from "../channels/ChannelFeeData.ts";
@@ -48,6 +49,13 @@ describe("the sources checked again each night", () => {
         ]);
         expect(rows.some(row => row.key === "page|https://www.irs.gov/publications/p946")).toBe(true);
         expect(rows.some(row => row.key === "page|https://www.legislation.gov.au/F2025L01097/asmade/text")).toBe(true);
+    });
+
+    it("reads again each country's forms & guides page the Bookkeeping card offers (the bookkeeping proposal B7)", () => {
+        const rows: Row[] = sourceRows();
+        for (const source of [SOURCES.ukVatReturns, SOURCES.ieTaxAgent, SOURCES.usScheduleC, SOURCES.caT2125, SOURCES.auLodgeBas, SOURCES.nzActOnBehalf]) {
+            expect(rows.find(row => row.key === "page|" + source.url)?.kind).toBe("page");
+        }
     });
 
     it("finds a Galway jeweller's Etsy rates as held, and lists a changed rate at once", async () => {

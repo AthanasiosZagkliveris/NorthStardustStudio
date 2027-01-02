@@ -5,6 +5,8 @@
  * else "Reference or Number" behind a tick; on the VAT card the "Registered for" tick above it); Fees, one cost row; Responsible; Notes. A Type ticks the parts it
  * usually needs (RegistrationCards.ts). Built from the design system's parts alone: CardBody, OptionalField, the cost row, DateCellInput and OptionPicker.
  */
+import { BOOKKEEPING_FORMS } from "../../../../framework/engine/legal/LawSources.ts";
+import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import type { ReactNode } from "react";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
@@ -146,6 +148,24 @@ export function useRegistrationCards(earlier: Earlier) {
 
     /** The Type's "i": what the rule that made the card asks, with its official page; the registry's and the tax number's own; else what this country usually asks. */
     function typeInfo(card: RegistrationCard): InfoPoint[] | undefined {
+        const own = typeRuleInfo(card);
+        const forms = dutyForms(card);
+        return own || forms.length > 0 ? [...(own ?? []), ...forms] : undefined;
+    }
+    /**
+     * A DUTY CARD'S FORMS & GUIDES (the bookkeeping proposal B7, s5.3; Interface 9 s8, item 10): the official page of the card's own return (the VAT or GST return,
+     * a company's accounts and tax return) and the form that lets an accountant act, of the Organisation's country (LawSources.ts), as help.
+     */
+    function dutyForms(card: RegistrationCard): InfoPoint[] {
+        const pages = BOOKKEEPING_FORMS[country];
+        const page = card.kind === "vat" ? pages?.tax : card.rule === "GB3" || card.rule === "GB6" ? pages?.company : undefined;
+        if (!pages || !page) {
+            return [];
+        }
+        const agent = pages.agent.companiesOnly && !COMPANY_FORM.test(entity.organisation.legalForm) ? [] : [pages.agent.page];
+        return [{ title: "Forms & guides, use any that help", links: [page, ...agent] }];
+    }
+    function typeRuleInfo(card: RegistrationCard): InfoPoint[] | undefined {
         const start = card.rule ? legalStartOf(entity, card.rule) : undefined;
         if (start) {
             return [...(start.says ? [start.says] : []), ...(start.source ? [{ title: "Source", source: officialSourceOf(start.source, start.name, legalFeesChecked(country)) }] : [])];
