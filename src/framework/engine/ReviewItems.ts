@@ -16,6 +16,7 @@ import { clearOpenings, valueInSentence } from "./choices/CompetitorQuestions.ts
 import { BUSINESS_FOUNDATION_SUBSECTIONS } from "./answers/AnswerBusinessFoundation.ts";
 import { sectionSegment } from "./fields/FieldKeys.ts";
 import { BUSINESS_CAPABILITY_SECTIONS, asBusinessCapabilityValue } from "./answers/AnswerBusinessCapability.ts";
+import { leadDaysOf } from "./capability/types.ts";
 import { BOOKKEEPING } from "./channels/channelActivities.ts";
 import { asFoundersProfileValue } from "./answers/AnswerFounders.ts";
 import { neededSkills } from "./capability/skills.ts";
@@ -542,7 +543,7 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
                 items.push({ group: "second-look", capability: "foundation", place, text: where + name + " was a product and a service: add an Offering for the other part." });
             }
             // (THE MAKER SENDS IN TIME (D2, owner's go 2026-12-28 13:24 UTC+2, the delivery and supplier terms proposal): where the maker sends each order, its card's
-            // Weeks to deliver hold the making and the sending, so they fit in How long until they have it?)
+            // Days to deliver hold the making and the sending, so they fit in How long until they have it?)
             const answers = effectiveOfferingAnswers(offering, segment, identity);
             const told = MAKER_WEEKS_TOLD[answers.o15?.[0] ?? ""];
             // (Every Maker card the founder keeps, used yet or not: the capability as saved.)
@@ -550,9 +551,9 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
                 [...saved.offering.providers, ...saved.offering.professionals]
                     .filter(partner => partner.group === "producers-wholesalers" && partner.offeringIds.includes(offering.id))
                     .forEach(maker => {
-                        const weeks = Number.parseFloat(maker.leadWeeks);
-                        if (Number.isFinite(weeks) && weeks > told.weeks) {
-                            items.push({ group: "second-look", capability: "foundation", place, text: where + name + ": " + (maker.name.trim() || "its maker") + " takes " + countWords(weeks) + (weeks === 1 ? " week" : " weeks") + " to deliver, longer than customers are told (" + told.words + ")." });
+                        const days = leadDaysOf(maker);
+                        if (days > 0 && days / 7 > told.weeks) {
+                            items.push({ group: "second-look", capability: "foundation", place, text: where + name + ": " + (maker.name.trim() || "its maker") + " takes " + countWords(days) + (days === 1 ? " day" : " days") + " to deliver, longer than customers are told (" + told.words + ")." });
                         }
                     });
             }

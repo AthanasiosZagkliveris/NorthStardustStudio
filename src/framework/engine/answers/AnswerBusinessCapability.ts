@@ -13,16 +13,16 @@ import { asPlacements, asSessionPlacements } from "../capability/activityPlaceme
 import { asTaskbookChanges } from "../capability/taskbookPlan.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { asObject, asText, randomId } from "./Readers.ts";
-import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod } from "../DemandCapacity.ts";
+import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod, weeksTextAsDays } from "../DemandCapacity.ts";
 import { todayIsoDate } from "./AnswerProcess.ts";
 import { businessNeedList } from "./AnswerBusinessFoundation.ts";
 import { LegalEntityFounderValue } from "./AnswerLegal.ts";
 import { founderProfileOf } from "./AnswerFounders.ts";
-import { type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+import { type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, PAID_TERMS, PAID_TERMS_GROUPS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 import { asPaymentPlan, isoDateText, businessDecimalText, emptyPaymentPlan } from "../capability/paymentPlans.ts";
 import { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, validCostOption, costWithOption } from "../capability/costOptions.ts";
 import { BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
-import { PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, BUSINESS_PARTNER_GROUPS } from "../capability/partnerGroups.ts";
+import { PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, BUSINESS_PARTNER_GROUPS, LEAD_TIME_GROUPS } from "../capability/partnerGroups.ts";
 import { asOfferingShares } from "../capability/offeringShares.ts";
 export { asOfferingShares, OFFERING_UNITS_KEY, OFFERING_BASIS_KEY, SHARE_BASES, SHARE_BASIS_HELP, type ShareBasis, type ShareWeights, costIsShared, equalOfferingShares, offeringFractions, offeringSharesFor, offeringSharesIncomplete, offeringSharesTotal, savedShareBasis, shareBasisOf } from "../capability/offeringShares.ts";
 export { businessResponsibleId, businessAutoResponsibleId, responsibleIsOff, strategyObjectiveOwnerId, businessPartnerResponsibleId, businessResponsibilitiesTally, RESPONSIBILITIES_OPEN_UP_TO, businessFounderResponsibilities, businessAllActivities } from "../capability/responsibilities.ts";
@@ -410,6 +410,20 @@ export function partnerExtraFieldKeys(partner: Pick<BusinessPartnerValue, "group
 /** Whether a producer's card shows Imported ticked: ticked, or a duty or a clearance already typed. */
 export const partnerImported = (partner: Pick<BusinessPartnerValue, "imported" | "extras">): boolean =>
     partner.imported === true || (partner.extras["import-duty"] ?? "") !== "" || (partner.extras["clearance-handling"] ?? "") !== "";
+
+/**
+ * A CARD MOVED TO ANOTHER GROUP (Questions 2 s3.1, behaviour 6, keep or clear on change): the answers the new group no longer asks are removed with the move, so no
+ * field stays on the card that counts for nothing there (owner, 2027-01-02 19:49 UTC+2, a Platforms card still showing Paid). Paid and its Custom days only on
+ * Producers & Wholesalers and Contractors & Advisers, Imported only on Producers & Wholesalers, Days to deliver only on the groups that ask it.
+ */
+export function partnerGroupChange(partner: Pick<BusinessPartnerValue, "paid" | "paidCustom" | "imported" | "leadDays">, group: string): Partial<BusinessPartnerValue> {
+    return {
+        group,
+        ...(!PAID_TERMS_GROUPS.includes(group) && ((partner.paid ?? "") !== "" || (partner.paidCustom ?? "") !== "") ? { paid: "", paidCustom: "" } : {}),
+        ...(group !== "producers-wholesalers" && partner.imported === true ? { imported: false } : {}),
+        ...(!LEAD_TIME_GROUPS.includes(group) && partner.leadDays !== "" ? { leadDays: "" } : {})
+    };
+}
 
 /**
  * THE SERVICES BUNDLED INTO AN ASSET (rule C2): a Technical Support supplier whose card is named by a Partners & Suppliers status row of an asset card
@@ -885,7 +899,7 @@ export function createBusinessPartner(name = "", category = ""): BusinessPartner
         costOption: "",
         quantity: "",
         hoursAvailable: "",
-        leadWeeks: "",
+        leadDays: "",
         extras: {},
         paymentPlan: emptyPaymentPlan(),
         offeringShares: {},
@@ -1254,7 +1268,8 @@ function asBusinessPartner(
         costOption: validCostOption(scope, group, asText(partner.costOption)),
         quantity: businessDecimalText(asText(partner.quantity)),
         hoursAvailable: businessDecimalText(asText(partner.hoursAvailable)),
-        leadWeeks: businessDecimalText(asText(partner.leadWeeks)),
+        // (Days to deliver, typed in whole days since 2027-01-02; a card saved in weeks is read as its days.)
+        leadDays: asText(partner.leadDays) !== "" ? businessDecimalText(asText(partner.leadDays)) : weeksTextAsDays(asText(partner.leadWeeks)),
         ...(PAID_TERMS.some(term => term.id !== "" && term.id === asText(partner.paid)) ? { paid: asText(partner.paid) } : {}),
         ...(partner.imported === true ? { imported: true } : {}),
         ...(asText(partner.paid) === "custom" && asText(partner.paidCustom).replace(/\D/g, "") !== "" ? { paidCustom: asText(partner.paidCustom).replace(/\D/g, "") } : {}),

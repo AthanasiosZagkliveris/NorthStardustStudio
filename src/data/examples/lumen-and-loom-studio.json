@@ -3708,7 +3708,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -3739,7 +3739,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -3770,7 +3770,7 @@
                 "costOption": "lease-unit",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {
                   "deposit": "3750"
                 },
@@ -3803,7 +3803,7 @@
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
-                "leadWeeks": "",
+                "leadDays": "",
                 "extras": {},
                 "paymentPlan": {
                   "on": false,
@@ -6201,7 +6201,7 @@
                   "costOption": "per-parcel",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -6234,7 +6234,7 @@
                   "costOption": "fee-on-sale",
                   "quantity": "",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -6268,7 +6268,7 @@
                   "costOption": "fee-on-sale",
                   "quantity": "",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -6301,7 +6301,7 @@
                   "costOption": "fee-on-sale",
                   "quantity": "",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -6334,7 +6334,7 @@
                   "costOption": "fee-on-sale",
                   "quantity": "",
                   "hoursAvailable": "",
-                  "leadWeeks": "",
+                  "leadDays": "",
                   "extras": {},
                   "paymentPlan": {
                     "on": false,
@@ -6368,7 +6368,7 @@
                   "founder-3aux8uyh": "6.4985",
                   "founder-z2jgpf8v": "5.0015"
                 },
-                "duration": "0.4",
+                "calendarDays": "3",
                 "constraints": "",
                 "perSession": "",
                 "sessionLeast": "",
@@ -6402,7 +6402,7 @@
                   "founder-3aux8uyh": "5",
                   "founder-z2jgpf8v": "2"
                 },
-                "duration": "1",
+                "calendarDays": "7",
                 "constraints": "",
                 "perSession": "8",
                 "sessionLeast": "4",

@@ -9,6 +9,7 @@ import { productionAllowed, productionMakes } from "../capability/production.ts"
 import { monthIndexOf } from "./CalculatedLines.ts";
 import { streamVolumes } from "./revenue.ts";
 import type { FinancialSustainabilityValue } from "./revenueStored.ts";
+import { calendarWeeksOf } from "../DemandCapacity.ts";
 
 /** One month of an Offering's stock, in units. */
 interface StockMonth {
@@ -58,10 +59,6 @@ function monthDays(planStart: StrategyMonthValue, index: number): [number, numbe
     return [Date.UTC(year, month, 1) / 86_400_000, Date.UTC(year, month + 1, 1) / 86_400_000];
 }
 
-const positive = (text: string | undefined): number | null => {
-    const value = Number((text ?? "").trim());
-    return (text ?? "").trim() !== "" && Number.isFinite(value) && value > 0 ? value : null;
-};
 
 /** The Production cards that make one Offering: linked to it alone, with a Unit. */
 const makingCards = (capability: BusinessCapabilityValue, offeringId: string): BusinessActivityValue[] =>
@@ -149,7 +146,7 @@ export function stockLines(input: StockLineInput): Record<string, OfferingStockL
         if (cards.length === 0) {
             return;
         }
-        const calendarWeeks = positive(capability.delivery[offeringId]?.duration) ?? 0;
+        const calendarWeeks = calendarWeeksOf(capability.delivery[offeringId]);
         // (The opening stock: what the cards have ready by the opening, every ready day added up, as openingStock counts it.)
         const ready = cards.reduce((sum, card) => sum + madeByTheOpening(capability, card, opening.date, calendarWeeks, opening.place).reduce((all, entry) => all + entry.units, 0), 0);
         // (The expected sales as forecast, never as held to the stock (D3), so the line says what is missed.)

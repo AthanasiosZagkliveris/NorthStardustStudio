@@ -292,16 +292,16 @@ describe("the Review page's items", () => {
         business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, offerings: [{ ...first, questions }, ...rest] }, ...foundation.segments.slice(1)] });
         const capabilityPage = pageOf(business, AnswerType.BusinessCapability);
         const capability = asBusinessCapabilityValue(business.getResponse(capabilityPage.number));
-        const maker = (weeks: string) => ({ ...createBusinessPartner("Maker: Kent Weaving Mill", "providers"), group: "producers-wholesalers", offeringIds: [first.id], leadWeeks: weeks });
-        const late = (weeks: string) => {
-            business.saveResponse(capabilityPage.number, { ...capability, offering: { ...capability.offering, providers: [...capability.offering.providers, maker(weeks)] } });
+        const maker = (days: string) => ({ ...createBusinessPartner("Maker: Kent Weaving Mill", "providers"), group: "producers-wholesalers", offeringIds: [first.id], leadDays: days });
+        const late = (days: string) => {
+            business.saveResponse(capabilityPage.number, { ...capability, offering: { ...capability.offering, providers: [...capability.offering.providers, maker(days)] } });
             return reviewItems({ sessions, titles, organisationName: "Lumen" }).filter(item => /longer than customers are told/.test(item.text));
         };
-        expect(late("6").map(item => item.text)).toEqual([
-            "3. Business System → " + page.number + ". Foundation: " + first.name.trim() + ": Maker: Kent Weaving Mill takes 6 weeks to deliver, longer than customers are told (one to four weeks)."
+        expect(late("42").map(item => item.text)).toEqual([
+            "3. Business System → " + page.number + ". Foundation: " + first.name.trim() + ": Maker: Kent Weaving Mill takes 42 days to deliver, longer than customers are told (one to four weeks)."
         ]);
-        expect(late("6")[0].group).toBe("second-look");
-        expect(late("4")).toEqual([]);
+        expect(late("42")[0].group).toBe("second-look");
+        expect(late("28")).toEqual([]);
     });
 
     test("a second named Segment with no Offering and no competitor of its own is open; one with either is not (phase 5f)", () => {

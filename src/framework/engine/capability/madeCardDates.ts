@@ -14,7 +14,9 @@
  * A routine that Ends on the Opening Date ends the day before it.
  */
 import type { BusinessActivityValue, BusinessCapabilityValue } from "./types.ts";
+import { leadWeeksOf } from "./types.ts";
 import { productionMakes } from "./production.ts";
+import { calendarWeeksOf } from "../DemandCapacity.ts";
 
 export interface MadeCardDatesInput {
     /** The plan's first day (an ISO date, "" until known). */
@@ -41,8 +43,7 @@ export function madeCardDates(capability: BusinessCapabilityValue, input: MadeCa
     const cardOf = (key: string) => all.find(activity => activity.offeringActivity === key);
     const leadWeeks = (activity: BusinessActivityValue) => Math.max(0, ...activity.performerIds.map(id => {
         const supplier = [...capability.providers, ...capability.offering.providers].find(partner => partner.id === id);
-        const weeks = Number.parseFloat(supplier?.leadWeeks ?? "");
-        return Number.isFinite(weeks) && weeks > 0 ? weeks : 0;
+        return leadWeeksOf(supplier);
     }));
     /** When an Offering's making starts: Before Opening Date worked back from the first month's sales, else its own Starts. */
     const makeStart = (offeringId: string): string => {
@@ -62,7 +63,7 @@ export function madeCardDates(capability: BusinessCapabilityValue, input: MadeCa
         // (Its Makes per week, from the month figure: 4.33 a month is 1 a week; then the weeks each one takes from start to ready, its Capacity & Delivery
         // Duration, as the opening stock counts them (madeBeforeOpening).)
         const perWeek = Math.round(perMonth * 12 / 52 * 100) / 100;
-        const calendarWeeks = Math.max(0, Number.parseFloat(capability.delivery[offeringId]?.duration ?? "") || 0);
+        const calendarWeeks = calendarWeeksOf(capability.delivery[offeringId]);
         // (Never held to the plan's first month: the stock made before it is the opening stock, at cost.)
         return weeksBefore(opening, Math.ceil(units / perWeek + calendarWeeks - 1e-9));
     };

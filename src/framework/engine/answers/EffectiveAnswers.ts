@@ -139,8 +139,8 @@ export interface OfferingStarts {
     recurring?: boolean;
     /** Page 3, Delivery, Delivered. */
     deliveryMode?: "unit" | "monthly";
-    /** Page 3, Delivery, Calendar Time (weeks), for an Offering delivered per unit. */
-    duration?: string;
+    /** Page 3, Delivery, Calendar Time (days), for an Offering delivered per unit. */
+    calendarDays?: string;
     /** Page 5, the revenue stream's Charged. */
     charged?: "per-sale" | "per-project" | "weekly" | "monthly" | "quarterly" | "annually";
     /** Page 5, the revenue stream's Per (REVENUE_UNITS), from What is one sale? (owner, 2026-11-19 21:44 UTC+2: "Check which parts can be auto-filled by previous answers"). */
@@ -182,7 +182,7 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
         // (LESS THE SENDING (B1; owner, 2026-11-17 08:38): How long is the time until the customer has it, so the making takes what the sending leaves -- at least a
         // week -- and an untouched card never says it takes longer than customers expect.)
         const sending = Math.max(0, ...(answers.o20 ?? []).map(way => SENDING_WEEKS[way] ?? 0));
-        starts.duration = String(Math.max(1, Number(weeks) - sending));
+        starts.calendarDays = String(Math.round(Math.max(1, Number(weeks) - sending) * 7));
     }
     if (recurring) {
         starts.charged = CHARGED_OF_OFTEN[answers.o28f?.[0] ?? ""] ?? "monthly";

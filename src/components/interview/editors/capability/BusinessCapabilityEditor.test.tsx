@@ -422,7 +422,7 @@ describe("BusinessCapabilityEditor starts from Page 1 (phase 5f, 2026-11-09)", (
         openCard("Build");
         // (DV1 IS O3'S RECORD: one option, read only; owner, 2026-11-17.)
         expect(screen.getByRole("textbox", { name: "Build delivered per unit or every month: Per unit" }).getAttribute("aria-readonly")).toBe("true");
-        expect((screen.getByLabelText("Build calendar time, weeks") as HTMLInputElement).value).toBe("4");
+        expect((screen.getByLabelText("Build calendar time, days") as HTMLInputElement).value).toBe("28");
         expect(screen.queryByLabelText("Build delivery constraints")).toBeNull();
         expect(screen.getByRole("group", { name: "Build what can hold up delivery" })).toBeTruthy();
     });
@@ -437,12 +437,12 @@ describe("BusinessCapabilityEditor starts from Page 1 (phase 5f, 2026-11-09)", (
         expect(asBusinessCapabilityValue(saved).delivery["offering-2"]).toMatchObject({ mode: "monthly", effort: "6" });
     });
 
-    it("keeps the page's own Delivery over the starts", () => {
+    it("keeps the page's own Delivery over the starts, a Calendar Time saved in weeks read as its days", () => {
         const initial = { ...asBusinessCapabilityValue(undefined), delivery: { "offering-1": { hours: { f1: "40" }, duration: "6", constraints: "", effort: "", deliverers: [], mode: "unit", period: "" } } };
         render(<StartHarness initial={initial} />);
         openTile("Capacity & Delivery");
         openCard("Build");
-        expect((screen.getByLabelText("Build calendar time, weeks") as HTMLInputElement).value).toBe("6");
+        expect((screen.getByLabelText("Build calendar time, days") as HTMLInputElement).value).toBe("42");
         expect(screen.queryByLabelText("Build delivery constraints")).toBeNull();
     });
 
