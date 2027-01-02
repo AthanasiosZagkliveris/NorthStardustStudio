@@ -105,6 +105,15 @@ describe("the sources checked again each night", () => {
         expect(issueOf([row], readings, {}, "2026-12-29")).toContain("| Georgia state fees | 2027-11-19 |");
     });
 
+    it("reads a Columbia bakery's South Carolina fee in the statute's words, $10 filing, a $100 tax and the $25 licence fee", async () => {
+        const rows: Row[] = sourceRows();
+        expect(rows.find(row => row.key === "us-state|SC")?.numbers.map(entry => entry.number)).toEqual(expect.arrayContaining([110, 10, 100, 25]));
+        const code = "https://www.scstatehouse.gov/code/t33c001.php";
+        const row: Row = { key: "us-state|SC", label: "South Carolina state fees", urls: [code], numbers: [{ number: 100, unit: "" }, { number: 25, unit: "" }, { number: 50, unit: "" }], checked: "2027-01-02", kind: "us-state" };
+        const readings: Reading[] = await readSources({ rows: [row], texts: { [code]: "(d)(1) articles of incorporation, one hundred dollars plus the minimum license fee\nmay not be less than twenty-five dollars\na fee of one hundred fifty dollars" } });
+        expect(readings[0]).toMatchObject({ result: "missing", reason: "the page no longer shows 50" });
+    });
+
     it("reads Futurpreneur's $75,000 on its Startup Program page beside its eligibility page", () => {
         const row = sourceRows().find((entry: Row) => entry.key === "funding|ca-futurpreneur");
         expect(row?.urls.map(page)).toEqual(["futurpreneur.ca/eligibility/", "futurpreneur.ca/offering/core-startup/"]);

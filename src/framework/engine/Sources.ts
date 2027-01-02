@@ -162,6 +162,7 @@ const ACCEPTED_DOMAINS = [
     "toronto.ca",         // City of Toronto, the city government (its backflow by-law; legal/MachineInstallation.ts)
     "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
     "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
+    "nmonesource.com",           // NMOneSource, the New Mexico Compilation Commission's official New Mexico Statutes: a state fee set in the statute (UsStates.ts)
     "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its eligibility and Startup Program pages (funding you can apply for, Questions 20 s27; a loan card's conditions)
     "epub.uni-regensburg.de",    // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
     "digitalcollection.zhaw.ch"  // the Zurich University of Applied Sciences' own repository (Zumstein, Oswald and Brauer, 2022)

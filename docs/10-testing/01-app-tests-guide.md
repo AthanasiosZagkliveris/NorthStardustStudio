@@ -501,6 +501,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - leaves a page a machine cannot read to a person once it is due, 90 days after a fee's check
   - reads a fee the state's page gives as its parts, Florida's $35 filing and $35 agent, and Hawaii's $50 and $1 archives fee
   - leaves a Savannah florist's Georgia fee to a person at once when one of the state's pages could not be read
+  - reads a Columbia bakery's South Carolina fee in the statute's words, $10 filing, a $100 tax and the $25 licence fee
   - reads Futurpreneur's $75,000 on its Startup Program page beside its eligibility page
   - keeps an entry for every reading in the evidence, a page address with each
 
