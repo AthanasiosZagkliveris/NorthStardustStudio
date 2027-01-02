@@ -14,7 +14,7 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, sendingShown, PAID_TERMS, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, sendingShown, minimumOrderShown, PAID_TERMS, PAID_TERMS_GROUPS, businessFoundationSegments, supplierConnections, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { WEEKS_PER_MONTH, founderMonthlySalary } from "../../../../framework/engine/DemandCapacity.ts";
 import { activityHoursOf, activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
@@ -41,7 +41,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { channelLinks, linkChannelAdd, capability, foundation, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { channelLinks, linkChannelAdd, capability, foundation, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, completedOpen, costFields, costOptionRows, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /** The Offerings their maker sends to customers (Who sends it to your customers? The maker): their makers' cards show Sending to customers (M1). */
     const makerSends = new Set(businessFoundationSegments(foundation).flatMap(segment => segment.offerings.map(offering => offering.id))
@@ -866,13 +866,11 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 {/* The extras by what is connected: a landlord's deposit, service charge and property tax, a lessor's road tax; a producer's duties. */}
                 {extrasFields(
                     partner.name.trim() || "Entry " + number,
-                    partnerExtraFieldKeys(partner.group, supplierConnections(capability, partner.id)).filter(key => key !== "sending-to-customers" || sendingShown(partner, makerSends)),
-                    partner.extras, organisationCurrency, (next) => change({ extras: next })
+                    partnerExtraFieldKeys(partner.group, supplierConnections(capability, partner.id)).filter(key => (key !== "sending-to-customers" || sendingShown(partner, makerSends)) && (key !== "minimum-order" || minimumOrderShown(partner))),
+                    partner.extras, organisationCurrency, (next) => change({ extras: next }),
+                    partner.cost.frequency === "per-unit" ? partner.cost.unit : ""
                 )}
 
-                {billingOf(scope, partner.group, partner.costOption) === "percentage" && rateOverrideField(
-                    partner.name.trim() || "Entry " + number, partner.rateOverride, (next) => change({ rateOverride: next }), defaultRateOf(partner.costOption)
-                )}
                 </> }] },
 
                 { section: "team", parts: [{ shared: <>

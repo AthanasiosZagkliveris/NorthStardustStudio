@@ -680,75 +680,29 @@
                 "competitors": [
                   {
                     "id": "competitor-f1r3l8ns",
-                    "name": "Freelance specialists",
+                    "name": "Christina Savell LLC",
                     "type": "direct",
                     "description": {
-                      "offerings": "Freelancers build Zapier, Make and AI chatbot automations, priced by the task or the hour. Expert Zapier and AI freelancers on Upwork charge about $50 to $80 an hour, and independents who write custom code $100 to $160.",
-                      "market": "They serve small businesses in every industry.",
-                      "acquisition": "Clients find them through Upwork, Fiverr and Contra profiles and the Zapier and Make expert directories.",
-                      "experience": "Working with them suits simple tasks."
+                      "offerings": "A Zapier Gold partner and HubSpot partner in Denver, a team of 2 to 4, building automations for legal, professional-services, construction and real-estate firms, checked on 1 January 2027. Its listed budgets start at $5,000 to $10,000 a project, with a $2,500 minimum.",
+                      "market": "It serves firms of 11 to 250 people in the United States and Canada.",
+                      "acquisition": "Clients find it through the Zapier and HubSpot partner directories and book a free 30-minute consultation.",
+                      "experience": "Working with it is personal, with the principal consultant on most projects. It is rated 5.0 from 13 reviews on Zapier, which praise her listening, her testing before launch and her fair prices."
                     },
-                    "strengths": "Strengths: A large pool of talent, quick to start.\nWeaknesses: Little understanding of professional-services workflows or confidentiality, and documentation is rare.",
+                    "strengths": "Strengths: The founder on most projects, a Gold partner badge and 13 five-star reviews.\nWeaknesses: A small team, with room for a few projects at a time.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Rising demand for AI automation is pulling more freelancers into the market.\nThreats: Marketplace fees and price competition, and clients burned by poor builds grow wary of all outside help.",
+                    "opportunities": "Opportunities: It spreads its work across four industries, so no kind of firm has its full focus.\nThreats: It already serves law firms, with a track record we lack.",
                     "threats": "",
-                    "insights": "We compete on industry focus, a documented audit, a privacy review and a care retainer that keeps automations working.",
+                    "insights": "We compete on being in New York, meeting clients in person, and on a care retainer that keeps automations working after the build.",
                     "questions": {
+                      "k19": [
+                        "offering-b7w3m5qx"
+                      ],
                       "k1": [
                         "Service"
                       ],
-                      "k2": [
-                        "online"
-                      ],
-                      "k3": [
-                        "micro"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "marketplace"
-                      ],
-                      "k6": [
-                        "marketplace"
-                      ],
-                      "k6-rating": [
-                        "marketplace:4",
-                        "other-0:3"
-                      ],
-                      "k7-rating": [
-                        "discovery:4",
-                        "evaluation:3",
-                        "purchase:4",
-                        "delivery:3",
-                        "support:2"
-                      ],
-                      "k8-rating": [
-                        "lower-price:5",
-                        "speed:3",
-                        "ease-and-convenience:3",
-                        "good-support:2",
-                        "quality-and-results:3",
-                        "trust-and-reputation:2"
-                      ],
-                      "k9-rating": [
-                        "technology:5",
-                        "economy:3"
-                      ],
-                      "k10": [
-                        "better:good-support",
-                        "better:trust-and-reputation"
-                      ],
-                      "k6-other": [
-                        "Reddit forums"
-                      ],
-                      "k5-sub": [
-                        "marketplace:upwork",
-                        "marketplace:fiverr"
-                      ],
                       "k15": [
-                        "2000",
-                        "8000",
+                        "5000",
+                        "10000",
                         "Project"
                       ],
                       "k16": [
@@ -758,75 +712,87 @@
                       ],
                       "k17": [
                         "work"
+                      ],
+                      "k2": [
+                        "countries"
+                      ],
+                      "k3": [
+                        "micro"
+                      ],
+                      "k5": [
+                        "referral-affiliates",
+                        "samples-trials"
+                      ],
+                      "k5-sub": [
+                        "referral-affiliates:referral-partner",
+                        "samples-trials:demo"
+                      ],
+                      "k6-other": [
+                        "Zapier Partner Directory"
+                      ],
+                      "k6-rating": [
+                        "other-0:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:4",
+                        "evaluation:4",
+                        "purchase:3",
+                        "delivery:5",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "lower-price:3",
+                        "quality-and-results:5",
+                        "trust-and-reputation:5",
+                        "expert-knowledge:4",
+                        "a-service-made-for-them:5",
+                        "good-support:4",
+                        "ease-and-convenience:4",
+                        "speed:3",
+                        "safety-and-low-risk:4",
+                        "shared-values-or-identity:3"
+                      ],
+                      "k9-rating": [
+                        "technology:5",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:4",
+                        "environment:3"
+                      ],
+                      "k10": [
+                        "need:need-1bj6mz"
+                      ],
+                      "k4": [
+                        "3"
                       ]
                     }
                   },
                   {
                     "id": "competitor-qfagency1",
-                    "name": "Automation agencies",
+                    "name": "Xenon Tech",
                     "type": "direct",
                     "description": {
-                      "offerings": "Small Zapier and Make partner agencies, checked on 28 December 2026. AutomateNorth in Seattle sells a $2,500 audit and fixed-price builds from $2,500. Christina Savell LLC in Denver, a team of 2 to 4, serves legal and professional-services firms from $2,500, with projects at $5,000 to $10,000 and above. Xenon Tech in New York sells $250-an-hour blocks, a $2,500 design sprint and maintenance from $2,500 a month.",
-                      "market": "They serve small and mid-size firms across the United States, mostly remotely.",
-                      "acquisition": "Clients find them through the Zapier and Make partner directories, their websites and referrals.",
-                      "experience": "Their work is capable and well documented, and their clients rate them 5.0, with 111 reviews for Xenon Tech. They work as a project team, and few focus on one profession."
+                      "offerings": "A New York automation agency, a Zapier Platinum partner since 2020 with a team of 16 to 50, checked on 1 January 2027. It sells hours at $250 each in blocks of 4 to 20, a $2,500 two-week design sprint, and maintenance from $2,500 a month.",
+                      "market": "It serves teams of 11 to over 250 people in the United States and Canada, among them nonprofits, healthcare, education and law firms.",
+                      "acquisition": "Clients find it through the Zapier, Airtable and Notion partner directories and its blog, and book a free call or join its free weekly live coaching.",
+                      "experience": "Its work is capable and well documented, rated 5.0 from 111 reviews on Zapier. It matches a client with an engineer within 48 hours, and works on recorded calls."
                     },
-                    "strengths": "Strengths: Partner badges and directory listings, and teams that can run several builds at once.\nWeaknesses: Remote and general, and few know the confidentiality rules of a law or accounting firm.",
+                    "strengths": "Strengths: 111 five-star reviews, a Platinum badge and a team that runs several builds at once.\nWeaknesses: Most work happens on calls, and its larger plan costs $15,000 a month.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Xenon Tech's $2,500 design sprint and AutomateNorth's $2,500 audit show that firms pay for planning before a build.\nThreats: Xenon Tech works from New York with many reviews, and partner agencies package lower-cost offers for small firms.",
+                    "opportunities": "Opportunities: Its $2,500 design sprint shows that firms pay for planning before a build.\nThreats: It works from New York with many reviews, at a price close to ours.",
                     "threats": "",
-                    "insights": "We compete on being local and specialised: in person in New York, focused on law and accounting firms, with one accountable person from audit to care.",
+                    "insights": "We compete on being specialised: focused on law and accounting firms, with one accountable person from audit to care.",
                     "questions": {
+                      "k19": [
+                        "offering-b7w3m5qx"
+                      ],
                       "k1": [
                         "Service"
                       ],
-                      "k2": [
-                        "country"
-                      ],
-                      "k3": [
-                        "small"
-                      ],
-                      "k4": [
-                        "4"
-                      ],
-                      "k5": [
-                        "website",
-                        "referral-affiliates"
-                      ],
-                      "k6": [
-                        "google",
-                        "clutch"
-                      ],
-                      "k6-rating": [
-                        "google:5",
-                        "clutch:5"
-                      ],
-                      "k7-rating": [
-                        "discovery:4",
-                        "evaluation:4",
-                        "purchase:4",
-                        "delivery:4",
-                        "support:3"
-                      ],
-                      "k8-rating": [
-                        "lower-price:2",
-                        "speed:4",
-                        "ease-and-convenience:3",
-                        "good-support:3",
-                        "quality-and-results:4",
-                        "trust-and-reputation:4",
-                        "expert-knowledge:4"
-                      ],
-                      "k9-rating": [
-                        "technology:4",
-                        "economy:3"
-                      ],
-                      "k10": [
-                        "standout:ease-and-convenience"
-                      ],
                       "k15": [
                         "2500",
-                        "15000",
+                        "2500",
                         "Project"
                       ],
                       "k16": [
@@ -836,79 +802,90 @@
                       ],
                       "k17": [
                         "work"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "competitor-c9n2s5ul",
-                    "name": "AI consultancies",
-                    "type": "indirect",
-                    "description": {
-                      "offerings": "AI strategy, custom model work and enterprise integrations, sold as large engagements with a minimum size.",
-                      "market": "They serve mid-size and enterprise firms, often in finance and healthcare.",
-                      "acquisition": "",
-                      "experience": "Their work is polished and thorough."
-                    },
-                    "strengths": "Strengths: Deep expertise, governance frameworks and strong references.\nWeaknesses: Minimum engagement sizes, with little interest in 10-person clients.",
-                    "weaknesses": "",
-                    "opportunities": "Opportunities: They could launch packaged offers for small businesses.\nThreats: Their thought leadership raises expectations of what AI can do.",
-                    "threats": "",
-                    "insights": "We borrow their rigour, with an audit, a roadmap and governance, and package it at a small-firm price with a single accountable person.",
-                    "questions": {
-                      "k1": [
-                        "Service"
                       ],
                       "k2": [
                         "countries"
                       ],
                       "k3": [
-                        "large"
-                      ],
-                      "k4": [
-                        "4"
+                        "small"
                       ],
                       "k5": [
-                        "website",
                         "referral-affiliates",
-                        "in-person"
+                        "website",
+                        "samples-trials"
                       ],
-                      "k6": [
-                        "google",
-                        "clutch"
+                      "k5-sub": [
+                        "referral-affiliates:referral-partner",
+                        "website:main-website",
+                        "samples-trials:demo"
+                      ],
+                      "k6-other": [
+                        "Zapier Partner Directory"
                       ],
                       "k6-rating": [
-                        "google:4",
-                        "clutch:5"
+                        "other-0:5"
                       ],
                       "k7-rating": [
-                        "evaluation:4",
-                        "purchase:2",
+                        "discovery:5",
+                        "evaluation:5",
+                        "purchase:5",
                         "delivery:4",
                         "support:4"
                       ],
                       "k8-rating": [
-                        "speed:2",
-                        "lower-price:1",
+                        "lower-price:2",
+                        "speed:5",
                         "quality-and-results:5",
                         "trust-and-reputation:5",
-                        "ease-and-convenience:2",
-                        "expert-knowledge:5"
+                        "expert-knowledge:5",
+                        "ease-and-convenience:4",
+                        "good-support:4",
+                        "safety-and-low-risk:4",
+                        "a-service-made-for-them:4",
+                        "shared-values-or-identity:4"
                       ],
                       "k9-rating": [
-                        "technology:4",
-                        "economy:2"
+                        "technology:5",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:4",
+                        "environment:3"
                       ],
                       "k10": [
-                        "better:speed",
-                        "stage:purchase"
+                        "need:need-j6raxw"
                       ],
-                      "k5-sub": [
-                        "in-person:talk"
+                      "k4": [
+                        "4"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "competitor-c9n2s5ul",
+                    "name": "Door5 Digital",
+                    "type": "indirect",
+                    "description": {
+                      "offerings": "A New York consultancy selling AI strategy and custom software since 2002, checked on 1 January 2027. Projects start at $25,000, billed at $100 to $149 an hour.",
+                      "market": "It serves enterprise and mid-size firms, 80% of its clients, across ten industries among them finance, healthcare and legal.",
+                      "acquisition": "Clients find it through Clutch and its website.",
+                      "experience": "Its work is polished and thorough, rated 4.9 from 48 reviews on Clutch, where timely delivery and clear communication are praised most."
+                    },
+                    "strengths": "Strengths: Deep expertise since 2002, a team of 50 to 249 and strong references.\nWeaknesses: A $25,000 minimum, with most projects $50,000 to $199,999.",
+                    "weaknesses": "",
+                    "opportunities": "Opportunities: It could launch packaged offers for small firms.\nThreats: Its thought leadership raises expectations of what AI can do.",
+                    "threats": "",
+                    "insights": "We borrow its rigour, with an audit, a roadmap and governance, and package it at a small-firm price with a single accountable person.",
+                    "questions": {
+                      "k19": [
+                        "offering-b7w3m5qx"
+                      ],
+                      "k1": [
+                        "Service"
                       ],
                       "k15": [
-                        "15000",
-                        "60000",
-                        "Project"
+                        "100",
+                        "149",
+                        "Hour"
                       ],
                       "k16": [
                         "need-bpzdza",
@@ -916,6 +893,60 @@
                       ],
                       "k17": [
                         "advice"
+                      ],
+                      "k2": [
+                        "country"
+                      ],
+                      "k3": [
+                        "medium"
+                      ],
+                      "k5": [
+                        "website",
+                        "referral-affiliates"
+                      ],
+                      "k5-sub": [
+                        "website:main-website",
+                        "referral-affiliates:referral-partner"
+                      ],
+                      "k6": [
+                        "clutch"
+                      ],
+                      "k6-rating": [
+                        "clutch:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:4",
+                        "evaluation:4",
+                        "purchase:2",
+                        "delivery:5",
+                        "support:4"
+                      ],
+                      "k8-rating": [
+                        "speed:5",
+                        "lower-price:1",
+                        "quality-and-results:5",
+                        "trust-and-reputation:5",
+                        "expert-knowledge:5",
+                        "a-service-made-for-them:4",
+                        "ease-and-convenience:3",
+                        "good-support:4",
+                        "safety-and-low-risk:4",
+                        "shared-values-or-identity:3"
+                      ],
+                      "k9-rating": [
+                        "technology:4",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:4",
+                        "environment:3"
+                      ],
+                      "k10": [
+                        "better:lower-price",
+                        "stage:purchase"
+                      ],
+                      "k4": [
+                        "3"
                       ]
                     }
                   },
@@ -924,7 +955,7 @@
                     "name": "DIY AI tools",
                     "type": "substitutes",
                     "description": {
-                      "offerings": "Firms set up Zapier, Make, Microsoft Copilot and the AI features inside their practice-management software themselves.",
+                      "offerings": "Firms set up Zapier, Make, Microsoft Copilot and the AI features inside their practice-management software themselves. Zapier's Team plan, the one a small firm shares, is $69 a month billed yearly, checked on 1 January 2027.",
                       "market": "Every small firm with a cloud subscription can do it.",
                       "acquisition": "Free trials, in-app prompts and vendor marketing draw firms in.",
                       "experience": "It is easy to start, yet setups stay half-finished and break when nobody owns them."
@@ -935,48 +966,15 @@
                     "threats": "",
                     "insights": "We position Quillfield as the partner that makes these tools work together, and offer to maintain what the firm has already started.",
                     "questions": {
+                      "k19": [
+                        "offering-b7w3m5qx"
+                      ],
                       "k1": [
                         "Digital product"
                       ],
-                      "k2": [
-                        "online"
-                      ],
-                      "k4": [
-                        "5"
-                      ],
-                      "k6": [
-                        "g2",
-                        "capterra",
-                        "app-store"
-                      ],
-                      "k6-rating": [
-                        "g2:4",
-                        "capterra:4",
-                        "app-store:4"
-                      ],
-                      "k7-rating": [
-                        "discovery:5",
-                        "evaluation:4",
-                        "purchase:5",
-                        "delivery:3",
-                        "support:2"
-                      ],
-                      "k8-rating": [
-                        "lower-price:4",
-                        "speed:3",
-                        "ease-and-convenience:2",
-                        "good-support:1"
-                      ],
-                      "k9-rating": [
-                        "technology:5"
-                      ],
-                      "k10": [
-                        "better:good-support",
-                        "stage:support"
-                      ],
                       "k15": [
-                        "300",
-                        "2400",
+                        "828",
+                        "828",
                         "Client",
                         "year"
                       ],
@@ -989,6 +987,51 @@
                       ],
                       "k18": [
                         "business"
+                      ],
+                      "k2": [
+                        "online"
+                      ],
+                      "k6": [
+                        "g2",
+                        "capterra"
+                      ],
+                      "k6-rating": [
+                        "g2:5",
+                        "capterra:5"
+                      ],
+                      "k7-rating": [
+                        "discovery:5",
+                        "evaluation:4",
+                        "purchase:5",
+                        "delivery:4",
+                        "support:2"
+                      ],
+                      "k8-rating": [
+                        "lower-price:4",
+                        "speed:4",
+                        "ease-and-convenience:3",
+                        "good-support:2",
+                        "expert-knowledge:1",
+                        "quality-and-results:3",
+                        "trust-and-reputation:4",
+                        "a-service-made-for-them:2",
+                        "safety-and-low-risk:2",
+                        "shared-values-or-identity:3"
+                      ],
+                      "k9-rating": [
+                        "technology:5",
+                        "economy:3",
+                        "society:3",
+                        "supply:3",
+                        "regulation:2",
+                        "environment:3"
+                      ],
+                      "k10": [
+                        "better:good-support",
+                        "stage:support"
+                      ],
+                      "k4": [
+                        "4"
                       ]
                     }
                   },
@@ -1011,13 +1054,22 @@
                       "k8-rating": [
                         "speed:1",
                         "ease-and-convenience:2",
-                        "trust-and-reputation:4",
+                        "quality-and-results:2",
                         "lower-price:3",
-                        "safety-and-low-risk:4"
+                        "trust-and-reputation:4",
+                        "safety-and-low-risk:4",
+                        "good-support:3",
+                        "expert-knowledge:3",
+                        "a-service-made-for-them:4",
+                        "shared-values-or-identity:3"
                       ],
                       "k9-rating": [
                         "economy:2",
-                        "technology:2"
+                        "technology:2",
+                        "society:3",
+                        "supply:3",
+                        "regulation:3",
+                        "environment:3"
                       ],
                       "k10": [
                         "cost:speed",
@@ -2297,7 +2349,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2347,7 +2398,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2389,7 +2439,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2431,7 +2480,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2481,7 +2529,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2531,7 +2578,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2573,7 +2619,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2615,7 +2660,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2657,7 +2701,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2707,7 +2750,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2749,7 +2791,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2791,7 +2832,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2833,7 +2873,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2875,7 +2914,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2917,7 +2955,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -2959,7 +2996,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -3007,7 +3043,6 @@
                       "usefulLife": "",
                       "warranty": false,
                       "warrantyUntil": "",
-                      "rateOverride": "",
                       "costOption": "",
                       "amortisationYears": "",
                       "extras": {},
@@ -3358,7 +3393,6 @@
                 "id": "professional-accountant",
                 "category": "suppliers",
                 "group": "business-services",
-                "rateOverride": "",
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
@@ -3390,7 +3424,6 @@
                 "id": "professional-lawyer",
                 "category": "suppliers",
                 "group": "business-services",
-                "rateOverride": "",
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
@@ -3422,7 +3455,6 @@
                 "id": "professional-copywriter-designer",
                 "category": "suppliers",
                 "group": "creative-it-services",
-                "rateOverride": "",
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
@@ -3454,7 +3486,6 @@
                 "id": "partner-w4c7k2hd",
                 "category": "suppliers",
                 "group": "property-vehicles-facilities",
-                "rateOverride": "",
                 "costOption": "",
                 "quantity": "",
                 "hoursAvailable": "",
@@ -3515,7 +3546,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3559,7 +3589,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3603,7 +3632,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3649,7 +3677,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3699,7 +3726,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3748,7 +3774,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3799,7 +3824,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3850,7 +3874,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -3899,7 +3922,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "",
                   "amortisationYears": "",
                   "extras": {},
@@ -4018,7 +4040,6 @@
                   "usefulLife": "",
                   "warranty": false,
                   "warrantyUntil": "",
-                  "rateOverride": "",
                   "costOption": "property-liability",
                   "amortisationYears": "",
                   "extras": {},
@@ -4653,7 +4674,6 @@
                   "id": "partner-qf-referral",
                   "category": "partners",
                   "group": "revenue-partners",
-                  "rateOverride": "",
                   "costOption": "affiliate-commission",
                   "quantity": "",
                   "hoursAvailable": "",
@@ -4689,7 +4709,6 @@
                   "id": "partner-d8f3v6ls",
                   "category": "suppliers",
                   "group": "contractors-advisers",
-                  "rateOverride": "",
                   "costOption": "",
                   "quantity": "1",
                   "hoursAvailable": "40",
@@ -4723,7 +4742,6 @@
                   "id": "partner-qf-stripe",
                   "category": "suppliers",
                   "group": "platforms-payments",
-                  "rateOverride": "",
                   "costOption": "payment-gateway",
                   "quantity": "",
                   "hoursAvailable": "",

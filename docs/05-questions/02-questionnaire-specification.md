@@ -99,7 +99,7 @@ Status: **proposal**, written 2026-10-22; parts are built. It is the specificati
 1. **One owner per answer.** An answer is asked once, in the card that owns it; other places read it by id.
 2. **Everything is a tile or a card.** A page is chapters of Master Tiles; a tile opens a dialog of cards; a card holds fields. A **chapter may hold fewer or more than four tiles** (owner, 2026-10-22).
 3. **Existing components only** (`04-shared-components.md`). Legend: **Dropdown** = `OptionPicker` (one answer); **Radio** = `RadioChoice`; **Ticks** = `BusinessTicks` / `TickField` (several); **Number** = `NumberCell`; **Text** = `TextField` / `StrategyTextArea`; **List** = `NumberedListInput`. A shared control is never changed.
-4. **Four behaviours, from the owner's text.** **Filter**: hide an option only when it is genuinely incompatible with an earlier answer, never because it is merely less common. **Reveal**: show a follow-up question when an answer makes it relevant. **Suggest**: offer a likely connection as a labelled suggestion the user can ignore. **Review dependencies**: when an earlier answer changes, the compatible answers stay and an answer that no longer applies (a question no longer asked, an option no longer offered) is removed on the next choice, as built (Questions 12 and 13, 2.2; the standard phrase in Interface 9, 3.4). A preset hides, never deletes: a saved value in a hidden option stays and counts.
+4. **Six behaviours.** An earlier answer shapes a question in one of six ways only: hide a question, hide an option, reveal, order, suggest or review, and keep or clear on change. Section 3.1 owns them, the test that picks one and how each card records it.
 5. **Evidence rule.** A connection that is not logically certain is a *tendency*: it shows an evidence line with its source id and country, says "tends to", never says "is", and is never used to exclude, hide, price differently or fill in a number.
 6. **Texts of the page 1 specification are used as written**; every new or changed label and option needs the owner's approval. A box that becomes a question keeps its title and gains an optional note.
 7. **Tooltips** are one-line "Click to ..." sentences, only on pressed controls.
@@ -111,6 +111,38 @@ Status: **proposal**, written 2026-10-22; parts are built. It is the specificati
 13. **Each fact is asked once, where it belongs.** A default (a country, a first Segment's answer) is not a second question; it is a starting value the user confirms. A field that only repeats another is not asked.
 
 **Rule 14: lists come only from documents, never from the author** (the owner, 2026-10-23, repeated; refined 2026-10-24). **Where an input asks for a country's own classification (codes, names, categories: industries, legal forms, registers), the list is taken from the official document of a government, a statistics office, a regulator or a statute. Where it is only the options of a dropdown (how a business positions itself, how it wants to be seen), the list may come from the documents of a business school or university** (a faculty's own page, paper or published abstract). In both cases the list keeps that document's order and words, or it is the owner's own wording from this conversation. The author makes up no list and no category. **Audit:** most lists of Research 3, 5.2 are the author's and fail this rule: L1 (what customers care about), L2 (worries), L3 (frustrations), L4 (goals), L5 (skill areas), L7 (the 18 industries), L9 (age bands, a composite), L11, L13, L14, L15, and the option lists of O1, O3, I5, I9 and several Profile questions. Only L8, L10 and L12 follow statistics offices' own wording, and L6 follows the app. Each is to be replaced by an official list, the owner's wording, or dropped, tile by tile, after the Organisation tile. The industry cascade (Research 3, 5.7 to 5.10), the legal forms (existing, by country) and the Stage question (I8) already follow this rule.
+
+
+### 3.1 Tailoring: how an earlier answer shapes the questions and options
+
+The one rule for every card (owner, 2026-12-31 22:43 UTC+2: "Update or reorganise the documents so to have proper information, well structured and detailed", then "pass it through the cards"). It gathers the owner's rulings of 2026-10-23 (filter, reveal, suggest, review), 2026-12-26 22:47 UTC+2 (the direction rule) and 2026-12-27 03:18 UTC+2 ("If there is no reason for a question to exist, then hide it", "tailored out"). Every card document follows it, and a link it does not allow is a fault.
+
+**The six behaviours.**
+
+| Behaviour | When | What the user sees | Never | Built example |
+|---|---|---|---|---|
+| **1. Hide a question** | No answer gives it a reason to exist: nothing reads it for this business (rule 9), or an earlier answer already answers it | The question is not on the card | Hidden only because its answer is uncommon | Which shops sell it? is asked only on a business Segment (Questions 16, O40). A direct competitor's kind is taken from the Offering it replaces, so it is not asked (Questions 14, K19) |
+| **2. Hide an option** (filter) | An earlier answer makes the option impossible, or already gives it ("tailored out") | The option is not in the list | Hidden because it is less common, or on a tendency | Your own shop or studio leaves O40 when the customer picks up from your shop (Questions 16), an app store leaves a physical product's marketplaces (Questions 14, K5), an indirect competitor is not offered the kind of the Offering it replaces (Questions 14, K19) |
+| **3. Reveal** | An answer makes a follow-up relevant | The follow-up appears under the answer | Revealed by a tendency | Which? once a product's kind is chosen (Questions 14, K18) |
+| **4. Order** | An earlier answer makes some options likely | Those options come first, and every option stays | Hides, ticks or fills in anything | What kind is it? puts your Offerings' own kind first (Questions 14, K17) |
+| **5. Suggest or review** | A link that is likely, not certain | A labelled suggestion the user can ignore, or a Review line | Hides an option, fills in a number or decides for the user | A direct competitor of a Type none of your Offerings has (Questions 14, K1) |
+| **6. Keep or clear on change** | An earlier answer changes | Answers that still fit stay. An answer no longer asked or offered is removed on the next choice. A saved value in a hidden option stays and counts | Clears an answer that still fits | The Segment's settling (Questions 12, 2.2), a change of K1 clearing K17 and K18 (Questions 14) |
+
+**The test: which behaviour a link may use.**
+
+| The link is | It may |
+|---|---|
+| Certain by definition: a country's own lists, people or businesses, a product or a service, a Type's own definition, an answer that already says the same | Hide a question, hide an option, reveal or order |
+| A tendency with a source that passes Research 1, s2.1 | Order, suggest or review, with an evidence line (rule 5) |
+| A tendency with no such source | Nothing until the owner decides: it is an assumption |
+
+**The direction rule** (owner, 2026-12-26 22:47 UTC+2): Identity and Positioning may shape the Segment and the Profile, and the Segment and the Profile may shape the Offering. An Offering never shapes a Segment or a Profile. The Competitor card may read Identity, the Segment, the Profile and the Types and kinds of the Segment's Offerings (owner, 2026-12-31 21:04 UTC+2, "Tailor all three"). A card's own earlier answers may shape its later questions.
+
+**When several orders meet in one list.** The card's own earlier answers come first, then the Segment's, its Profiles' and its Offerings' (where the direction rule allows), then Positioning's and the activity codes, then a sourced tendency (the Profile's `profileOrder`, Questions 13, 9.1, and the Competitor's `competitorKindOrder`, Questions 14). Inside each, the list keeps its own order.
+
+**What the user is told.** The "i" explains an order or a hidden option in its "from previous parts" group (Interface 9, section 8), naming the answer that does it in one short point, with the standard phrase "The … offered follow …" (Interface 9, 3.4). A suggestion carries its label and its source.
+
+**How a card document records it.** Each question's entry names its links under the heading that fits: "Asked when" for a hidden or revealed question, "Options" for a hidden option, "Order" for an order, "Read by" for a suggestion or a Review line, each with the earlier answer, the owner's ruling and the function that does it.
 
 ## 4. Plain wording
 
@@ -451,8 +483,8 @@ Moved on 2026-11-21 to [Questions 16](16-offering-questions.md#103-minimum-ages-
 | Kind (from the owner's text) | Meaning | What the app does |
 |---|---|---|
 | **Contextual** | Gives the circumstances in which another answer is read | Shows the answer beside the other as context; no rule |
-| **Influential** | A possible relationship worth a follow-up | **Suggest** (a labelled proposal) or **Review** (a prompt); never hides an option; shows an evidence line |
-| **Operational** | Decides which follow-up options, lists or information the app shows | **Filter** or **Reveal**, only where the connection is a matter of definition (a country's lists, business or people questions), never on a tendency |
+| **Influential** | A possible relationship worth a follow-up | **Order**, **Suggest** (a labelled proposal) or **Review** (a prompt), section 3.1; never hides an option; shows an evidence line |
+| **Operational** | Decides which follow-up options, lists or information the app shows | **Hide** or **Reveal** (section 3.1), only where the connection is a matter of definition (a country's lists, business or people questions), never on a tendency |
 | **Evidence-sensitive** | Needs evidence before any conclusion | No rule, or a help line quoting the source; a visible "tends to" |
 
 ### 11.2 The eleven connections of the owner's text

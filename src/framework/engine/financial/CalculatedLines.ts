@@ -151,10 +151,6 @@ function activeMonths(line: CostLine, start: StrategyMonthValue): boolean[] {
 
 /** What a card's Percentage price means: its own rate, else the default of its option in the Global Settings. */
 function rateOf(line: CostLine, settings: GlobalSettingsValue): number | null {
-    const override = settingNumber(line.rateOverride ?? "");
-    if (override !== null) {
-        return override;
-    }
     const typed = parseAmount(line.amountText);
     if (typed !== null && typed > 0) {
         return typed;

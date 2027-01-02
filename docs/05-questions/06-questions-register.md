@@ -426,6 +426,7 @@ None.
   - "i":
     - Where most of their purchases happen. The devices they buy on are asked on each Profile.
     - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.
+    - The places offered follow where your customers are and how at ease they are online.
     - Choose up to three.
     - Directly from you: by phone, message, email or in person
 - **Box 4, 7a. Which marketplaces do your customers shop on?**
@@ -802,11 +803,13 @@ None.
   - Options: Physical product; Digital product; Service.
   - "i":
     - The kinds the app uses for Offerings. For a product and a service sold together, choose the main one.
+    - For a direct competitor, the kinds offered follow your Offerings' own kinds.
 - **K15. What do they charge for a similar offer?**
   - Words by type: Substitute: "What does this alternative cost?".
   - Options: an amount range, From and To, in the organisation's currency, per the Segment's terms (O3); or Not known yet (owner, 2026-11-18).
   - "i":
     - The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.
+    - The units offered follow the kind of offer chosen above.
     - Based on: competitors and pricing (Start Up Loans, n.d.). (Tucker, 2010).
 
 ### 5.2 Market
@@ -822,6 +825,7 @@ None.
   - Options: In my city / town; In my state / region; Across my country; In several countries; Anywhere online.
   - "i":
     - The widest area they sell in. Write the places by name in the note.
+    - The areas offered follow your Segment's area.
 - **K3. How big is their organisation?**
   - Options: Micro, 1–9 employees; Small, 10–49 employees; Medium-sized, 50–249 employees; Large, 250+ employees.
   - "i":
@@ -844,6 +848,7 @@ None.
   - "i":
     - Tick each channel they use to find customers, then which ones. The lists are your Profiles', so the openings below show the channels they leave free.
     - Write their account and shop names in the note. The list holds the channels that reach new customers.
+    - The channels offered follow the area chosen above.
 
 ### 5.4 Customer Experience
 
@@ -859,6 +864,7 @@ None.
     - 1 = Poor, 5 = Excellent.
     - Tick each place they are reviewed and give their average there, to the nearest star. Most people only use a business with 4 stars or more.
     - For another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026).
+    - The places offered follow your industry, your country and what they offer.
     - Marketplace: where they sell, such as Etsy, Amazon or eBay.
     - App store: Apple's App Store or Google Play.
     - Trade directory: Checkatrade or TrustATrader in the UK, Angi or HomeAdvisor in the US, HomeStars in Canada.
@@ -884,6 +890,7 @@ None.
   - "i":
     - 1 = Weak, 5 = Strong.
     - Rate each from what their customers say and what you have seen.
+    - The values offered follow your Profiles' ratings, the most important first.
     - (where a Profile chose a value) The darker the band, the more of your Profiles chose it.
 - **K9. How could each change affect them?**
   - Words by type: Substitute: "How could each change affect this alternative?"; Internal solution: "How could each change affect customers doing it themselves?"; Status quo: "How could each change affect customers who do nothing?".
@@ -891,6 +898,7 @@ None.
   - "i":
     - 1 = Threat, 5 = Opportunity.
     - How each change could help or hurt them. The changes and their examples are your Segment's.
+    - The changes your Segment ticked come first.
 
 ### 5.6 Insights (K10); then, once per Segment, Differentiation (K14)
 
@@ -1226,6 +1234,7 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | K16 | Which of the Profile's needs do they meet? | Business, a Competitor card, `k16` | built 2026-11-21 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`) | Questions 14, K16; Questions 20, 15.3 |
 | K17 | What kind is it? (a service: What do customers have at the end?) | Business, a Competitor card, `k17` | built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner) | Questions 14, K17; Questions 20, 12 |
 | K18 | Which? | Business, a Competitor card, `k18` | built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner) | Questions 14, K18; Questions 20, 12 |
+| K19 | Which of your Offerings could customers choose it instead of? | Business, a Competitor card, `k19` | built 2027-01-01 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`, owner's pick A) | Questions 14, K19; Questions 20, 12 |
 | BA5 | How close does the business stay to its customers? | – | withdrawn | withdrawn 2026-11-12 before registration: the relationship type (J3, Questions 17) answers it (Questions 11, 7) |
 | LF4 | What do you keep people's details for? | – | withdrawn | withdrawn 2026-11-19 21:44 UTC+2 before release: the ICO suggestion names the exemption itself, so the question added nothing (owner: "What is the point of the: What do you keep people's details for?"; Questions 10, 6) |
 
@@ -1240,5 +1249,5 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
 | Offering | 34 | 1 | 17 |
-| Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 30 | 6 | 2 |
-| **All** | **153** | **13** | **39** |
+| Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 31 | 6 | 2 |
+| **All** | **154** | **13** | **39** |

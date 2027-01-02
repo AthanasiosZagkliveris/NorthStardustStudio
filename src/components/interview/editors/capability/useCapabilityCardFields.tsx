@@ -28,7 +28,7 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
 import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount, createBusinessResourceSlot, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, quantityUnitWord, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount, createBusinessResourceSlot, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, BusinessEmpty, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -177,6 +177,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
         // (The row's label says what it holds: "Frequency" for a time, "Charged" for per unit, per project or a rate; costOptions.ts.)
         const frequencyLabel = costFrequencyLabel(soleChoice ? soleChoice.frequency : cost.frequency, offered);
 
+        // (A RATE IS A PERCENT, NEVER MONEY: a Percentage billing type or the % of Rev driver makes the Price a rate, "Rate (%)", its unit in its label as every
+        // figure's (layout rules, "A figure's unit in its label"; owner, 2027-01-01: "In some fields the information (%, £, etc.) is before the input cell ...").)
+        const isRate = billingOf(place, groupId, where?.costOption ?? "") === "percentage" || cost.frequency === "percent-revenue";
         const count = resourceUnitCount(quantity, cost.frequency, purchase);
         const unitPrice = parseAmount(cost.price) ?? NaN;
         const total = count !== null && Number.isFinite(unitPrice)
@@ -196,16 +199,17 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                     {quantityField?.field}
 
-                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", ...(payInfo ?? {}), control: <>
-                        {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
+                    <CardBody parts={[{ field: isRate ? "Rate (%)" : labelWithCurrency("Price", organisationCurrency), by: "business", ...(payInfo ?? {}), control: <>
+                        {/* A number and nothing else: the currency (or the %) is in the label, and "per month" is Frequency. */}
                         <NumberCell
-                            limits={NUMBER_LIMITS.money}
-                            
-                            aria-label={nameWithCurrency(what + " price", organisationCurrency)}
+                            limits={isRate ? NUMBER_LIMITS.percent : NUMBER_LIMITS.money}
+                            // (An empty rate is charged at its option's default of the Global Settings: that figure shows in the cell, grey, as the Settings' own.)
+                            {...(isRate && defaultRateOf(where?.costOption ?? "") !== "" ? { placeholder: defaultRateOf(where?.costOption ?? "") } : {})}
+                            aria-label={isRate ? what + " rate in percent" : nameWithCurrency(what + " price", organisationCurrency)}
                             disabled={disabled}
                             value={cost.price}
                             onChange={(event) => onNext({
-                                ...cost, price: limitedNumberText(event.target.value, cost.price, NUMBER_LIMITS.money)
+                                ...cost, price: limitedNumberText(event.target.value, cost.price, isRate ? NUMBER_LIMITS.percent : NUMBER_LIMITS.money)
                             })}
                             onBlur={() => {
                                 const raised = raisedPay(cost);
@@ -703,22 +707,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
             </> }]} />
         );
     }
-    function rateOverrideField(what: string, value: string, onNext: (next: string) => void, defaultRate = "") {
-        return (
-            <OptionalField label="Rate override" inline filled={value.trim() !== ""} onClear={() => onNext("")} disabled={disabled}>
-                <NumberCell
-                    limits={NUMBER_LIMITS.percent}
-                    className="business-capability-years"
-                    aria-label={what + " rate override in percent"}
-                    placeholder={defaultRate !== "" ? defaultRate + "%" : "%"}
-                    disabled={disabled}
-                    value={value}
-                    onChange={(event) => onNext(limitedNumberText(event.target.value, value, NUMBER_LIMITS.percent))}
-                />
-            </OptionalField>
-        );
-    }
-    /** A contract's own rate, in place of the default one (a percent). Optional. */
     function amortisationField(what: string, value: string, onNext: (next: string) => void) {
         return (
             <CardBody parts={[{ field: "Amortisation period", side: true, by: "business", control: <>
@@ -737,31 +725,36 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /* ---------- 2. Extras ---------- */
 
     /**
-     * THE EXTRAS of a card, one row each, all optional: the tick, then the figure (money in the card's currency, named in the label, a percent, or a quantity) and, as plain text
-     * beside it, how it is counted. Unticking clears the figure. Only a figure typed is kept.
+     * THE EXTRAS of a card, one row each, all optional: the tick, then the figure and, as plain text beside it, how often or of what it is counted. The figure's
+     * unit is in its label, as every figure's: money "Service charge (£)", a percent "Customs duty (%)", a quantity in the price's own unit "Minimum order (kg)"
+     * (layout rules, "A figure's unit in its label"; owner, 2027-01-01). Unticking clears the figure. Only a figure typed is kept.
      */
     function extrasFields(
         what: string,
         keys: readonly BusinessExtraKey[],
         extras: BusinessExtrasValue,
         currency: string,
-        onNext: (next: BusinessExtrasValue) => void
+        onNext: (next: BusinessExtrasValue) => void,
+        /** The unit of the card's Per unit price ("kg", "piece"): a quantity (a Minimum order) is counted in it; "" or "unit" is units. */
+        priceUnit = ""
     ) {
         const counted: Record<string, string> = {
             "monthly": "a month", "annually": "a year", "one-time": "", "per-unit": "each", "per-project": "a shipment",
-            "percent-revenue": "% of Rev", "percent-cost": "% of cost"
+            "percent-revenue": "of revenue", "percent-cost": "of cost"
         };
         return keys.map(key => {
             const definition = BUSINESS_EXTRAS[key];
             const value = extras[key] ?? "";
             const suffix = definition.kind === "money"
                 ? (key === "handling-pallet" ? "a pallet" : key === "delivery-charge" ? "an order" : counted[definition.frequency])
-                : definition.kind === "percent" ? counted[definition.frequency] : "units";
+                : definition.kind === "percent" ? counted[definition.frequency] : "";
             return (
                 // (A FIELD ON ONE ROW, ITS CELL AT ITS STEP: the tick and its words, the cell, the unit; layout rules section 8; owner, 2026-11-19 13:34 UTC+2.)
                 <OptionalField
                     key={key}
-                    label={definition.kind === "money" ? labelWithCurrency(definition.label, currency) : definition.label}
+                    label={definition.kind === "money" ? labelWithCurrency(definition.label, currency)
+                        : definition.kind === "percent" ? definition.label + " (%)"
+                        : definition.label + " (" + quantityUnitWord(priceUnit) + ")"}
                     inline
                     filled={value !== ""}
                     onClear={() => onNext(Object.fromEntries(Object.entries(extras).filter(([name]) => name !== key)) as BusinessExtrasValue)}
@@ -1137,7 +1130,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     // The lower rows of the groups that need them: how long an asset stays useful (an asset bought), a warranty (equipment), a contract's own rate.
                     // (A card's useful life is not asked here: it is the group's, on Global Settings > Useful Life, where each asset's own years are set under its group.)
                     WARRANTY_GROUPS.includes(groupId) && { shared: warrantyField("Resource " + number, slot.warranty, slot.warrantyUntil, (patch) => onSlot(patch), slot.startDate) },
-                    isCostingStatus(slot.status) && billingOf(scope, groupId, slot.costOption) === "percentage" && { shared: rateOverrideField("Resource " + number, slot.rateOverride, (next) => onSlot({ rateOverride: next }), defaultRateOf(slot.costOption)) },
                     isCostingStatus(slot.status) && groupId === "royalties" && billingOf(scope, groupId, slot.costOption) === "lump-sum" && { shared: amortisationField("Resource " + number, slot.amortisationYears, (next) => onSlot({ amortisationYears: next })) },
                     // The extras this card offers: a bought space's tax and charge, a bought vehicle's road tax, a person's Allowance, Commission and Bonus.
                     { shared: extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next })) }
@@ -1267,6 +1259,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
         );
     }
 
-    return { cardRule, costFields, extrasFields, linksSection, offeringChoices, offeringsField, paymentPlanFields, planTotalOf, rateOverrideField, resourceCard };
+    return { cardRule, costFields, extrasFields, linksSection, offeringChoices, offeringsField, paymentPlanFields, planTotalOf, resourceCard };
 
 }

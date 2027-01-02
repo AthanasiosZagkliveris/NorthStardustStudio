@@ -151,39 +151,7 @@
   {
    "tag": "button",
    "cls": "text-link",
-   "text": "Automation agencies",
-   "colour": "rgb(62, 95, 111)",
-   "weight": "400",
-   "size": 18,
-   "underlined": false,
-   "spacing": "0.9px",
-   "where": "tile dialog",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Competitors",
-    "Business System / Foundation & Engagement / tile Competitors / card 1",
-    "Business System / Foundation & Engagement / tile Competitors / card 2"
-   ]
-  },
-  {
-   "tag": "button",
-   "cls": "text-link",
-   "text": "AI consultancies",
-   "colour": "rgb(62, 95, 111)",
-   "weight": "400",
-   "size": 18,
-   "underlined": false,
-   "spacing": "0.9px",
-   "where": "tile dialog",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Competitors",
-    "Business System / Foundation & Engagement / tile Competitors / card 1",
-    "Business System / Foundation & Engagement / tile Competitors / card 2"
-   ]
-  },
-  {
-   "tag": "button",
-   "cls": "text-link",
-   "text": "Freelance specialists",
+   "text": "Door5 Digital",
    "colour": "rgb(62, 95, 111)",
    "weight": "400",
    "size": 18,

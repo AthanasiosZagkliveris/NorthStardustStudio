@@ -75,6 +75,11 @@ Effort and cost are for the owner alone, with the assistant doing the writing an
 - **The stores' consoles:** store listing visitors, installs, ratings.
 - **The website:** visits to the Publishing card and the clicks to "Open TILES" (the site's analytics, with the visitor's consent).
 - **LinkedIn:** the posts' views and the messages they bring.
+- **The app's own usage counts** (Research 28, at /api/report): four key numbers, read once a month:
+  1. New devices per week.
+  2. The share of a week's new devices back in week 5.
+  3. The share that export a document.
+  4. Installs per week.
 - Once a month, keep what works and stop what does not.
 
 ## 7. The marketing documents

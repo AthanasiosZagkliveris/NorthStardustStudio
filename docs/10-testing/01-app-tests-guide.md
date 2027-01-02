@@ -1327,12 +1327,12 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 3. Perth mobile bike repair (B2C) against a bike shop: a concession first, every shop kept
   - 4. Ottawa translation for small firms (B2B) against translation software: the reseller and a free trial first
   - 5. Limerick craft spirits for bars (B2B) against another distillery: wholesale and a free sample first, trade magazines as newspapers and magazines
-- **Lumen & Loom: Mill-woven designer throws, an indirect competitor** (3)
+- **Lumen & Loom: Wallace Sowerby, an indirect competitor** (3)
   - as a physical product, puts the product marketplaces first and the class bookings last
   - as a digital product, is offered the download marketplaces your codes would not bring, first
   - keeps the Segment's own list for a direct competitor
 
-#### CompetitorKinds.test.ts (18)
+#### CompetitorKinds.test.ts (21)
 
 - **K17 and K18 ask the Offering's own lists (Questions 14, K17 and K18)** (4)
   - asks the kinds of what they offer, and Which? for a product only
@@ -1355,11 +1355,14 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 3. Brisbane mobile dog grooming (B2C) against a grooming salon (direct, an experience): per session, classes and services first
   - 4. Hamilton NZ payroll app (B2B) against a bookkeeper (indirect, advice): kept by the needs it meets, though a service
   - 5. Calgary Spanish lessons (B2C) against a language app (substitute, software) and a language school (direct, a skill): per participant for the school
-- **Lumen & Loom** (2)
-  - matches the handweavers with the Throws and the weaving classes with the Workshops
-  - puts the kinds your activity code names first for a direct competitor, every kind kept; another type keeps the list's order
+- **Lumen & Loom** (5)
+  - matches the hand weaver with the Throws and the weaving studio with the Workshops
+  - puts the kinds your activity code names first for a direct competitor, every kind kept
+  - puts the kind and which of your Offerings first for an indirect competitor and a substitute too (owner, 2026-12-31)
+  - puts your Offerings' Types first in What do they offer? for a direct competitor only
+  - puts your Segment's own reach first in Where do they sell?, every place kept
 
-#### CompetitorPlan.test.ts (5)
+#### CompetitorPlan.test.ts (9)
 
 - **the Competitor card plan** (5)
   - 1: what they offer rules out review platforms: no app store for a physical product; no food delivery, table booking or stays for a digital product
@@ -1367,6 +1370,12 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - 2: Marketplace is the first review row where the Segment buys on a marketplace
   - 3: the social media the Profiles tick come first, the most ticked first, and none is lost
   - 4: the price units that fit what they offer come first, every unit kept
+- **the one tailoring rule on the Competitor card (Questions 2, 3.1)** (1)
+  - every question that puts options first says so in its "i", in the group drawn from previous parts
+- **questions, options & limits per type (the plan of 2027-01-01, P1 to P4)** (3)
+  - P1 and P2: a direct competitor takes its Type, kind and which from the Offering it names, and the only Offering is chosen for it
+  - P3: an indirect competitor or a substitute is not offered the Offering's own kind at its finest level
+  - P4: a competitor that names an Offering is counted with that Offering alone on Financials
 
 #### CompetitorQuestions.test.ts (25)
 
@@ -1713,7 +1722,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - orders the discovery ways: online first for 1 or 2, in person first for 4 or 5, nothing for 3; nothing hidden
 - every option the orders name is a real option of its question
 
-#### SegmentQuestions.test.ts (52)
+#### SegmentQuestions.test.ts (54)
 
 - **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
@@ -1780,6 +1789,9 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it
 - **a rating's "i"** (1)
   - names its points as ratings, never as numbered steps
+- **where they buy, by the one tailoring rule (Questions 2, 3.1; owner, 2026-12-31)** (2)
+  - hides In a shop and Markets, fairs & events for a Segment reached anywhere online, a saved tick kept
+  - puts the shop, the markets and buying directly first for a city or customers not at ease online, online first for anywhere online
 
 #### ShopPlan.test.ts (10)
 
@@ -2025,8 +2037,8 @@ What the business needs to deliver: activities and their hours, people, founders
   - a supplier or partner is asked for its option from the start
 - **the cost option on the card** (5)
   - shows the Cost option, then its Billing type as text, and the choice locks the Frequency
-  - a Percentage option shows the Rate override with the default rate of the Global Settings beside it
-  - a Fixed amount shows no Rate override and offers Monthly or Annually
+  - a Percentage option's price is its Rate (%), the default rate of the Global Settings shown while it is empty; no Rate override
+  - a Fixed amount is a price, not a rate, and offers Monthly or Annually
   - an upfront franchise fee is One-time (not shown) and asks for the amortisation period
   - a supplier's card has the Cost option above its price
 
@@ -2046,7 +2058,7 @@ What the business needs to deliver: activities and their hours, people, founders
 - **the lower rows** (3)
   - Useful life is not asked on the card of an asset bought
   - a Warranty is a tick on equipment, with its date in a Calendar beside it once ticked
-  - a Rate override is a contract's own percent, for a % of Rev price of Royalties and of a Revenue Partner
+  - a Percentage price is a rate: its label says %, no cell holds a unit, and no second rate is asked (owner, 2027-01-01)
 
 #### delivery.test.tsx (10)
 
@@ -2075,7 +2087,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - shows the employer's own costs on the pay, by country (Questions 19 s4.28)
   - names New Zealand's ACC work levy by the main activity (Questions 19 s4.28)
 
-#### Extras.test.tsx (13)
+#### Extras.test.tsx (15)
 
 - **where an extra is offered** (3)
   - a bought space has its tax and charge, a bought vehicle its road tax, a person Allowance, Commission and Bonus
@@ -2088,11 +2100,13 @@ What the business needs to deliver: activities and their hours, people, founders
   - a bought space's tax is Annually and its charge Monthly; a person's Bonus is Annually and Allowance Monthly; a commission is a calculated line, a duty is the goods' own kind, a minimum is no line
   - a landlord's Deposit is an asset returned later, and counts only while a space is rented from it
   - a lessor connected to a rented vehicle prices it for the Qty
-- **the extras on the cards** (5)
+- **the extras on the cards** (7)
   - a bought space offers its tax and charge as ticks; a figure typed is kept; unticking clears it
   - a landlord's card shows the extras of what is connected; nothing connected, nothing
   - a lessor connected to a rented vehicle shows a Qty before its price, and Road tax
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
+  - every extra's unit is in its label, a quantity in the price's own unit; after the cell only how it is counted (owner, 2027-01-01)
+  - a producer priced Per order asks no Minimum order; one already typed stays (owner, 2027-01-01: "Too many extra options, try to tailor")
   - a founder card offers Allowance, Commission and Bonus
 
 #### founders.test.tsx (25)
@@ -2212,6 +2226,11 @@ What the business needs to deliver: activities and their hours, people, founders
   - does not ask about an activity the user made on their own
 - **a generated card replaced by another** (1)
   - keeps the screen as the data is while the question is asked: Cancel leaves the first activity chosen
+
+#### PartnerCardSweep.test.tsx (1)
+
+- **every Supplier & Partner card, every group, option and driver: a figure's unit in its label (owner, 2027-01-01)** (1)
+  - sweeps
 
 #### PaymentPlan.test.tsx (11)
 
@@ -2336,6 +2355,13 @@ What the business needs to deliver: activities and their hours, people, founders
   - leaves a unit partly made at the opening out: 256 hours at 12 a throw are 21 throws, the 22nd is finished after the opening
   - never counts more under way at once than the Units: three people on one loom weave no faster than its busiest weaver
   - lays a card with no rows of its own in the opening hours too: two founders, 20 days of 8 hours each, 32 bags
+
+#### openingStockSpeed.test.ts (3)
+
+- **the opening stock plans each person once a read** (3)
+  - lays each person's days for each stretch of the plan once
+  - lays no plan again when the plan's answers have not moved
+  - answers the same place and Opening Date with the same holidays
 
 #### partnerGroups.test.ts (4)
 
@@ -4275,6 +4301,21 @@ Saving and loading an Organisation, bringing old answers up to date, undoing a r
   - **the record time of a card** (1)
     - is set the first time it is asked for, kept in the organisation's document, and does not change
 
+#### countReceiver.test.ts (3)
+
+- **the usage counts' receiver** (3)
+  - keeps only totals: two openings make one row with 2, and no address
+  - refuses other sites, unknown events, extra free text and identifiers
+  - deletes totals older than 24 months
+
+#### countReport.test.ts (4)
+
+- **the usage counts' report** (4)
+  - opens only with the key, and not at all before the key is set
+  - reads weeks from Monday to Sunday
+  - gives the share of a week's new devices back in week 2
+  - joins groups of fewer than 5 as Other
+
 #### ExampleOrganizations.test.ts (2)
 
 - **the example Organisations** (2)
@@ -4432,6 +4473,30 @@ Saving and loading an Organisation, bringing old answers up to date, undoing a r
   - offers the next Foundation System, in order, once this one is defined
   - shows nothing once every Foundation page is defined
   - shows nothing when nothing has been worked on, or the place is gone
+
+#### UsageCounts.device.test.ts (4)
+
+- **the usage counts on a device** (4)
+  - send only the listed fields, after the first press, with the store's source
+  - count a document exported in the founder's own Organisation, never in an example
+  - stop when the Settings switch is turned off
+  - ask first on an Irish time zone, and count only after Yes
+
+#### UsageCountService.test.ts (10)
+
+- **the five scenarios of the proposal** (5)
+  - Aoife, Galway: asked first; No counts nothing; Yes counts her phone opening and stops at Business
+  - Marcus, Leeds: installed on a laptop, opens weekly for 6 weeks: one install, 6 openings, back in week 5
+  - Priya, Ontario: a Microsoft Store start address carries its source
+  - Tama, Tauranga: the iPhone install counts at the first Home Screen opening; offline counts nothing
+  - Jess and Dan, Austin: each device counts once a day, so three devices, not two people
+- **what never counts** (4)
+  - the owner's device after ?owner, for good
+  - a page nobody acts on (bots, previews of links)
+  - preview copies, the full build and the desktop app
+  - the two examples
+- **the screen group sent** (1)
+  - follows Design 2, s4
 
 ## Shared screen parts: every test
 

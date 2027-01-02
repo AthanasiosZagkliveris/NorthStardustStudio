@@ -450,7 +450,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 6,
-   "chars": 219,
+   "chars": 268,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -469,7 +469,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 2,
-   "chars": 46,
+   "chars": 68,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -488,7 +488,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 3,
-   "chars": 104,
+   "chars": 106,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -501,16 +501,17 @@
    "label": "Offeringsi",
    "placeholder": "",
    "w": 175,
-   "h": 43,
+   "h": 70,
    "size": 18,
    "rowsAttr": 1,
    "minLines": null,
    "filled": true,
-   "filledLines": 1,
-   "chars": 13,
+   "filledLines": 2,
+   "chars": 24,
    "where": "floating card",
    "scenes": [
-    "Business System / Foundation & Engagement / tile Competitors / card 1"
+    "Business System / Foundation & Engagement / tile Competitors / card 1",
+    "Business System / Foundation & Engagement / tile Competitors / card 2"
    ]
   },
   {
@@ -520,13 +521,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 71,
+   "h": 152,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 2,
-   "chars": 37,
+   "filledLines": 5,
+   "chars": 194,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -545,7 +546,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 4,
-   "chars": 165,
+   "chars": 153,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -558,13 +559,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 179,
+   "h": 125,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 6,
-   "chars": 205,
+   "filledLines": 4,
+   "chars": 164,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -583,7 +584,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 3,
-   "chars": 118,
+   "chars": 130,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 1"
@@ -596,13 +597,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 287,
+   "h": 179,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 10,
-   "chars": 414,
+   "filledLines": 6,
+   "chars": 238,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"
@@ -615,13 +616,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 71,
+   "h": 125,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 2,
-   "chars": 78,
+   "filledLines": 4,
+   "chars": 133,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"
@@ -634,13 +635,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 98,
+   "h": 125,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 3,
-   "chars": 96,
+   "filledLines": 4,
+   "chars": 149,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"
@@ -659,7 +660,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 4,
-   "chars": 170,
+   "chars": 161,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"
@@ -672,13 +673,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 179,
+   "h": 152,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 6,
-   "chars": 196,
+   "filledLines": 5,
+   "chars": 178,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"
@@ -691,13 +692,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 206,
+   "h": 125,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 7,
-   "chars": 253,
+   "filledLines": 4,
+   "chars": 166,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"
@@ -710,13 +711,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 125,
+   "h": 98,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 4,
-   "chars": 150,
+   "filledLines": 3,
+   "chars": 117,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Competitors / card 2"

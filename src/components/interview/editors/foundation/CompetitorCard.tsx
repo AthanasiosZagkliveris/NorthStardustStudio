@@ -13,7 +13,7 @@ import RadioChoice from "../../../controls/RadioChoice.tsx";
 import RatingScale, { type Rating } from "../../../controls/RatingScale.tsx";
 import { withRatingMeaning } from "../../../controls/RatingScaleEnds.tsx";
 import RatingScaleGroup from "../../../controls/RatingScaleGroup.tsx";
-import { type OtherQuestion, competitorOtherList, competitorOtherSettleAll, competitorOtherTick, competitorOthers, COMPETITOR_CHANNEL_OPTIONS, COMPETITOR_EXPERIENCE_HOW, COMPETITOR_INFO, COMPETITOR_OFFER_OPTIONS, COMPETITOR_RATINGS, COMPETITOR_REACH_OPTIONS, COMPETITOR_SIZE_OPTIONS, COMPETITOR_STAGES, type CompetitorAnswers, type CompetitorQuestionId, REVIEW_PLATFORM_EXAMPLES, competitorAsks, competitorOpenings, competitorRate, competitorRatings, competitorSettle, competitorWording, competitorValueRows, shownOpenings, COMPETITOR_SUBCHANNELS, COMPETITOR_BAND_LINE, bandTone, COMPETITOR_CHANGES, valueProfiles, hardToBeat, reviewPlatformOrder, competitorK10Info, competitorReviewStarts } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { type OtherQuestion, competitorOtherList, competitorOtherSettleAll, competitorOtherTick, competitorOthers, COMPETITOR_CHANNEL_OPTIONS, COMPETITOR_EXPERIENCE_HOW, COMPETITOR_INFO, COMPETITOR_OFFER_OPTIONS, COMPETITOR_RATINGS, COMPETITOR_REACH_OPTIONS, COMPETITOR_SIZE_OPTIONS, COMPETITOR_STAGES, type CompetitorAnswers, type CompetitorQuestionId, REVIEW_PLATFORM_EXAMPLES, competitorAsks, competitorOpenings, competitorRate, competitorRatings, competitorSettle, competitorWording, competitorValueRows, shownOpenings, COMPETITOR_SUBCHANNELS, COMPETITOR_BAND_LINE, bandTone, COMPETITOR_CHANGES, valueProfiles, hardToBeat, reviewPlatformOrder, competitorK10Info, competitorReviewStarts, type CompetitorOffering, competitorWithOffering, competitorOfferTaken, competitorOwnKind } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
 import { type SegmentQuestion, segmentRowChoice, writtenInRows } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
@@ -22,7 +22,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorWhichOptions, competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorTypeLines, businessCountSource, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { competitorBusinessOf, competitorKindOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { competitorBusinessOf, competitorKindOrder, competitorOfferOrder, competitorReachOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { loadClassification, loadedClassification, pathOf, schemeKeyOf, shownTitle } from "../../../../framework/engine/ActivityClassification.ts";
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
@@ -39,7 +39,7 @@ const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-co
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 
 /** Which of the card's questions each box of its Description asks (Questions 14): K1 in Offerings, K2 to K4 in Market, K5 in Customer Acquisition, K6 and K7 in Customer Experience. */
-const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k1", "k17", "k18", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
+const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k19", "k1", "k17", "k18", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
 
 export function competitorCard(scope: FoundationCardScope, competitor: BusinessCompetitorValue, index: number): ReactNode {
 
@@ -65,9 +65,15 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
 
     /* ---- The card's questions (Questions 14): K1 to K10, each in its box or band ---- */
     const whose = segmentPath + ", Competitor " + (index + 1);
-    const answers: CompetitorAnswers = competitor.questions ?? {};
+    // (The Segment's Offerings, named, as K19 offers them; a direct competitor's offer is taken from the one chosen: competitorWithOffering, P1 and P2.)
+    const offerings = segment.offerings.filter(offering => (offering.name ?? "").trim() !== "").map(offering => ({ ...offering, name: offering.name ?? "" })) as (CompetitorOffering & { name: string })[];
+    const answers: CompetitorAnswers = competitorWithOffering(competitor.questions ?? {}, competitor.type, offerings);
+    const taken = competitorOfferTaken(answers, competitor.type, offerings);
+    const ownKind = competitorOwnKind(answers, competitor.type, offerings);
+    // (P3: the Offering's own kind is left out for an indirect competitor or a substitute; a saved answer stays shown.)
+    const withoutOwn = <T extends { id: string }>(id: "k17" | "k18", list: readonly T[]) => list.filter(option => option.id !== ownKind[id] || (answers[id] ?? []).includes(option.id));
     // A change of answers is settled against the type: a question it does not ask, an option or a row not offered, loses its answer.
-    const write = (next: CompetitorAnswers) => change({ questions: competitorSettle(next, competitor.type) });
+    const write = (next: CompetitorAnswers) => change({ questions: competitorSettle(next, competitor.type, offerings) });
     // (K8 reads the buyer's B1: "your buyers" where the Segment has an end user, 2026-11-09.)
     const words = (id: CompetitorQuestionId) => id === "k8" && segmentEndsUser ? competitorWording(competitor.type, id).replace("your customers", "your buyers")
         : id === "k17" ? competitorKindWording(competitor.type, answers) : competitorWording(competitor.type, id);
@@ -173,11 +179,16 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         ...(countSource ? [{ title: "Count direct competitors", source: countSource }] : [])
     ];
     const controls: Record<CompetitorQuestionId, () => ReactNode> = {
-    // K17 and K18 (the plan "Competitor card: what they offer, described as your Offerings are"): the Offering's own lists, every option offered; for a direct
-    // competitor, the kinds your activity code names first, as on your Offering (competitorKindOrder).
-    k17: () => radio("k17", competitorKindOrder(competitorKindOptions(answers), competitor.type, answers, segment, identity, "o31")),
-    k18: () => radio("k18", competitorKindOrder(competitorWhichOptions(answers), competitor.type, answers, segment, identity, "o32")),
-    k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={COMPETITOR_OFFER_OPTIONS} />,
+    // K17 and K18 (the plan "Competitor card: what they offer, described as your Offerings are"): the Offering's own lists, every option offered, the kinds your
+    // Offerings of that Type chose first, then for a direct competitor the kinds your activity code names (competitorKindOrder). K1: your Offerings' Types first
+    // for a direct competitor (competitorOfferOrder).
+    k17: () => radio("k17", competitorKindOrder(withoutOwn("k17", competitorKindOptions(answers)), competitor.type, answers, segment, identity, "o31")),
+    k18: () => radio("k18", competitorKindOrder(withoutOwn("k18", competitorWhichOptions(answers)), competitor.type, answers, segment, identity, "o32")),
+    // K19 (P1): the Segment's Offerings by name; one Offering is a record (OptionPicker, Design 2: one option is a record).
+    k19: () => <OptionPicker label={words("k19")} hug disabled={disabled} options={offerings.map(offering => offering.name)}
+        value={offerings.find(offering => offering.id === answers.k19?.[0])?.name ?? ""}
+        onChange={(next) => { const picked = offerings.find(offering => offering.name === next); if (picked) { write({ ...answers, k19: [picked.id] }); } }} />,
+    k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={competitorOfferOrder(COMPETITOR_OFFER_OPTIONS, competitor.type, segment)} />,
     // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency (no "Not known yet" box: owner, 2026-12-09,
     // round 3), and Per (owner, 2026-12-15, superseding round 3's "no per line": a range per order beside a price per piece misled).
     // The competitor's own facts: never compared with the founder's price.
@@ -280,7 +291,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
             />
         );
     },
-    k2: () => radio("k2", COMPETITOR_REACH_OPTIONS),
+    // K2: the Segment's own reach first, as every type serves the same customers (Questions 2, 3.1; competitorReachOrder).
+    k2: () => radio("k2", competitorReachOrder(COMPETITOR_REACH_OPTIONS, segment)),
     k3: () => radio("k3", COMPETITOR_SIZE_OPTIONS),
     k4: () => (
         <RatingScale
@@ -468,7 +480,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         {description(
             whose,
             competitorParts(competitor.type).map(part => {
-                const questions = (PART_QUESTIONS[part.id] ?? []).filter(id => competitorAsks(competitor.type, id, { stage: identity?.stage }) && (id !== "k17" && id !== "k18" || competitorKindAsked(competitor.type, id, answers))).map(id => <CardBody key={id} parts={[question(id)]} />);
+                const questions = (PART_QUESTIONS[part.id] ?? []).filter(id => competitorAsks(competitor.type, id, { stage: identity?.stage }) && (id !== "k19" || offerings.length > 0) && (!taken || (id !== "k1" && id !== "k17" && id !== "k18")) && (id !== "k17" && id !== "k18" || competitorKindAsked(competitor.type, id, answers))).map(id => <CardBody key={id} parts={[question(id)]} />);
                 return {
                     ...part,
                     extra: part.id === "experience" ? [COMPETITOR_EXPERIENCE_HOW] : part.extra,

@@ -20,6 +20,7 @@ import { isStalePartError, reloadForStalePart } from "./components/shell/staleCh
 import { ThemeService } from "./services/ThemeService";
 import { AppInstallService } from "./services/AppInstallService";
 import { BetaQuestionnaireService } from "./services/BetaQuestionnaireService";
+import { UsageCounts } from "./services/UsageCountService";
 import { IndexedDbStorage } from "./services/IndexedDbStorage";
 import { keepOrganizationsIn } from "./services/OrganizationService";
 import { keepExampleOrganizations } from "./services/ExampleOrganizations.ts";
@@ -29,6 +30,8 @@ import { EDITION } from "./data/edition.ts";
 // follows the system's setting while the app is open.
 ThemeService.start();
 AppInstallService.start();
+// (The usage counts: an opening after its first press, tap or key, never on a device marked ?owner; Research 28.)
+UsageCounts.start();
 // (Beta answers waiting to be sent go now, and whenever the device is back online.)
 BetaQuestionnaireService.start();
 installTextLinkMarquee();

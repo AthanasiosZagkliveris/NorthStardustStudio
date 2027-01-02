@@ -96,10 +96,9 @@ export interface CostLine {
     billing?: BillingType;
     costOption?: string;
     physicalAsset?: boolean;
-    /** The card's own useful life (years), amortisation period (years) and rate override (a percent), for the calculated lines. */
+    /** The card's own useful life (years) and amortisation period (years), for the calculated lines. */
     usefulLife?: string;
     amortisationYears?: string;
-    rateOverride?: string;
     /** The card's own Qty, as typed: what opening stock is bought in (a Per unit price is the price of one), and how many projects a Per project price is for. */
     cardQuantity?: string;
     /** A Producers & Wholesalers card's Minimum order (X6): the smallest purchase, in units; the forecast buys at least this when a purchase is needed. */
@@ -732,7 +731,7 @@ export function consolidateCosts(
     }
 
     /* Where each card is filed, its billing type and whether it buys a physical asset: what the cost nature rules ask. */
-    const filed = new Map<string, Pick<CostLine, "place" | "groupId" | "billing" | "costOption" | "physicalAsset" | "usefulLife" | "amortisationYears" | "rateOverride" | "cardQuantity" | "paymentPlan">>();
+    const filed = new Map<string, Pick<CostLine, "place" | "groupId" | "billing" | "costOption" | "physicalAsset" | "usefulLife" | "amortisationYears" | "cardQuantity" | "paymentPlan">>();
     const fileSlot = (slot: BusinessResourceSlotValue, place: "infrastructure" | "offering", groupId: string) => filed.set(slot.id, {
         place,
         groupId,
@@ -741,7 +740,6 @@ export function consolidateCosts(
         physicalAsset: isCostingStatus(slot.status) && (isPurchaseGroup(groupId) || (isSpaceOnlyGroup(groupId) && slot.status === "buy")),
         usefulLife: slot.usefulLife,
         amortisationYears: slot.amortisationYears,
-        rateOverride: slot.rateOverride,
         cardQuantity: slot.quantity,
         paymentPlan: slot.paymentPlan
     });
@@ -749,7 +747,7 @@ export function consolidateCosts(
     capability.offering.resources.forEach(slot => fileSlot(slot, "offering", slot.group));
     const filePartner = (partner: BusinessPartnerValue, place: "infrastructure" | "offering") => filed.set(partner.id, {
         place, groupId: partner.group, billing: billingOf(place, partner.group, partner.costOption), costOption: partner.costOption, physicalAsset: false,
-        usefulLife: "", amortisationYears: "", rateOverride: partner.rateOverride, paymentPlan: partner.paymentPlan
+        usefulLife: "", amortisationYears: "", paymentPlan: partner.paymentPlan
     });
     [...capability.professionals, ...capability.providers].forEach(partner => filePartner(partner, "infrastructure"));
     [...capability.offering.professionals, ...capability.offering.providers].forEach(partner => filePartner(partner, "offering"));

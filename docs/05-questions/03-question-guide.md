@@ -25,7 +25,7 @@ Status: **proposal**, written 2026-10-23. The Identity questions, the Segment ca
 
 **A key question** is one whose answer changes which questions or options come next. The key questions are collected in section 3; the rest are plain lists (the answer is stored and used, nothing branches).
 
-**The principles behind every branch** (from 28, section 3): one owner per answer; a Segment is a narrow group (a range or one value, more is another Segment); a default is not a second question; a suggestion is never a hidden option; "Not sure yet" never blocks.
+**The principles behind every branch** (from 28, section 3): one owner per answer; a Segment is a narrow group (a range or one value, more is another Segment); a default is not a second question; a suggestion is never a hidden option; "Not sure yet" never blocks. How an answer hides, reveals or orders what follows is the one rule of Questions 2, 3.1.
 
 ## 2. The trees
 

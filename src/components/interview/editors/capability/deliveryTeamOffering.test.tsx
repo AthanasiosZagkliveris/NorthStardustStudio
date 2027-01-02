@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 
@@ -102,15 +102,24 @@ describe("a Staff card's pay periods (Questions 19 s4.27)", () => {
             cleanup();
             return text;
         };
-        // (A Hull removals firm, a Tucson pool cleaner, a Nelson orchard, a Ballarat café and a Limerick florist.)
-        const gb = info("GB"), us = info("US"), nz = info("NZ"), au = info("AU"), ie = info("IE");
+        // (A Hull removals firm, a Tucson pool cleaner, a Nelson orchard, a Ballarat café and a Limerick florist. The day is pinned, so each
+        // country's rates are the ones in force that day and the test does not break when a new year's rates start: Research 25.)
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2027-01-15T12:00:00"));
+        let gb = "", us = "", nz = "", au = "", ie = "";
+        try {
+            gb = info("GB"); us = info("US"); nz = info("NZ"); au = info("AU"); ie = info("IE");
+        } finally {
+            vi.useRealTimers();
+        }
         expect(gb).toContain("An apprentice under 19, or in the first year of the apprenticeship, can be paid the apprentice rate.");
         expect(us).toContain("The youth wage, $4.25 an hour, holds for an employee under 20 in their first 90 calendar days, where the state sets no more.");
         expect(us).toContain("A salaried manager or professional is owed overtime unless paid at least $684 a week.");
         expect(nz).toContain("first 6 months with you");
         expect(au).toContain("type the award's rate");
         // (The bands laid out one a row, whom each is for, then the rate: Interface 9 s8.9.)
-        expect(ie).toContain("19€12.74" + "18€11.32" + "Under 18€9.91");
+        // (Ireland from 1 January 2027: €14.94 at 20 and over, 90%, 80% and 70% of it below.)
+        expect(ie).toContain("19€13.45" + "18€11.95" + "Under 18€10.46");
         for (const [text, others] of [[gb, ["youth wage", "award", "starting-out"]], [ie, ["apprentice", "youth wage", "award", "starting-out"]], [us, ["apprentice", "award", "starting-out"]], [au, ["apprentice", "youth wage", "starting-out"]], [nz, ["apprentice", "youth wage", "award"]]] as const) {
             for (const other of others) {
                 expect(text).not.toContain(other);

@@ -8,7 +8,7 @@
 import { EDITION, Edition } from "../data/edition";
 
 /** The version of the Terms of Use and the Privacy Policy the founder agrees to: their "Last updated" date. */
-export const TERMS_VERSION = "2026-11-27";
+export const TERMS_VERSION = "2027-01-01";
 
 export const TERMS_KEY = "northstardust-terms-agreed";
 
