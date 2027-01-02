@@ -5491,10 +5491,13 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - gathers the rows under the table's head, newest day on top, and keeps every row there was
   - keeps the log's folder when every entry is gathered, so the log's link to it holds (nightly issue 798, 2026-12-28)
 
-#### workflowLimits.test.ts (1)
+#### workflowLimits.test.ts (3)
 
 - **the layout workflow stops a hung job** (1)
   - gives every job a time limit of 30 minutes or less (2026-12-29)
+- **the required result checks report on a run started by hand** (2)
+  - .github/workflows/layout.yml layout-result runs on workflow_dispatch
+  - .github/workflows/screens.yml screens-result runs on workflow_dispatch
 
 ### src/framework/parser/
 
