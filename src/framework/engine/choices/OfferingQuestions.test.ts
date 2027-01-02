@@ -18,17 +18,18 @@ const segment = asBusinessFoundationValue({
 describe("the Offering's questions (Questions 16; owner, 2026-11-07)", () => {
     it("asks each Type its own questions, and O8 only when a Profile has worries (the Offering cards plan, 2026-12-22)", () => {
         const asked = (type: string, answers: Record<string, string[]> = {}) => OFFERING_QUESTIONS.map(question => question.id).filter(id => offeringAsks(id, { type, worries: ["the-price-or-their-budget"] }, answers));
+        // (How often they buy this kind of thing (O42) closes every list where nothing certain gives it: the proposal "Busy & quiet periods in the forecast", B7.)
         // (Made before the order and sent by you, in one country, a Physical product is theirs at once and paid before: both kept, not asked. How you take
         // payments (O38) is asked while the Segment says nothing of where they buy: OfferingPayments.test.ts.)
-        expect(asked("Physical product")).toEqual(["o31", "o25", "o26", "o27", "o8", "o4", "o28", "o29", "o38"]);
-        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o25", "o26", "o27", "o8", "o4", "o28", "o29", "o15", "o38", "o30"]);
+        expect(asked("Physical product")).toEqual(["o31", "o25", "o26", "o27", "o8", "o4", "o28", "o29", "o38", "o42"]);
+        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o25", "o26", "o27", "o8", "o4", "o28", "o29", "o15", "o38", "o30", "o42"]);
         // (Which? once the kind is chosen; Is it made for children? where the Which? leaves it open: Questions 16, O31, O32 and O36.)
         expect(asked("Physical product", { o31: ["home"], o32: ["soft"] }).slice(0, 3)).toEqual(["o31", "o32", "o36"]);
         expect(asked("Physical product", { o31: ["toys"], o32: ["toys"] }).slice(0, 3)).toEqual(["o31", "o32", "o25"]);
-        expect(asked("Digital product")).toEqual(["o31", "o25", "o8", "o4", "o28", "o29", "o38", "o30"]);
+        expect(asked("Digital product")).toEqual(["o31", "o25", "o8", "o4", "o28", "o29", "o38", "o30", "o42"]);
         // (Which? and where it is used once its kind is chosen; a Digital product is theirs at once: How long is kept.)
-        expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o25", "o8", "o4", "o28", "o29", "o38", "o30"]);
-        expect(asked("Service")).toEqual(["o34", "o25", "o35", "o8", "o4", "o28", "o29", "o15", "o38", "o30"]);
+        expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o25", "o8", "o4", "o28", "o29", "o38", "o30", "o42"]);
+        expect(asked("Service")).toEqual(["o34", "o25", "o35", "o8", "o4", "o28", "o29", "o15", "o38", "o30", "o42"]);
         expect(asked("")).toEqual(["o8", "o4"]);
         expect(offeringAsks("o8", { type: "Service", worries: [] })).toBe(false);
     });
@@ -103,7 +104,7 @@ describe("the Offering's boxes (the Offering cards plan, 2026-12-22)", () => {
             function: ["o31", "o32", "o36", "o37", "o33", "o34"],
             benefit: ["o8", "o4"],
             scope: ["o25", "o25m", "o26", "o26m", "o26a", "o27", "o35"],
-            delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o40", "o39", "o38", "o30"]
+            delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o40", "o39", "o38", "o30", "o41", "o42"]
         });
         // (THE ORDER PLAN, O1 TO O3 (2026-12-24): the card's questions in the boxes' order, so every question comes after each answer it reads.)
         const boxOf = (id: string) => ["function", "scope", "benefit", "delivery"].findIndex(box => OFFERING_BOX_QUESTIONS[box].includes(id as never));

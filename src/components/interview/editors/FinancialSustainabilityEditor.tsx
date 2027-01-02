@@ -160,7 +160,7 @@ export default function FinancialSustainabilityEditor({
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
     // (Each Physical product's sales held to what its stock serves (D3), as the documents read them.)
-    const stockInput = { capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability), salesPlaceOf(legalEntity.organisation.country, engagement)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) };
+    const stockInput = { capability, revenuePage: withDemand(page, demand, foundation, openingDate, start, eventRuns(capability), salesPlaceOf(legalEntity.organisation, engagement, capability)), planStart: start, length: planLength(financial), opening: openingStockInputOf(foundation, openingDate, legalEntity.organisation), gifts: giftsOf(demand) };
     const effective = withSalesHeld(stockInput);
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)

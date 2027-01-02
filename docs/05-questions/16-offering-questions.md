@@ -396,6 +396,24 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **Start:** a project, A deposit, then the rest; else Before they get it. **Kept:** a marketplace, a one-off app store sale, a Physical subscription, a retainer or a Service on a subscription, Before; a share, After; otherwise the single option left. An app store subscription asks Before they get it or After a free trial (owner, 2026-12-22: Apple's and Google's introductory offers include a free trial).
 - **Feeds:** After a free trial makes Samples & Trials › Free Trial at Discover and Evaluation for that Offering, or links the Offering to the card a Segment or Profile answer made, so the Sales Forecast's trial funnel ("Tried it") counts it (owner, 2026-12-22). The Revenue Stream's Payment Timing as a record: before or a free trial, Upfront; a deposit, Split; after or on invoice terms, Completion (invoice terms a month later); in stages or in instalments, Milestones on a charge paid once.
 
+### O41. Which occasions do they buy for?
+
+- **Built 2027-01-02** (owner's go 2027-01-02 17:30 UTC+2, "ok, start working on the proposal"; the proposal "Busy & quiet periods in the forecast", its seventh part; tailoring by Questions 2 s3.1).
+- **Control:** ticks, up to three.
+- **Asked when:** people buy (not a business Segment), the Segment's What makes them buy? ticks Sales, seasons or planned gifts, and no certain answer gives the occasion already: a subscription (O28), a retainer (O25), a Compliance purpose, a Minor end user (school terms), or a need bought out of habit or urgently (How do your customers usually decide to buy?). A saved answer stays shown until cleared (`occasionsAsked`).
+- **Options:** Christmas; Black Friday & the sales; Thanksgiving (US and CA); Valentine's Day; Mother's & Father's Day; Birthdays; Weddings; A new baby; then the festivals of each religion the country's census counts as a group of its own (the chosen rule: no threshold), from the year's periods register (`legal/YearPeriods.ts`).
+- **"i":** "The days or seasons that bring the buying. The Sales Forecast names their dates beside the busy months." · the country's festivals with their census shares · "Choose up to three."
+- **Read by:** the demand pattern (`financial/demandPattern.ts`): Weddings or A new baby make it Life-event-led, a gift occasion Gift peak; the months line's "i" names each period's dates under Expected Sales (Questions 18 s3).
+
+### O42. How often do they buy this kind of thing?
+
+- **Built 2027-01-02** (the same go and proposal, its seventh part).
+- **Control:** radio.
+- **Asked when:** no certain answer gives how often: not a subscription, a retainer, a Compliance purpose or a business Segment, and not a Service sold as sessions or a course (their sessions give it). A saved answer stays shown until cleared (`oftenAsked`).
+- **Options:** Every week; Every month; Every quarter; Twice a year; Once a year; Once only.
+- **"i":** "How often people buy this kind of thing from anyone. It starts Comes Back on the Repeat customers of its Sales Forecast."
+- **Read by:** the Sales Forecast's Repeat customers (`JourneySuggestions.ts`, `repeatMade`): an answer other than Once only makes the source, its Comes Back started from the answer (weekly, monthly, quarterly, semiannually, annually), and its channels those at Support & Follow Up. Once only makes none.
+
 ## Support & Communication (the Segment's, once in the Offerings dialog)
 
 *Owner, 2026-12-17 ("Place the Tiles above the SUPPORT & COMMUNICATION"; the support channels proposal): how customers reach the business for help, how fast it replies and how it keeps in touch are the same for every Offering of a Segment, so they are asked once, as the Competitors dialog asks the Differentiation once. The Offerings dialog reads: its title, the Offering tiles and "+ Add Offering", then the section band **Support & Communication** (its "i": the same for every Offering of this Segment; each way to reach you becomes a channel at Support & Follow Up), its last part, with the three questions below, one band each (`DialogSectionBand`). They are saved on the Segment (`questions.help`, `reply`, `keep`; box `support` of `SEGMENT_QUESTIONS`). The Offering card has no Support & Communication box any more. Codes: Support, 1 to 3 (Questions 6).*

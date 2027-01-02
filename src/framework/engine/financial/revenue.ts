@@ -185,12 +185,22 @@ function grownBy(stream: RevenueStreamValue, since: number): number {
  * month the stock line runs short of sells only its share.
  */
 function withDated(volumes: number[], stream: RevenueStreamValue, start: StrategyMonthValue, first: number): number[] {
-    // (THE YEAR'S SHOPPING PATTERN (Questions 18 s3, M1): each month's level sales by its calendar month's factor, before the events' own sales go on top.)
+    // (THE DEMAND PATTERN'S MONTHS (Questions 18 s3, B2): each month's level sales by its calendar month's factor, before the events' own sales go on top.)
     const months = stream.months;
     const january = Number(start.month) - 1;
     if (months && months.length === 12 && Number.isInteger(january) && january >= 0) {
         for (let index = first; index < MODEL_MONTHS; index++) {
             volumes[index] *= months[(january + index) % 12];
+        }
+    }
+    // (CLOSED DAYS (B5): each month's walk-in sales less its share of open days closed.)
+    const closed = stream.closed;
+    const walkIn = stream.walkIn ?? 0;
+    if (closed && walkIn > 0 && Number.isInteger(january) && january >= 0) {
+        for (let index = first; index < MODEL_MONTHS; index++) {
+            const at = january + index;
+            const key = (Number(start.year) + Math.floor(at / 12)) + "-" + String(at % 12 + 1).padStart(2, "0");
+            volumes[index] *= 1 - (closed[key] ?? 0) * walkIn;
         }
     }
     (stream.dated ?? []).forEach(entry => {

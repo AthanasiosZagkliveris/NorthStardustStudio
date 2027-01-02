@@ -30,8 +30,9 @@ describe("the channels the Foundation suggests, stage by stage", () => {
 
     test("Quillfield's NYC Service Firms: every stage from its Page 1 answers", () => {
         const list = journeySuggestions(quill.foundation.segments[0]);
-        // Discover: peers and online communities (how they discover you), LinkedIn (C2), Slack (C3).
-        expect(named(list, "discovery")).toEqual(["Referral & Affiliates › Customer Referral", "Community", "Referral & Affiliates › Referral Partner", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities"]);
+        // Discover: peers and online communities (how they discover you), LinkedIn (C2), Slack (C3). No competitor reaches customers through the Profiles'
+        // LinkedIn or communities (K5), so they lead (B10).
+        expect(named(list, "discovery")).toEqual(["Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities", "Referral & Affiliates › Customer Referral", "Community", "Referral & Affiliates › Referral Partner"]);
         // Evaluation: a demo (D1; project work can be shown, 2026-11-16), the review sites (I13), a quote or proposal; LinkedIn and the communities where they
         // discover you while they compare (E1); a video call for the manager who wants a person, and who signs off (E2, E3); the help pages for the founder who
         // works it out alone (E2, as they buy online).
@@ -236,6 +237,20 @@ describe("the subchannels the answers make (owner, 2026-11-13 13:56)", () => {
         expect(made).toEqual(["Social Media › Instagram", "Social Media › Bluesky", "Social Media › Threads", "Community › Discord", "Community › Nextdoor"]);
     });
 
+    test("a channel the Profiles tick in a group no competitor's K5 holds comes first; with no K5 answered the order stays (B10)", () => {
+        const base = asBusinessFoundationValue(undefined).segments[0];
+        const picked = { ...base, id: "s3", questions: { discover: ["communities"] }, profiles: [
+            { ...base.profiles[0], questions: { c2: ["instagram"], c3: ["discord"] } }
+        ] };
+        const order = (competitors: unknown[]) => journeySuggestions({ ...picked, competitors } as never).filter(entry => entry.stage === "discovery").map(entry => entry.category + " › " + entry.name);
+        const before = order([]);
+        expect(before.indexOf("Social Media › Instagram")).toBeLessThan(before.indexOf("Community › Discord"));
+        // (The competitors reach customers on social media: the Profiles' community, where none of them is, leads.)
+        const after = order([{ id: "k", name: "A", type: "direct", questions: { k5: ["social-media"] } }]);
+        expect(after[0]).toBe("Community › Discord");
+        expect([...after].sort()).toEqual([...before].sort());
+    });
+
     test("a removed one stays removed; added again it is back; an untouched one goes with its answer", () => {
         const made = withAnswerChannels([website], [], segment);
         const without = made.filter(channel => channel.name !== "TikTok");
@@ -339,7 +354,8 @@ describe("discovery and trial options", () => {
 /* Owner, 2026-11-16 19:18: relationship types and Customer Sources come from the answers, as the channels do, with Other written in. */
 describe("relationship types and Customer Sources from the answers", () => {
     const base = lumen.foundation.segments[0];
-    const offering = base.offerings[0];
+    // (Lumen's throws without their How often? (O42), which makes Repeat customers: these tests read the first sources alone.)
+    const offering = { ...base.offerings[0], questions: { ...base.offerings[0].questions, o42: [] } };
 
     test("where they reach you for help makes the types: a help centre Self-Service, the community Community, every direct way Personal Assistance (2026-12-17)", () => {
         const segment = { ...base, questions: { ...base.questions, help: ["faq", "community", "phone", "other"] } };
@@ -393,7 +409,7 @@ describe("relationship types and Customer Sources from the answers", () => {
 describe("one source of a kind", () => {
     test("a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made", () => {
         const base = lumen.foundation.segments[0];
-        const offering = base.offerings[0];
+        const offering = { ...base.offerings[0], questions: { ...base.offerings[0].questions, o42: [] } };
         const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [], share: [] }, offerings: [offering] };
         const insta = { ...createBusinessChannel(), id: "insta", category: "Social Media", name: "Instagram", stages: ["discovery"] };
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
@@ -465,7 +481,7 @@ describe("3.2: Visitors from where they buy", () => {
 describe("sources by route to a sale", () => {
     const base = lumen.foundation.segments[0];
     const shopper = { ...base, profiles: [], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[], share: [] as string[] } };
-    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o28: ["once"] } };
+    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o28: ["once"], o42: [] } };
     const segment = { ...shopper, offerings: [item] };
     const channel = (id: string, category: string, name: string, stages = ["discovery"]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
     const store = channel("store", "Website", "Online Store", ["purchase"]);
@@ -532,7 +548,7 @@ describe("sources by route to a sale", () => {
 /* Questions 18, section 3, P2 (owner, 2026-12-19): Recommended by customers, from the sharing answers. */
 describe("Recommended by customers", () => {
     const base = lumen.foundation.segments[0];
-    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"] } };
+    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"], o42: [] } };
     const quiet = { ...base, profiles: [], offerings: [item], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[], share: [] as string[] } };
     const channel = (id: string, category: string, name: string, stages: string[]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
     const store = channel("store", "Website", "Online Store", ["purchase"]);

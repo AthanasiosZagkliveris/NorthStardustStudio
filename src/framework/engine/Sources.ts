@@ -165,7 +165,8 @@ const ACCEPTED_DOMAINS = [
     "nmonesource.com",           // NMOneSource, the New Mexico Compilation Commission's official New Mexico Statutes: a state fee set in the statute (UsStates.ts)
     "futurpreneur.ca",           // Futurpreneur Canada, the Government of Canada-funded lender: its eligibility and Startup Program pages (funding you can apply for, Questions 20 s27; a loan card's conditions)
     "epub.uni-regensburg.de",    // the University of Regensburg's own repository: a country whose universities have no label of their own (Fink and Graf, 2018)
-    "digitalcollection.zhaw.ch"  // the Zurich University of Applied Sciences' own repository (Zumstein, Oswald and Brauer, 2022)
+    "digitalcollection.zhaw.ch", // the Zurich University of Applied Sciences' own repository (Zumstein, Oswald and Brauer, 2022)
+    "torontomu.ca", "utoronto.ca"               // Toronto Metropolitan University, its calendar of religious observances: the festival dates set each year (legal/YearPeriods.ts)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -210,7 +211,8 @@ export function isAcceptedHost(host: string): boolean {
  * professional body, its authors, funding and data years stated, its figure read in the study itself, its purpose named, and another study agreeing.
  */
 const ACCEPTED_ARTICLES = [
-    "https://journals.sagepub.com/doi/10.1177/00222429261488054" // Yuen, Townsend and Tsiros (2026), Journal of Marketing (American Marketing Association)
+    "https://journals.sagepub.com/doi/10.1177/00222429261488054", // Yuen, Townsend and Tsiros (2026), Journal of Marketing (American Marketing Association)
+    "https://pubsonline.informs.org/doi/10.1287/mksc.1030.0052" // Bawa and Shoemaker (2004), Marketing Science (INFORMS), the ways that fit (B11)
 ];
 
 /** Whether a URL points at an accepted source. */
@@ -1803,6 +1805,61 @@ export const SOURCES = {
     },
 
 
+
+    storeAsBillboard: {
+        authors: ["Wang, K.", "Goldfarb, A."],
+        year: "2017",
+        title: "Can offline stores drive online sales?",
+        in: "Journal of Marketing Research",
+        details: "54(5), pp. 706-719. Reported by the University of Toronto, 16 December 2016",
+        publisher: "University of Toronto, Rotman School of Management",
+        url: "https://utoronto.ca/news/want-attract-shoppers-your-online-brand-go-offline-says-u-t-marketing-expert",
+        checked: "2027-01-02"
+    },
+
+    freeSampleEffects: {
+        authors: ["Bawa, K.", "Shoemaker, R.W."],
+        year: "2004",
+        title: "The effects of free sample promotions on incremental brand sales",
+        in: "Marketing Science",
+        details: "23(3), pp. 345-363",
+        publisher: "INFORMS",
+        url: "https://pubsonline.informs.org/doi/10.1287/mksc.1030.0052",
+        checked: "2027-01-02"
+    },
+
+    promotionStockpiling: {
+        authors: ["Chan, T.", "Narasimhan, C.", "Zhang, Q."],
+        year: "2008",
+        title: "Decomposing promotional effects with a dynamic structural model of flexible consumption",
+        in: "Journal of Marketing Research",
+        details: "45(4), pp. 487-498",
+        publisher: "Washington University in St. Louis",
+        url: "https://profiles.wustl.edu/en/publications/decomposing-promotional-effects-with-a-dynamic-structural-model-o/",
+        checked: "2027-01-02"
+    },
+
+    equalMarketShare: {
+        authors: ["Mundy, K.", "Bullen, S.G."],
+        year: "2008",
+        title: "Estimating market potential (is there a market?)",
+        in: "Direct Answers for Direct Marketing, Business Tools 5",
+        publisher: "North Carolina State University and North Carolina A&T State University",
+        url: "https://cals.ncsu.edu/agricultural-and-resource-economics/wp-content/uploads/sites/46/2024/06/Estimating-Market-Potential.pdf",
+        checked: "2027-01-02"
+    },
+
+    prospectsToCustomers: {
+        authors: ["Laverty, M.", "Littel, C."],
+        year: "2020",
+        title: "8.6 Sales and customer service",
+        in: "Entrepreneurship",
+        inBook: true,
+        details: "Houston: OpenStax",
+        publisher: "OpenStax, Rice University",
+        url: "https://openstax.org/books/entrepreneurship/pages/8-6-sales-and-customer-service",
+        checked: "2027-01-02"
+    },
 
     tenderWinRate: {
         authors: ["Flynn, A.", "Davis, P."],
